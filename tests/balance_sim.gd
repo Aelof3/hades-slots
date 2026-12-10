@@ -111,7 +111,10 @@ func _choose_holds(run: RunState) -> Array:
 		return []
 	var rows := SpinResolver.rows(run)
 	var held: Array = []
+	var chained := SpinResolver.chained_wheels(run)
 	for c in mini(2, rs.wheels.size() - 1):
+		if chained.has(c):
+			break
 		var good := 0
 		for r in rows:
 			if _good(String(Grid.tile_at(rs.wheels, rs.stops, c, r)["type"])):
@@ -129,7 +132,10 @@ func _best_nudge(run: RunState) -> void:
 		var cur := int(p["score"])
 		var best_gain := 0
 		var best := Vector2i(-1, 0)
+		var chained: Array = (p["ev"] as Dictionary).get("chained", [])
 		for c in run.round.wheels.size():
+			if chained.has(c):
+				continue   # Chains of Tartarus: this wheel cannot be nudged
 			for d in [-1, 1]:
 				var st: Array = (p["stops"] as Array).duplicate()
 				st[c] = posmod(int(st[c]) + d, (run.round.wheels[c] as Array).size())
@@ -141,7 +147,8 @@ func _best_nudge(run: RunState) -> void:
 					best = Vector2i(c, d)
 		if best.x < 0:
 			return
-		sr.nudge(best.x, best.y)
+		if not bool(sr.nudge(best.x, best.y).get("ok", false)):
+			return   # refused: never retry the same nudge forever
 
 func _play_round(run: RunState) -> void:
 	RunFlow.begin_play(run)
