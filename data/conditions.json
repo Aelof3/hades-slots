@@ -335,5 +335,118 @@
   ],
   "desc": "Two fewer spins this round.",
   "decision": "A build that scores big, fast."
+ },
+ {
+  "id": "bound_in_chains",
+  "name": "Bound in Chains",
+  "tier": "mild",
+  "min_round": 2,
+  "max_round": 10,
+  "groups": [
+   "wheel_mark",
+   "hazard"
+  ],
+  "effects": [
+   {
+    "kind": "setup_add",
+    "params": {
+     "type": "chains",
+     "count": 1,
+     "wheels": "marked"
+    }
+   }
+  ],
+  "desc": "Chains of Tartarus bind the marked wheel this round.",
+  "decision": "Plan holds and nudges around the chains."
+ },
+ {
+  "id": "tribute_of_the_damned",
+  "name": "Tribute of the Damned",
+  "tier": "mild",
+  "min_round": 2,
+  "max_round": 10,
+  "groups": [
+   "hazard_coin"
+  ],
+  "effects": [
+   {
+    "kind": "setup_add",
+    "params": {
+     "type": "cursed_coin",
+     "count": 1,
+     "wheels": "marked"
+    }
+   }
+  ],
+  "desc": "A Cursed Coin lies on the marked wheel this round.",
+  "decision": "Wager when it is hidden, or bet big when it shows."
+ },
+ {
+  "id": "planted_charges",
+  "name": "Planted Charges",
+  "tier": "medium",
+  "min_round": 3,
+  "max_round": 10,
+  "groups": [
+   "wheel_mark",
+   "hazard"
+  ],
+  "effects": [
+   {
+    "kind": "setup_add",
+    "params": {
+     "type": "bomb",
+     "count": 2,
+     "wheels": "marked"
+    }
+   }
+  ],
+  "desc": "Two Soul Bombs are wired into the marked wheel this round.",
+  "decision": "Count the fuses; nudge bombs out of view before they blow."
+ },
+ {
+  "id": "the_weeping",
+  "name": "The Weeping",
+  "tier": "medium",
+  "min_round": 4,
+  "max_round": 10,
+  "groups": [
+   "hazard"
+  ],
+  "effects": [
+   {
+    "kind": "setup_add",
+    "params": {
+     "type": "shade",
+     "count": 1,
+     "wheels": "all"
+    }
+   }
+  ],
+  "desc": "A Weeping Shade haunts every wheel this round.",
+  "decision": "Raw souls matter more than Mult this round."
+ },
+ {
+  "id": "pestilence",
+  "name": "Pestilence",
+  "tier": "hard",
+  "min_round": 5,
+  "max_round": 10,
+  "groups": [
+   "hazard",
+   "void"
+  ],
+  "effects": [
+   {
+    "kind": "setup_add",
+    "params": {
+     "type": "plague",
+     "count": 1,
+     "wheels": "all"
+    }
+   }
+  ],
+  "desc": "Plague takes every wheel this round, and it spreads each time it is seen.",
+  "decision": "Score early, before the sickness spreads."
  }
 ]

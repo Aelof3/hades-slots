@@ -153,5 +153,22 @@
   "The Great Lament",
   "Eve of Judgment",
   "Final Judgment"
- ]
+ ],
+ "wheel_capacity": 16,
+ "type_cap": 8,
+ "special_slots": 3,
+ "special_slots_max": 5,
+ "bomb_fuse": 3,
+ "bomb_claim": 10,
+ "bomb_pay": 12,
+ "rot_spread_chance": 0.3,
+ "wager_curse_chance": 0.25,
+ "bough_max": 4,
+ "crack_limit": 3,
+ "gilded_souls": 5,
+ "haunted_mult": 0.5,
+ "pomegranate_mult": 0.5,
+ "ferry_rescue": 3,
+ "shade_mult": 1.0,
+ "cursed_coin_odds": 10
 }

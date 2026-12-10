@@ -1282,5 +1282,472 @@
   "scope": "shop",
   "requires": "patterns_forbidden",
   "desc": "A new payline tracing an M across the rows. Needs 3 rows."
+ },
+ {
+  "id": "tile_lantern",
+  "family": "ferry",
+  "name": "Charon's Lantern",
+  "rarity": "rare",
+  "icon": "extra/lantern",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "lantern",
+   "count": 1,
+   "wheels": 1
+  },
+  "scope": "shop",
+  "desc": "Add a Charon's Lantern to a wheel: a Wild whose winning lines pay double souls. Special tile."
+ },
+ {
+  "id": "tile_fury",
+  "family": "abyss",
+  "name": "Summon a Fury",
+  "rarity": "rare",
+  "icon": "extra/bat",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "fury",
+   "count": 1,
+   "wheels": 1
+  },
+  "scope": "shop",
+  "desc": "Add a Fury to a wheel: a Wild for Tartarus only, and Tartarus lines through it pay instead of claim. Special tile."
+ },
+ {
+  "id": "tile_mirror",
+  "family": "fate",
+  "name": "Mirror of Lethe",
+  "rarity": "rare",
+  "icon": "extra/urn",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "mirror",
+   "count": 1,
+   "wheels": 1
+  },
+  "scope": "shop",
+  "desc": "Add a Mirror of Lethe to a wheel: it copies the symbol beside it on the wheel to its left. Special tile."
+ },
+ {
+  "id": "tile_pomegranate",
+  "family": "mercy",
+  "name": "Persephone's Seeds",
+  "rarity": "common",
+  "icon": "extra/pomegranate",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "pomegranate",
+   "count": 1,
+   "wheels": 1
+  },
+  "scope": "shop",
+  "desc": "Add a Pomegranate to a wheel: visible Pomegranates add 0.5 Mult x (number visible) squared. Special tile."
+ },
+ {
+  "id": "tile_cerberus",
+  "family": "abyss",
+  "name": "Head of Cerberus",
+  "rarity": "epic",
+  "icon": "extra/cerberus",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "cerberus",
+   "count": 1,
+   "wheels": 1
+  },
+  "scope": "shop",
+  "desc": "Add a Head of Cerberus to a wheel: each visible Head devours the spin's largest Tartarus claim. Special tile."
+ },
+ {
+  "id": "tile_hourglass",
+  "family": "fate",
+  "name": "Hourglass of Clotho",
+  "rarity": "epic",
+  "icon": "extra/hourglass",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "hourglass",
+   "count": 1,
+   "wheels": 1
+  },
+  "scope": "shop",
+  "desc": "Add an Hourglass to a wheel: when it is visible as you collect, that spin is given back (once per round). Special tile."
+ },
+ {
+  "id": "tile_bough",
+  "family": "laurel",
+  "name": "The Golden Bough",
+  "rarity": "rare",
+  "icon": "extra/rose",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "bough",
+   "count": 1,
+   "wheels": 1
+  },
+  "scope": "shop",
+  "desc": "Add a Golden Bough to a wheel: pays 1 Soul Point each time it is seen, growing +1 each time (up to +4). Special tile."
+ },
+ {
+  "id": "tile_ferry",
+  "family": "ferry",
+  "name": "Styx Ferry",
+  "rarity": "common",
+  "icon": "extra/scythe",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "ferry",
+   "count": 1,
+   "wheels": 1
+  },
+  "scope": "shop",
+  "desc": "Add a Styx Ferry to a wheel: each one rows 3 claimed souls back from Tartarus (or collects 1 Soul Point). Special tile."
+ },
+ {
+  "id": "boon_lantern",
+  "family": "ferry",
+  "name": "Borrowed Lantern",
+  "rarity": "rare",
+  "icon": "extra/lantern",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "lantern",
+   "count": 1,
+   "wheels": 1
+  },
+  "scope": "boon",
+  "desc": "This round: a Charon's Lantern joins a wheel (a Wild whose lines pay double)."
+ },
+ {
+  "id": "boon_pomegranate",
+  "family": "mercy",
+  "name": "Seeds of Spring",
+  "rarity": "common",
+  "icon": "extra/pomegranate",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "pomegranate",
+   "count": 2,
+   "wheels": 1
+  },
+  "scope": "boon",
+  "desc": "This round: 2 Pomegranates join a wheel."
+ },
+ {
+  "id": "ench_gild",
+  "family": "laurel",
+  "name": "Gilding",
+  "rarity": "common",
+  "icon": "extra/chalice",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "enchant",
+  "params": {
+   "ench": "gilded",
+   "count": 2
+  },
+  "scope": "shop",
+  "desc": "Gild 2 tiles of a chosen type on a wheel: each adds +5 souls to any winning line through it."
+ },
+ {
+  "id": "ench_haunt",
+  "family": "fate",
+  "name": "Haunting",
+  "rarity": "rare",
+  "icon": "extra/raven",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "enchant",
+  "params": {
+   "ench": "haunted",
+   "count": 2
+  },
+  "scope": "shop",
+  "desc": "Haunt 2 tiles of a chosen type on a wheel: each visible Haunted tile adds +0.5 Mult."
+ },
+ {
+  "id": "ench_crack",
+  "family": "abyss",
+  "name": "Fracture",
+  "rarity": "rare",
+  "icon": "extra/skull",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "enchant",
+  "params": {
+   "ench": "cracked",
+   "count": 1
+  },
+  "scope": "shop",
+  "desc": "Crack a tile of a chosen type: winning lines through it pay double, but after 3 wins it shatters into a Void."
+ },
+ {
+  "id": "ench_seal",
+  "family": "fate",
+  "name": "Seal of Hades",
+  "rarity": "rare",
+  "icon": "extra/key",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "enchant",
+  "params": {
+   "ench": "sealed",
+   "count": 1
+  },
+  "scope": "shop",
+  "desc": "Seal a tile of a chosen type: while it is visible its wheel holds for free on the next spin (once per round)."
+ },
+ {
+  "id": "exile",
+  "family": "mercy",
+  "name": "Exile",
+  "rarity": "common",
+  "icon": "extra/tombstone",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "remove_tile",
+  "params": {},
+  "scope": "shop",
+  "desc": "Exile one tile of your choice from a wheel, freeing its space (hazards included)."
+ },
+ {
+  "id": "purify",
+  "family": "mercy",
+  "name": "Purification",
+  "rarity": "rare",
+  "icon": "extra/soulgem",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "purge_hazards",
+  "params": {},
+  "desc": "Cast every hazard tile off one wheel."
+ },
+ {
+  "id": "transmute",
+  "family": "laurel",
+  "name": "Transmutation",
+  "rarity": "epic",
+  "icon": "extra/grimoire",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "transmute",
+  "params": {
+   "to": "elysium"
+  },
+  "scope": "shop",
+  "desc": "Turn every tile of a chosen type on a wheel into Elysium (up to the wheel's Elysium limit)."
+ },
+ {
+  "id": "arsenal",
+  "name": "Hall of Relics",
+  "rarity": "epic",
+  "icon": "extra/urn",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "special_slots",
+  "params": {
+   "n": 1
+  },
+  "scope": "shop",
+  "desc": "Your machine can carry one more kind of special tile (up to 5)."
+ },
+ {
+  "id": "demolition_rites",
+  "family": "abyss",
+  "name": "Demolition Rites",
+  "rarity": "rare",
+  "icon": "extra/skull",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "bomb_pays",
+  "params": {},
+  "desc": "Soul Bombs no longer claim: each explosion pays 12 souls instead."
+ },
+ {
+  "id": "pestilence_choir",
+  "family": "mercy",
+  "name": "Pestilence Choir",
+  "rarity": "rare",
+  "icon": "extra/raven",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "plague_asphodel",
+  "params": {},
+  "desc": "Plague counts as Asphodel in lines. Let it spread."
+ },
+ {
+  "id": "unbound",
+  "family": "fate",
+  "name": "Unbound",
+  "rarity": "rare",
+  "icon": "extra/chain",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "chains_mult",
+  "params": {
+   "mult": 1.5
+  },
+  "desc": "Each visible Chains of Tartarus adds +1.5 Mult."
+ },
+ {
+  "id": "lamentations",
+  "family": "abyss",
+  "name": "Lamentations",
+  "rarity": "rare",
+  "icon": "extra/tombstone",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "shade_mult",
+  "params": {},
+  "desc": "Weeping Shades give +1 Mult instead of stealing it."
+ },
+ {
+  "id": "warded_purse",
+  "family": "ferry",
+  "name": "Warded Purse",
+  "rarity": "common",
+  "icon": "tiles/obol",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "curse_ward",
+  "params": {},
+  "desc": "Cursed Coins no longer lower your wager odds (they still raise the payout)."
+ },
+ {
+  "id": "salted_earth",
+  "family": "mercy",
+  "name": "Salted Earth",
+  "rarity": "common",
+  "icon": "extra/coffin",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "rot_ward",
+  "params": {},
+  "desc": "Rot can no longer spread."
+ },
+ {
+  "id": "connoisseur_of_ruin",
+  "family": "abyss",
+  "name": "Connoisseur of Ruin",
+  "rarity": "epic",
+  "icon": "extra/bat",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "hazard_mult",
+  "params": {
+   "mult": 0.75
+  },
+  "desc": "Every visible hazard tile adds +0.75 Mult."
+ },
+ {
+  "id": "infernal_bargain",
+  "family": "abyss",
+  "name": "Infernal Bargain",
+  "rarity": "epic",
+  "icon": "extra/bident",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "xmult_flat",
+  "params": {
+   "x": 1.3
+  },
+  "curse": {
+   "type": "bomb",
+   "count": 2
+  },
+  "desc": "x1.3 on every spin. Curse: 2 Soul Bombs are wired into your wheels."
+ },
+ {
+  "id": "plague_doctors_gift",
+  "family": "mercy",
+  "name": "The Plague Doctor's Gift",
+  "rarity": "epic",
+  "icon": "extra/raven",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "flat_mult",
+  "params": {
+   "mult": 3
+  },
+  "curse": {
+   "type": "plague",
+   "count": 1
+  },
+  "desc": "+3 Mult on every spin. Curse: a Plague tile joins a wheel."
+ },
+ {
+  "id": "chained_fortune",
+  "family": "fate",
+  "name": "Chained Fortune",
+  "rarity": "rare",
+  "icon": "extra/chain",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "spins_add",
+  "params": {
+   "n": 1
+  },
+  "curse": {
+   "type": "chains",
+   "count": 2
+  },
+  "desc": "+1 spin every round. Curse: 2 Chains of Tartarus bind your wheels."
+ },
+ {
+  "id": "rotten_riches",
+  "family": "ferry",
+  "name": "Rotten Riches",
+  "rarity": "rare",
+  "icon": "extra/coffin",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "obol_points",
+  "params": {
+   "points": 2
+  },
+  "curse": {
+   "type": "rot",
+   "count": 1
+  },
+  "desc": "Each visible Obol pays +2 more Soul Points. Curse: Rot takes root on a wheel."
+ },
+ {
+  "id": "mourners_veil",
+  "family": "abyss",
+  "name": "Mourner's Veil",
+  "rarity": "legendary",
+  "icon": "extra/tombstone",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "xmult_lines",
+  "params": {
+   "min_lines": 2,
+   "x": 2.0
+  },
+  "curse": {
+   "type": "shade",
+   "count": 2
+  },
+  "desc": "x2 when 2 or more lines win. Curse: 2 Weeping Shades haunt your wheels."
  }
 ]

@@ -95,6 +95,13 @@ static func read_line(cats: Array) -> Dictionary:
 		if c == "wild":
 			n += 1
 			continue
+		if c == "fury":
+			# A Fury is a wild for Tartarus only: it commits the line to Tartarus.
+			if sym == "" or sym == "tartarus":
+				sym = "tartarus"
+				n += 1
+				continue
+			break
 		if not LINE_SYMBOLS.has(c):
 			break
 		if sym == "":
@@ -118,6 +125,8 @@ static func shared_symbol(cats: Array, cells: Array) -> String:
 		var c := String((cats[cell.x] as Array)[cell.y])
 		if c == "wild":
 			continue
+		if c == "fury":
+			c = "tartarus"
 		if not LINE_SYMBOLS.has(c):
 			return ""
 		if sym == "":

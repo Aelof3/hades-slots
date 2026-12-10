@@ -16,7 +16,7 @@ func _init() -> void:
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
-		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset",
+		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits",
 	]
 	for t in tests:
 		_current = t
@@ -116,6 +116,150 @@ func play_round_random(run: RunState, rng: RandomNumberGenerator) -> void:
 		auto_boons(run)
 
 # --------------------------------------------------------------- tests ---
+
+## Special tiles and enchantments change scoring as described.
+func test_special_tiles() -> void:
+	var run := make_run(77)
+	# Plain Elysium x3 as the baseline.
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	var base := int(score_at(run, zeros(3))["souls"])
+	# A Lantern stands in for Elysium and doubles the line (glimmers aside).
+	set_round_wheels(run, ["elysium", "lantern", "elysium"])
+	var lan := score_at(run, zeros(3))
+	check(int(lan["wins"]) == 1 and String((lan["lines"] as Array)[0]["symbol"]) == "elysium", "lantern is wild")
+	check(int((lan["lines"] as Array)[0]["souls"]) == 2 * int(db_tile_line("elysium")), "lantern doubles the line")
+	# A Mirror copies the tile to its left.
+	set_round_wheels(run, ["asphodel", "mirror", "asphodel"])
+	check(int(score_at(run, zeros(3))["wins"]) == 1, "mirror reflects asphodel")
+	set_round_wheels(run, ["mirror", "asphodel", "asphodel"])
+	check(int(score_at(run, zeros(3))["wins"]) == 0, "mirror on the first wheel reflects nothing")
+	# A Fury makes a Tartarus line pay instead of claim.
+	set_round_wheels(run, ["tartarus", "fury", "tartarus"])
+	var fy := score_at(run, zeros(3))
+	check(int(fy["claims"]) == 0 and int(fy["souls"]) > 0, "fury line pays")
+	set_round_wheels(run, ["tartarus", "tartarus", "tartarus"])
+	var cl := int(score_at(run, zeros(3))["claims"])
+	check(cl > 0, "plain tartarus claims")
+	# Cerberus devours the claim; a Ferry rescues up to 3.
+	set_round_wheels(run, [["tartarus"], ["tartarus"], ["tartarus"], ["cerberus"]])
+	check(int(score_at(run, zeros(4))["claims"]) == 0, "cerberus devours the largest claim")
+	set_round_wheels(run, [["tartarus"], ["tartarus"], ["tartarus"], ["ferry"]])
+	var fe := score_at(run, zeros(4))
+	check(int(fe["claims"]) == cl - 3 or int(fe["claims"]) == 0, "ferry rescues 3 claimed souls")
+	# Pomegranates: 0.5 x n^2 Mult.
+	set_round_wheels(run, ["pomegranate", "pomegranate", "void"])
+	check(absf(float(score_at(run, zeros(3))["mult"]) - 3.0) < 0.01, "two pomegranates add +2 Mult")
+	# Enchantments: Gilded +5 on a winning line, Haunted +0.5 Mult when seen.
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	run.round.wheels[1][0]["ench"] = "gilded"
+	check(int(score_at(run, zeros(3))["souls"]) == base + 5, "gilded adds +5 souls")
+	run.round.wheels[1][0]["ench"] = "haunted"
+	check(absf(float(score_at(run, zeros(3))["mult"]) - 1.5) < 0.01, "haunted adds +0.5 Mult")
+	# Cracked doubles the line and shatters after 3 wins (on the run's wheels too).
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	run.wheels = WheelOps.copy_wheels(run.round.wheels)
+	run.round.wheels[1][0]["ench"] = "cracked"
+	run.wheels[1][0]["ench"] = "cracked"
+	var cuid := int(run.round.wheels[1][0]["uid"])
+	for k in 3:
+		run.round.pending = {}
+		run.round.finished = false
+		run.round.souls = 0
+		run.round.target = 99999
+		run.round.stops = zeros(3)
+		var sr := SpinResolver.new(run)
+		run.round.pending = {"stops": zeros(3), "ev": sr.evaluate(zeros(3), {}), "score": 0, "wagers": 0, "wager_log": []}
+		run.round.pending["score"] = int(run.round.pending["ev"]["score"])
+		sr.collect()
+	var at := WheelOps.find_uid(run.wheels, cuid)
+	check(String((run.wheels[at[0]] as Array)[at[1]]["type"]) == "void", "cracked tile shatters for good after 3 wins")
+
+func db_tile_line(id: String) -> int:
+	return int(ContentDB.db().tile(id).get("line_souls", 0)) * int((ContentDB.db().rules["length_factor"] as Array)[3])
+
+## Hazards: bombs, plague, chains, shades, cursed coins, rot, curses.
+func test_hazards() -> void:
+	var run := make_run(78)
+	# Soul Bomb: fuse burns each collect; at 1 it explodes, claims and breaks neighbours.
+	set_round_wheels(run, ["elysium", "bomb", "elysium"])
+	run.wheels = WheelOps.copy_wheels(run.round.wheels)
+	var fuse := int(run.round.wheels[1][0]["fuse"])
+	check(fuse == 3, "bombs start with a 3 fuse")
+	run.round.target = 99999
+	var exploded := false
+	for k in 3:
+		var sr := SpinResolver.new(run)
+		var ev := sr.evaluate(zeros(3), {})
+		if not (ev["exploded"] as Array).is_empty():
+			exploded = true
+			check(int(ev["claims"]) >= 10, "the blast claims souls")
+		run.round.stops = zeros(3)
+		run.round.pending = {"stops": zeros(3), "ev": ev, "score": int(ev["score"]), "wagers": 0, "wager_log": []}
+		sr.collect()
+	check(exploded, "the bomb explodes once its fuse burns down")
+	check(int(run.round.wheels[1][0]["fuse"]) == 3, "an exploded bomb re-arms")
+	# Demolition Rites turns the blast into souls.
+	run.upgrades.append({"id": "demolition_rites", "targets": {}})
+	run.round.wheels[1][0]["fuse"] = 1
+	var ev2 := SpinResolver.new(run).evaluate(zeros(3), {})
+	check(int(ev2["claims"]) == 0 and int(ev2["souls"]) >= 12, "demolition rites: explosions pay")
+	run.upgrades.pop_back()
+	# Plague spreads into a neighbour on its wheel when seen.
+	set_round_wheels(run, [["elysium", "plague", "asphodel"], "elysium", "elysium"])
+	run.round.stops = [1, 0, 0]
+	var sr2 := SpinResolver.new(run)
+	var ev3 := sr2.evaluate([1, 0, 0], {})
+	run.round.pending = {"stops": [1, 0, 0], "ev": ev3, "score": int(ev3["score"]), "wagers": 0, "wager_log": []}
+	sr2.collect()
+	check(WheelOps.count_type(run.round.wheels[0], "plague") == 2, "plague infects a neighbour")
+	# Chains: the wheel cannot be held while they show, nor nudged.
+	run.round.finished = false
+	set_round_wheels(run, ["chains", "elysium", "elysium"])
+	check(not SpinResolver.new(run).spin([0])["ok"], "a chained wheel cannot be held")
+	# Weeping Shade steals Mult (never below 1); Lamentations flips it.
+	set_round_wheels(run, [["elysium"], ["elysium"], ["elysium"], ["shade"], ["pomegranate"]])
+	check(absf(float(SpinResolver.new(run).evaluate(zeros(5), {})["mult"]) - 1.0) < 0.01, "shade cancels the pomegranate's Mult")
+	# Cursed Coin: wagers are 10% less likely while it shows.
+	set_round_wheels(run, ["cursed_coin", "elysium", "elysium"])
+	run.round.stats["wagers_lost"] = 0
+	var evc := SpinResolver.new(run).evaluate(zeros(3), {})
+	run.round.pending = {"stops": zeros(3), "ev": evc, "score": 10, "wagers": 0, "wager_log": []}
+	check(SpinResolver.wager_odds(run) == int(ContentDB.db().rules["base_wager_odds"]) - 10, "cursed coin lowers wager odds")
+	run.round.pending = {}
+	# A cursed bargain adds its hazards to the run's wheels.
+	var before := 0
+	for w: Array in run.wheels:
+		before += WheelOps.count_type(w, "bomb")
+	RunFlow.apply_curse(run, ContentDB.db().upgrade("infernal_bargain"))
+	var after := 0
+	for w: Array in run.wheels:
+		after += WheelOps.count_type(w, "bomb")
+	check(after == before + 2, "infernal bargain wires 2 bombs into the wheels")
+
+## Load-out limits: wheel capacity, per-type cap, special type slots.
+func test_loadout_limits() -> void:
+	var run := make_run(79)
+	var lim := WheelOps.limits()
+	var wheels: Array = [[], []]
+	for i in int(lim["type_cap"]):
+		wheels[0].append(WheelOps.make_tile(run.new_uid(), "elysium"))
+	check(WheelOps.room_for(wheels, 0, "elysium", lim) == 0, "no more Elysium past the type cap")
+	check(WheelOps.room_for(wheels, 0, "asphodel", lim) > 0, "other types still fit")
+	for i in int(lim["capacity"]) - wheels[0].size():
+		wheels[0].append(WheelOps.make_tile(run.new_uid(), "void"))
+	check(WheelOps.room_for(wheels, 0, "asphodel", lim) == 0, "a full wheel takes nothing more")
+	check(WheelOps.room_for(wheels, 0, "rot", lim) > 0, "hazards ignore the limits")
+	var specials := ["lantern", "mirror", "pomegranate", "cerberus"]
+	for k in int(lim["special_slots"]):
+		wheels[1].append(WheelOps.make_tile(run.new_uid(), specials[k]))
+	check(WheelOps.room_for(wheels, 1, specials[int(lim["special_slots"])], lim) == 0, "special load-out is full")
+	check(WheelOps.room_for(wheels, 1, specials[0], lim) > 0, "more copies of a carried special still fit")
+	# Edits respect the limits: Laurel Seeds cannot push a wheel past the cap.
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	for w: Array in run.round.wheels:
+		while w.size() < int(lim["type_cap"]):
+			w.append(WheelOps.make_tile(run.new_uid(), "elysium"))
+	check(not Effects.has_valid_targets(ContentDB.db().upgrade("laurel_seeds"), run.round.wheels), "laurel seeds blocked at the Elysium cap")
 
 func test_underworld_reset() -> void:
 	# Two Iron Patience ranks (15 + 30), one option unlock, and an
@@ -348,6 +492,7 @@ func test_wager() -> void:
 	run.round.counters.erase("hedge_used")
 	var hedged := false
 	for i in 50:
+		run.round.stats["wagers_lost"] = 0
 		run.round.pending = {"score": 10, "wagers": 0, "wager_log": [], "ev": {}}
 		var w2 := SpinResolver.new(run).wager()
 		if not bool(w2["won"]):
@@ -519,6 +664,8 @@ func test_every_upgrade_applies() -> void:
 	for id in db.upgrade_order:
 		var run := make_run(id.hash(), unl)
 		var def := db.upgrade(id)
+		if String(def["kind"]) == "purge_hazards":
+			WheelOps.add_tiles(run.round.wheels[0], "rot", 1, run.uid_source())   # something to purge
 		var targets := Effects.auto_targets(def, run.round.wheels, run.meta_rng)
 		if Effects.is_edit(def):
 			var before := var_to_str(run.round.wheels)

@@ -46,6 +46,17 @@
   "desc": "Each wheel starts with +1 Elysium tile per rank."
  },
  {
+  "id": "dom_arsenal",
+  "name": "Armoury of the Dead",
+  "category": "Dominion (ranked)",
+  "cost": 25,
+  "ranks": [
+   25,
+   50
+  ],
+  "desc": "Your machine can carry one more kind of special tile per rank (up to 5)."
+ },
+ {
   "id": "dom_choice",
   "name": "The Fourth Thread",
   "category": "Dominion (ranked)",

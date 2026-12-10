@@ -118,6 +118,16 @@ func tile_dest(id: String) -> String:
 func tile_color(id: String) -> Color:
 	return Color(String(tiles.get(id, {}).get("color", "#ffffff")))
 
+func is_special(id: String) -> bool:
+	return bool(tiles.get(id, {}).get("special", false))
+
+func is_hazard(id: String) -> bool:
+	return bool(tiles.get(id, {}).get("hazard", false))
+
+## How a tile reads in lines: its `cat` (wild, fury, mirror) or its own id.
+func tile_cat(id: String) -> String:
+	return String(tiles.get(id, {}).get("cat", id))
+
 func tile_name(id: String) -> String:
 	return String(tiles.get(id, {}).get("name", id.capitalize()))
 

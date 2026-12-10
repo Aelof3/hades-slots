@@ -6,10 +6,121 @@ extends RefCounted
 ## A machine is an Array of wheels.
 
 ## Replacement priority when an effect replaces "any" tile: worst tiles first.
-const REPLACE_PRIORITY: Array[String] = ["void", "tartarus", "obol", "asphodel", "key", "elysium"]
+const REPLACE_PRIORITY: Array[String] = ["rot", "plague", "bomb", "shade", "chains", "cursed_coin", "void", "tartarus", "obol", "asphodel", "key", "elysium"]
 
 static func make_tile(uid: int, type: String) -> Dictionary:
-	return {"uid": uid, "type": type, "w": 1.0}
+	var t := {"uid": uid, "type": type, "w": 1.0}
+	if type == "bomb":
+		t["fuse"] = int(ContentDB.db().rules.get("bomb_fuse", 3))
+	return t
+
+# ------------------------------------------------------------ load-out ---
+## Machine limits (rules.json): a wheel holds at most `wheel_capacity` tiles,
+## no type may exceed `type_cap` tiles on one wheel, and the machine carries at
+## most `special_slots` (+ bonus) different special tile types. Hazards are
+## forced on the player, so they ignore the limits (but still take space).
+
+static func limits(bonus_special_slots: int = 0) -> Dictionary:
+	var r: Dictionary = ContentDB.db().rules
+	return {"capacity": int(r.get("wheel_capacity", 16)), "type_cap": int(r.get("type_cap", 8)),
+		"special_slots": mini(int(r.get("special_slots", 3)) + bonus_special_slots, int(r.get("special_slots_max", 5)))}
+
+## Different special tile types anywhere in the machine.
+static func special_types(wheels: Array) -> Array[String]:
+	var db := ContentDB.db()
+	var out: Array[String] = []
+	for w: Array in wheels:
+		for t: Dictionary in w:
+			var ty := String(t["type"])
+			if db.is_special(ty) and not out.has(ty):
+				out.append(ty)
+	return out
+
+## How many tiles of `type` can still be added to wheel `wi` (0 = none).
+## `reason` (out) explains a zero: "full", "type", "loadout".
+static func room_for(wheels: Array, wi: int, type: String, lim: Dictionary, reason: Array = []) -> int:
+	var db := ContentDB.db()
+	if db.is_hazard(type):
+		return 99
+	var wheel: Array = wheels[wi]
+	var by_size := int(lim["capacity"]) - wheel.size()
+	var by_type := int(lim["type_cap"]) - count_type(wheel, type)
+	if db.is_special(type):
+		var have := special_types(wheels)
+		if not have.has(type) and have.size() >= int(lim["special_slots"]):
+			reason.append("loadout")
+			return 0
+	if by_size <= 0:
+		reason.append("full")
+		return 0
+	if by_type <= 0:
+		reason.append("type")
+		return 0
+	return mini(by_size, by_type)
+
+## Like room_for, but for converting existing tiles (size does not change).
+static func convert_room(wheels: Array, wi: int, type: String, lim: Dictionary) -> int:
+	var db := ContentDB.db()
+	if db.is_hazard(type):
+		return 99
+	if db.is_special(type):
+		var have := special_types(wheels)
+		if not have.has(type) and have.size() >= int(lim["special_slots"]):
+			return 0
+	return maxi(0, int(lim["type_cap"]) - count_type(wheels[wi], type))
+
+static func hazard_count(wheel: Array) -> int:
+	var db := ContentDB.db()
+	var n := 0
+	for t: Dictionary in wheel:
+		if db.is_hazard(String(t["type"])):
+			n += 1
+	return n
+
+## Removes every hazard from a wheel (always leaving at least one tile).
+static func purge_hazards(wheel: Array) -> int:
+	var db := ContentDB.db()
+	var n := 0
+	for i in range(wheel.size() - 1, -1, -1):
+		if wheel.size() <= 1:
+			break
+		if db.is_hazard(String(wheel[i]["type"])):
+			wheel.remove_at(i)
+			n += 1
+	return n
+
+## Enchants up to `count` un-enchanted tiles of `type` on a wheel.
+static func enchant(wheel: Array, type: String, ench: String, count: int) -> int:
+	var n := 0
+	for t: Dictionary in wheel:
+		if n >= count:
+			break
+		if String(t["type"]) == type and String(t.get("ench", "")) == "":
+			t["ench"] = ench
+			n += 1
+	return n
+
+## Turns up to `limit` tiles of `from` into `to` (keeping enchantments).
+static func transmute(wheel: Array, from: String, to: String, limit: int) -> int:
+	var n := 0
+	for t: Dictionary in wheel:
+		if n >= limit:
+			break
+		if String(t["type"]) == from:
+			t["type"] = to
+			t.erase("fuse")
+			t.erase("bonus")
+			n += 1
+	return n
+
+## Finds a tile by uid across wheels: [wheel_index, tile_index] or [] .
+static func find_uid(wheels: Array, uid: int) -> Array:
+	for wi in wheels.size():
+		var w: Array = wheels[wi]
+		for i in w.size():
+			if int(w[i]["uid"]) == uid:
+				return [wi, i]
+	return []
 
 static func copy_wheels(wheels: Array) -> Array:
 	return wheels.duplicate(true)
@@ -101,6 +212,8 @@ static func duplicate_type(wheel: Array, type: String, copies: int, uid_source: 
 			for c in copies:
 				var t := make_tile(int(uid_source.call()), type)
 				t["w"] = float(wheel[i].get("w", 1.0))
+				if wheel[i].has("ench"):
+					t["ench"] = wheel[i]["ench"]   # copies carry the enchantment
 				wheel.insert(i + 1, t)
 			return true
 	return false
@@ -124,6 +237,8 @@ static func copy_wheel_into(source: Array, uid_source: Callable) -> Array:
 	for t: Dictionary in source:
 		var nt := make_tile(int(uid_source.call()), String(t["type"]))
 		nt["w"] = float(t.get("w", 1.0))
+		if t.has("ench"):
+			nt["ench"] = t["ench"]
 		out.append(nt)
 	return out
 

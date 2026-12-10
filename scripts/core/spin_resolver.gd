@@ -86,13 +86,41 @@ static func nudges_left(p_run: RunState) -> int:
 ## Chance to win a wager. Every wager lost this round costs
 ## `rules.wager_loss_penalty` points (5), down to 0%: the Fates tire of you.
 static func wager_odds(p_run: RunState) -> int:
-	var o := clampi(int(ContentDB.db().rules["base_wager_odds"]) + int(Effects.sum_param(Effects.active_effects(p_run), "wager_odds", "pct")), 5, 90)
+	var effs := Effects.active_effects(p_run)
+	var o := clampi(int(ContentDB.db().rules["base_wager_odds"]) + int(Effects.sum_param(effs, "wager_odds", "pct")), 5, 90)
+	# Cursed Coins in the pending result weigh against you (unless warded).
+	if p_run.round != null and not p_run.round.pending.is_empty() and not Effects.has_kind(effs, "curse_ward"):
+		o -= int(ContentDB.db().rules.get("cursed_coin_odds", 10)) * int((p_run.round.pending["ev"] as Dictionary).get("cursed", 0))
 	if p_run.round != null:
 		o -= int(ContentDB.db().rules.get("wager_loss_penalty", 5)) * int(p_run.round.stats.get("wagers_lost", 0))
 	return maxi(0, o)
 
 static func wager_multiplier(p_run: RunState) -> int:
-	return maxi(2, int(Effects.max_param(Effects.active_effects(p_run), "wager_x", "x")))
+	var x := maxi(2, int(Effects.max_param(Effects.active_effects(p_run), "wager_x", "x")))
+	if p_run.round != null and not p_run.round.pending.is_empty():
+		x += int((p_run.round.pending["ev"] as Dictionary).get("cursed", 0))
+	return x
+
+## Wheels whose visible window (at `stops`) shows a tile matching `pred`.
+static func wheels_showing(p_run: RunState, stops: Array, pred: Callable) -> Array:
+	var r := p_run.round
+	var out: Array = []
+	if r == null or stops.size() < r.wheels.size():
+		return out
+	var win := Grid.window(r.wheels, stops, rows(p_run))
+	for c in win.size():
+		for t: Dictionary in win[c]:
+			if pred.call(t):
+				out.append(c)
+				break
+	return out
+
+## Wheels bound by Chains of Tartarus right now (cannot hold or nudge).
+static func chained_wheels(p_run: RunState) -> Array:
+	if p_run.round == null:
+		return []
+	var stops: Array = p_run.round.pending.get("stops", p_run.round.stops) if not p_run.round.pending.is_empty() else p_run.round.stops
+	return wheels_showing(p_run, stops, func(t: Dictionary) -> bool: return String(t["type"]) == "chains")
 
 static func can_spin(p_run: RunState) -> bool:
 	var r := p_run.round
@@ -153,13 +181,33 @@ func spin(held: Array) -> Dictionary:
 		var hi := int(h)
 		if hi >= 0 and hi < rs.wheels.size() and not hold.has(hi):
 			hold.append(hi)
+	for hc: int in hold:
+		if chained_wheels(run).has(hc):
+			return {"ok": false, "error": "That wheel is bound in chains."}
 	if hold.size() > holds_left(run):
 		return {"ok": false, "error": "Not enough holds."}
+	# Sealed tiles keep their wheel in place for free (once per round each).
+	var free_holds: Array = []
+	var used: Array = rs.counters.get("sealed_used", [])
+	if rs.stops.size() >= rs.wheels.size():
+		var win0 := Grid.window(rs.wheels, rs.stops, rows(run, effects))
+		for c0 in win0.size():
+			if hold.has(c0):
+				continue
+			for t0: Dictionary in win0[c0]:
+				if String(t0.get("ench", "")) == "sealed" and not used.has(int(t0["uid"])):
+					free_holds.append(c0)
+					used.append(int(t0["uid"]))
+					break
+	rs.counters["sealed_used"] = used
 	if hold.size() >= rs.wheels.size():
 		return {"ok": false, "error": "At least one wheel must spin."}
 	rs.spins_used += 1
 	rs.holds_used += hold.size()
 	rs.stats["holds"] = int(rs.stats["holds"]) + hold.size()
+	for fh: int in free_holds:
+		if hold.size() < rs.wheels.size() - 1:
+			hold.append(fh)
 	var prev := rs.stops.duplicate()
 	var events: Array = []
 	var ctx := {"held": hold.size(), "nudged": false, "spin_no": rs.spins_used, "last": spins_left(run) == 0}
@@ -204,6 +252,8 @@ func nudge(c: int, dir: int) -> Dictionary:
 		return {"ok": false, "error": "No nudges left."}
 	if c < 0 or c >= rs.wheels.size() or absi(dir) != 1:
 		return {"ok": false, "error": "Invalid nudge."}
+	if ((rs.pending["ev"] as Dictionary).get("chained", []) as Array).has(c):
+		return {"ok": false, "error": "That wheel is bound in chains."}
 	rs.nudges_used += 1
 	rs.stats["nudges"] = int(rs.stats["nudges"]) + 1
 	var stops: Array = (rs.pending["stops"] as Array).duplicate()
@@ -235,6 +285,7 @@ func wager() -> Dictionary:
 	if forced != null:
 		won = bool(forced)
 	var saved_half := false
+	var cursed_wheel := -1
 	if won:
 		score *= x
 		rs.stats["wagers_won"] = int(rs.stats["wagers_won"]) + 1
@@ -246,12 +297,19 @@ func wager() -> Dictionary:
 			saved_half = true
 		else:
 			score = 0
+		# The Fates may leave a Cursed Coin behind on a wheel (this round).
+		if forced == null and rng.randf() < float(db.rules.get("wager_curse_chance", 0.25)):
+			var wi := rng.randi_range(0, rs.wheels.size() - 1)
+			var coin := WheelOps.make_tile(run.new_uid(), "cursed_coin")
+			coin["temp"] = true
+			(rs.wheels[wi] as Array).insert(rng.randi_range(0, (rs.wheels[wi] as Array).size()), coin)
+			cursed_wheel = wi
 	rs.pending["score"] = score
 	rs.pending["wagers"] = int(rs.pending["wagers"]) + 1
 	(rs.pending["wager_log"] as Array).append({"won": won, "score": score})
 	if won and not run.practice:
 		run.charges["wagers_won_total"] = int(run.charges.get("wagers_won_total", 0)) + 1
-	return {"ok": true, "won": won, "score": score, "odds": odds, "x": x, "hedged": saved_half}
+	return {"ok": true, "won": won, "score": score, "odds": odds, "x": x, "hedged": saved_half, "cursed_wheel": cursed_wheel}
 
 ## Banks the pending result.
 func collect() -> Dictionary:
@@ -303,10 +361,79 @@ func collect() -> Dictionary:
 		rs.cards_given += cards
 		run.pending_boons += cards
 	_update_objective(ev, score)
+	var tile_fx := _apply_tile_effects(p)
 	rs.pending = {}
 	check_round_end(run)
 	return {"ok": true, "score": score, "points": points, "cards": cards, "before": before, "souls": rs.souls,
-		"finished": rs.finished, "outcome": rs.outcome}
+		"finished": rs.finished, "outcome": rs.outcome, "tiles": tile_fx}
+
+## After a result is banked, the tiles it showed act on the wheels:
+## bomb fuses burn (exploded bombs re-arm), Plague infects a neighbour (this
+## round), Cracked tiles wear and shatter (for good), the Golden Bough grows
+## (for good) and the Hourglass gives the spin back (once per round).
+## Permanent changes are mirrored onto the run's wheels by uid.
+func _apply_tile_effects(p: Dictionary) -> Dictionary:
+	var ev: Dictionary = p["ev"]
+	var out := {"exploded": ev.get("exploded", []), "infected": [], "shattered": [], "hourglass": false}
+	var stops: Array = p["stops"]
+	var win := Grid.window(rs.wheels, stops, int(ev.get("rows", rows(run, effects))))
+	var exploded: Array = ev.get("exploded", [])
+	for col: Array in win:
+		for t: Dictionary in col:
+			if String(t["type"]) == "bomb":
+				t["fuse"] = int(db.rules.get("bomb_fuse", 3)) if exploded.has(int(t["uid"])) else maxi(1, int(t.get("fuse", 3)) - 1)
+	for pl: Array in ev.get("plagues", []):
+		var wheel: Array = rs.wheels[int(pl[0])]
+		var at := -1
+		for i in wheel.size():
+			if int(wheel[i]["uid"]) == int(pl[1]):
+				at = i
+				break
+		if at < 0:
+			continue
+		var cands: Array = []
+		for d in [-1, 1]:
+			var j := posmod(at + d, wheel.size())
+			var ty := String(wheel[j]["type"])
+			if ty != "plague" and ty != "wild" and not db.is_special(ty):
+				cands.append(j)
+		if not cands.is_empty():
+			var j2: int = cands[rng.randi_range(0, cands.size() - 1)]
+			wheel[j2]["type"] = "plague"
+			wheel[j2]["temp"] = true
+			(out["infected"] as Array).append(int(wheel[j2]["uid"]))
+	var limit := int(db.rules.get("crack_limit", 3))
+	var cracks_seen := {}
+	for uid: int in ev.get("cracked", []):
+		if cracks_seen.has(uid):
+			continue
+		cracks_seen[uid] = true
+		for k in 2:
+			var wheels: Array = rs.wheels if k == 0 else run.wheels
+			var at2 := WheelOps.find_uid(wheels, uid)
+			if at2.is_empty():
+				continue
+			var t2: Dictionary = (wheels[at2[0]] as Array)[at2[1]]
+			t2["cracks"] = int(t2.get("cracks", 0)) + 1
+			if int(t2["cracks"]) >= limit:
+				t2["type"] = "void"
+				t2.erase("ench")
+				t2.erase("cracks")
+				if k == 0:
+					(out["shattered"] as Array).append(uid)
+	var grow_max := int(db.rules.get("bough_max", 4))
+	for uid2: int in ev.get("boughs", []):
+		for k2 in 2:
+			var wheels2: Array = rs.wheels if k2 == 0 else run.wheels
+			var at3 := WheelOps.find_uid(wheels2, uid2)
+			if not at3.is_empty():
+				var t3: Dictionary = (wheels2[at3[0]] as Array)[at3[1]]
+				t3["bonus"] = mini(grow_max, int(t3.get("bonus", 0)) + 1)
+	if bool(ev.get("hourglass", false)) and not bool(rs.counters.get("hourglass_used", false)) and rs.spins_used > 0:
+		rs.spins_used -= 1
+		rs.counters["hourglass_used"] = true
+		out["hourglass"] = true
+	return out
 
 static func check_round_end(p_run: RunState) -> void:
 	var r := p_run.round
@@ -358,6 +485,7 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 	elif Effects.has_kind(effects, "tartarus_pays"):
 		tart_mode = "pays"
 	var win := Grid.window(rs.wheels, stops, R)
+	var plague_asp := Effects.has_kind(effects, "plague_asphodel")
 	var cats: Array = []
 	var visible := {}
 	for c in cols:
@@ -365,8 +493,35 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 		for r in R:
 			var ty := String((win[c] as Array)[r]["type"])
 			visible[ty] = int(visible.get(ty, 0)) + 1
-			col.append("wild" if ty == "obol" and obol_wild else ty)
+			var cat := db.tile_cat(ty)
+			if ty == "obol" and obol_wild:
+				cat = "wild"
+			elif ty == "plague" and plague_asp:
+				cat = "asphodel"
+			elif cat == "mirror":
+				# Mirror of Lethe reflects the (already resolved) tile to its left.
+				cat = String((cats[c - 1] as Array)[r]) if c > 0 else "void"
+			col.append(cat)
 		cats.append(col)
+	# Soul Bombs whose fuse has burnt down explode this spin: the tiles around
+	# them break, and the blast claims souls (or pays, with Demolition Rites).
+	var exploded: Array = []
+	var bomb_claim := 0.0
+	var bomb_souls := 0.0
+	for c in cols:
+		for r in R:
+			var bt: Dictionary = (win[c] as Array)[r]
+			if String(bt["type"]) == "bomb" and int(bt.get("fuse", 3)) <= 1:
+				exploded.append(int(bt["uid"]))
+				for d: Vector2i in [Vector2i(-1, 0), Vector2i(1, 0), Vector2i(0, -1), Vector2i(0, 1)]:
+					var cc := c + d.x
+					var rr := r + d.y
+					if cc >= 0 and cc < cols and rr >= 0 and rr < R:
+						(cats[cc] as Array)[rr] = "void"
+				if Effects.has_kind(effects, "bomb_pays"):
+					bomb_souls += float(rules.get("bomb_pay", 12))
+				else:
+					bomb_claim += float(rules.get("bomb_claim", 10))
 	var factor: Array = rules["length_factor"]
 	var min_len := int(rules["min_line"])
 	var short := {}
@@ -384,6 +539,7 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 	var claim_pct := 100.0 + Effects.sum_param(effects, "claim_mult", "pct")
 	var reduce := minf(100.0, Effects.sum_param(effects, "claim_reduce", "pct"))
 	var longest := 0
+	var cracked: Array = []
 	for L: Dictionary in Grid.lines(cols, R, patterns(run, effects)):
 		var cells: Array = L["cells"]
 		var lc: Array = []
@@ -407,8 +563,15 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 		var entry := {"line": L["id"], "name": L["name"], "cells": cells.slice(0, n), "symbol": sym, "length": n,
 			"souls": 0, "claim": 0, "mult": 0.0, "paid_as": sym}
 		var pay_sym := sym
+		var line_tiles: Array = []
+		for cell2: Vector2i in cells.slice(0, n):
+			line_tiles.append((win[cell2.x] as Array)[cell2.y])
+		var fury_line := false
+		for lt: Dictionary in line_tiles:
+			if String(lt["type"]) == "fury":
+				fury_line = true
 		if sym == "tartarus":
-			if tart_mode == "claim":
+			if tart_mode == "claim" and not fury_line:
 				var cl := float(db.tile("tartarus").get("claim", 6)) * f * claim_pct / 100.0 * (100.0 - reduce) / 100.0
 				entry["claim"] = int(round(cl))
 				claims += float(entry["claim"])
@@ -429,7 +592,9 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 					trig[e["name"]] = true
 		longest = maxi(longest, n)
 		var tdef := db.tile(pay_sym)
-		var base := float(tdef.get("redeemed_souls", 8)) if sym == "tartarus" and tart_mode == "pays" else float(tdef.get("line_souls", 0))
+		var base := float(tdef.get("redeemed_souls", 8)) if sym == "tartarus" and (tart_mode == "pays" or fury_line) else float(tdef.get("line_souls", 0))
+		if fury_line and tart_mode == "claim":
+			trig["Fury"] = true
 		for e: Dictionary in effects:
 			if e["kind"] == "symbol_pay" and String(e["params"]["symbol"]) == pay_sym:
 				base *= float(e["params"]["pct"]) / 100.0
@@ -454,6 +619,22 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 					if n >= int(p["min"]):
 						m += float(p["mult"])
 						trig[e["name"]] = true
+		# Tiles on the line: Gilded adds souls, a Lantern or a Cracked tile
+		# doubles the line (Cracked tiles wear out, see collect()).
+		var dbl := 1.0
+		for lt2: Dictionary in line_tiles:
+			match String(lt2.get("ench", "")):
+				"gilded":
+					s += float(rules.get("gilded_souls", 5))
+					trig["Gilded"] = true
+				"cracked":
+					dbl = 2.0
+					cracked.append(int(lt2["uid"]))
+					trig["Cracked"] = true
+			if String(lt2["type"]) == "lantern":
+				dbl = 2.0
+				trig["Charon's Lantern"] = true
+		s *= dbl
 		var times := 1
 		for e: Dictionary in effects:
 			if e["kind"] == "retrigger" and n >= int(e["params"]["min_len"]):
@@ -500,6 +681,63 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 		mult += keys
 		breakdown.append(["Gate Keys x%d" % int(visible.get("key", 0)), "mult", keys])
 	points += int(db.tile("obol").get("visible_points", 0)) * int(visible.get("obol", 0))
+	# Special and hazard tiles in view.
+	var poms := int(visible.get("pomegranate", 0))
+	if poms > 0:
+		var pm := float(rules.get("pomegranate_mult", 0.5)) * poms * poms
+		mult += pm
+		breakdown.append(["Pomegranates x%d" % poms, "mult", pm])
+	var haunted := 0
+	var boughs: Array = []
+	var plagues: Array = []
+	var chained: Array = []
+	for c in cols:
+		for r in R:
+			var vt: Dictionary = (win[c] as Array)[r]
+			if String(vt.get("ench", "")) == "haunted":
+				haunted += 1
+			match String(vt["type"]):
+				"bough":
+					boughs.append(int(vt["uid"]))
+					points += 1 + int(vt.get("bonus", 0))
+					trig["Golden Bough"] = true
+				"plague":
+					plagues.append([c, int(vt["uid"])])
+				"chains":
+					if not chained.has(c):
+						chained.append(c)
+	if haunted > 0:
+		var hm := float(rules.get("haunted_mult", 0.5)) * haunted
+		mult += hm
+		breakdown.append(["Haunted tiles x%d" % haunted, "mult", hm])
+	if bomb_souls > 0.0:
+		souls += bomb_souls
+		breakdown.append(["Soul Bomb (Demolition Rites)", "souls", int(bomb_souls)])
+	var hazards_seen := 0
+	for hz: String in visible:
+		if db.is_hazard(hz):
+			hazards_seen += int(visible[hz])
+	for e: Dictionary in effects:
+		var hp: Dictionary = e["params"]
+		var hadd := 0.0
+		match String(e["kind"]):
+			"chains_mult":
+				hadd = float(hp["mult"]) * int(visible.get("chains", 0))
+			"hazard_mult":
+				hadd = float(hp["mult"]) * hazards_seen
+		if hadd > 0.0:
+			mult += hadd
+			trig[e["name"]] = true
+			breakdown.append([String(e["name"]), "mult", hadd])
+	var shades := int(visible.get("shade", 0))
+	if shades > 0:
+		var sm := float(rules.get("shade_mult", 1.0)) * shades
+		if Effects.has_kind(effects, "shade_mult"):
+			mult += sm
+			breakdown.append(["Weeping Shades (Lamentations)", "mult", sm])
+		else:
+			mult -= sm
+			breakdown.append(["Weeping Shades x%d" % shades, "mult", -sm])
 	for e: Dictionary in effects:
 		var p: Dictionary = e["params"]
 		var add := 0.0
@@ -576,6 +814,39 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 			xmult *= x
 			trig[e["name"]] = true
 			breakdown.append([String(e["name"]), "x", x])
+	if bomb_claim > 0.0:
+		claims += bomb_claim
+		breakdown.append(["Soul Bomb explodes", "claim", -int(bomb_claim)])
+	# Heads of Cerberus devour the largest claims (lines or blasts).
+	var heads := int(visible.get("cerberus", 0))
+	if heads > 0 and claims > 0.0:
+		var pile: Array = []
+		for lw: Dictionary in line_wins:
+			if int(lw["claim"]) > 0:
+				pile.append(lw)
+		pile.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return int(a["claim"]) > int(b["claim"]))
+		var eaten := 0.0
+		for k in mini(heads, pile.size()):
+			eaten += float((pile[k] as Dictionary)["claim"])
+			(pile[k] as Dictionary)["devoured"] = true
+		if heads > pile.size() and bomb_claim > 0.0:
+			eaten += bomb_claim
+		eaten = minf(eaten, claims)
+		if eaten > 0.0:
+			claims -= eaten
+			trig["Head of Cerberus"] = true
+			breakdown.append(["Cerberus devours", "souls", int(eaten)])
+	var ferries := int(visible.get("ferry", 0))
+	if ferries > 0:
+		var rescue := minf(claims, float(rules.get("ferry_rescue", 3)) * ferries)
+		if rescue > 0.0:
+			claims -= rescue
+			souls += rescue
+			breakdown.append(["Styx Ferry rescues", "souls", int(rescue)])
+		else:
+			points += ferries
+		trig["Styx Ferry"] = true
+	mult = maxf(1.0, mult)
 	if claims > 0.0:
 		for e: Dictionary in effects:
 			if e["kind"] == "claim_points":
@@ -595,6 +866,9 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 		"window": types, "cats": cats, "rows": R, "lines": line_wins, "combos": combo_hits, "wins": wins, "longest": longest,
 		"souls": int(round(souls)), "claims": int(round(claims)), "mult": mult, "xmult": xmult, "score": score,
 		"points": points, "breakdown": breakdown, "triggered": trig.keys(),
+		# Deck-building state the collect step applies (see _apply_tile_effects).
+		"exploded": exploded, "cracked": cracked, "boughs": boughs, "plagues": plagues, "chained": chained,
+		"hourglass": int(visible.get("hourglass", 0)) > 0, "cursed": int(visible.get("cursed_coin", 0)),
 	}
 
 ## Monte Carlo estimate of the next spin (no holds): hit rate and mean score.

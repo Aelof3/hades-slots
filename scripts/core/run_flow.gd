@@ -218,6 +218,7 @@ static func start_round(run: RunState, idx: int) -> void:
 	rs.spins_total = int(cfg["spins"])
 	rs.conditions.assign(cfg["conditions"])
 	rs.cond_params = (cfg["cond_params"] as Dictionary).duplicate(true)
+	_spread_rot(run)
 	rs.wheels = WheelOps.copy_wheels(run.wheels)
 	var marked := clampi(int(rs.cond_params.get("marked_wheel", 0)), 0, rs.wheels.size() - 1)
 	rs.cond_params["marked_wheel"] = marked
@@ -589,6 +590,38 @@ static func reroll_shop(run: RunState) -> bool:
 	return true
 
 ## Atomic purchase: validates everything first; currency only moves on success.
+## Rot creeps: at each round start every Rot tile may claim a neighbouring
+## tile on its wheel for good (Salted Earth stops it).
+static func _spread_rot(run: RunState) -> void:
+	if Effects.has_kind(Effects.active_effects(run), "rot_ward"):
+		return
+	var chance := float(ContentDB.db().rules.get("rot_spread_chance", 0.3))
+	for wheel: Array in run.wheels:
+		var rots: Array = []
+		for i in wheel.size():
+			if String(wheel[i]["type"]) == "rot":
+				rots.append(i)
+		for i: int in rots:
+			if run.meta_rng.randf() >= chance:
+				continue
+			var j := posmod(i + (1 if run.meta_rng.randf() < 0.5 else -1), wheel.size())
+			var ty := String(wheel[j]["type"])
+			if ty != "rot" and ty != "wild" and not ContentDB.db().is_special(ty):
+				wheel[j]["type"] = "rot"
+				wheel[j].erase("ench")
+
+## A cursed offer's price: hazard tiles added to random wheels of the run.
+static func apply_curse(run: RunState, def: Dictionary) -> Array:
+	var placed: Array = []
+	var curse: Dictionary = def.get("curse", {})
+	if curse.is_empty() or run.wheels.is_empty():
+		return placed
+	for k in int(curse.get("count", 1)):
+		var wi := run.meta_rng.randi_range(0, run.wheels.size() - 1)
+		WheelOps.add_tiles(run.wheels[wi], String(curse["type"]), 1, run.uid_source())
+		placed.append(wi)
+	return placed
+
 static func purchase(run: RunState, offer_idx: int, targets: Dictionary) -> String:
 	if run.phase != P.SHOP:
 		return "The Forge is closed."
@@ -618,6 +651,7 @@ static func purchase(run: RunState, offer_idx: int, targets: Dictionary) -> Stri
 	run.grace -= int(offer["cost"])
 	run.grace_spent += int(offer["cost"])
 	offer["sold"] = true
+	apply_curse(run, def)
 	# Discounts may have changed (Charon's Discount, a Ferry tier): re-price the rest.
 	for o: Dictionary in offers:
 		if not bool(o["sold"]):

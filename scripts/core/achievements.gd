@@ -50,7 +50,7 @@ static func check_wheels(profile: Dictionary, run: RunState) -> Array[String]:
 	if run.practice:
 		return out
 	for w: Array in run.current_wheels():
-		if WheelOps.all_of_type(w, "elysium") and grant(profile, "loaded_with_hope"):
+		if WheelOps.count_type(w, "elysium") >= int(ContentDB.db().rules.get("type_cap", 8)) and grant(profile, "loaded_with_hope"):
 			out.append("loaded_with_hope")
 			break
 	if run.wheels.size() >= Grid.MAX_WHEELS and grant(profile, "all_ten"):

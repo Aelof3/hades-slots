@@ -47,7 +47,7 @@
  {
   "id": "loaded_with_hope",
   "name": "Loaded with Hope",
-  "desc": "Fill a wheel entirely with Elysium tiles.",
+  "desc": "Fill a wheel to its Elysium limit (8 tiles).",
   "legacy": 6,
   "unlock": "",
   "icon": "extra/chalice",

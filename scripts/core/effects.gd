@@ -10,7 +10,7 @@ extends RefCounted
 
 const EDIT_KINDS: Array[String] = [
 	"add_tiles", "replace_tiles", "replace_all", "remove_tile", "duplicate_tile", "adjacency_bless", "copy_wheel",
-	"add_wheel",
+	"add_wheel", "enchant", "purge_hazards", "transmute",
 ]
 
 const PASSIVE_KINDS: Array[String] = [
@@ -34,7 +34,16 @@ const PASSIVE_KINDS: Array[String] = [
 	"setup_add", "wandering_wild",
 	# combinations (see Resonance)
 	"family_scale",
+	# deck-building: load-out and hazard counters
+	"special_slots", "bomb_pays", "plague_asphodel", "chains_mult", "shade_mult", "curse_ward", "rot_ward", "hazard_mult",
 ]
+
+## Machine load-out limits for the current run (WheelOps.limits). The bonus
+## special slots are refreshed whenever a run's active effects are computed.
+static var _slot_bonus := 0
+
+static func limits() -> Dictionary:
+	return WheelOps.limits(_slot_bonus)
 
 static var KNOWN_KINDS: Array[String] = EDIT_KINDS + PASSIVE_KINDS
 
@@ -57,9 +66,11 @@ static func target_spec(def: Dictionary) -> Dictionary:
 		"add_tiles", "replace_tiles", "replace_all", "adjacency_bless", "weight_mult", "wider":
 			if w is float or w is int:
 				spec["pick"] = int(w)
-		"remove_tile", "duplicate_tile":
+		"remove_tile", "duplicate_tile", "enchant", "transmute":
 			spec["pick"] = 1
 			spec["choose_type"] = true
+		"purge_hazards":
+			spec["pick"] = 1
 		"copy_wheel":
 			spec["pick"] = 2
 			spec["ordered"] = true
@@ -80,14 +91,19 @@ static func valid_wheels(def: Dictionary, wheels: Array) -> Array[int]:
 	var kind: String = def.get("kind", "")
 	var p: Dictionary = def.get("params", {})
 	var out: Array[int] = []
+	var lim := limits()
 	for i in wheels.size():
 		var wheel: Array = wheels[i]
 		var ok := true
 		match kind:
+			"add_tiles":
+				ok = WheelOps.room_for(wheels, i, String(p["type"]), lim) > 0
 			"replace_tiles":
 				var from: String = p["from"]
 				var to: String = p["to"]
-				if from == "any_non_wild":
+				if WheelOps.convert_room(wheels, i, to, lim) <= 0:
+					ok = false
+				elif from == "any_non_wild":
 					ok = false
 					for t: Dictionary in wheel:
 						if t["type"] != "wild" and t["type"] != to:
@@ -96,22 +112,51 @@ static func valid_wheels(def: Dictionary, wheels: Array) -> Array[int]:
 				else:
 					ok = WheelOps.count_type(wheel, from) > 0
 			"replace_all":
-				ok = not WheelOps.all_of_type(wheel, String(p["to"]))
+				ok = not WheelOps.all_of_type(wheel, String(p["to"])) and WheelOps.convert_room(wheels, i, String(p["to"]), lim) > 0
 			"remove_tile":
 				ok = wheel.size() >= 2 and not valid_types(def, wheel).is_empty()
-			"duplicate_tile":
-				ok = not valid_types(def, wheel).is_empty()
+			"duplicate_tile", "enchant":
+				ok = not valid_types(def, wheel, wheels, i).is_empty()
+			"transmute":
+				ok = WheelOps.convert_room(wheels, i, String(p["to"]), lim) > 0 and not valid_types(def, wheel, wheels, i).is_empty()
+			"purge_hazards":
+				ok = WheelOps.hazard_count(wheel) > 0 and wheel.size() >= 2
 			"adjacency_bless":
 				ok = WheelOps.ring_candidates(wheel) > 0 if p.get("mode", "single") == "ring" else WheelOps.single_bless_possible(wheel)
 		if ok:
 			out.append(i)
 	return out
 
-static func valid_types(def: Dictionary, wheel: Array) -> Array[String]:
+## Tile types the player may pick on `wheel` for a type-choosing edit.
+## Pass the machine and the wheel index so load-out limits can apply.
+static func valid_types(def: Dictionary, wheel: Array, wheels: Array = [], wi: int = -1) -> Array[String]:
+	var kind := String(def.get("kind", ""))
+	var p: Dictionary = def.get("params", {})
+	var db := ContentDB.db()
 	var out: Array[String] = []
 	for ty in WheelOps.types_present(wheel):
-		if ty != "wild":
-			out.append(ty)
+		if ty == "wild":
+			continue
+		match kind:
+			"duplicate_tile":
+				if db.is_hazard(ty):
+					continue
+				if wi >= 0 and WheelOps.room_for(wheels, wi, ty, limits()) <= 0:
+					continue
+			"enchant":
+				if db.is_hazard(ty):
+					continue
+				var free := false
+				for t: Dictionary in wheel:
+					if String(t["type"]) == ty and String(t.get("ench", "")) == "":
+						free = true
+						break
+				if not free:
+					continue
+			"transmute":
+				if ty == String(p.get("to", "")) or db.is_special(ty):
+					continue
+		out.append(ty)
 	return out
 
 ## Whether the upgrade has at least one complete valid target set.
@@ -159,7 +204,7 @@ static func validate_targets(def: Dictionary, targets: Dictionary, wheels: Array
 				return false
 	if bool(spec["choose_type"]):
 		var ty: String = targets.get("type", "")
-		if picked.is_empty() or not valid_types(def, wheels[int(picked[0])]).has(ty):
+		if picked.is_empty() or not valid_types(def, wheels[int(picked[0])], wheels, int(picked[0])).has(ty):
 			return false
 	return true
 
@@ -183,29 +228,52 @@ static func apply_edit(def: Dictionary, targets: Dictionary, wheels: Array, uid_
 		for x: Variant in targets.get("wheels", []):
 			picked.append(int(x))
 	var changed := 0
+	var lim := limits()
 	match kind:
 		"add_tiles":
 			for wi in picked:
-				WheelOps.add_tiles(wheels[wi], String(p["type"]), int(p["count"]), uid_source)
-				changed += int(p["count"])
+				var n := mini(int(p["count"]), WheelOps.room_for(wheels, wi, String(p["type"]), lim))
+				if n > 0:
+					WheelOps.add_tiles(wheels[wi], String(p["type"]), n, uid_source)
+					changed += n
 		"replace_tiles":
 			var c := _count_param(p)
 			for wi in picked:
 				var n := c
 				if c == -2:
 					n = int(ceil(WheelOps.count_type(wheels[wi], String(p["from"])) / 2.0))
+				var room := WheelOps.convert_room(wheels, wi, String(p["to"]), lim)
+				n = room if n < 0 else mini(n, room)
 				changed += WheelOps.replace_tiles(wheels[wi], String(p["from"]), String(p["to"]), n)
 		"replace_all":
 			for wi in picked:
-				changed += WheelOps.replace_all(wheels[wi], String(p["to"]))
+				var room2 := WheelOps.convert_room(wheels, wi, String(p["to"]), lim)
+				changed += WheelOps.replace_tiles(wheels[wi], "any_non_wild", String(p["to"]), room2)
+		"enchant":
+			changed = WheelOps.enchant(wheels[picked[0]], String(targets["type"]), String(p["ench"]), int(p.get("count", 1)))
+		"purge_hazards":
+			changed = WheelOps.purge_hazards(wheels[picked[0]])
+		"transmute":
+			var room3 := WheelOps.convert_room(wheels, picked[0], String(p["to"]), lim)
+			changed = WheelOps.transmute(wheels[picked[0]], String(targets["type"]), String(p["to"]), room3)
 		"remove_tile":
 			if WheelOps.remove_one(wheels[picked[0]], String(targets["type"])):
 				changed = 1
 		"duplicate_tile":
-			if WheelOps.duplicate_type(wheels[picked[0]], String(targets["type"]), int(p.get("copies", 2)), uid_source):
-				changed = int(p.get("copies", 2))
+			var copies := mini(int(p.get("copies", 2)), WheelOps.room_for(wheels, picked[0], String(targets["type"]), lim))
+			if copies > 0 and WheelOps.duplicate_type(wheels[picked[0]], String(targets["type"]), copies, uid_source):
+				changed = copies
 		"adjacency_bless":
+			var before: Array = (wheels[picked[0]] as Array).duplicate(true)
 			changed = WheelOps.adjacency_bless(wheels[picked[0]], String(p.get("mode", "single")))
+			# Keep within the Elysium type cap: undo the excess conversions.
+			var w2: Array = wheels[picked[0]]
+			var i2 := w2.size() - 1
+			while WheelOps.count_type(w2, "elysium") > int(lim["type_cap"]) and i2 >= 0:
+				if String(w2[i2]["type"]) == "elysium" and String(before[i2]["type"]) != "elysium":
+					w2[i2]["type"] = before[i2]["type"]
+					changed -= 1
+				i2 -= 1
 		"copy_wheel":
 			wheels[picked[1]] = WheelOps.copy_wheel_into(wheels[picked[0]], uid_source)
 			changed = (wheels[picked[1]] as Array).size()
@@ -239,8 +307,14 @@ static func auto_targets(def: Dictionary, wheels: Array, rng: RandomNumberGenera
 		chosen.append(valid[i])
 	out["wheels"] = chosen
 	if bool(spec["choose_type"]) and not chosen.is_empty():
-		var types := valid_types(def, wheels[int(chosen[0])])
+		var types := valid_types(def, wheels[int(chosen[0])], wheels, int(chosen[0]))
 		if def["kind"] == "remove_tile":
+			# Exile hazards first, then the worst tiles.
+			var db2 := ContentDB.db()
+			for ty2 in types:
+				if db2.is_hazard(ty2):
+					out["type"] = ty2
+					return out
 			for pr in WheelOps.REPLACE_PRIORITY:
 				if types.has(pr):
 					out["type"] = pr
@@ -306,6 +380,7 @@ static func active_effects(run: RunState) -> Array:
 				continue
 			_push(out, make_entry("boon", i, String(def["id"]), String(def["name"]), String(def["kind"]), def["params"], b.get("targets", {})), cnt)
 	out.append_array(Resonance.effects(run, cnt))
+	_slot_bonus = int(sum_param(out, "special_slots", "n")) + Dominion.rank(run.unlocked, "dom_arsenal")
 	return out
 
 static func _push(out: Array, entry: Dictionary, cnt: Dictionary) -> void:
