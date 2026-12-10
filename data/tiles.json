@@ -1,0 +1,85 @@
+[
+ {
+  "id": "elysium",
+  "name": "Elysium",
+  "icon": "res://assets/icons/tiles/elysium.png",
+  "weight": 1.0,
+  "dest": "elysium",
+  "color": "#f4c95d",
+  "short": "ELY",
+  "line_souls": 10,
+  "line_points": 1,
+  "glimmer": 1,
+  "desc": "Golden laurel. A line of 3+ Elysium saves 10 souls (more for longer lines). Each visible Elysium also glimmers for +1 soul."
+ },
+ {
+  "id": "asphodel",
+  "name": "Asphodel",
+  "icon": "res://assets/icons/tiles/asphodel.png",
+  "weight": 1.0,
+  "dest": "asphodel",
+  "color": "#b79cf2",
+  "short": "ASP",
+  "line_souls": 4,
+  "line_points": 0,
+  "desc": "Pale lilies. A line of 3+ Asphodel saves 4 souls: common, steady, modest."
+ },
+ {
+  "id": "tartarus",
+  "name": "Tartarus",
+  "icon": "res://assets/icons/tiles/tartarus.png",
+  "weight": 1.0,
+  "dest": "tartarus",
+  "color": "#e0473f",
+  "short": "TAR",
+  "claim": 6,
+  "redeemed_souls": 8,
+  "desc": "Burning gate. A line of 3+ Tartarus CLAIMS 6 souls (more for longer lines) from your progress. Abyss upgrades turn it into profit."
+ },
+ {
+  "id": "wild",
+  "name": "Wild",
+  "icon": "res://assets/icons/tiles/wild.png",
+  "weight": 1.0,
+  "dest": "",
+  "wild": true,
+  "color": "#c58cff",
+  "short": "WLD",
+  "desc": "Crown of the Underworld. Stands in for any symbol in a line. A line of only Wilds pays as Elysium."
+ },
+ {
+  "id": "void",
+  "name": "Void",
+  "icon": "res://assets/icons/tiles/void.png",
+  "weight": 1.0,
+  "dest": "",
+  "color": "#7a63a8",
+  "short": "VOI",
+  "desc": "Empty rift. Breaks any line it touches."
+ },
+ {
+  "id": "obol",
+  "name": "Obol",
+  "icon": "res://assets/icons/tiles/obol.png",
+  "weight": 1.0,
+  "dest": "",
+  "color": "#e0b04a",
+  "short": "OBL",
+  "line_souls": 2,
+  "line_points": 3,
+  "visible_points": 1,
+  "desc": "Ferryman's coin. Each visible Obol pays 1 Soul Point; a line of Obols pays 3 Soul Points (more for longer lines) and 2 souls."
+ },
+ {
+  "id": "key",
+  "name": "Gate Key",
+  "icon": "res://assets/icons/extra/key.png",
+  "weight": 1.0,
+  "dest": "",
+  "color": "#e6c36a",
+  "short": "KEY",
+  "unlock": "tile_keys",
+  "visible_mult": 1,
+  "desc": "Effect tile. Each visible Gate Key adds +1 Mult to the spin. Breaks lines."
+ }
+]

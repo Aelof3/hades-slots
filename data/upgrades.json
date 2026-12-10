@@ -1,0 +1,1286 @@
+[
+ {
+  "id": "new_wheel",
+  "name": "Forge a New Wheel",
+  "rarity": "rare",
+  "icon": "extra/eclipse",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "add_wheel",
+  "params": {},
+  "scope": "shop",
+  "desc": "Add a fresh wheel to the right of the machine (up to 10). Lines read left to right, so every wheel makes longer, far richer lines possible. Offered once you own enough upgrades."
+ },
+ {
+  "id": "wider_window",
+  "name": "Wider Window",
+  "rarity": "rare",
+  "icon": "extra/lantern",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "rows_add",
+  "params": {
+   "n": 1
+  },
+  "scope": "shop",
+  "desc": "Reveal one more row on every wheel (up to 5). Every row is its own payline."
+ },
+ {
+  "id": "line_serpent",
+  "name": "Payline: The Serpent",
+  "rarity": "common",
+  "icon": "extra/serpent",
+  "slot": "structure",
+  "stack": "unique",
+  "kind": "line_add",
+  "params": {
+   "line": "serpent"
+  },
+  "scope": "shop",
+  "desc": "A new payline that zig-zags between two middle rows. Needs 2 rows."
+ },
+ {
+  "id": "line_descent",
+  "name": "Payline: The Descent",
+  "rarity": "rare",
+  "icon": "extra/scythe",
+  "slot": "structure",
+  "stack": "unique",
+  "kind": "line_add",
+  "params": {
+   "line": "descent"
+  },
+  "scope": "shop",
+  "desc": "A new payline falling diagonally from the top row. Needs 3 rows."
+ },
+ {
+  "id": "line_ascent",
+  "name": "Payline: The Ascent",
+  "rarity": "rare",
+  "icon": "extra/raven",
+  "slot": "structure",
+  "stack": "unique",
+  "kind": "line_add",
+  "params": {
+   "line": "ascent"
+  },
+  "scope": "shop",
+  "desc": "A new payline climbing diagonally from the bottom row. Needs 3 rows."
+ },
+ {
+  "id": "line_valley",
+  "name": "Payline: The Valley",
+  "rarity": "rare",
+  "icon": "extra/chain",
+  "slot": "structure",
+  "stack": "unique",
+  "kind": "line_add",
+  "params": {
+   "line": "valley"
+  },
+  "scope": "shop",
+  "desc": "A new V-shaped payline dipping to the bottom row. Needs 3 rows."
+ },
+ {
+  "id": "line_crown",
+  "name": "Payline: The Crown",
+  "rarity": "epic",
+  "icon": "extra/bident",
+  "slot": "structure",
+  "stack": "unique",
+  "kind": "line_add",
+  "params": {
+   "line": "crown"
+  },
+  "scope": "shop",
+  "desc": "A new peaked payline rising to the top row. Needs 3 rows."
+ },
+ {
+  "id": "borrowed_wheel",
+  "name": "Borrowed Wheel",
+  "rarity": "epic",
+  "icon": "extra/eclipse",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "add_wheel",
+  "params": {},
+  "scope": "boon",
+  "desc": "This round only: a fresh wheel joins the right of the machine."
+ },
+ {
+  "id": "glimpse_beyond",
+  "name": "Glimpse Beyond",
+  "rarity": "rare",
+  "icon": "extra/lantern",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "rows_add",
+  "params": {
+   "n": 1
+  },
+  "scope": "boon",
+  "desc": "This round only: +1 visible row (one more payline)."
+ },
+ {
+  "id": "fleeting_serpent",
+  "name": "Fleeting Serpent",
+  "rarity": "common",
+  "icon": "extra/serpent",
+  "slot": "structure",
+  "stack": "unique",
+  "kind": "line_add",
+  "params": {
+   "line": "serpent"
+  },
+  "scope": "boon",
+  "desc": "This round only: The Serpent payline. Needs 2 rows."
+ },
+ {
+  "id": "borrowed_hour",
+  "family": "fate",
+  "name": "Borrowed Hour",
+  "rarity": "rare",
+  "icon": "extra/hourglass",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "spins_add",
+  "params": {
+   "n": 1
+  },
+  "scope": "boon",
+  "desc": "This round only: +1 spin."
+ },
+ {
+  "id": "laurel_seeds",
+  "family": "laurel",
+  "name": "Laurel Seeds",
+  "rarity": "common",
+  "icon": "tiles/elysium",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "elysium",
+   "count": 1,
+   "wheels": 1
+  },
+  "desc": "Add 1 Elysium tile to a wheel."
+ },
+ {
+  "id": "elysian_bloom",
+  "family": "laurel",
+  "name": "Elysian Bloom",
+  "rarity": "common",
+  "icon": "extra/rose",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "replace_tiles",
+  "params": {
+   "from": "void",
+   "to": "elysium",
+   "count": 1,
+   "wheels": 1
+  },
+  "desc": "Turn a Void on a wheel into Elysium."
+ },
+ {
+  "id": "elysian_tide",
+  "family": "laurel",
+  "name": "Elysian Tide",
+  "rarity": "rare",
+  "icon": "extra/chalice",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "replace_tiles",
+  "params": {
+   "from": "asphodel",
+   "to": "elysium",
+   "count": 2,
+   "wheels": 1
+  },
+  "desc": "Turn 2 Asphodel on a wheel into Elysium."
+ },
+ {
+  "id": "golden_laurels",
+  "family": "laurel",
+  "name": "Golden Laurels",
+  "rarity": "common",
+  "icon": "tiles/elysium",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "line_bonus",
+  "params": {
+   "symbol": "elysium",
+   "souls": 6
+  },
+  "desc": "Every winning Elysium line saves +6 souls."
+ },
+ {
+  "id": "choir_of_heroes",
+  "family": "laurel",
+  "name": "Choir of Heroes",
+  "rarity": "rare",
+  "icon": "extra/soulgem",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "line_mult",
+  "params": {
+   "symbol": "elysium",
+   "mult": 1
+  },
+  "desc": "Every winning Elysium line adds +1 Mult."
+ },
+ {
+  "id": "radiant_glimmer",
+  "family": "laurel",
+  "name": "Radiant Glimmer",
+  "rarity": "common",
+  "icon": "extra/lantern",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "glimmer",
+  "params": {
+   "symbol": "elysium",
+   "souls": 2
+  },
+  "desc": "Each visible Elysium glimmers for +2 more souls, line or not."
+ },
+ {
+  "id": "golden_road",
+  "family": "laurel",
+  "name": "The Golden Road",
+  "rarity": "rare",
+  "icon": "extra/urn",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "length_bonus",
+  "params": {
+   "min": 4,
+   "mult": 2
+  },
+  "desc": "Every winning line of 4 or more tiles adds +2 Mult."
+ },
+ {
+  "id": "paradise_found",
+  "family": "laurel",
+  "name": "Paradise Found",
+  "rarity": "epic",
+  "icon": "extra/chalice",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "xmult_symbol",
+  "params": {
+   "symbol": "elysium",
+   "min_len": 4,
+   "x": 1.5
+  },
+  "desc": "x1.5 Mult when an Elysium line of 4 or more wins."
+ },
+ {
+  "id": "short_path",
+  "family": "laurel",
+  "name": "The Short Path",
+  "rarity": "rare",
+  "icon": "extra/pomegranate",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "short_lines",
+  "params": {
+   "symbol": "elysium"
+  },
+  "desc": "Elysium lines of just 2 tiles win (paying half a 3-line)."
+ },
+ {
+  "id": "blessed_neighbours",
+  "family": "laurel",
+  "name": "Blessed Neighbours",
+  "rarity": "rare",
+  "icon": "extra/rose",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "adjacency_bless",
+  "params": {
+   "mode": "single",
+   "wheels": 1
+  },
+  "desc": "On a wheel, the tiles beside an Elysium become Elysium: stacked laurels fill whole columns."
+ },
+ {
+  "id": "echoing_laurel",
+  "family": "laurel",
+  "name": "Echoing Laurel",
+  "rarity": "rare",
+  "icon": "extra/soulgem",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "duplicate_tile",
+  "params": {
+   "copies": 2
+  },
+  "desc": "Add 2 copies of a tile type already on a wheel."
+ },
+ {
+  "id": "paradise_echo",
+  "family": "laurel",
+  "name": "Paradise Echo",
+  "rarity": "legendary",
+  "icon": "extra/eclipse",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "retrigger",
+  "params": {
+   "min_len": 5
+  },
+  "requires": "relic_pool_ascent",
+  "desc": "Winning lines of 5 or more tiles pay twice."
+ },
+ {
+  "id": "fervour",
+  "family": "laurel",
+  "name": "Fervour",
+  "rarity": "common",
+  "icon": "extra/pomegranate",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "flat_mult",
+  "params": {
+   "mult": 2
+  },
+  "scope": "boon",
+  "desc": "This round only: +2 Mult on every spin."
+ },
+ {
+  "id": "hymn_of_the_fields",
+  "family": "laurel",
+  "name": "Hymn of the Fields",
+  "rarity": "legendary",
+  "icon": "extra/rose",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "family_scale",
+  "params": {
+   "family": "laurel",
+   "as": "line_bonus",
+   "base": {
+    "symbol": "elysium",
+    "souls": 0
+   },
+   "per": {
+    "souls": 3
+   }
+  },
+  "requires": "relic_pool_resonance",
+  "desc": "Capstone. Elysium lines save +3 souls for each Laurel upgrade you own."
+ },
+ {
+  "id": "pale_lilies",
+  "family": "mercy",
+  "name": "Pale Lilies",
+  "rarity": "common",
+  "icon": "tiles/asphodel",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "asphodel",
+   "count": 2,
+   "wheels": 1
+  },
+  "desc": "Add 2 Asphodel tiles to a wheel."
+ },
+ {
+  "id": "meadow_song",
+  "family": "mercy",
+  "name": "Meadow Song",
+  "rarity": "common",
+  "icon": "tiles/asphodel",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "line_bonus",
+  "params": {
+   "symbol": "asphodel",
+   "souls": 5
+  },
+  "desc": "Every winning Asphodel line saves +5 souls."
+ },
+ {
+  "id": "quiet_fields",
+  "family": "mercy",
+  "name": "Quiet Fields",
+  "rarity": "rare",
+  "icon": "extra/rose",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "line_mult",
+  "params": {
+   "symbol": "asphodel",
+   "mult": 1
+  },
+  "desc": "Every winning Asphodel line adds +1 Mult."
+ },
+ {
+  "id": "second_chance",
+  "family": "mercy",
+  "name": "Second Chance",
+  "rarity": "rare",
+  "icon": "extra/hourglass",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "reroll_dead",
+  "params": {
+   "chance": 50
+  },
+  "desc": "A spin with no winning line turns again 50% of the time (the better result stands)."
+ },
+ {
+  "id": "consolation",
+  "family": "mercy",
+  "name": "Consolation",
+  "rarity": "common",
+  "icon": "extra/urn",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "comeback",
+  "params": {
+   "mult": 1
+  },
+  "desc": "Each spin without a winning line stores +1 Mult for your next winning spin."
+ },
+ {
+  "id": "thousand_lamps",
+  "family": "mercy",
+  "name": "A Thousand Lamps",
+  "rarity": "rare",
+  "icon": "extra/lantern",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "cell_souls",
+  "params": {
+   "souls": 1
+  },
+  "desc": "+1 soul for every tile in a winning line."
+ },
+ {
+  "id": "fields_without_end",
+  "family": "mercy",
+  "name": "Fields Without End",
+  "rarity": "epic",
+  "icon": "extra/grimoire",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "row_mult",
+  "params": {
+   "mult": 1
+  },
+  "desc": "+1 Mult per visible row on every spin."
+ },
+ {
+  "id": "purge_the_flames",
+  "family": "mercy",
+  "name": "Purge the Flames",
+  "rarity": "rare",
+  "icon": "extra/tombstone",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "remove_tile",
+  "params": {},
+  "desc": "Remove one tile of your choice from a wheel."
+ },
+ {
+  "id": "meadow_mercy",
+  "family": "mercy",
+  "name": "Mercy of the Meadow",
+  "rarity": "rare",
+  "icon": "tiles/asphodel",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "replace_tiles",
+  "params": {
+   "from": "tartarus",
+   "to": "asphodel",
+   "count": 2,
+   "wheels": 1
+  },
+  "desc": "Turn 2 Tartarus on a wheel into Asphodel."
+ },
+ {
+  "id": "respite",
+  "family": "mercy",
+  "name": "Respite",
+  "rarity": "common",
+  "icon": "extra/urn",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "reroll_dead",
+  "params": {
+   "chance": 100
+  },
+  "scope": "boon",
+  "desc": "This round only: every dead spin turns again once."
+ },
+ {
+  "id": "ledger_of_mercy",
+  "family": "mercy",
+  "name": "Ledger of Mercy",
+  "rarity": "epic",
+  "icon": "extra/grimoire",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "family_scale",
+  "params": {
+   "family": "mercy",
+   "as": "line_bonus",
+   "base": {
+    "symbol": "any",
+    "souls": 0
+   },
+   "per": {
+    "souls": 2
+   }
+  },
+  "requires": "relic_pool_resonance",
+  "desc": "Capstone. Every winning line saves +2 souls for each Mercy upgrade you own."
+ },
+ {
+  "id": "coins_for_the_ferryman",
+  "family": "ferry",
+  "name": "Coins for the Ferryman",
+  "rarity": "common",
+  "icon": "tiles/obol",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "obol",
+   "count": 1,
+   "wheels": "all"
+  },
+  "desc": "Add 1 Obol to every wheel."
+ },
+ {
+  "id": "coins_in_the_dust",
+  "family": "ferry",
+  "name": "Coins in the Dust",
+  "rarity": "common",
+  "icon": "tiles/obol",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "replace_tiles",
+  "params": {
+   "from": "void",
+   "to": "obol",
+   "count": 1,
+   "wheels": "all"
+  },
+  "desc": "Turn one Void on every wheel into an Obol."
+ },
+ {
+  "id": "spare_change",
+  "family": "ferry",
+  "name": "Spare Change",
+  "rarity": "common",
+  "icon": "tiles/obol",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "obol_points",
+  "params": {
+   "points": 1
+  },
+  "desc": "Each visible Obol pays +1 more Soul Point."
+ },
+ {
+  "id": "toll_road",
+  "family": "ferry",
+  "name": "Toll Road",
+  "rarity": "rare",
+  "icon": "extra/key",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "line_points",
+  "params": {
+   "points": 1
+  },
+  "desc": "Every winning line pays +1 Soul Point."
+ },
+ {
+  "id": "ferrymans_interest",
+  "family": "ferry",
+  "name": "Ferryman's Interest",
+  "rarity": "rare",
+  "icon": "extra/urn",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "interest",
+  "params": {
+   "per": 5,
+   "cap": 5
+  },
+  "desc": "When you clear a round, earn 1 Soul Point per 5 you hold (up to 5)."
+ },
+ {
+  "id": "charons_discount",
+  "family": "ferry",
+  "name": "Charon's Discount",
+  "rarity": "rare",
+  "icon": "extra/coffin",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "forge_discount",
+  "params": {
+   "pct": 15
+  },
+  "scope": "shop",
+  "desc": "Forge prices are 15% lower."
+ },
+ {
+  "id": "gilded_oars",
+  "family": "ferry",
+  "name": "Gilded Oars",
+  "rarity": "rare",
+  "icon": "extra/bident",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "mult_per_visible",
+  "params": {
+   "symbol": "obol",
+   "mult": 1
+  },
+  "desc": "+1 Mult for every visible Obol."
+ },
+ {
+  "id": "charons_favour",
+  "family": "ferry",
+  "name": "Charon's Favour",
+  "rarity": "legendary",
+  "icon": "extra/skull",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "obol_wild",
+  "params": {},
+  "desc": "Obols count as Wilds in lines (and still pay their Soul Points)."
+ },
+ {
+  "id": "unspent_time",
+  "family": "ferry",
+  "name": "Unspent Time",
+  "rarity": "common",
+  "icon": "extra/hourglass",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "spare_spin_points",
+  "params": {
+   "points": 2
+  },
+  "desc": "+2 Soul Points for every spare spin when you clear a round."
+ },
+ {
+  "id": "ferrymans_hoard",
+  "family": "ferry",
+  "name": "Ferryman's Hoard",
+  "rarity": "epic",
+  "icon": "extra/lantern",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "family_scale",
+  "params": {
+   "family": "ferry",
+   "as": "forge_discount",
+   "base": {
+    "pct": 0
+   },
+   "per": {
+    "pct": 5
+   },
+   "extra": {
+    "kind": "mult_per_visible",
+    "base": {
+     "symbol": "obol",
+     "mult": 0
+    },
+    "per": {
+     "mult": 0.25
+    }
+   }
+  },
+  "requires": "relic_pool_resonance",
+  "desc": "Capstone. For each Ferry upgrade you own: Forge prices fall 5% and every visible Obol adds +0.25 Mult."
+ },
+ {
+  "id": "steady_hand",
+  "family": "fate",
+  "name": "Steady Hand",
+  "rarity": "common",
+  "icon": "extra/chain",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "holds_add",
+  "params": {
+   "n": 1
+  },
+  "desc": "+1 Hold each round (lock a wheel in place for one spin)."
+ },
+ {
+  "id": "clothos_thread",
+  "family": "fate",
+  "name": "Clotho's Thread",
+  "rarity": "common",
+  "icon": "extra/serpent",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "nudges_add",
+  "params": {
+   "n": 1
+  },
+  "desc": "+1 Nudge each round (shift a landed wheel by one tile)."
+ },
+ {
+  "id": "lachesis_measure",
+  "family": "fate",
+  "name": "Lachesis' Measure",
+  "rarity": "rare",
+  "icon": "extra/hourglass",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "held_mult",
+  "params": {
+   "mult": 2
+  },
+  "desc": "+2 Mult for each wheel held on a spin."
+ },
+ {
+  "id": "atropos_touch",
+  "family": "fate",
+  "name": "Atropos' Touch",
+  "rarity": "rare",
+  "icon": "extra/scythe",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "nudge_mult",
+  "params": {
+   "mult": 3
+  },
+  "desc": "A nudged result gets +3 Mult."
+ },
+ {
+  "id": "loaded_coin",
+  "family": "fate",
+  "name": "Loaded Coin",
+  "rarity": "rare",
+  "icon": "tiles/obol",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "wager_odds",
+  "params": {
+   "pct": 10
+  },
+  "desc": "Wagers against the Fates win 10% more often."
+ },
+ {
+  "id": "triple_or_nothing",
+  "family": "fate",
+  "name": "Triple or Nothing",
+  "rarity": "epic",
+  "icon": "extra/skull",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "wager_x",
+  "params": {
+   "x": 3
+  },
+  "desc": "A won wager triples the result instead of doubling it."
+ },
+ {
+  "id": "hedged_bet",
+  "family": "fate",
+  "name": "Hedged Bet",
+  "rarity": "common",
+  "icon": "extra/urn",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "wager_safety",
+  "params": {},
+  "desc": "Once per round, a lost wager keeps half the result."
+ },
+ {
+  "id": "the_longer_night",
+  "family": "fate",
+  "name": "The Longer Night",
+  "rarity": "epic",
+  "icon": "extra/hourglass",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "spins_add",
+  "params": {
+   "n": 1
+  },
+  "desc": "+1 spin every round."
+ },
+ {
+  "id": "two_futures",
+  "family": "fate",
+  "name": "Two Futures",
+  "rarity": "legendary",
+  "icon": "extra/eclipse",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "two_futures",
+  "params": {},
+  "requires": "relic_pool_ascent",
+  "desc": "Every spin is spun twice; the better future stands."
+ },
+ {
+  "id": "momentum",
+  "family": "fate",
+  "name": "Momentum",
+  "rarity": "rare",
+  "icon": "extra/raven",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "streak_mult",
+  "params": {
+   "mult": 1
+  },
+  "desc": "+1 Mult for each scoring spin in a row before this one."
+ },
+ {
+  "id": "harmony_of_spheres",
+  "family": "fate",
+  "name": "Harmony of the Spheres",
+  "rarity": "epic",
+  "icon": "extra/soulgem",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "xmult_lines",
+  "params": {
+   "min_lines": 3,
+   "x": 1.5
+  },
+  "desc": "x1.5 Mult when 3 or more lines win at once."
+ },
+ {
+  "id": "wild_bloom",
+  "family": "fate",
+  "name": "Wild Bloom",
+  "rarity": "epic",
+  "icon": "tiles/wild",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "wild",
+   "count": 1,
+   "wheels": 1
+  },
+  "desc": "Add a Wild to a wheel."
+ },
+ {
+  "id": "wild_seed",
+  "family": "fate",
+  "name": "Wild Seed",
+  "rarity": "rare",
+  "icon": "tiles/wild",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "replace_tiles",
+  "params": {
+   "from": "void",
+   "to": "wild",
+   "count": 1,
+   "wheels": 1
+  },
+  "desc": "Turn a Void on a wheel into a Wild."
+ },
+ {
+  "id": "mirror_of_souls",
+  "family": "fate",
+  "name": "Mirror of Souls",
+  "rarity": "epic",
+  "icon": "extra/grimoire",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "copy_wheel",
+  "params": {},
+  "desc": "Copy one wheel's tiles onto another wheel."
+ },
+ {
+  "id": "last_light",
+  "family": "fate",
+  "name": "Last Light",
+  "rarity": "epic",
+  "icon": "extra/lantern",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "spin_xmult",
+  "params": {
+   "which": "last",
+   "x": 3
+  },
+  "requires": "relic_pool_ascent",
+  "desc": "The final spin of every round scores x3."
+ },
+ {
+  "id": "gate_keys",
+  "family": "fate",
+  "name": "Gate Keys",
+  "rarity": "rare",
+  "icon": "extra/key",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "key",
+   "count": 1,
+   "wheels": "all"
+  },
+  "requires": "tile_keys",
+  "desc": "Add a Gate Key to every wheel. Each visible key adds +1 Mult."
+ },
+ {
+  "id": "weavers_loom",
+  "family": "fate",
+  "name": "The Weaver's Loom",
+  "rarity": "legendary",
+  "icon": "extra/hourglass",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "family_scale",
+  "params": {
+   "family": "fate",
+   "as": "flat_mult",
+   "base": {
+    "mult": 0
+   },
+   "per": {
+    "mult": 0.5
+   }
+  },
+  "requires": "relic_pool_resonance",
+  "desc": "Capstone. +0.5 Mult on every spin for each Fate upgrade you own."
+ },
+ {
+  "id": "stoke_the_fires",
+  "family": "abyss",
+  "name": "Stoke the Fires",
+  "rarity": "common",
+  "icon": "tiles/tartarus",
+  "slot": "edit",
+  "stack": "repeat",
+  "kind": "add_tiles",
+  "params": {
+   "type": "tartarus",
+   "count": 2,
+   "wheels": 1
+  },
+  "desc": "Add 2 Tartarus to a wheel. Dangerous, unless the Abyss pays you for it."
+ },
+ {
+  "id": "cerberus_watch",
+  "family": "abyss",
+  "name": "Cerberus' Watch",
+  "rarity": "common",
+  "icon": "extra/cerberus",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "claim_reduce",
+  "params": {
+   "pct": 50
+  },
+  "desc": "Tartarus lines claim 50% fewer souls."
+ },
+ {
+  "id": "hellfire_harvest",
+  "family": "abyss",
+  "name": "Hellfire Harvest",
+  "rarity": "rare",
+  "icon": "tiles/tartarus",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "mult_per_visible",
+  "params": {
+   "symbol": "tartarus",
+   "mult": 1
+  },
+  "desc": "+1 Mult for every visible Tartarus."
+ },
+ {
+  "id": "infernal_tithe",
+  "family": "abyss",
+  "name": "Infernal Tithe",
+  "rarity": "common",
+  "icon": "extra/coffin",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "claim_points",
+  "params": {
+   "per": 3
+  },
+  "desc": "Earn 1 Soul Point for every 3 souls Tartarus claims."
+ },
+ {
+  "id": "bone_pit",
+  "family": "abyss",
+  "name": "The Bone Pit",
+  "rarity": "rare",
+  "icon": "extra/skull",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "glimmer",
+  "params": {
+   "symbol": "tartarus",
+   "souls": 2
+  },
+  "desc": "Each visible Tartarus adds +2 souls."
+ },
+ {
+  "id": "infernal_pact",
+  "family": "abyss",
+  "name": "Infernal Pact",
+  "rarity": "epic",
+  "icon": "extra/bat",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "tartarus_pays",
+  "params": {},
+  "desc": "Tartarus lines no longer claim: they save 8 souls and count as winning lines."
+ },
+ {
+  "id": "crown_of_ash",
+  "family": "abyss",
+  "name": "Crown of Ash",
+  "rarity": "legendary",
+  "icon": "extra/skull",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "tartarus_as_elysium",
+  "params": {},
+  "desc": "Tartarus lines pay exactly like Elysium lines, with every Elysium bonus."
+ },
+ {
+  "id": "favour_of_hades",
+  "family": "abyss",
+  "name": "Divine Whim",
+  "rarity": "legendary",
+  "icon": "extra/bident",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "xmult_flat",
+  "params": {
+   "x": 1.5
+  },
+  "desc": "Every spin scores x1.5."
+ },
+ {
+  "id": "brimstone_shield",
+  "family": "abyss",
+  "name": "Brimstone Shield",
+  "rarity": "rare",
+  "icon": "extra/cerberus",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "claim_reduce",
+  "params": {
+   "pct": 100
+  },
+  "scope": "boon",
+  "desc": "This round only: Tartarus claims nothing."
+ },
+ {
+  "id": "throne_of_ash",
+  "family": "abyss",
+  "name": "Throne of Ash",
+  "rarity": "legendary",
+  "icon": "extra/skull",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "family_scale",
+  "params": {
+   "family": "abyss",
+   "as": "mult_per_visible",
+   "base": {
+    "symbol": "tartarus",
+    "mult": 0
+   },
+   "per": {
+    "mult": 0.3
+   }
+  },
+  "requires": "relic_pool_resonance",
+  "desc": "Capstone. Every visible Tartarus adds +0.3 Mult for each Abyss upgrade you own."
+ },
+ {
+  "id": "hephaestus_anvil",
+  "family": "ferry",
+  "name": "Hephaestus' Anvil",
+  "rarity": "rare",
+  "icon": "extra/urn",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "forge_slots",
+  "params": {
+   "n": 1
+  },
+  "scope": "shop",
+  "desc": "The Forge always shows 1 more offer (up to 5)."
+ },
+ {
+  "id": "fortunes_thread",
+  "family": "fate",
+  "name": "Fortune's Thread",
+  "rarity": "common",
+  "icon": "extra/hourglass",
+  "slot": "relic",
+  "stack": "add",
+  "kind": "fortune",
+  "params": {
+   "pct": 25
+  },
+  "desc": "+25% Fortune: each extra Forge slot (up to 5) opens with that chance."
+ },
+ {
+  "id": "combo_pillar",
+  "family": "laurel",
+  "name": "Combo: Pillar",
+  "rarity": "rare",
+  "icon": "extra/bident",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "combo_add",
+  "params": {
+   "combo": "pillar"
+  },
+  "desc": "A whole column of one symbol (Wilds count). Pays +15 souls and +1 Mult. Buy again to level it up (bonus x level)."
+ },
+ {
+  "id": "combo_block",
+  "family": "mercy",
+  "name": "Combo: Sanctum",
+  "rarity": "common",
+  "icon": "extra/coffin",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "combo_add",
+  "params": {
+   "combo": "block"
+  },
+  "desc": "A 2x2 square of one symbol. Pays +8 souls and +2 Mult. Buy again to level it up (bonus x level)."
+ },
+ {
+  "id": "combo_host",
+  "family": "laurel",
+  "name": "Combo: Elysian Host",
+  "rarity": "common",
+  "icon": "tiles/elysium",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "combo_add",
+  "params": {
+   "combo": "host"
+  },
+  "desc": "Five or more Elysium (or Wild) tiles visible anywhere. Pays +10 souls and +2 Mult. Buy again to level it up (bonus x level)."
+ },
+ {
+  "id": "combo_corners",
+  "family": "fate",
+  "name": "Combo: Four Gates",
+  "rarity": "rare",
+  "icon": "extra/key",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "combo_add",
+  "params": {
+   "combo": "corners"
+  },
+  "desc": "All four corners of the grid show one symbol. Pays x1.5. Buy again to level it up (bonus x level).",
+  "requires": "combos_ancient"
+ },
+ {
+  "id": "combo_cross",
+  "family": "fate",
+  "name": "Combo: Crossroads",
+  "rarity": "epic",
+  "icon": "extra/chain",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "combo_add",
+  "params": {
+   "combo": "cross"
+  },
+  "desc": "A plus-shaped cross of five tiles of one symbol. Pays +20 souls and x1.5. Buy again to level it up (bonus x level).",
+  "requires": "combos_ancient"
+ },
+ {
+  "id": "combo_balance",
+  "family": "abyss",
+  "name": "Combo: Balance of Judgment",
+  "rarity": "rare",
+  "icon": "extra/grimoire",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "combo_add",
+  "params": {
+   "combo": "balance"
+  },
+  "desc": "Elysium, Asphodel and Tartarus lines all appear in one spin. Pays +3 Mult and x1.25. Buy again to level it up (bonus x level).",
+  "requires": "combos_ancient"
+ },
+ {
+  "id": "combo_unanimous",
+  "family": "mercy",
+  "name": "Combo: Unanimous Verdict",
+  "rarity": "epic",
+  "icon": "extra/chalice",
+  "slot": "structure",
+  "stack": "add",
+  "kind": "combo_add",
+  "params": {
+   "combo": "unanimous"
+  },
+  "desc": "Every visible row wins at once. Pays x2. Buy again to level it up (bonus x level).",
+  "requires": "combos_ancient"
+ },
+ {
+  "id": "line_chalice",
+  "name": "Payline: The Chalice",
+  "rarity": "rare",
+  "icon": "extra/chalice",
+  "slot": "structure",
+  "stack": "unique",
+  "kind": "line_add",
+  "params": {
+   "line": "chalice"
+  },
+  "scope": "shop",
+  "requires": "patterns_forbidden",
+  "desc": "A new payline tracing a W across the rows. Needs 3 rows."
+ },
+ {
+  "id": "line_steps",
+  "name": "Payline: The Stair",
+  "rarity": "rare",
+  "icon": "extra/raven",
+  "slot": "structure",
+  "stack": "unique",
+  "kind": "line_add",
+  "params": {
+   "line": "steps"
+  },
+  "scope": "shop",
+  "requires": "patterns_forbidden",
+  "desc": "A new payline tracing a staircase descending in steps across the rows. Needs 3 rows."
+ },
+ {
+  "id": "line_twin_peaks",
+  "name": "Payline: The Twin Peaks",
+  "rarity": "rare",
+  "icon": "extra/chalice",
+  "slot": "structure",
+  "stack": "unique",
+  "kind": "line_add",
+  "params": {
+   "line": "twin_peaks"
+  },
+  "scope": "shop",
+  "requires": "patterns_forbidden",
+  "desc": "A new payline tracing an M across the rows. Needs 3 rows."
+ }
+]

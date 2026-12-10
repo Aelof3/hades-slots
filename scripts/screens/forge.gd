@@ -1,0 +1,298 @@
+extends Control
+## The Forge of Judgment: between-round shop for persistent run upgrades.
+## Shows the next round first; purchases + targeting are atomic in RunFlow.
+
+const P := RunState.Phase
+
+var main: Node
+var _offers_row: HBoxContainer
+var _grace_lbl: Label
+var _reroll_btn: Button
+var _next_lbl: RichTextLabel
+var _build_lbl: RichTextLabel
+var _wheels_box: VBoxContainer
+var _picker: TargetPicker = null
+var _cards: Array = []   # offer card per index (for the purchase showcase)
+var _guide: Control = null   # pulsing glow around Continue when nothing is left to buy
+var _guide_on := false
+var _build_panel: Control
+var _cont_btn: Button
+
+func setup(_args: Dictionary) -> void:
+	if Game.run == null or Game.phase() != P.SHOP:
+		main.go_to_run()
+		return
+	Sfx.track("upgrades")
+	var bgr := TextureRect.new()
+	bgr.texture = UI.tex("res://assets/source/background.png")
+	bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bgr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	bgr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	bgr.modulate = Color(0.55, 0.45, 0.6)
+	add_child(bgr)
+	var forge_glow := ColorRect.new()
+	forge_glow.color = Color(0.5, 0.12, 0.05, 0.18)
+	forge_glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	forge_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(forge_glow)
+	# Fixed layout that always fits 1280x720: header with the actions, the
+	# next-round strip, the offers, then two fixed-height scrolling panels.
+	var root := UI.vbox(6)
+	root.custom_minimum_size = Vector2(1200, 0)
+	var head := UI.hbox(16)
+	head.add_child(UI.banner("THE FORGE OF JUDGMENT", 24))
+	_grace_lbl = UI.label("", 20, Color("#ffe08a"), true)
+	head.add_child(_grace_lbl)
+	var sp := Control.new()
+	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	head.add_child(sp)
+	_reroll_btn = UI.button("Reroll", func() -> void:
+		if Game.reroll_shop():
+			Sfx.play("card")
+		_refresh(), 0)
+	head.add_child(_reroll_btn)
+	head.add_child(UI.button("Inspect", func() -> void:
+		var ins := Inspector.new()
+		add_child(ins)
+		ins.open(Game.run), 110))
+	var cont := UI.button("Continue", func() -> void:
+		if _tut_step() == tut_buy_step():
+			if _coach != null:
+				_coach.nope()
+			return
+		if _tut_step() == tut_buy_step() + 1:
+			Game.run.charges["tut_step"] = tut_buy_step() + 2
+		Game.leave_forge()
+		main.show_screen("game"), 140)
+	cont.tooltip_text = "Leave the Forge. Unspent Soul Points are kept for later."
+	_cont_btn = cont
+	head.add_child(cont)
+	root.add_child(head)
+	_next_lbl = UI.rich("", 13)
+	root.add_child(UI.skinned(_next_lbl, "panel_square"))
+	_offers_row = UI.hbox(12)
+	_offers_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	root.add_child(_offers_row)
+	var lower := UI.hbox(12)
+	_wheels_box = UI.vbox(4)
+	lower.add_child(_scroll_panel(_wheels_box, Vector2(600, 150)))
+	_build_lbl = UI.rich("", 13)
+	_build_lbl.custom_minimum_size = Vector2(560, 0)
+	_build_panel = _scroll_panel(_build_lbl, Vector2(588, 150))
+	lower.add_child(_build_panel)
+	root.add_child(lower)
+	UI.center_in(self, root)
+	_refresh()
+	cont.grab_focus.call_deferred()
+	Game.state_changed.connect(_refresh)
+	_forge_tutorial.call_deferred()
+
+# The hands-on tutorial's Forge lessons (the two "forge" steps of gameplay LESSON).
+var _coach: Coach = null
+
+const GAMEPLAY := preload("res://scripts/screens/gameplay.gd")
+
+## The lesson's Forge steps: the first "forge" entry (buy) and the next (go).
+static func tut_buy_step() -> int:
+	for i in GAMEPLAY.LESSON.size():
+		if String(GAMEPLAY.LESSON[i]["do"]) == "forge":
+			return i
+	return -1
+
+func _tut_step() -> int:
+	return int(Game.run.charges.get("tut_step", 99)) if Game.run != null and Game.run.is_tutorial() else 99
+
+func _forge_tutorial() -> void:
+	if _tut_step() == tut_buy_step():
+		# Charon spots his lord enough for the lesson's purchase.
+		var need := RunFlow.price(Game.run, "wider_window")
+		if Game.run.grace < need:
+			Game.run.grace = need
+			_refresh()
+	_coach_show()
+
+func _coach_show() -> void:
+	var st := _tut_step()
+	if st != tut_buy_step() and st != tut_buy_step() + 1:
+		if _coach != null:
+			_coach.hide_task()
+		return
+	if _coach == null:
+		_coach = Coach.new()
+		add_child(_coach)
+	if st == tut_buy_step():
+		var card: Control = null
+		for col in _offers_row.get_children():
+			card = col
+			break
+		_coach.show_task("Your forge, my lord. Between rounds you spend [color=#ffe08a]Soul Points[/color] on upgrades for the whole run. Buy [b]WIDER WINDOW[/b]: a second row, a second payline.",
+			func() -> Rect2: return card.get_global_rect() if card != null and is_instance_valid(card) else Rect2(), false)
+	else:
+		_coach.show_task("The machine grows. [b]Continue[/b] to the next round.", func() -> Rect2: return _cont_btn.get_global_rect(), false)
+
+## Nothing left to buy (all sold, or nothing affordable): Continue glows and
+## takes focus so the player knows where to go.
+func _update_guide(run: RunState, offers: Array) -> void:
+	var any := false
+	for o: Dictionary in offers:
+		if not bool(o["sold"]) and int(o["cost"]) <= run.grace:
+			any = true
+	var on := not any and (_tut_step() < 0 or _tut_step() >= 99 or _tut_step() == tut_buy_step() + 1)
+	if _guide == null:
+		_guide = Control.new()
+		_guide.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_guide.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_guide.z_index = 5
+		add_child(_guide)
+		_guide.draw.connect(func() -> void:
+			if not _guide_on or _cont_btn == null:
+				return
+			var r := _cont_btn.get_global_rect()
+			r.position -= _guide.get_global_rect().position
+			var t := Time.get_ticks_msec() / 1000.0
+			var pulse := 0.7 + 0.3 * sin(t * 4.5)
+			SoulArt.glow(_guide, r.get_center(), r.size.x * 1.1, Color(UI.GOLD, 0.45 * pulse))
+			for g in 4:
+				_guide.draw_rect(r.grow(3 + g * 4), Color(UI.GOLD, (1.0 - g * 0.22) * pulse), false, 3.0)
+			_guide.draw_string(UI.title_font(), Vector2(r.position.x - 40, r.end.y + 26), "Onward, my lord", HORIZONTAL_ALIGNMENT_CENTER, r.size.x + 80, 14, Color(UI.GOLD, pulse)))
+	if on and not _guide_on:
+		_cont_btn.grab_focus.call_deferred()
+		Sfx.play("ui", 1.2)
+	_guide_on = on
+	_guide.queue_redraw()
+
+func _process(_delta: float) -> void:
+	if _guide_on and _guide != null:
+		_guide.queue_redraw()
+
+func _scroll_panel(content: Control, sz: Vector2) -> PanelContainer:
+	var sc := ScrollContainer.new()
+	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	sc.custom_minimum_size = sz - Vector2(24, 24)
+	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	sc.add_child(content)
+	var p := UI.panel(sc, Color(UI.PANEL, 0.9))
+	p.custom_minimum_size = sz
+	return p
+
+func _exit_tree() -> void:
+	if Game.state_changed.is_connected(_refresh):
+		Game.state_changed.disconnect(_refresh)
+
+func _refresh() -> void:
+	if not is_inside_tree() or Game.run == null or Game.phase() != P.SHOP:
+		return
+	var run := Game.run
+	var db := ContentDB.db()
+	_grace_lbl.text = "Soul Points %d" % run.grace
+	_grace_lbl.tooltip_text = "This Forge shows %d offers (3 to 5). Raise it with Hephaestus' Anvil (+1 offer) and Fortune (each extra slot's chance to open). Fortune now: %d%%." % [int(run.shop.get("slots", 3)), RunFlow.fortune(run)]
+	_grace_lbl.mouse_filter = Control.MOUSE_FILTER_PASS
+	var nxt: Dictionary = run.plan[run.round_index]
+	var cnames: PackedStringArray = []
+	for cid: Variant in nxt["conditions"]:
+		var cd: Dictionary = db.conditions[cid]
+		cnames.append("[b]%s[/b] - %s" % [cd["name"], cd["desc"]])
+	var gate := RunFlow.wheel_gate(run.wheels.size())
+	var wheel_note := "" if run.wheels.size() >= Grid.MAX_WHEELS else ("   [color=#f4c95d]A new wheel can be forged now.[/color]" if RunFlow.upgrades_owned(run) >= gate else "   [color=#9d90bd]Wheel %d unlocks at %d upgrades owned (you have %d).[/color]" % [run.wheels.size() + 1, gate, RunFlow.upgrades_owned(run)])
+	_next_lbl.text = "[color=#7fe6ff]Next: %s %s - %s[/color]   Save %s souls in %d spins.%s\n%s" % [
+		"Wave" if run.is_story() else "Round", UI.roman(run.round_index + 1), run.round_title(run.round_index), UI.big(int(nxt["target"])), int(nxt["spins"]), wheel_note, "\n".join(cnames)]
+	for c in _offers_row.get_children():
+		c.queue_free()
+	_cards.clear()
+	var offers: Array = run.shop.get("offers", [])
+	var card_w := clampi(int((1180 - 12 * (offers.size() - 1)) / maxf(1.0, offers.size())), 180, 220)
+	for i in offers.size():
+		var o: Dictionary = offers[i]
+		var def := db.upgrade(String(o["id"]))
+		var col := UI.vbox(4)
+		var slot := UI.label(String(o["slot"]).to_upper(), 13, UI.CYAN, true)
+		slot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(slot)
+		var card := BoonModal.make_card(def, "", "shop", card_w, "", true)
+		card.custom_minimum_size = Vector2(card_w, 300)
+		card.disabled = bool(o["sold"])
+		card.pressed.connect(_buy.bind(i))
+		_cards.append(card)
+		col.add_child(card)
+		var price := UI.label("SOLD" if bool(o["sold"]) else "%d SP" % int(o["cost"]), 17, UI.DIM if bool(o["sold"]) else (Color("#ffe08a") if run.grace >= int(o["cost"]) else UI.CRIMSON), true)
+		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		col.add_child(price)
+		var hint := Resonance.card_hint(run, def)
+		if Effects.needs_targets(def) and not bool(o["sold"]):
+			hint = ("[color=#7fe6ff]Choose targets after buying[/color]\n" + hint).strip_edges()
+		if hint != "" and not bool(o["sold"]):
+			var hl := UI.rich("[center]%s[/center]" % hint, 12)
+			hl.custom_minimum_size.x = card_w
+			col.add_child(hl)
+		_offers_row.add_child(col)
+	_update_guide(run, offers)
+	var rl := int(db.rules["reroll_limit"]) - int(run.shop.get("rerolls", 0))
+	_reroll_btn.text = "Reroll %d SP (%d left)" % [RunFlow.reroll_cost(run), rl]
+	_reroll_btn.disabled = not RunFlow.can_reroll(run)
+	for c in _wheels_box.get_children():
+		c.queue_free()
+	_wheels_box.add_child(UI.banner("Your machine: %d wheels, %d rows, %d paylines" % [run.wheels.size(), SpinResolver.rows(run), Grid.lines(run.wheels.size(), SpinResolver.rows(run), SpinResolver.patterns(run)).size()], 14, UI.TEXT))
+	var grid := GridContainer.new()
+	grid.columns = 1 if run.wheels.size() <= 5 else 2
+	grid.add_theme_constant_override("h_separation", 10)
+	var tsz := 22 if run.wheels.size() <= 5 else 14
+	for wi in run.wheels.size():
+		var h := UI.hbox(4)
+		h.add_child(UI.label("W%d" % (wi + 1), 13, UI.GOLD, true))
+		h.add_child(UI.wheel_strip(run.wheels[wi], tsz, 26 if run.wheels.size() <= 5 else 18))
+		grid.add_child(h)
+	_wheels_box.add_child(grid)
+	var relics: PackedStringArray = []
+	for u: Dictionary in run.upgrades:
+		var d := db.upgrade(String(u["id"]))
+		if not Effects.is_edit(d):
+			relics.append("[color=%s]%s[/color]" % [UI.rarity_color(String(d["rarity"])).to_html(false), d["name"]])
+	var res := Resonance.summary_lines(run, false)
+	_build_lbl.text = "[b]Build[/b]\nRelics: %s\n%sSaved %s   Soul Points earned %d / spent %d%s" % [
+		", ".join(relics) if not relics.is_empty() else "none", ("Resonance: " + "\n".join(res) + "\n") if not res.is_empty() else "", UI.big(run.score), run.grace_earned, run.grace_spent,
+		"\n%d boon(s) deferred to next round" % run.pending_boons if run.pending_boons > 0 else ""]
+
+func _buy(i: int) -> void:
+	var run := Game.run
+	var o: Dictionary = run.shop["offers"][i]
+	if _tut_step() == tut_buy_step() and String(o["id"]) != "wider_window" or _tut_step() == tut_buy_step() + 1:
+		if _coach != null:
+			_coach.nope()
+		return
+	if bool(o["sold"]):
+		return
+	if run.grace < int(o["cost"]):
+		main.show_toast("Not enough Soul Points.")
+		return
+	var def := ContentDB.db().upgrade(String(o["id"]))
+	if Effects.needs_targets(def):
+		_picker = TargetPicker.new()
+		add_child(_picker)
+		_picker.open(def, run.wheels)
+		_picker.done.connect(func(t: Dictionary) -> void:
+			_picker = null
+			_finish_buy(i, t))
+		_picker.cancelled.connect(func() -> void: _picker = null)
+	else:
+		_finish_buy(i, {})
+
+func _finish_buy(i: int, targets: Dictionary) -> void:
+	var card: Control = _cards[i] if i < _cards.size() else null
+	var def := ContentDB.db().upgrade(String(Game.run.shop["offers"][i]["id"]))
+	var err := Game.purchase(i, targets)
+	if err == "" and card != null and is_instance_valid(card):
+		# Showcase a copy (the row is rebuilt by the purchase).
+		UI.showcase_card(card, self, UI.rarity_color(String(def["rarity"])))
+	if err != "":
+		main.show_toast(err)
+	else:
+		Sfx.play("coin")
+		if _tut_step() == tut_buy_step():
+			Game.run.charges["tut_step"] = tut_buy_step() + 1
+			_coach_show.call_deferred()
+	_refresh()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") and _picker == null:
+		get_viewport().set_input_as_handled()
+		main.show_screen("settings", {"back": "shop"})

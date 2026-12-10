@@ -1,0 +1,8 @@
+[
+  {"id": "big_spin", "name": "Decisive Judgment", "desc": "Save {n} souls in one spin.", "reward": 4},
+  {"id": "many_lines", "name": "Choir of Lines", "desc": "Win {n} lines in one spin.", "reward": 4},
+  {"id": "long_line", "name": "The Long Road", "desc": "Win a line {n} tiles long.", "reward": 5},
+  {"id": "spare_spins", "name": "Swift Mercy", "desc": "Clear the round with {n} or more spins to spare.", "reward": 5},
+  {"id": "no_claims", "name": "None Below", "desc": "Clear the round without Tartarus claiming a single soul.", "reward": 4},
+  {"id": "brave_wager", "name": "Dice with the Dead", "desc": "Win a wager against the Fates.", "reward": 4}
+]

@@ -1,0 +1,110 @@
+[
+ {
+  "id": "first_light",
+  "name": "First Light",
+  "desc": "Win your first line.",
+  "legacy": 2,
+  "unlock": "",
+  "icon": "tiles/elysium",
+  "flavor": "Your first line. The dead have never been so entertained."
+ },
+ {
+  "id": "better_shore",
+  "name": "A Better Shore",
+  "desc": "Clear your first round.",
+  "legacy": 3,
+  "unlock": "",
+  "icon": "extra/lantern",
+  "flavor": "One procession judged. The whole Underworld is talking."
+ },
+ {
+  "id": "open_the_gates",
+  "name": "Open the Gates",
+  "desc": "Win 3 or more lines with one spin.",
+  "legacy": 3,
+  "unlock": "",
+  "icon": "extra/key",
+  "flavor": "Three lines in a single pull. Even Cerberus wagged a tail."
+ },
+ {
+  "id": "all_ten",
+  "name": "Ten Wheels Turning",
+  "desc": "Build a machine with 10 wheels.",
+  "legacy": 8,
+  "unlock": "",
+  "icon": "extra/eclipse",
+  "flavor": "Ten wheels turning as one. The machine is a cathedral now."
+ },
+ {
+  "id": "hand_extended",
+  "name": "Double or Nothing",
+  "desc": "Win three wagers in a row on one result.",
+  "legacy": 4,
+  "unlock": "",
+  "icon": "tiles/obol",
+  "flavor": "Three wagers won in a row. The Fates are furious."
+ },
+ {
+  "id": "loaded_with_hope",
+  "name": "Loaded with Hope",
+  "desc": "Fill a wheel entirely with Elysium tiles.",
+  "legacy": 6,
+  "unlock": "",
+  "icon": "extra/chalice",
+  "flavor": "A wheel of pure laurel. Paradise, rigged."
+ },
+ {
+  "id": "patient_god",
+  "name": "The Patient God",
+  "desc": "Clear a round without holding, nudging or wagering.",
+  "legacy": 5,
+  "unlock": "",
+  "icon": "extra/hourglass",
+  "flavor": "No holds, no nudges, no wagers. Pure, cold judgment."
+ },
+ {
+  "id": "grand_salvation",
+  "name": "Grand Salvation",
+  "desc": "Save at least 1,000 souls with one spin.",
+  "legacy": 8,
+  "unlock": "",
+  "icon": "extra/soulgem",
+  "flavor": "A thousand souls in one spin. Elysium is getting crowded."
+ },
+ {
+  "id": "chain_reaction",
+  "name": "The Chain Reaction",
+  "desc": "Trigger five distinct effects from one spin.",
+  "legacy": 8,
+  "unlock": "",
+  "icon": "extra/chain",
+  "flavor": "Five powers fired at once. Hephaestus wants royalties."
+ },
+ {
+  "id": "chronicler",
+  "name": "The Chronicler",
+  "desc": "Clear a chapter of the Chronicle.",
+  "legacy": 5,
+  "unlock": "",
+  "icon": "extra/grimoire",
+  "flavor": "A chapter of history, judged. Mortals will write about this."
+ },
+ {
+  "id": "keeper_of_ages",
+  "name": "Keeper of the Ages",
+  "desc": "Clear every chapter of the Chronicle.",
+  "legacy": 40,
+  "unlock": "",
+  "icon": "extra/scythe",
+  "flavor": "Every age, every catastrophe. You have judged them all."
+ },
+ {
+  "id": "victor",
+  "name": "Beyond the Verdict",
+  "desc": "Win a run.",
+  "legacy": 20,
+  "unlock": "difficulty_fated",
+  "icon": "extra/skull",
+  "flavor": "Final Judgment passed. The house always wins, and you are the house."
+ }
+]

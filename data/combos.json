@@ -1,0 +1,16 @@
+[
+ {"id": "pillar", "name": "Pillar", "check": "pillar", "min_rows": 3, "requires": "", "souls": 15, "mult": 1, "x": 1.0, "icon": "extra/bident",
+  "desc": "A whole column of one symbol (Wilds count)."},
+ {"id": "block", "name": "Sanctum", "check": "block", "min_rows": 2, "requires": "", "souls": 8, "mult": 2, "x": 1.0, "icon": "extra/coffin",
+  "desc": "A 2x2 square of one symbol."},
+ {"id": "host", "name": "Elysian Host", "check": "host", "min_rows": 1, "requires": "", "souls": 10, "mult": 2, "x": 1.0, "icon": "tiles/elysium",
+  "desc": "Five or more Elysium (or Wild) tiles visible anywhere."},
+ {"id": "corners", "name": "Four Gates", "check": "corners", "min_rows": 2, "requires": "combos_ancient", "souls": 0, "mult": 0, "x": 1.5, "icon": "extra/key",
+  "desc": "All four corners of the grid show one symbol."},
+ {"id": "cross", "name": "Crossroads", "check": "cross", "min_rows": 3, "requires": "combos_ancient", "souls": 20, "mult": 0, "x": 1.5, "icon": "extra/chain",
+  "desc": "A plus-shaped cross of five tiles of one symbol."},
+ {"id": "balance", "name": "Balance of Judgment", "check": "balance", "min_rows": 1, "requires": "combos_ancient", "souls": 0, "mult": 3, "x": 1.25, "icon": "extra/grimoire",
+  "desc": "Elysium, Asphodel and Tartarus lines all appear in one spin."},
+ {"id": "unanimous", "name": "Unanimous Verdict", "check": "unanimous", "min_rows": 2, "requires": "combos_ancient", "souls": 0, "mult": 0, "x": 2.0, "icon": "extra/chalice",
+  "desc": "Every visible row wins at once."}
+]

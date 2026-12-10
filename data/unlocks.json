@@ -1,0 +1,177 @@
+[
+ {
+  "id": "dom_capacity",
+  "name": "Iron Patience",
+  "category": "Dominion (ranked)",
+  "cost": 15,
+  "ranks": [
+   15,
+   30,
+   50
+  ],
+  "desc": "Every run and chapter gives +1 Hold and +1 Nudge per round, per rank."
+ },
+ {
+  "id": "dom_grace",
+  "name": "Hoarded Obols",
+  "category": "Dominion (ranked)",
+  "cost": 10,
+  "ranks": [
+   10,
+   20,
+   35
+  ],
+  "desc": "Start with +5 Soul Points per rank."
+ },
+ {
+  "id": "dom_forge",
+  "name": "Hephaestus' Favour",
+  "category": "Dominion (ranked)",
+  "cost": 25,
+  "ranks": [
+   25,
+   50
+  ],
+  "desc": "Forge prices fall 10% per rank."
+ },
+ {
+  "id": "dom_fields",
+  "name": "Elysian Fields",
+  "category": "Dominion (ranked)",
+  "cost": 20,
+  "ranks": [
+   20,
+   45
+  ],
+  "desc": "Each wheel starts with +1 Elysium tile per rank."
+ },
+ {
+  "id": "dom_choice",
+  "name": "The Fourth Thread",
+  "category": "Dominion (ranked)",
+  "cost": 40,
+  "ranks": [
+   40
+  ],
+  "desc": "Boon offers show 4 choices instead of 3."
+ },
+ {
+  "id": "dom_attune",
+  "name": "Attunement",
+  "category": "Dominion (ranked)",
+  "cost": 60,
+  "ranks": [
+   60
+  ],
+  "desc": "Family resonances awaken one upgrade sooner (at 1 / 3 / 5 instead of 2 / 4 / 6)."
+ },
+ {
+  "id": "dom_heirloom",
+  "name": "Heirlooms",
+  "category": "Dominion (ranked)",
+  "cost": 30,
+  "ranks": [
+   30,
+   60
+  ],
+  "desc": "Start each run with one random rare relic per rank, drawn from a single family so they resonate together."
+ },
+ {
+  "id": "machine_ferryman",
+  "name": "Ferryman's Engine",
+  "category": "Machines",
+  "cost": 15,
+  "desc": "Unlock an Obol-heavy machine that starts with Spare Change."
+ },
+ {
+  "id": "machine_mourning",
+  "name": "Mourning Engine",
+  "category": "Machines",
+  "cost": 25,
+  "desc": "Unlock a Tartarus-heavier machine that starts with Consolation."
+ },
+ {
+  "id": "machine_infernal",
+  "name": "Infernal Engine",
+  "category": "Machines",
+  "cost": 40,
+  "desc": "Unlock a Tartarus-heavy machine that farms the damned for Mult."
+ },
+ {
+  "id": "tile_keys",
+  "name": "Gate Keys",
+  "category": "Tile families",
+  "cost": 20,
+  "desc": "Gate Key tiles (+1 Mult each when visible) and the Gate Keys upgrade can appear in runs."
+ },
+ {
+  "id": "relic_pool_ascent",
+  "name": "Ascendant Relics",
+  "category": "Relic pools",
+  "cost": 30,
+  "desc": "Adds Paradise Echo, Two Futures and Last Light to the upgrade pool."
+ },
+ {
+  "id": "pact_thread",
+  "name": "Pact of the Thread",
+  "category": "Starting pacts",
+  "cost": 12,
+  "desc": "Start with a Wild; the first Forge costs more."
+ },
+ {
+  "id": "pact_mourning",
+  "name": "Pact of Mourning",
+  "category": "Starting pacts",
+  "cost": 12,
+  "desc": "Start with Consolation; fewer Elysium tiles."
+ },
+ {
+  "id": "pact_burden",
+  "name": "Pact of the Heavy Tithe",
+  "category": "Starting pacts",
+  "cost": 18,
+  "desc": "+1 Mult on every spin; targets rise."
+ },
+ {
+  "id": "difficulty_judge",
+  "name": "Judge Difficulty",
+  "category": "Difficulty",
+  "cost": 20,
+  "desc": "Higher targets and earlier paired conditions, for more Legacy."
+ },
+ {
+  "id": "cosmetic_gold_crown",
+  "name": "Gilded Crown",
+  "category": "Cosmetics",
+  "cost": 10,
+  "desc": "Hades' eyes and crown burn with Elysian gold."
+ },
+ {
+  "id": "cosmetic_ember_trails",
+  "name": "Ember Spirit Trails",
+  "category": "Cosmetics",
+  "cost": 10,
+  "desc": "Souls leave ember-coloured trails."
+ },
+ {
+  "id": "relic_pool_resonance",
+  "name": "Capstone Relics",
+  "category": "Relic pools",
+  "cost": 30,
+  "desc": "Adds five family capstones to the pool. Each grows stronger with every upgrade you own of its family."
+ },
+ {
+  "id": "combos_ancient",
+  "name": "Ancient Combos",
+  "category": "Combos and patterns",
+  "cost": 35,
+  "desc": "Four Gates, Crossroads, Balance of Judgment and Unanimous Verdict can be found in runs."
+ },
+ {
+  "id": "patterns_forbidden",
+  "name": "Forbidden Paylines",
+  "category": "Combos and patterns",
+  "cost": 30,
+  "desc": "The Chalice, The Stair and The Twin Peaks paylines can be forged in runs."
+ }
+]

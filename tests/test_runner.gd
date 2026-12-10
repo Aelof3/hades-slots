@@ -1,0 +1,721 @@
+extends SceneTree
+## Headless test suite. Run:
+##   godot --headless --path . -s res://tests/test_runner.gd
+## Exits with code 0 when every test passes.
+
+const P := RunState.Phase
+
+var _failures: Array[String] = []
+var _checks := 0
+var _current := ""
+
+func _init() -> void:
+	var tests: Array[String] = [
+		"test_content_loads", "test_grid_lines", "test_read_line", "test_scoring_basic", "test_long_lines_and_chorus",
+		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
+		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
+		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
+		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
+		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset",
+	]
+	for t in tests:
+		_current = t
+		call(t)
+	print("")
+	if _failures.is_empty():
+		print("ALL TESTS PASSED (%d tests, %d checks)" % [tests.size(), _checks])
+		quit(0)
+	else:
+		for f in _failures:
+			print("FAIL: ", f)
+		print("%d FAILURE(S) out of %d checks" % [_failures.size(), _checks])
+		quit(1)
+
+func check(cond: bool, msg: String) -> void:
+	_checks += 1
+	if not cond:
+		_failures.append("%s: %s" % [_current, msg])
+
+# ------------------------------------------------------------- helpers ---
+
+func make_run(seed_value: int = 1234, unlocked: Array[String] = []) -> RunState:
+	var run := RunFlow.new_run(seed_value, "judgment", "mortal", "none", unlocked)
+	RunFlow.begin_play(run)
+	return run
+
+## Replaces the round's wheels: each entry is a type (6 identical tiles) or an array of types.
+func set_round_wheels(run: RunState, types: Array) -> void:
+	var wheels: Array = []
+	for ty: Variant in types:
+		var w: Array = []
+		if ty is Array:
+			for t: Variant in ty:
+				w.append(WheelOps.make_tile(run.new_uid(), String(t)))
+		else:
+			for i in 6:
+				w.append(WheelOps.make_tile(run.new_uid(), String(ty)))
+		wheels.append(w)
+	run.round.wheels = wheels
+	run.round.stops = []
+	for i in wheels.size():
+		run.round.stops.append(0)
+
+func score_at(run: RunState, stops: Array, ctx: Dictionary = {}) -> Dictionary:
+	var c := {"held": 0, "nudged": false, "spin_no": 1, "last": false}
+	c.merge(ctx, true)
+	return SpinResolver.new(run).evaluate(stops, c)
+
+func zeros(n: int) -> Array:
+	var a: Array = []
+	for i in n:
+		a.append(0)
+	return a
+
+func auto_boons(run: RunState) -> void:
+	while run.pending_boons > 0 and not run.round.finished:
+		run.phase = P.BOON_SELECTION
+		RunFlow.make_boon_offer(run)
+		if run.boon_offer.is_empty():
+			run.pending_boons = 0
+			break
+		var def := ContentDB.db().upgrade(String(run.boon_offer[0]))
+		if RunFlow.choose_boon(run, 0, Effects.auto_targets(def, run.round.wheels, run.meta_rng)) != "":
+			run.boon_offer = []
+			run.pending_boons -= 1
+	run.phase = P.READY
+
+## Spin + collect (with boon auto-pick). Returns the collect result.
+func spin_collect(run: RunState, held: Array = []) -> Dictionary:
+	var s := SpinResolver.new(run).spin(held)
+	if not bool(s.get("ok", false)):
+		return s
+	var c := SpinResolver.new(run).collect()
+	auto_boons(run)
+	return c
+
+## Spin + collect without picking boons.
+func sc(run: RunState) -> Dictionary:
+	SpinResolver.new(run).spin([])
+	return SpinResolver.new(run).collect()
+
+func play_round_random(run: RunState, rng: RandomNumberGenerator) -> void:
+	var guard := 0
+	while not run.round.finished and guard < 200:
+		guard += 1
+		var held: Array = []
+		if SpinResolver.holds_left(run) > 0 and rng.randf() < 0.3:
+			held.append(rng.randi_range(0, run.round.wheels.size() - 1))
+		var s := SpinResolver.new(run).spin(held)
+		if not bool(s.get("ok", false)):
+			break
+		if SpinResolver.nudges_left(run) > 0 and rng.randf() < 0.3:
+			SpinResolver.new(run).nudge(rng.randi_range(0, run.round.wheels.size() - 1), -1 if rng.randf() < 0.5 else 1)
+		if int(run.round.pending["score"]) > 0 and rng.randf() < 0.2:
+			SpinResolver.new(run).wager()
+		SpinResolver.new(run).collect()
+		auto_boons(run)
+
+# --------------------------------------------------------------- tests ---
+
+func test_underworld_reset() -> void:
+	# Two Iron Patience ranks (15 + 30), one option unlock, and an
+	# achievement reward that must survive a reset.
+	var db := ContentDB.db()
+	var opt := ""
+	for id in db.unlock_order:
+		if not (db.unlocks[id] as Dictionary).has("ranks"):
+			opt = id
+			break
+	var owned: Array = ["difficulty_fated", "dom_capacity", "dom_capacity", opt]
+	var plan := Dominion.refund_plan(owned)
+	var expect := 15 + 30 + int(db.unlocks[opt]["cost"])
+	check(int(plan["refund"]) == expect, "refund is what each rank cost (%d vs %d)" % [int(plan["refund"]), expect])
+	check((plan["keep"] as Array) == ["difficulty_fated"], "achievement unlocks are kept")
+
+func test_content_loads() -> void:
+	var db := ContentDB.db()
+	check(db.tile_order.size() >= 7, "tiles loaded")
+	check(db.upgrade_order.size() >= 60, "upgrades loaded (%d)" % db.upgrade_order.size())
+	for id in db.upgrade_order:
+		var u := db.upgrade(id)
+		check(Effects.KNOWN_KINDS.has(String(u["kind"])), "%s kind known" % id)
+		check(u["slot"] == "structure" or String(u.get("family", "")) != "", "%s has a family" % id)
+		check(ResourceLoader.exists(db.icon_path(String(u["icon"]))), "%s icon exists" % id)
+	for cid in db.condition_order:
+		for e: Dictionary in db.conditions[cid]["effects"]:
+			check(Effects.KNOWN_KINDS.has(String(e["kind"])), "%s effect kind known" % cid)
+	check((db.rules["rounds"] as Array).size() == 10, "10 standard rounds")
+
+func test_grid_lines() -> void:
+	check(Grid.lines(3, 1, []).size() == 1, "1 row = 1 line")
+	check(Grid.lines(5, 3, []).size() == 3, "3 rows = 3 lines")
+	check(Grid.lines(5, 1, ["descent", "serpent"]).size() == 1, "patterns need rows")
+	check(Grid.lines(5, 2, ["descent", "serpent"]).size() == 3, "serpent needs 2 rows, descent 3")
+	check(Grid.lines(10, 5, Array(Grid.PATTERN_ORDER)).size() == 5 + Grid.PATTERN_ORDER.size(), "5 rows + every pattern")
+	for p in Grid.PATTERN_ORDER:
+		for rows in range(3, 6):
+			for cols in range(3, 11):
+				var seen_change := false
+				var first := Grid.pattern_row(p, 0, cols, rows)
+				for c in cols:
+					var r := Grid.pattern_row(p, c, cols, rows)
+					check(r >= 0 and r < rows, "%s row in range (%d cols, %d rows)" % [p, cols, rows])
+					if r != first:
+						seen_change = true
+				check(seen_change, "%s is not flat (%d cols, %d rows)" % [p, cols, rows])
+	var serp: Dictionary = Grid.lines(4, 2, ["serpent"])[2]
+	check((serp["cells"] as Array) == [Vector2i(0, 0), Vector2i(1, 1), Vector2i(2, 0), Vector2i(3, 1)], "serpent zig-zags")
+
+func test_read_line() -> void:
+	check(Grid.read_line(["elysium", "elysium", "elysium"]) == {"symbol": "elysium", "length": 3}, "plain line")
+	check(Grid.read_line(["wild", "asphodel", "asphodel", "elysium"]) == {"symbol": "asphodel", "length": 3}, "leading wild joins the first symbol")
+	check(Grid.read_line(["elysium", "wild", "elysium", "elysium"])["length"] == 4, "wild in the middle")
+	check(Grid.read_line(["wild", "wild", "wild"]) == {"symbol": "elysium", "length": 3}, "all wilds pay as Elysium")
+	check(Grid.read_line(["elysium", "void", "elysium"])["length"] == 1, "void breaks a line")
+	check(Grid.read_line(["void", "elysium", "elysium"])["symbol"] == "", "lines start at the left")
+	check(Grid.read_line(["key", "elysium"])["symbol"] == "", "keys break lines")
+
+func test_scoring_basic() -> void:
+	var run := make_run(11)
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	var ev := score_at(run, zeros(3))
+	check(int(ev["wins"]) == 1 and int(ev["souls"]) == 13 and is_equal_approx(float(ev["mult"]), 1.0), "E x3: 10 + 3 glimmers (got %s)" % [ev["souls"]])
+	check(int(ev["score"]) == 13, "score 13 (got %d)" % int(ev["score"]))
+	check(int(ev["points"]) == 1, "an Elysium line pays 1 Soul Point")
+	set_round_wheels(run, ["asphodel", "asphodel", "elysium"])
+	ev = score_at(run, zeros(3))
+	check(int(ev["wins"]) == 0 and int(ev["score"]) == 1, "no line: only the glimmer (got %d)" % int(ev["score"]))
+	set_round_wheels(run, ["obol", "obol", "obol"])
+	ev = score_at(run, zeros(3))
+	check(int(ev["points"]) == 3 + 3, "Obol line 3 points + 3 visible obols (got %d)" % int(ev["points"]))
+
+func test_long_lines_and_chorus() -> void:
+	var run := make_run(12)
+	set_round_wheels(run, ["elysium", "elysium", "elysium", "elysium", "elysium"])
+	var ev := score_at(run, zeros(5))
+	var f5 := float(ContentDB.db().rules["length_factor"][5])
+	check(int(ev["souls"]) == int(10 * f5) + 5 and int(ev["score"]) == int(10 * f5) + 5, "E x5 pays the 5-length factor (got %d)" % int(ev["score"]))
+	# Two rows: two lines, Chorus adds Mult per extra line.
+	run.round.boons.append({"id": "glimpse_beyond", "targets": {}})
+	ev = score_at(run, zeros(5))
+	var chorus := float(ContentDB.db().rules["chorus_mult"])
+	check(int(ev["wins"]) == 2 and is_equal_approx(float(ev["mult"]), 1.0 + chorus), "two lines -> Chorus")
+	check(int(ev["score"]) == int((20 * f5 + 10) * (1.0 + chorus)), "(2 lines + 10 glimmers) x Mult (got %d)" % int(ev["score"]))
+
+func test_tartarus() -> void:
+	var run := make_run(13)
+	set_round_wheels(run, ["tartarus", "tartarus", "tartarus"])
+	var ev := score_at(run, zeros(3))
+	check(int(ev["claims"]) == 6 and int(ev["score"]) == -6 and int(ev["wins"]) == 0, "Tartarus x3 claims 6")
+	run.upgrades.append({"id": "cerberus_watch", "targets": {}})
+	check(int(score_at(run, zeros(3))["score"]) == -3, "Cerberus halves the claim")
+	run.upgrades.append({"id": "infernal_pact", "targets": {}})
+	ev = score_at(run, zeros(3))
+	check(int(ev["claims"]) == 0 and int(ev["wins"]) == 1 and int(ev["score"]) == 8, "Infernal Pact: Tartarus pays 8 (got %d)" % int(ev["score"]))
+	run.upgrades.append({"id": "crown_of_ash", "targets": {}})
+	run.upgrades.append({"id": "golden_laurels", "targets": {}})
+	ev = score_at(run, zeros(3))
+	check(int(ev["score"]) == 16, "Crown of Ash pays as Elysium with Laurel bonuses: 10 + 6 (got %d)" % int(ev["score"]))
+	# Claims never push progress below zero.
+	var r2 := make_run(14)
+	set_round_wheels(r2, ["tartarus", "tartarus", "tartarus"])
+	r2.round.souls = 2
+	var c := spin_collect(r2)
+	check(int(c["score"]) == -6 and r2.round.souls == 0, "progress floors at zero")
+
+func test_scatter_and_effects() -> void:
+	var run := make_run(15)
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	run.upgrades.append({"id": "golden_laurels", "targets": {}})
+	run.upgrades.append({"id": "choir_of_heroes", "targets": {}})
+	var ev := score_at(run, zeros(3))
+	# laurels 6 + Golden Hymn duet 10 + Laurel Hymn tier 8; Choir +1 Mult
+	check(int(ev["souls"]) == 10 + 6 + 10 + 8 + 3 and is_equal_approx(float(ev["mult"]), 2.0), "laurels + choir + duet + tier (got %d)" % int(ev["souls"]))
+	check((ev["triggered"] as Array).has("Golden Laurels"), "triggered effects listed")
+	run.upgrades.append({"id": "harmony_of_spheres", "targets": {}})
+	check(is_equal_approx(float(score_at(run, zeros(3))["xmult"]), 1.0), "Harmony needs 3 lines")
+	run.upgrades.append({"id": "lachesis_measure", "targets": {}})
+	ev = score_at(run, zeros(3), {"held": 2})
+	check(is_equal_approx(float(ev["mult"]), 2.0 + 4.0), "held wheels add Mult")
+	var r2 := make_run(16)
+	set_round_wheels(r2, ["elysium", "elysium", "asphodel"])
+	check(int(score_at(r2, zeros(3))["wins"]) == 0, "E E A: no line")
+	r2.upgrades.append({"id": "short_path", "targets": {}})
+	ev = score_at(r2, zeros(3))
+	check(int(ev["wins"]) == 1 and int(ev["souls"]) == 5 + 2, "Short Path: an Elysium pair pays half (got %d)" % int(ev["souls"]))
+	# Obols as wilds.
+	var r3 := make_run(17)
+	set_round_wheels(r3, ["elysium", "obol", "elysium"])
+	check(int(score_at(r3, zeros(3))["wins"]) == 0, "obol breaks a line")
+	r3.upgrades.append({"id": "charons_favour", "targets": {}})
+	ev = score_at(r3, zeros(3))
+	check(int(ev["wins"]) == 1 and int(ev["points"]) >= 1, "Charon's Favour: obol acts as wild and still pays")
+
+func test_combos() -> void:
+	var db := ContentDB.db()
+	var run := make_run(18)
+	# 3 rows: a pillar on wheel 1 (asphodel), the rest mixed.
+	set_round_wheels(run, [["asphodel", "asphodel", "asphodel", "void"], ["elysium", "void", "obol", "void"], ["tartarus", "void", "obol", "void"]])
+	run.upgrades.append({"id": "wider_window", "targets": {}})
+	run.upgrades.append({"id": "wider_window", "targets": {}})
+	var ev := score_at(run, zeros(3))
+	check((ev["combos"] as Array).is_empty(), "combos need to be owned")
+	run.upgrades.append({"id": "combo_pillar", "targets": {}})
+	ev = score_at(run, zeros(3))
+	check((ev["combos"] as Array).size() == 1 and int(ev["souls"]) == 15 + 1, "Pillar pays +15 souls (got %d)" % int(ev["souls"]))
+	check(is_equal_approx(float(ev["mult"]), 2.0), "Pillar adds +1 Mult")
+	run.upgrades.append({"id": "combo_pillar", "targets": {}})
+	ev = score_at(run, zeros(3))
+	check(int(ev["souls"]) == 30 + 1 and is_equal_approx(float(ev["mult"]), 3.0), "level 2 doubles the bonus")
+	# Ancient combos need the Underworld unlock.
+	check(not RunFlow.eligible_upgrade(run, db.upgrade("combo_cross"), run.wheels, false), "ancient combos locked")
+	var r2 := make_run(19, ["combos_ancient", "patterns_forbidden"])
+	r2.upgrades.append({"id": "wider_window", "targets": {}})
+	r2.upgrades.append({"id": "wider_window", "targets": {}})
+	check(RunFlow.eligible_upgrade(r2, db.upgrade("combo_cross"), r2.wheels, false), "ancient combos unlocked")
+	check(RunFlow.eligible_upgrade(r2, db.upgrade("line_chalice"), r2.wheels, false), "forbidden paylines unlocked")
+	check(not RunFlow.eligible_upgrade(run, db.upgrade("line_chalice"), run.wheels, false), "forbidden paylines locked by default")
+	set_round_wheels(r2, ["elysium", "elysium", "elysium"])
+	r2.upgrades.append({"id": "combo_unanimous", "targets": {}})
+	r2.upgrades.append({"id": "combo_corners", "targets": {}})
+	ev = score_at(r2, zeros(3))
+	check(is_equal_approx(float(ev["xmult"]), 2.0 * 1.5), "Unanimous x2 and Four Gates x1.5 (got %s)" % ev["xmult"])
+	# Tartarus shapes only count when Tartarus pays.
+	var r3 := make_run(20)
+	set_round_wheels(r3, ["tartarus", "elysium", "void"])
+	r3.upgrades.append({"id": "wider_window", "targets": {}})
+	r3.upgrades.append({"id": "wider_window", "targets": {}})
+	r3.upgrades.append({"id": "combo_pillar", "targets": {}})
+	check((score_at(r3, zeros(3))["combos"] as Array).size() == 1, "an Elysium pillar still counts beside a Tartarus one")
+	set_round_wheels(r3, ["tartarus", "void", "void"])
+	check((score_at(r3, zeros(3))["combos"] as Array).is_empty(), "a Tartarus pillar does not pay while Tartarus claims")
+
+func test_hold_and_nudge() -> void:
+	var run := make_run(21)
+	set_round_wheels(run, [["elysium", "asphodel", "tartarus", "void"], ["elysium", "asphodel", "tartarus", "void"], ["elysium", "asphodel", "tartarus", "void"]])
+	run.round.stops = [1, 2, 3]
+	check(SpinResolver.holds_left(run) == 1 and SpinResolver.nudges_left(run) == 1, "base 1 hold, 1 nudge")
+	check(not SpinResolver.new(run).spin([0, 1])["ok"], "cannot hold more than you have")
+	var s := SpinResolver.new(run).spin([1])
+	check(bool(s["ok"]) and int(run.round.stops[1]) == 2, "held wheel keeps its stop")
+	check(SpinResolver.holds_left(run) == 0, "hold spent")
+	check(not SpinResolver.new(run).spin([])["ok"], "cannot spin with a result pending")
+	var before := int(run.round.stops[0])
+	var n := SpinResolver.new(run).nudge(0, 1)
+	check(bool(n["ok"]) and int(run.round.stops[0]) == (before + 1) % 4, "nudge moves one tile")
+	check(bool((run.round.pending["ctx"] as Dictionary)["nudged"]), "nudge recorded in the spin context")
+	check(not SpinResolver.new(run).nudge(0, 1)["ok"], "no nudges left")
+	SpinResolver.new(run).collect()
+	check(run.round.pending.is_empty() and run.round.spins_used == 1, "collected")
+	run.upgrades.append({"id": "clothos_thread", "targets": {}})
+	SpinResolver.new(run).spin([])
+	run.round.pending["score"] = 5
+	SpinResolver.new(run).wager()
+	check(not SpinResolver.new(run).nudge(0, 1)["ok"], "a wagered result cannot be nudged")
+
+func test_wager() -> void:
+	var run := make_run(22)
+	var wins := 0
+	for i in 400:
+		run.round.stats["wagers_lost"] = 0
+		run.round.pending = {"score": 10, "wagers": 0, "wager_log": [], "ev": {}}
+		var w := SpinResolver.new(run).wager()
+		if bool(w["won"]):
+			wins += 1
+			check(int(w["score"]) == 20, "won wager doubles")
+		else:
+			check(int(w["score"]) == 0, "lost wager loses everything")
+	check(wins > 160 and wins < 240, "wagers win about half the time (%d/400)" % wins)
+	# Each loss this round costs 5% odds, down to 0, where wagers are refused.
+	run.round.stats["wagers_lost"] = 0
+	var base := SpinResolver.wager_odds(run)
+	run.round.stats["wagers_lost"] = 2
+	check(SpinResolver.wager_odds(run) == base - 10, "two losses cost 10% odds")
+	run.round.stats["wagers_lost"] = 99
+	run.round.pending = {"score": 10, "wagers": 0, "wager_log": [], "ev": {}}
+	check(SpinResolver.wager_odds(run) == 0 and not SpinResolver.new(run).wager()["ok"], "odds bottom out at 0% and wagers are refused")
+	run.round.stats["wagers_lost"] = 0
+	run.upgrades.append({"id": "loaded_coin", "targets": {}})
+	run.upgrades.append({"id": "triple_or_nothing", "targets": {}})
+	run.upgrades.append({"id": "hedged_bet", "targets": {}})
+	run.round.stats["wagers_lost"] = 0
+	# However many odds upgrades are stacked, the Fates never promise more than 90%.
+	var stacked := RunState.from_dict(run.to_dict().duplicate(true))
+	for k in 12:
+		stacked.upgrades.append({"id": "loaded_coin", "targets": {}})
+	check(SpinResolver.wager_odds(stacked) == 90, "wager odds cap at 90%% (got %d)" % SpinResolver.wager_odds(stacked))
+	check(SpinResolver.wager_odds(run) == 70 and SpinResolver.wager_multiplier(run) == 3, "odds (+10, +10 Gambler's Ruin duet) and multiplier")
+	run.round.counters.erase("hedge_used")
+	var hedged := false
+	for i in 50:
+		run.round.pending = {"score": 10, "wagers": 0, "wager_log": [], "ev": {}}
+		var w2 := SpinResolver.new(run).wager()
+		if not bool(w2["won"]):
+			check(int(w2["score"]) == (5 if not hedged else 0), "hedge keeps half once")
+			hedged = true
+		else:
+			check(int(w2["score"]) == 30, "triple or nothing")
+	run.round.pending = {"score": 0, "wagers": 0, "wager_log": [], "ev": {}}
+	check(not SpinResolver.new(run).wager()["ok"], "cannot wager nothing")
+
+func test_collect_cards_and_round_end() -> void:
+	var run := make_run(23)
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	run.round.target = 50
+	var c := sc(run)   # 13
+	check(int(c["cards"]) == 1 and run.round.cards_given == 1, "crossing 20% earns a card (13/50)")
+	c = sc(run)        # 26
+	check(int(c["cards"]) == 1 and run.round.cards_given == 2, "40%")
+	run.round.souls = 49
+	run.round.boons.clear()
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	c = sc(run)
+	check(run.round.finished and run.round.outcome == "victory", "reaching the target wins the round")
+	check(run.round.cards_given == 2 and int(c["cards"]) == 0, "the spin that clears the round earns no cards")
+	var r3 := make_run(25)
+	set_round_wheels(r3, ["elysium", "elysium", "elysium"])
+	r3.round.target = 100
+	r3.round.souls = 78
+	c = sc(r3)
+	check(int(c["cards"]) == 4 and r3.round.cards_given == 4 and not r3.round.finished, "one big spin can earn several cards (78 -> 91 crosses 80%)")
+	var sum := RunFlow.complete_round(run)
+	check(run.phase == P.ROUND_COMPLETE and (sum["rewards"] as Array).size() >= 2, "round reward + spare spins")
+	# Defeat when spins run out.
+	var r2 := make_run(24)
+	set_round_wheels(r2, ["void", "void", "void"])
+	for i in 20:
+		if r2.round.finished:
+			break
+		spin_collect(r2)
+	check(r2.round.finished and r2.round.outcome == "defeat" and r2.round.spins_used == r2.round.spins_total, "out of spins is defeat")
+	RunFlow.complete_round(r2)
+	check(r2.status == "defeat" and r2.phase == P.RUN_DEFEAT, "defeat ends the run")
+
+func test_deterministic_seeds() -> void:
+	var a := make_run(555)
+	var b := make_run(555)
+	for i in 6:
+		var x := SpinResolver.new(a).spin([])
+		var y := SpinResolver.new(b).spin([])
+		check(var_to_str(x["pending"]["stops"]) == var_to_str(y["pending"]["stops"]), "same seed, same stops (spin %d)" % i)
+		SpinResolver.new(a).collect()
+		SpinResolver.new(b).collect()
+		if a.round.finished:
+			break
+
+func test_save_load_consistency() -> void:
+	var run := make_run(77)
+	SpinResolver.new(run).spin([])
+	var saved := var_to_str(run.to_dict())
+	var loaded := RunState.from_dict(str_to_var(saved))
+	check(loaded != null, "loads")
+	check(var_to_str(loaded.to_dict()) == saved, "round-trips exactly")
+	var c1 := SpinResolver.new(run).collect()
+	var c2 := SpinResolver.new(loaded).collect()
+	check(int(c1["score"]) == int(c2["score"]), "a pending result collects identically after reload")
+	var s1 := SpinResolver.new(run).spin([])
+	var s2 := SpinResolver.new(loaded).spin([])
+	if bool(s1.get("ok", false)):
+		check(var_to_str(s1["pending"]["stops"]) == var_to_str(s2["pending"]["stops"]), "RNG state survives save/load")
+
+func test_boon_expiration() -> void:
+	var run := make_run(31)
+	run.round.boons.append({"id": "glimpse_beyond", "targets": {}})
+	run.round.boons.append({"id": "fervour", "targets": {}})
+	var def := ContentDB.db().upgrade("borrowed_wheel")
+	Effects.apply_edit(def, {}, run.round.wheels, run.uid_source())
+	check(SpinResolver.rows(run) == 2 and run.round.wheels.size() == 4, "boons change the round")
+	run.round.finished = true
+	run.round.outcome = "victory"
+	RunFlow.complete_round(run)
+	RunFlow.open_shop(run)
+	RunFlow.leave_shop(run)
+	check(SpinResolver.rows(run) == 1 and run.round.wheels.size() == 3 and run.round.boons.is_empty(), "boons expire with the round")
+
+func test_shop_structure_and_purchase() -> void:
+	var db := ContentDB.db()
+	var run := make_run(41)
+	run.round.finished = true
+	run.round.outcome = "victory"
+	RunFlow.complete_round(run)
+	check(not RunFlow.eligible_upgrade(run, db.upgrade("new_wheel"), run.wheels, false), "a 4th wheel needs upgrades first")
+	check(not RunFlow.eligible_upgrade(run, db.upgrade("line_descent"), run.wheels, false), "diagonals need 3 rows")
+	check(RunFlow.eligible_upgrade(run, db.upgrade("wider_window"), run.wheels, false), "rows are buyable")
+	for id in ["golden_laurels", "meadow_song", "steady_hand"]:
+		run.upgrades.append({"id": id, "targets": {}, "source": "forge"})
+	check(RunFlow.eligible_upgrade(run, db.upgrade("new_wheel"), run.wheels, false), "3 upgrades unlock the 4th wheel")
+	RunFlow.open_shop(run)
+	var offers: Array = run.shop["offers"]
+	check(offers[0]["id"] == "new_wheel" and offers[0]["slot"] == "Structure", "an earned wheel is always offered")
+	check(offers.size() == RunFlow.MIN_OFFERS, "a plain Forge shows 3 offers (got %d)" % offers.size())
+	run.grace = 0
+	check(RunFlow.purchase(run, 0, {}) != "" and run.wheels.size() == 3, "cannot buy without Soul Points")
+	run.grace = 100
+	var price := int(offers[0]["cost"])
+	check(RunFlow.purchase(run, 0, {}) == "" and run.wheels.size() == 4 and run.grace == 100 - price, "wheel bought")
+	check(RunFlow.price(run, "new_wheel") > price, "each wheel costs more")
+	check(not RunFlow.eligible_upgrade(run, db.upgrade("new_wheel"), run.wheels, false), "the 5th wheel needs more upgrades")
+	# Atomic edit purchase.
+	run.shop["offers"] = [{"id": "laurel_seeds", "cost": 5, "sold": false, "slot": "Reel edit"}]
+	var before := var_to_str(run.wheels)
+	var g := run.grace
+	check(RunFlow.purchase(run, 0, {"wheels": [9]}) != "" and run.grace == g and var_to_str(run.wheels) == before, "invalid target is atomic")
+	check(RunFlow.purchase(run, 0, {"wheels": [1]}) == "" and run.grace == g - 5, "valid edit purchase")
+	run.shop["rerolls"] = 0
+	run.grace = 999
+	var rerolls := 0
+	while RunFlow.reroll_shop(run):
+		rerolls += 1
+	check(rerolls == int(db.rules["reroll_limit"]), "reroll limited")
+	RunFlow.leave_shop(run)
+	check(run.phase == P.BRIEFING and run.round.index == 1 and run.round.wheels.size() == 4 and run.round.stops.size() == 4, "next round uses the new wheel")
+
+func test_forge_size() -> void:
+	var run := make_run(43)
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 5
+	check(RunFlow.forge_slots(run, rng) == 3, "base Forge: 3 offers")
+	run.upgrades.append({"id": "hephaestus_anvil", "targets": {}})
+	check(RunFlow.forge_slots(run, rng) == 4, "Anvil: 4 offers")
+	for i in 3:
+		run.upgrades.append({"id": "hephaestus_anvil", "targets": {}})
+	check(RunFlow.forge_slots(run, rng) == 5, "never more than 5")
+	var r2 := make_run(44)
+	r2.upgrades.append({"id": "fortunes_thread", "targets": {}})
+	r2.upgrades.append({"id": "fortunes_thread", "targets": {}})
+	var sizes := {}
+	for i in 400:
+		var n := RunFlow.forge_slots(r2, rng)
+		sizes[n] = int(sizes.get(n, 0)) + 1
+		check(n >= 3 and n <= 5, "fortune stays within 3-5")
+	check(sizes.has(3) and sizes.has(4) and sizes.has(5), "50%% Fortune gives a mix of Forge sizes: %s" % [sizes])
+	r2.round.finished = true
+	r2.round.outcome = "victory"
+	RunFlow.complete_round(r2)
+	RunFlow.open_shop(r2)
+	check((r2.shop["offers"] as Array).size() == int(r2.shop["slots"]), "offers match the rolled size")
+
+func test_structure_limits() -> void:
+	var db := ContentDB.db()
+	var run := make_run(42)
+	for i in 6:
+		run.upgrades.append({"id": "wider_window", "targets": {}})
+	check(SpinResolver.rows(run) == Grid.MAX_ROWS, "rows cap at 5")
+	check(not RunFlow.eligible_upgrade(run, db.upgrade("wider_window"), run.wheels, false), "no 6th row")
+	for i in 12:
+		Effects.apply_edit(db.upgrade("new_wheel"), {}, run.wheels, run.uid_source())
+	check(run.wheels.size() == Grid.MAX_WHEELS, "wheels cap at 10")
+	check(not Effects.has_valid_targets(db.upgrade("new_wheel"), run.wheels), "no 11th wheel")
+	run.round.wheels = WheelOps.copy_wheels(run.wheels)
+	run.round.stops = []
+	var res := SpinResolver.new(run).spin([])
+	check(bool(res["ok"]) and (res["pending"]["ev"]["window"] as Array).size() == 10, "10 x 5 grid evaluates")
+	check(SpinResolver.line_count(run) == 5, "5 rows -> 5 lines")
+
+func test_every_upgrade_applies() -> void:
+	var db := ContentDB.db()
+	var unl: Array[String] = []
+	unl.assign(db.unlock_order)
+	for id in db.upgrade_order:
+		var run := make_run(id.hash(), unl)
+		var def := db.upgrade(id)
+		var targets := Effects.auto_targets(def, run.round.wheels, run.meta_rng)
+		if Effects.is_edit(def):
+			var before := var_to_str(run.round.wheels)
+			check(Effects.has_valid_targets(def, run.round.wheels), "%s has targets on the starting machine" % id)
+			var summary := Effects.apply_edit(def, targets, run.round.wheels, run.uid_source())
+			check(summary != "" and var_to_str(run.round.wheels) != before, "%s changes the wheels" % id)
+		else:
+			run.round.boons.append({"id": id, "targets": targets})
+		var rng := RandomNumberGenerator.new()
+		rng.seed = 3
+		play_round_random(run, rng)
+		check(run.round.finished, "%s: round completes" % id)
+
+func test_condition_plans_compatible() -> void:
+	var db := ContentDB.db()
+	for s in 200:
+		for diff in ["mortal", "fated"]:
+			var run := RunFlow.new_run(s, "judgment", diff, "none", [])
+			for i in run.plan.size():
+				var conds: Array = run.plan[i]["conditions"]
+				check(conds.size() >= 1, "every round has a condition")
+				if i == 0:
+					check(conds == ["still_waters"], "round one is mild")
+				var groups := {}
+				for c: Variant in conds:
+					var def: Dictionary = db.conditions[c]
+					check(i + 1 >= int(def["min_round"]) and i + 1 <= int(def["max_round"]), "%s allowed in round %d" % [c, i + 1])
+					for g: Variant in def["groups"]:
+						check(not groups.has(g), "no incompatible condition pair (%s)" % [conds])
+						groups[g] = true
+					if i < 3:
+						check(def["tier"] == "mild", "early rounds use mild conditions")
+			# Every round still has at least one spin after conditions.
+			for i in run.plan.size():
+				run.round_index = i
+				RunFlow.start_round(run, i)
+				check(SpinResolver.spins_total(run) >= 5, "round %d keeps enough spins" % (i + 1))
+
+func test_chronicle_data_escalates() -> void:
+	var db := ContentDB.db()
+	check(db.chapter_order.size() >= 12, "at least 12 Chronicle chapters")
+	var prev_total := 0
+	var prev_peak := 0
+	for id in db.chapter_order:
+		var c := db.chapter(id)
+		var waves := db.chapter_waves(id)
+		check(waves.size() >= 3, "%s has at least 3 waves" % id)
+		var total := Chronicle.total_souls(id)
+		check(total > prev_total, "%s escalates in volume (%d > %d)" % [id, total, prev_total])
+		var peak := 0
+		var last := 0
+		for w: Dictionary in waves:
+			check(int(w["target"]) > last, "%s waves grow within the chapter" % id)
+			last = int(w["target"])
+			peak = maxi(peak, int(w["target"]))
+			check(int(w["spins"]) >= 5, "%s waves have spins" % id)
+			var groups := {}
+			for cid: Variant in w["conditions"]:
+				check(db.conditions.has(cid), "%s condition %s exists" % [id, cid])
+				for g: Variant in db.conditions.get(cid, {}).get("groups", []):
+					check(not groups.has(g), "%s wave conditions compatible" % id)
+					groups[g] = true
+		check(peak > prev_peak, "%s peak wave is larger than the last chapter's" % id)
+		for uid: Variant in (c["kit"] as Dictionary).get("upgrades", []) + (c["kit"] as Dictionary).get("edits", []):
+			check(db.upgrades.has(uid), "%s kit item %s exists" % [id, uid])
+		check(String(c.get("summary", "")).length() > 20 and String(c.get("epilogue", "")).length() > 20, "%s has narration" % id)
+		prev_total = total
+		prev_peak = peak
+	var late := RunFlow.new_story_run(7, "influenza", [])
+	check(late.wheels.size() > 3 and SpinResolver.rows(late) > 1, "late chapters start with a bigger machine")
+
+func test_story_chapter_flow() -> void:
+	var db := ContentDB.db()
+	var run := RunFlow.new_story_run(7, "deluge", [])
+	check(run.is_story() and run.chapter == "deluge", "story run created")
+	check(run.round_total() == db.chapter_waves("deluge").size(), "plan has one round per wave")
+	check(run.round_title(0) == "First Rains", "wave names used as round titles")
+	RunFlow.begin_play(run)
+	for i in run.round_total():
+		set_round_wheels(run, ["elysium", "elysium", "elysium", "elysium", "elysium"])
+		var guard := 0
+		while not run.round.finished and guard < 30:
+			guard += 1
+			spin_collect(run)
+		RunFlow.complete_round(run)
+		if run.phase == P.ROUND_COMPLETE:
+			RunFlow.open_shop(run)
+			RunFlow.leave_shop(run)
+			RunFlow.begin_play(run)
+			run.phase = P.READY
+	check(run.status == "victory" and run.phase == P.RUN_VICTORY, "clearing every wave wins the chapter")
+	check(RunFlow.legacy_for(run) >= int(db.chapter("deluge")["legacy"]), "chapter Legacy awarded")
+	var prof := {"achievements": {}}
+	check(Achievements.on_round(prof, run, run.history.back()).find("victor") < 0, "story victory is not a standard run win")
+
+func test_story_progress_and_save() -> void:
+	var prof := {}
+	var order := ContentDB.db().chapter_order
+	check(Chronicle.is_unlocked(prof, order[0]), "first chapter open")
+	check(not Chronicle.is_unlocked(prof, order[1]), "second chapter locked")
+	check(Chronicle.record_clear(prof, order[0], 12), "first clear recorded")
+	check(not Chronicle.record_clear(prof, order[0], 20), "repeat clear not counted twice")
+	check(Chronicle.best(prof, order[0]) == 20, "best score kept")
+	check(Chronicle.is_unlocked(prof, order[1]), "clearing unlocks the next chapter")
+	var got := Achievements.on_chapter(prof, Chronicle.cleared(prof))
+	check(got.has("chronicler"), "Chronicler achievement")
+	var run := RunFlow.new_story_run(9, "vesuvius", [])
+	check(run.wheels.size() == 4, "Vesuvius kit forges a 4th wheel")
+	var loaded := RunState.from_dict(str_to_var(var_to_str(run.to_dict())))
+	check(loaded.is_story() and loaded.chapter == "vesuvius" and loaded.round_title(1) == run.round_title(1), "story run survives save/load")
+
+func _ids(effs: Array) -> Array:
+	var out: Array = []
+	for e: Dictionary in effs:
+		out.append(e["id"])
+	return out
+
+func test_resonance_tiers_and_duets() -> void:
+	var db := ContentDB.db()
+	var run := make_run(51)
+	check(Resonance.counts(run).is_empty(), "fresh run has no family upgrades")
+	run.upgrades.append({"id": "golden_laurels", "targets": {}})
+	check(not _ids(Effects.active_effects(run)).has("res_laurel_1"), "one Laurel awakens nothing")
+	run.upgrades.append({"id": "laurel_seeds", "targets": {"wheels": [0]}})
+	check(_ids(Effects.active_effects(run)).has("res_laurel_1"), "two Laurels (a reel edit counts) awaken Hymn")
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	check(int(score_at(run, zeros(3))["souls"]) == 10 + 6 + 8 + 3, "Hymn adds +8 per Elysium line")
+	run.round.boons.append({"id": "radiant_glimmer", "targets": {}})
+	run.round.boons.append({"id": "fervour", "targets": {}})
+	check(_ids(Effects.active_effects(run)).has("res_laurel_2"), "boons count while the round is live")
+	run.upgrades.append({"id": "choir_of_heroes", "targets": {}})
+	check(_ids(Effects.active_effects(run)).has("duet_golden_hymn"), "Golden Hymn duet forms")
+	check(Resonance.card_hint(make_run(52), db.upgrade("golden_laurels")).contains("LAUREL 1/6"), "hint shows family progress")
+	var r2 := make_run(53)
+	r2.upgrades.append({"id": "golden_laurels", "targets": {}})
+	check(Resonance.card_hint(r2, db.upgrade("choir_of_heroes")).contains("Golden Hymn"), "hint names the duet")
+
+func test_capstones_scale() -> void:
+	var run := make_run(61, ["relic_pool_resonance"])
+	run.upgrades.append({"id": "hymn_of_the_fields", "targets": {}})
+	run.upgrades.append({"id": "golden_laurels", "targets": {}})
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	# 2 Laurel: capstone +6, laurels +6, Hymn tier +8
+	check(int(score_at(run, zeros(3))["souls"]) == 10 + 6 + 6 + 8 + 3, "capstone scales with the family")
+	var r2 := make_run(62, ["relic_pool_resonance"])
+	r2.upgrades.append({"id": "ferrymans_hoard", "targets": {}})
+	r2.upgrades.append({"id": "spare_change", "targets": {}})
+	check(Dominion.forge_discount(r2) == 20, "Ferry discounts stack (got %d)" % Dominion.forge_discount(r2))
+	var r3 := make_run(63)
+	check(not RunFlow.eligible_upgrade(r3, ContentDB.db().upgrade("hymn_of_the_fields"), r3.wheels, false), "capstones locked by default")
+
+func test_dominion_ranks() -> void:
+	var base := make_run(71)
+	var u: Array[String] = ["dom_capacity", "dom_capacity", "dom_grace", "dom_fields", "dom_choice", "dom_attune", "dom_heirloom", "dom_heirloom", "dom_forge"]
+	var run := make_run(71, u)
+	check(SpinResolver.holds_left(run) == SpinResolver.holds_left(base) + 2 and SpinResolver.nudges_left(run) == SpinResolver.nudges_left(base) + 2, "Iron Patience: +holds and nudges")
+	check(run.grace == base.grace + 5, "Hoarded Obols")
+	for wi in run.wheels.size():
+		check(WheelOps.count_type(run.wheels[wi], "elysium") == WheelOps.count_type(base.wheels[wi], "elysium") + 1, "Elysian Fields wheel %d" % wi)
+	var heir: Array = []
+	for x: Dictionary in run.upgrades:
+		if x.get("source", "") == "heirloom":
+			heir.append(String(ContentDB.db().upgrade(String(x["id"]))["family"]))
+	check(heir.size() == 2 and heir[0] == heir[1], "two heirlooms from one family: %s" % [heir])
+	check(Array(Resonance.thresholds(run)) == [1, 3, 5], "Attunement lowers thresholds")
+	run.pending_boons = 1
+	RunFlow.make_boon_offer(run)
+	check(run.boon_offer.size() == 4, "Fourth Thread -> 4 boon choices")
+	check(Dominion.next_cost(u, "dom_capacity") == 50 and Dominion.next_cost(u, "dom_choice") == -1, "next rank cost / maxed")
+	var st := RunFlow.new_story_run(72, "deluge", u)
+	check(st.grace == int(ContentDB.db().chapter("deluge")["kit"].get("grace", 0)) + 5, "story kit + Dominion")
+
+func test_tutorial_script() -> void:
+	var run := RunFlow.new_tutorial_run(5)
+	RunFlow.begin_play(run)
+	check(run.is_tutorial() and run.practice and run.round.target == 40, "tutorial run")
+	var s := SpinResolver.new(run).spin([])
+	check(int(s["pending"]["ev"]["wins"]) == 1 and int(s["pending"]["score"]) == 13, "lesson 1: E E E (got %s)" % s["pending"]["score"])
+	var c := SpinResolver.new(run).collect()
+	check(int(c["cards"]) == 1 and run.pending_boons == 1, "first card")
+	run.phase = P.BOON_SELECTION
+	RunFlow.make_boon_offer(run)
+	check(run.boon_offer == ["fervour", "golden_laurels", "choir_of_heroes"], "scripted boon offer")
+	for pick in 3:
+		var r := RunState.from_dict(str_to_var(var_to_str(run.to_dict())))
+		RunFlow.choose_boon(r, pick, {})
+		s = SpinResolver.new(r).spin([])
+		check(int(s["pending"]["score"]) == -6, "lesson 2: Tartarus claims 6")
+		SpinResolver.new(r).collect()
+		s = SpinResolver.new(r).spin([0])
+		check(int(s["pending"]["ev"]["wins"]) == 0 and int(r.round.stops[0]) == 2, "lesson 3: held wild, near miss")
+		var n := SpinResolver.new(r).nudge(2, 1)
+		check(int(n["pending"]["ev"]["wins"]) == 1, "nudge up completes the line")
+		var w := SpinResolver.new(r).wager()
+		check(bool(w["won"]), "scripted wager wins")
+		c = SpinResolver.new(r).collect()
+		check(r.round.finished and r.round.outcome == "victory", "the lesson clears the round whichever boon (pick %d, souls %d)" % [pick, r.round.souls])
+		RunFlow.complete_round(r)
+		RunFlow.open_shop(r)
+		check((r.shop["offers"] as Array)[0]["id"] == "wider_window", "scripted Forge")

@@ -1,0 +1,650 @@
+class_name UI
+extends RefCounted
+## Shared palette, theme and widget helpers for code-built screens.
+
+const BG := Color("#0b0718")
+const PANEL := Color("#160f2a")
+const PANEL_2 := Color("#22163d")
+const BORDER := Color("#6b3fa0")
+const BORDER_HI := Color("#b48cff")
+const TEXT := Color("#e9e1ff")
+const DIM := Color("#9d90bd")
+const CYAN := Color("#7fe6ff")
+const GOLD := Color("#f4c95d")
+const CRIMSON := Color("#e0473f")
+const VIOLET := Color("#b79cf2")
+const DEST_COLORS := {"elysium": GOLD, "asphodel": VIOLET, "tartarus": CRIMSON}
+
+static var _theme: Theme = null
+static var _tex_cache: Dictionary = {}
+static var _title_font: Font = null
+static var _body_font: Font = null
+
+## Fonts (bundled, SIL OFL, assets/fonts):
+##  title_font  - Cinzel SemiBold: engraved Roman capitals for headings/buttons
+##  number_font - Cinzel Black: bold serif figures (give them an outline)
+##  body_font   - Crimson Pro: readable traditional serif for descriptions
+## The game logo itself is an image (assets/ui/screens/title_logo.png).
+static var _number_font: Font = null
+static var _body_bold: Font = null
+static var _body_italic: Font = null
+
+static func _variant(path: String, weight: int) -> Font:
+	var f := FontVariation.new()
+	var base := load(path) as FontFile
+	f.base_font = base
+	f.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
+	return f
+
+static func title_font() -> Font:
+	if _title_font == null:
+		_title_font = _variant("res://assets/fonts/Cinzel.ttf", 600)
+	return _title_font
+
+static func number_font() -> Font:
+	if _number_font == null:
+		_number_font = _variant("res://assets/fonts/Cinzel.ttf", 900)
+	return _number_font
+
+static func body_font() -> Font:
+	if _body_font == null:
+		_body_font = _variant("res://assets/fonts/CrimsonPro.ttf", 450)
+	return _body_font
+
+static func body_bold() -> Font:
+	if _body_bold == null:
+		_body_bold = _variant("res://assets/fonts/CrimsonPro.ttf", 700)
+	return _body_bold
+
+static func body_italic() -> Font:
+	if _body_italic == null:
+		_body_italic = _variant("res://assets/fonts/CrimsonPro-Italic.ttf", 450)
+	return _body_italic
+
+static func text_scale() -> float:
+	return float(Persist.settings.get("text_scale", 1.0))
+
+static func fs(size: int) -> int:
+	return int(round(size * text_scale()))
+
+static func box(bg: Color, border: Color, bw: int = 2, radius: int = 3, pad: int = 8) -> StyleBoxFlat:
+	var s := StyleBoxFlat.new()
+	s.bg_color = bg
+	s.border_color = border
+	s.set_border_width_all(bw)
+	s.set_corner_radius_all(radius)
+	s.content_margin_left = pad
+	s.content_margin_right = pad
+	s.content_margin_top = pad * 0.6
+	s.content_margin_bottom = pad * 0.6
+	return s
+
+static func theme() -> Theme:
+	if _theme != null:
+		return _theme
+	rebuild_theme()
+	return _theme
+
+## Nine-patch margins (baked pixels) for each gothic UI texture in assets/ui/.
+## [left, top, right, bottom] patch margins, then [h, v] content padding.
+const SKINS := {
+	"panel": [[16, 16, 16, 16], [14, 12]],
+	"panel_square": [[16, 16, 16, 16], [12, 10]],
+	"modal_frame": [[19, 19, 19, 19], [26, 22]],
+	"card_frame_plain": [[16, 33, 16, 16], [14, 14]],
+	"banner": [[17, 9, 17, 9], [24, 10]],
+	"btn_normal": [[15, 13, 15, 13], [14, 6]],
+	"btn_hover": [[15, 13, 15, 13], [14, 6]],
+	"btn_danger": [[15, 13, 15, 13], [16, 8]],
+	"btn_disabled": [[15, 13, 15, 13], [14, 6]],
+	"field": [[8, 8, 8, 8], [10, 4]],
+	"bar_fill": [[3, 3, 3, 3], [0, 0]],
+	"slider_track_plain": [[12, 7, 12, 7], [0, 0]],
+	"slider_fill": [[3, 3, 3, 3], [0, 0]],
+	"scroll_track": [[6, 12, 6, 12], [0, 0]],
+	"scroll_grabber": [[5, 8, 5, 8], [0, 0]],
+}
+
+static func ui_tex(name: String) -> Texture2D:
+	return tex("res://assets/ui/%s.png" % name)
+
+## Textured nine-patch stylebox from the gothic UI sheet.
+static func skin(name: String, mod: Color = Color.WHITE, pad_scale: float = 1.0) -> StyleBoxTexture:
+	var spec: Array = SKINS[name]
+	var m: Array = spec[0]
+	var pad: Array = spec[1]
+	var s := StyleBoxTexture.new()
+	s.texture = ui_tex(name)
+	s.texture_margin_left = m[0]
+	s.texture_margin_top = m[1]
+	s.texture_margin_right = m[2]
+	s.texture_margin_bottom = m[3]
+	s.content_margin_left = maxf(float(m[0]) * 0.5, float(pad[0]) * pad_scale)
+	s.content_margin_right = maxf(float(m[2]) * 0.5, float(pad[0]) * pad_scale)
+	s.content_margin_top = maxf(float(m[1]) * 0.5, float(pad[1]) * pad_scale)
+	s.content_margin_bottom = maxf(float(m[3]) * 0.5, float(pad[1]) * pad_scale)
+	s.modulate_color = mod
+	return s
+
+## Focus is shown by FocusAura (a light-blue ghost-fire flare around the
+## focused control), not by an outline box.
+static func focus_box() -> StyleBox:
+	return StyleBoxEmpty.new()
+
+const HOVER_MOD := Color(1.22, 1.16, 1.3)
+const PRESS_MOD := Color(1.3, 1.15, 0.85)
+
+static func rebuild_theme() -> void:
+	var t := Theme.new()
+	t.default_font = body_font()
+	t.default_font_size = fs(16)
+	t.set_color("font_color", "Label", TEXT)
+	t.set_color("default_color", "RichTextLabel", TEXT)
+	t.set_font_size("normal_font_size", "RichTextLabel", fs(15))
+	t.set_font_size("bold_font_size", "RichTextLabel", fs(15))
+	t.set_font_size("italics_font_size", "RichTextLabel", fs(15))
+	t.set_font("normal_font", "RichTextLabel", body_font())
+	t.set_font("bold_font", "RichTextLabel", body_bold())
+	t.set_font("italics_font", "RichTextLabel", body_italic())
+	var focus := focus_box()
+	for cls in ["Button", "OptionButton"]:
+		t.set_stylebox("normal", cls, skin("btn_normal"))
+		t.set_stylebox("hover", cls, skin("btn_hover"))
+		t.set_stylebox("pressed", cls, skin("btn_hover", PRESS_MOD))
+		t.set_stylebox("hover_pressed", cls, skin("btn_hover", PRESS_MOD * HOVER_MOD))
+		t.set_stylebox("disabled", cls, skin("btn_disabled"))
+		t.set_stylebox("focus", cls, focus)
+		t.set_color("font_color", cls, TEXT)
+		t.set_color("font_hover_color", cls, Color.WHITE)
+		t.set_color("font_focus_color", cls, Color.WHITE)
+		t.set_color("font_pressed_color", cls, GOLD)
+		t.set_color("font_hover_pressed_color", cls, GOLD)
+		t.set_color("font_disabled_color", cls, Color("#6e6588"))
+		t.set_color("font_outline_color", cls, Color("#0a0614"))
+		t.set_constant("outline_size", cls, 4)
+		t.set_constant("icon_max_width", cls, 22)
+		t.set_constant("h_separation", cls, 8)
+		t.set_font("font", cls, title_font())
+		t.set_font_size("font_size", cls, fs(16))
+	t.set_stylebox("panel", "PanelContainer", skin("panel"))
+	t.set_stylebox("panel", "Panel", skin("panel"))
+	# Sliders: plain track, purple fill, diamond grabber.
+	t.set_stylebox("slider", "HSlider", skin("slider_track_plain"))
+	t.set_stylebox("grabber_area", "HSlider", skin("slider_fill"))
+	t.set_stylebox("grabber_area_highlight", "HSlider", skin("slider_fill", HOVER_MOD))
+	t.set_icon("grabber", "HSlider", ui_tex("grabber"))
+	t.set_icon("grabber_highlight", "HSlider", ui_tex("grabber_hi"))
+	t.set_icon("grabber_disabled", "HSlider", ui_tex("grabber"))
+	t.set_stylebox("focus", "HSlider", focus)
+	t.set_constant("center_grabber", "HSlider", 1)
+	t.set_stylebox("background", "ProgressBar", skin("slider_track_plain"))
+	t.set_stylebox("fill", "ProgressBar", skin("bar_fill"))
+	# Scrollbars.
+	for sb in ["VScrollBar", "HScrollBar"]:
+		t.set_stylebox("scroll", sb, skin("scroll_track"))
+		t.set_stylebox("scroll_focus", sb, skin("scroll_track"))
+		t.set_stylebox("grabber", sb, skin("scroll_grabber"))
+		t.set_stylebox("grabber_highlight", sb, skin("scroll_grabber", HOVER_MOD))
+		t.set_stylebox("grabber_pressed", sb, skin("scroll_grabber", PRESS_MOD))
+	# Toggles, checkboxes and radios use the sheet's control art.
+	var empty := StyleBoxEmpty.new()
+	empty.content_margin_left = 6
+	empty.content_margin_right = 6
+	empty.content_margin_top = 4
+	empty.content_margin_bottom = 4
+	for cls in ["CheckButton", "CheckBox"]:
+		for st in ["normal", "pressed", "hover_pressed", "disabled"]:
+			t.set_stylebox(st, cls, empty)
+		t.set_stylebox("hover", cls, skin("field", Color(1, 1, 1, 0.55)))
+		t.set_stylebox("focus", cls, focus)
+		t.set_color("font_color", cls, TEXT)
+		t.set_color("font_hover_color", cls, Color.WHITE)
+		t.set_color("font_pressed_color", cls, TEXT)
+		t.set_color("font_hover_pressed_color", cls, Color.WHITE)
+		t.set_color("font_focus_color", cls, Color.WHITE)
+		t.set_font("font", cls, body_font())
+		t.set_font_size("font_size", cls, fs(15))
+		t.set_constant("icon_max_width", cls, 0)
+		t.set_constant("h_separation", cls, 10)
+	t.set_icon("checked", "CheckButton", ui_tex("toggle_on"))
+	t.set_icon("unchecked", "CheckButton", ui_tex("toggle_off"))
+	t.set_icon("checked_disabled", "CheckButton", ui_tex("toggle_disabled"))
+	t.set_icon("unchecked_disabled", "CheckButton", ui_tex("toggle_disabled"))
+	t.set_icon("checked_mirrored", "CheckButton", ui_tex("toggle_on"))
+	t.set_icon("unchecked_mirrored", "CheckButton", ui_tex("toggle_off"))
+	t.set_icon("checked", "CheckBox", ui_tex("check_on"))
+	t.set_icon("unchecked", "CheckBox", ui_tex("check_off"))
+	t.set_icon("checked_disabled", "CheckBox", ui_tex("check_disabled"))
+	t.set_icon("unchecked_disabled", "CheckBox", ui_tex("check_disabled"))
+	t.set_icon("radio_checked", "CheckBox", ui_tex("radio_on"))
+	t.set_icon("radio_unchecked", "CheckBox", ui_tex("radio_off"))
+	t.set_icon("radio_checked_disabled", "CheckBox", ui_tex("radio_disabled"))
+	t.set_icon("radio_unchecked_disabled", "CheckBox", ui_tex("radio_disabled"))
+	t.set_stylebox("panel", "TooltipPanel", skin("panel_square", Color.WHITE, 0.7))
+	t.set_color("font_color", "TooltipLabel", TEXT)
+	t.set_stylebox("normal", "LineEdit", skin("field"))
+	t.set_stylebox("read_only", "LineEdit", skin("field", Color(0.7, 0.7, 0.75)))
+	t.set_stylebox("focus", "LineEdit", focus)
+	t.set_stylebox("tab_selected", "TabContainer", skin("btn_hover", PRESS_MOD))
+	t.set_stylebox("tab_unselected", "TabContainer", skin("btn_normal"))
+	t.set_stylebox("tab_hovered", "TabContainer", skin("btn_hover"))
+	t.set_stylebox("tab_focus", "TabContainer", focus)
+	t.set_stylebox("panel", "TabContainer", skin("panel"))
+	t.set_color("font_selected_color", "TabContainer", GOLD)
+	t.set_color("font_unselected_color", "TabContainer", TEXT)
+	t.set_color("font_hovered_color", "TabContainer", Color.WHITE)
+	t.set_font("font", "TabContainer", title_font())
+	t.set_stylebox("panel", "PopupMenu", skin("panel_square"))
+	_theme = t
+
+## A title on the gothic banner plate (arrow-tipped header).
+static func banner(text: String, size: int = 20, color: Color = GOLD) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", skin("banner"))
+	var l := label(text, size, color, true)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_color_override("font_outline_color", Color("#0a0614"))
+	l.add_theme_constant_override("outline_size", 5)
+	p.add_child(l)
+	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	return p
+
+## Ornamental divider: end caps, stretched rail and a centre gem (never stretched).
+static func divider(width: int = 0) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", 0)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if width > 0:
+		h.custom_minimum_size.x = width
+		h.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	else:
+		h.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var parts := ["divider_cap_l", "divider_line", "divider_gem", "divider_line", "divider_cap_r"]
+	for i in parts.size():
+		var r := TextureRect.new()
+		r.texture = ui_tex(parts[i])
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		if parts[i] == "divider_line":
+			r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+			r.stretch_mode = TextureRect.STRETCH_SCALE
+			r.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			r.custom_minimum_size = Vector2(8, 13)
+		h.add_child(r)
+	return h
+
+## Square icon button from the controls sheet (e.g. "btn_settings", "icon_plus").
+static func icon_button(icon_name: String, cb: Callable, tip: String = "", px: int = 0) -> Button:
+	var b := Button.new()
+	ControlFeedback.attach(b)
+	var empty := StyleBoxEmpty.new()
+	for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+		b.add_theme_stylebox_override(st, empty)
+	b.add_theme_stylebox_override("focus", focus_box())
+	var tx := ui_tex(icon_name)
+	b.icon = tx
+	b.expand_icon = true
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	var sz := px if px > 0 else (tx.get_width() if tx else 36)
+	b.custom_minimum_size = Vector2(sz, sz)
+	b.add_theme_constant_override("icon_max_width", sz)
+	b.add_theme_color_override("icon_hover_color", HOVER_MOD)
+	b.add_theme_color_override("icon_focus_color", HOVER_MOD)
+	b.add_theme_color_override("icon_pressed_color", PRESS_MOD)
+	b.add_theme_color_override("icon_disabled_color", Color(0.45, 0.42, 0.5, 0.8))
+	b.tooltip_text = tip
+	b.pressed.connect(func() -> void:
+		Sfx.play("ui")
+		cb.call())
+	return b
+
+static func tex(path: String) -> Texture2D:
+	if _tex_cache.has(path):
+		return _tex_cache[path]
+	var t: Texture2D = null
+	if ResourceLoader.exists(path):
+		t = load(path)
+	_tex_cache[path] = t
+	return t
+
+static func tile_tex(type: String) -> Texture2D:
+	return tex(String(ContentDB.db().tile(type).get("icon", "res://assets/icons/tiles/void.png")))
+
+static func upgrade_tex(def: Dictionary) -> Texture2D:
+	return tex(ContentDB.db().icon_path(String(def.get("icon", "extra/skull"))))
+
+static func label(text: String, size: int = 16, color: Color = TEXT, title: bool = false) -> Label:
+	var l := Label.new()
+	l.text = text
+	l.add_theme_font_size_override("font_size", fs(size))
+	l.add_theme_color_override("font_color", color)
+	if title:
+		l.add_theme_font_override("font", title_font())
+	return l
+
+static func rich(bbcode: String, size: int = 15) -> RichTextLabel:
+	var r := RichTextLabel.new()
+	r.bbcode_enabled = true
+	r.fit_content = true
+	r.scroll_active = false
+	r.text = bbcode
+	r.add_theme_font_size_override("normal_font_size", fs(size))
+	r.add_theme_font_size_override("bold_font_size", fs(size))
+	r.add_theme_font_size_override("italics_font_size", fs(size))
+	r.mouse_filter = Control.MOUSE_FILTER_PASS
+	return r
+
+## A number in bold outlined serif figures.
+static func number(text: String, size: int, color: Color = Color.WHITE, outline: int = 6) -> Label:
+	var l := label(text, size, color)
+	l.add_theme_font_override("font", number_font())
+	l.add_theme_constant_override("outline_size", outline)
+	l.add_theme_color_override("font_outline_color", Color(0.04, 0.01, 0.08, 0.95))
+	return l
+
+static func button(text: String, cb: Callable, min_w: int = 0) -> Button:
+	var b := Button.new()
+	b.text = text
+	ControlFeedback.attach(b)
+	if min_w > 0:
+		b.custom_minimum_size.x = min_w
+	b.pressed.connect(func() -> void:
+		Sfx.play("ui")
+		cb.call())
+	return b
+
+static func icon_rect(t: Texture2D, size: int) -> TextureRect:
+	var r := TextureRect.new()
+	r.texture = t
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.custom_minimum_size = Vector2(size, size)
+	r.texture_filter = CanvasItem.TEXTURE_FILTER_NEAREST
+	return r
+
+static func panel(content: Control, _bg: Color = Color(PANEL, 0.92), border: Color = BORDER) -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", skin("modal_frame") if border != BORDER else skin("panel"))
+	p.add_child(content)
+	return p
+
+## Plain panel with the given skin name ("panel", "panel_square", "modal_frame", "card_frame_plain").
+static func skinned(content: Control, skin_name: String = "panel") -> PanelContainer:
+	var p := PanelContainer.new()
+	p.add_theme_stylebox_override("panel", skin(skin_name))
+	p.add_child(content)
+	return p
+
+static func vbox(sep: int = 6) -> VBoxContainer:
+	var v := VBoxContainer.new()
+	v.add_theme_constant_override("separation", sep)
+	return v
+
+static func hbox(sep: int = 6) -> HBoxContainer:
+	var h := HBoxContainer.new()
+	h.add_theme_constant_override("separation", sep)
+	return h
+
+static func rarity_color(r: String) -> Color:
+	return ContentDB.RARITY_COLORS.get(r, TEXT)
+
+## 1234567 -> "1,234,567".
+static func big(n: int) -> String:
+	var neg := n < 0
+	var s := str(absi(n))
+	var out := ""
+	while s.length() > 3:
+		out = "," + s.right(3) + out
+		s = s.left(s.length() - 3)
+	return ("-" if neg else "") + s + out
+
+static func roman(n: int) -> String:
+	var vals := [10, 9, 5, 4, 1]
+	var syms := ["X", "IX", "V", "IV", "I"]
+	var out := ""
+	for i in vals.size():
+		while n >= vals[i]:
+			out += syms[i]
+			n -= vals[i]
+	return out
+
+static func dim_overlay() -> ColorRect:
+	var c := ColorRect.new()
+	c.color = Color(0.02, 0.0, 0.06, 0.78)
+	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	c.mouse_filter = Control.MOUSE_FILTER_STOP
+	return c
+
+## Full description of an upgrade including scope.
+static func upgrade_desc(def: Dictionary, scope: String) -> String:
+	var dur := "Lasts: this round" if scope == "boon" else "Lasts: the rest of the run"
+	if Effects.is_edit(def) and scope != "boon":
+		dur = "Permanent wheel change for this run"
+	return "%s\n[color=#9d90bd]%s[/color]" % [def.get("desc", ""), dur]
+
+## Compact strip of a wheel's tiles in order, wrapping when long.
+static func wheel_strip(wheel: Array, icon: int, max_per_row: int = 30) -> Control:
+	var g := GridContainer.new()
+	g.columns = mini(max_per_row, maxi(1, wheel.size()))
+	g.add_theme_constant_override("h_separation", 1)
+	g.add_theme_constant_override("v_separation", 1)
+	for t: Dictionary in wheel:
+		var r := icon_rect(tile_tex(String(t["type"])), icon)
+		r.tooltip_text = ContentDB.db().tile_name(String(t["type"])) + (" (temporary)" if bool(t.get("temp", false)) else "")
+		r.mouse_filter = Control.MOUSE_FILTER_PASS
+		g.add_child(r)
+	return g
+
+static func composition_text(wheel: Array) -> String:
+	var comp := WheelOps.composition(wheel)
+	var parts: PackedStringArray = []
+	for ty: String in ContentDB.db().tile_order:
+		if comp.has(ty):
+			parts.append("%s %d" % [ContentDB.db().tile_name(ty), int(comp[ty])])
+	return ", ".join(parts)
+
+static func center_in(parent: Control, child: Control) -> void:
+	var c := CenterContainer.new()
+	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(c)
+	c.add_child(child)
+
+
+## "You chose this card": a copy of the card lifts out of its row, glides to
+## the centre of the window and zooms in over a burst of its rarity colour,
+## then flares away. `others` fade out meanwhile. Await it before moving on.
+static func showcase_card(card: Control, host: Control, color: Color, others: Array = []) -> void:
+	if card == null or not is_instance_valid(card) or not card.is_inside_tree():
+		return
+	var tree := card.get_tree()
+	var calm := bool(Persist.settings.get("reduced_motion", false))
+	var g := card.get_global_rect()
+	# Copy without scripts (the hover-feedback helper must not run on the ghost).
+	var ghost := card.duplicate(Node.DUPLICATE_GROUPS) as Control
+	ghost.top_level = true
+	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	for c in ghost.find_children("*", "Control", true, false):
+		(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+	host.add_child(ghost)
+	ghost.z_index = 80
+	ghost.global_position = g.position
+	ghost.size = g.size
+	ghost.pivot_offset = g.size * 0.5
+	card.modulate.a = 0.0
+	# A rarity-coloured halo drawn behind the card.
+	var halo := Control.new()
+	halo.top_level = true
+	halo.z_index = 79
+	halo.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	halo.size = host.get_viewport_rect().size
+	var power := [0.0]
+	halo.draw.connect(func() -> void:
+		var c := ghost.global_position + ghost.size * 0.5
+		var p: float = power[0]
+		halo.draw_rect(Rect2(Vector2.ZERO, halo.size), Color(0.02, 0.0, 0.06, 0.45 * p))
+		SoulArt.glow(halo, c, 260.0 * p + 40.0, Color(color, 0.5 * p))
+		SoulArt.glow(halo, c, 120.0 * p + 20.0, Color(color.lightened(0.5), 0.6 * p))
+		for k in 12:
+			var a := TAU * k / 12.0 + Time.get_ticks_msec() / 900.0
+			halo.draw_line(c + Vector2(cos(a), sin(a)) * 90.0 * p, c + Vector2(cos(a), sin(a)) * 330.0 * p, Color(color, 0.25 * p), 6.0, true))
+	host.add_child(halo)
+	host.move_child(halo, ghost.get_index())
+	var redraw := func() -> void:
+		if is_instance_valid(halo):
+			halo.queue_redraw()
+	tree.process_frame.connect(redraw)
+	# If the host screen closes mid-showcase, stop redrawing.
+	halo.tree_exiting.connect(func() -> void:
+		if tree.process_frame.is_connected(redraw):
+			tree.process_frame.disconnect(redraw))
+	Sfx.play("upgrade")
+	var center := host.get_viewport_rect().size * 0.5 - g.size * 0.5
+	var tw := host.create_tween().set_parallel(true)
+	for o: Variant in others:
+		if o is Control and is_instance_valid(o) and o != card:
+			tw.tween_property(o, "modulate:a", 0.0, 0.25)
+	var t_move := 0.12 if calm else 0.38
+	tw.tween_property(ghost, "global_position", center, t_move).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(ghost, "scale", Vector2.ONE * (1.0 if calm else 1.45), t_move).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_method(func(v: float) -> void: power[0] = v, 0.0, 1.0, t_move)
+	await tw.finished
+	if not is_instance_valid(ghost):
+		return
+	Sfx.play("combo")
+	var hold := host.create_tween()
+	hold.tween_property(ghost, "scale", Vector2.ONE * (1.0 if calm else 1.55), 0.1 if calm else 0.45).set_trans(Tween.TRANS_SINE)
+	await hold.finished
+	if not is_instance_valid(ghost):
+		return
+	var out := host.create_tween().set_parallel(true)
+	out.tween_property(ghost, "scale", Vector2.ONE * (1.0 if calm else 1.8), 0.25).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+	out.tween_property(ghost, "modulate:a", 0.0, 0.25)
+	out.tween_method(func(v: float) -> void: power[0] = v, 1.0, 0.0, 0.25)
+	await out.finished
+	if is_instance_valid(ghost):
+		ghost.queue_free()
+	if is_instance_valid(halo):
+		halo.queue_free()
+
+
+const GAME_NAME := "Gambling Below Rock Bottom: Testing the Fates"
+
+## The title lockup:
+##   GAMBLING BELOW      (gold)
+##   ROCK BOTTOM         (big, cracked-stone grey with a molten underglow)
+##   ~ Greek-key band ~
+##   TESTING THE FATES   (violet, small caps)
+static func game_title(scale: float = 1.0, centered: bool = true) -> VBoxContainer:
+	var v := vbox(int(1 * scale))
+	var align := HORIZONTAL_ALIGNMENT_CENTER if centered else HORIZONTAL_ALIGNMENT_LEFT
+	var a := label("GAMBLING BELOW", int(34 * scale), GOLD, true)
+	a.add_theme_color_override("font_outline_color", Color("#1a0830"))
+	a.add_theme_constant_override("outline_size", int(9 * scale))
+	a.horizontal_alignment = align
+	v.add_child(a)
+	var b := label("ROCK BOTTOM", int(60 * scale), Color("#d9cfe8"), true)
+	b.add_theme_color_override("font_outline_color", Color("#3a0d12"))
+	b.add_theme_constant_override("outline_size", int(12 * scale))
+	b.add_theme_color_override("font_shadow_color", Color(0.9, 0.25, 0.12, 0.55))
+	b.add_theme_constant_override("shadow_offset_y", int(4 * scale))
+	b.add_theme_constant_override("shadow_outline_size", int(14 * scale))
+	b.horizontal_alignment = align
+	v.add_child(b)
+	v.add_child(meander(int(300 * scale), int(12 * scale), centered))
+	var c := label("TESTING THE FATES", int(22 * scale), Color("#c9a8ff"), true)
+	c.add_theme_color_override("font_outline_color", Color("#1a0830"))
+	c.add_theme_constant_override("outline_size", int(6 * scale))
+	c.horizontal_alignment = align
+	v.add_child(c)
+	return v
+
+## A Greek-key (meander) band, gold on dark.
+static func meander(width: int, height: int, centered: bool = true) -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(width, height + 4)
+	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	c.draw.connect(func() -> void:
+		var h := float(height)
+		var u := h / 4.0
+		var cell := u * 5.0
+		var n := int(float(width) / cell)
+		var x0 := ((c.size.x - n * cell) * 0.5) if centered else 0.0
+		var y0 := 2.0
+		var col := Color(GOLD, 0.85)
+		c.draw_line(Vector2(x0, y0 - 1), Vector2(x0 + n * cell, y0 - 1), Color(GOLD, 0.5), 1.0)
+		c.draw_line(Vector2(x0, y0 + h + 1), Vector2(x0 + n * cell, y0 + h + 1), Color(GOLD, 0.5), 1.0)
+		for i in n:
+			var x := x0 + i * cell
+			# One key unit: up, across, down, back, up (a squared spiral).
+			var pts := PackedVector2Array([
+				Vector2(x, y0 + h), Vector2(x + u * 4, y0 + h), Vector2(x + u * 4, y0),
+				Vector2(x + u, y0), Vector2(x + u, y0 + u * 3), Vector2(x + u * 3, y0 + u * 3),
+				Vector2(x + u * 3, y0 + u), Vector2(x + u * 2, y0 + u), Vector2(x + u * 2, y0 + u * 2),
+			])
+			c.draw_polyline(pts, col, maxf(1.0, u * 0.55))
+			c.draw_line(Vector2(x + u * 4, y0 + h), Vector2(x + cell, y0 + h), col, maxf(1.0, u * 0.55)))
+	return c
+
+# ------------------------------------------------- screen design pieces ---
+## Pieces sliced from the screen asset sheets by tools/slice_screens.gd:
+## assets/ui/screens/{menu,setup,hud}/<name>.png (+ <name>_flat.png nine-patch
+## variants with centre ornaments removed, margins in margins.json).
+
+static var _screen_margins: Dictionary = {}
+
+static func stex(name: String) -> Texture2D:
+	return tex("res://assets/ui/screens/%s.png" % name)
+
+static func _margins(name: String) -> Array:
+	if _screen_margins.is_empty():
+		var f := FileAccess.open("res://assets/ui/screens/margins.json", FileAccess.READ)
+		if f != null:
+			_screen_margins = JSON.parse_string(f.get_as_text())
+	return _screen_margins.get(name, [8, 8, 8, 8])
+
+## A nine-patch from a sheet piece ("hud/objective_panel"). pad: extra
+## content padding on top of the texture margins (can be negative).
+static func sbox(name: String, modulate: Color = Color.WHITE, pad: Vector4 = Vector4.ZERO) -> StyleBoxTexture:
+	var sb := StyleBoxTexture.new()
+	sb.texture = stex(name + "_flat")
+	var m := _margins(name)
+	sb.texture_margin_left = float(m[0])
+	sb.texture_margin_top = float(m[1])
+	sb.texture_margin_right = float(m[2])
+	sb.texture_margin_bottom = float(m[3])
+	sb.content_margin_left = float(m[0]) * 0.6 + pad.x
+	sb.content_margin_top = float(m[1]) * 0.6 + pad.y
+	sb.content_margin_right = float(m[2]) * 0.6 + pad.z
+	sb.content_margin_bottom = float(m[3]) * 0.6 + pad.w
+	sb.modulate_color = modulate
+	return sb
+
+## Skins a button with a sheet's state pieces: <base>_normal/_hover/_pressed
+## (/_disabled when the sheet has one).
+static func skin_button(b: Button, base: String, has_disabled: bool = true, pad: Vector4 = Vector4.ZERO) -> Button:
+	b.add_theme_stylebox_override("normal", sbox(base + "_normal", Color.WHITE, pad))
+	b.add_theme_stylebox_override("hover", sbox(base + "_hover", Color.WHITE, pad))
+	b.add_theme_stylebox_override("pressed", sbox(base + "_pressed", Color.WHITE, pad))
+	b.add_theme_stylebox_override("hover_pressed", sbox(base + "_pressed", Color.WHITE, pad))
+	b.add_theme_stylebox_override("disabled", sbox(base + ("_disabled" if has_disabled else "_normal"), Color.WHITE if has_disabled else Color(0.55, 0.5, 0.6), pad))
+	b.add_theme_stylebox_override("focus", focus_box())
+	return b
+
+## The game logo image, `width` px wide.
+static func title_logo(width: float) -> TextureRect:
+	var r := TextureRect.new()
+	r.texture = stex("title_logo")
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	r.custom_minimum_size = Vector2(width, width * r.texture.get_height() / r.texture.get_width())
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return r
+
+## Heading text in engraved capitals with a dark outline.
+static func heading(text: String, size: int, color: Color = GOLD) -> Label:
+	var l := label(text.to_upper(), size, color, true)
+	l.add_theme_constant_override("outline_size", maxi(4, size / 4))
+	l.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	return l

@@ -1,0 +1,118 @@
+{
+  "note": "Rows and columns are ordered top-to-bottom and left-to-right. Generated artwork may vary slightly within cells; crop to visible alpha bounds inside each cell. Text labels are intended to be rendered separately in Godot.",
+  "generator": "Built-in image generation",
+  "prompt_summary": "Reusable gothic pixel-art components matching each approved screen, text-free, transparent background, organized equal grid cells with generous gutters.",
+  "sheets": [
+    {
+      "file": "main-menu.png",
+      "width": 1254,
+      "height": 1254,
+      "columns": 4,
+      "rows": 4,
+      "assets": [
+        [
+          "primary_normal",
+          "primary_hover",
+          "primary_pressed",
+          "primary_disabled"
+        ],
+        [
+          "secondary_normal",
+          "secondary_hover",
+          "secondary_pressed",
+          "secondary_disabled"
+        ],
+        [
+          "previous_run_panel",
+          "heading_plaque",
+          "footer_button",
+          "divider"
+        ],
+        [
+          "chronicle",
+          "how_to_play",
+          "underworld",
+          "achievement"
+        ]
+      ]
+    },
+    {
+      "file": "pre-game-setup.png",
+      "width": 1402,
+      "height": 1122,
+      "columns": 5,
+      "rows": 4,
+      "assets": [
+        [
+          "title_banner",
+          "section_panel",
+          "section_heading",
+          "choice_selected",
+          "choice_normal"
+        ],
+        [
+          "choice_disabled",
+          "briefing_panel",
+          "seed_field",
+          "start_button",
+          "back_button"
+        ],
+        [
+          "judgment_engine",
+          "sealed_pact",
+          "ferryman",
+          "mourning",
+          "infernal"
+        ],
+        [
+          "laurel",
+          "crown",
+          "eclipse",
+          "padlock",
+          "dice"
+        ]
+      ]
+    },
+    {
+      "file": "gameplay-hud.png",
+      "width": 1536,
+      "height": 1024,
+      "columns": 6,
+      "rows": 4,
+      "assets": [
+        [
+          "status_rail",
+          "objective_panel",
+          "verdict_panel",
+          "controls_tray",
+          "verdict_heading",
+          "result_plaque"
+        ],
+        [
+          "souls_counter",
+          "multiplier_counter",
+          "multiply",
+          "progress_frame",
+          "progress_fill",
+          "milestone"
+        ],
+        [
+          "elysium_frame",
+          "asphodel_frame",
+          "tartarus_frame",
+          "elysium_nameplate",
+          "asphodel_nameplate",
+          "tartarus_nameplate"
+        ],
+        [
+          "hold",
+          "nudge",
+          "wager",
+          "spin_normal",
+          "spin_hover",
+          "spin_pressed"
+        ]
+      ]
+    }
+  ]
+}

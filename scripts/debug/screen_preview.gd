@@ -1,0 +1,120 @@
+extends Node
+## Quick screenshots of the redesigned screens (menu, setup, gameplay):
+##   godot --path . -- --smoke --screens --shots=/abs/dir
+## Uses the smoke_* save files and 10% volume like the smoke tour.
+var main: Node
+
+func _ready() -> void:
+	_run.call_deferred()
+
+func _dir() -> String:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--shots="):
+			return a.substr(8)
+	return "/tmp"
+
+func snap(name: String) -> void:
+	await RenderingServer.frame_post_draw
+	get_viewport().get_texture().get_image().save_png(_dir() + "/" + name + ".png")
+
+func wait(s: float) -> void:
+	await get_tree().create_timer(s).timeout
+
+func _run() -> void:
+	Persist.settings["master"] = 0.1
+	Persist.settings["tutorial_done"] = true
+	Prefs.apply_all()
+	await wait(2.6)
+	await snap("splash")
+	main.show_screen("menu")
+	await wait(1.5)
+	await snap("menu")
+	# Cursor manager: hover a menu button, then empty scene.
+	var cm: Node = null
+	for c in main.get_children():
+		if c is CursorManager:
+			cm = c
+	var btn := get_viewport().gui_get_focus_owner() as Control
+	if cm and btn:
+		var sc := get_viewport().get_final_transform().get_scale()
+		for at: Vector2 in [btn.get_global_rect().get_center(), Vector2(900, 60)]:
+			var mm := InputEventMouseMotion.new()
+			mm.position = at * sc
+			mm.global_position = at * sc
+			get_viewport().push_input(mm)
+			await wait(0.3)
+			print("CURSOR at %s: %s" % [at, cm.get("_arrow")])
+	# Arrow-key navigation: report where each press lands.
+	var seq := ["ui_down", "ui_right", "ui_down", "ui_left", "ui_down", "ui_right", "ui_down", "ui_right", "ui_down", "ui_up"]
+	var trail: Array[String] = [str((get_viewport().gui_get_focus_owner() as Button).text)]
+	for a: String in seq:
+		var ev := InputEventAction.new()
+		ev.action = a
+		ev.pressed = true
+		Input.parse_input_event(ev)
+		await get_tree().process_frame
+		await get_tree().process_frame
+		var f := get_viewport().gui_get_focus_owner()
+		trail.append("%s->%s" % [a.substr(3), (f as Button).text if f is Button else "?"])
+	print("NAV ", " | ".join(trail))
+	main.show_screen("underworld")
+	await wait(0.6)
+	await snap("underworld")
+	main.current.call("_open", "engines")
+	await wait(0.4)
+	await snap("underworld_engines")
+	main.current.call("_open", "history")
+	await wait(0.4)
+	await snap("underworld_history")
+	main.show_screen("achievements")
+	await wait(0.6)
+	await snap("achievements")
+	for ch in ["rules", "upgrades", "combos", "machines"]:
+		main.show_screen("codex", {"back": "menu"})
+		await wait(0.4)
+		main.current.call("_open", ch)
+		await wait(0.6)
+		await snap("codex_" + ch)
+	main.show_screen("setup")
+	await wait(1.0)
+	await snap("setup")
+	Game.new_run("judgment", "mortal", "none", 2024, true)
+	main.go_to_run()
+	await wait(1.6)
+	await snap("briefing")
+	Game.begin_round()
+	main.current.call("_sync_phase")
+	await wait(2.0)
+	await snap("game")
+	var g: Node = main.current
+	var st: Stage = g.get("stage")
+	st.cast("beam", st.machine_center(), UI.GOLD, 1, 1.4)
+	await wait(0.55)
+	await snap("spell_beam")
+	await wait(1.05)
+	await snap("spell_fade")
+	await wait(1.4)
+	st.cast("bolt", st.machine_center() + Vector2(-60, 40), UI.VIOLET, 0, 0.9)
+	await wait(0.5)
+	await snap("spell_bolt")
+	await wait(1.0)
+	g.call("_toggle_hold", 1)
+	await wait(0.6)
+	await snap("held")
+	g.call("_toggle_hold", 1)
+	await wait(0.3)
+	if g.has_method("_on_spin_pressed"):
+		g.call("_on_spin_pressed")
+		await wait(0.24)
+		await snap("lever_pulled")
+		for k in 6:
+			await wait(0.5)
+			await snap("reveal_%d" % k)
+		await wait(1.8)
+		await snap("game_result")
+		if int(Game.run.round.pending.get("score", 0)) > 0:
+			g.call("_on_wager_pressed")
+			for k in 4:
+				await wait(0.22)
+				await snap("wager_%d" % k)
+	get_tree().quit()

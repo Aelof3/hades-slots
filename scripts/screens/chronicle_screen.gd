@@ -1,0 +1,144 @@
+extends ScreenBase
+## Story mode: the Chronicle of catastrophes. Chapters unlock in order and
+## escalate in volume and difficulty. Each chapter is a short run of waves
+## with its own narration, conditions and starting kit.
+
+var _list: VBoxContainer
+var _detail: VBoxContainer
+var _selected := ""
+
+func setup(args: Dictionary) -> void:
+	build("THE CHRONICLE OF THE DEAD", 1180)
+	var db := ContentDB.db()
+	var intro := UI.label("Through flood, war, famine and plague, the dead have always come down to the Underworld. Judge them, age by age. Each catastrophe is larger and harder than the last.", 14, UI.DIM)
+	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(intro)
+	var cols := UI.hbox(14)
+	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_list = UI.vbox(4)
+	_list.custom_minimum_size.x = 380
+	cols.add_child(_list)
+	_detail = UI.vbox(6)
+	_detail.custom_minimum_size.x = 720
+	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	cols.add_child(UI.skinned(_detail, "panel_square"))
+	body.add_child(cols)
+	_selected = String(args.get("select", ""))
+	if _selected == "" or not Chronicle.is_unlocked(Persist.profile, _selected):
+		for id in db.chapter_order:
+			if Chronicle.is_unlocked(Persist.profile, id):
+				_selected = id
+				if not Chronicle.is_cleared(Persist.profile, id):
+					break
+	_refresh()
+
+func _refresh() -> void:
+	for c in _list.get_children():
+		c.queue_free()
+	var db := ContentDB.db()
+	var prof := Persist.profile
+	var n := 0
+	for id in db.chapter_order:
+		n += 1
+		var c := db.chapter(id)
+		var open := Chronicle.is_unlocked(prof, id)
+		var done := Chronicle.is_cleared(prof, id)
+		var b := Button.new()
+		b.toggle_mode = true
+		b.button_pressed = id == _selected
+		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		b.text = "%s. %s" % [UI.roman(n), c["title"]] if open else "%s. ? ? ?" % UI.roman(n)
+		b.icon = UI.ui_tex("icon_check") if done else (UI.ui_tex("btn_play") if open else UI.ui_tex("btn_stop"))
+		b.disabled = not open
+		b.tooltip_text = "%s - %d souls" % [c["era"], Chronicle.total_souls(id)] if open else "Clear the previous chapter to reveal this one."
+		b.pressed.connect(func() -> void:
+			Sfx.play("ui")
+			_selected = id
+			_refresh())
+		_list.add_child(b)
+		if id == _selected:
+			b.grab_focus.call_deferred()
+	_show_detail()
+
+func _show_detail() -> void:
+	for c in _detail.get_children():
+		c.queue_free()
+	if _selected == "":
+		return
+	var db := ContentDB.db()
+	var c := db.chapter(_selected)
+	var idx := db.chapter_order.find(_selected) + 1
+	_detail.add_child(UI.banner("CHAPTER %s - %s" % [UI.roman(idx), String(c["title"]).to_upper()], 18))
+	_detail.add_child(UI.label("%s  -  %s" % [c["era"], c["place"]], 15, UI.CYAN, true))
+	var sm := UI.rich("[i]%s[/i]" % c["summary"], 15)
+	sm.custom_minimum_size.x = 680
+	_detail.add_child(sm)
+	_detail.add_child(UI.divider())
+	var waves := db.chapter_waves(_selected)
+	var total := 0
+	for i in waves.size():
+		var w: Dictionary = waves[i]
+		total += int(w["target"])
+		var names: PackedStringArray = []
+		for cid: Variant in w["conditions"]:
+			names.append(String(db.conditions[cid]["name"]))
+		var r := UI.rich("[b]Wave %s - %s[/b]: [color=#f4c95d]%s souls[/color] in [color=#7fe6ff]%d spins[/color]  [color=#9d90bd](%s)[/color]" % [
+			UI.roman(i + 1), w["name"], UI.big(int(w["target"])), int(w["spins"]), ", ".join(names)], 14)
+		r.custom_minimum_size.x = 680
+		_detail.add_child(r)
+	_detail.add_child(UI.label("Total souls to save: %s    Legacy on first clear: +%d" % [UI.big(total), int(c.get("legacy", 0))], 14, UI.TEXT))
+	var kit: Dictionary = c.get("kit", {})
+	var items: PackedStringArray = []
+	var counts := {}
+	for uid: Variant in (kit.get("upgrades", []) as Array) + (kit.get("edits", []) as Array):
+		counts[uid] = int(counts.get(uid, 0)) + 1
+	for uid: Variant in counts:
+		var nm := String(db.upgrade(String(uid)).get("name", uid))
+		items.append(nm if int(counts[uid]) == 1 else "%s x%d" % [nm, int(counts[uid])])
+	var kit_text := "%d Soul Points" % int(kit.get("grace", 0))
+	if not items.is_empty():
+		kit_text += ", " + ", ".join(items)
+	var kl := UI.label("The machine you inherit for this age: %s" % kit_text, 13, UI.DIM)
+	kl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	kl.custom_minimum_size.x = 680
+	_detail.add_child(kl)
+	if Chronicle.is_cleared(Persist.profile, _selected):
+		_detail.add_child(UI.label("Cleared. Best salvation: %d souls." % Chronicle.best(Persist.profile, _selected), 14, Color("#8be38b"), true))
+	var h := UI.hbox(10)
+	var begin := UI.button("Begin this chapter" if not Chronicle.is_cleared(Persist.profile, _selected) else "Replay this chapter", _start.bind(false), 260)
+	begin.icon = UI.ui_tex("btn_play")
+	begin.add_theme_stylebox_override("normal", UI.skin("btn_danger"))
+	begin.add_theme_stylebox_override("hover", UI.skin("btn_danger", UI.HOVER_MOD))
+	h.add_child(begin)
+	if Chronicle.is_cleared(Persist.profile, _selected):
+		var pr := UI.button("Practice", _start.bind(true), 160)
+		pr.tooltip_text = "Practice runs award no Legacy or achievements."
+		h.add_child(pr)
+	_detail.add_child(h)
+
+func _start(practice: bool) -> void:
+	if Game.has_continue():
+		_confirm_abandon(practice)
+		return
+	Game.new_story(_selected, -1, practice)
+	main.go_to_run()
+
+func _confirm_abandon(practice: bool) -> void:
+	var o := Control.new()
+	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(o)
+	o.add_child(UI.dim_overlay())
+	var v := UI.vbox(10)
+	v.add_child(UI.banner("Abandon the current run?", 20))
+	v.add_child(UI.label("A run is in progress. Beginning this chapter ends it without Legacy.", 15))
+	var h := UI.hbox(10)
+	var keep := UI.button("Keep my run", func() -> void: o.queue_free(), 200)
+	h.add_child(keep)
+	h.add_child(UI.button("Abandon and begin", func() -> void:
+		Game.continue_run()
+		Game.abandon_run()
+		Game.new_story(_selected, -1, practice)
+		main.go_to_run(), 220))
+	v.add_child(h)
+	UI.center_in(o, UI.skinned(v, "modal_frame"))
+	keep.grab_focus.call_deferred()

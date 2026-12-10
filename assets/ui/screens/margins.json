@@ -1,0 +1,230 @@
+{
+	"hud/asphodel_nameplate": [
+		30,
+		18,
+		30,
+		18
+	],
+	"hud/controls_tray": [
+		12,
+		11,
+		12,
+		11
+	],
+	"hud/elysium_nameplate": [
+		30,
+		18,
+		30,
+		18
+	],
+	"hud/hold": [
+		15,
+		14,
+		15,
+		14
+	],
+	"hud/nudge": [
+		15,
+		14,
+		15,
+		14
+	],
+	"hud/objective_panel": [
+		15,
+		14,
+		15,
+		14
+	],
+	"hud/progress_fill": [
+		26,
+		8,
+		26,
+		8
+	],
+	"hud/progress_frame": [
+		29,
+		14,
+		29,
+		14
+	],
+	"hud/result_plaque": [
+		31,
+		16,
+		31,
+		16
+	],
+	"hud/spin_hover": [
+		50,
+		27,
+		50,
+		27
+	],
+	"hud/spin_normal": [
+		50,
+		27,
+		50,
+		27
+	],
+	"hud/spin_pressed": [
+		50,
+		27,
+		50,
+		27
+	],
+	"hud/status_rail": [
+		32,
+		14,
+		32,
+		14
+	],
+	"hud/tartarus_nameplate": [
+		30,
+		18,
+		30,
+		18
+	],
+	"hud/verdict_heading": [
+		23,
+		15,
+		23,
+		15
+	],
+	"hud/verdict_panel": [
+		20,
+		19,
+		20,
+		19
+	],
+	"hud/wager": [
+		15,
+		14,
+		15,
+		14
+	],
+	"menu/footer_button": [
+		22,
+		15,
+		22,
+		15
+	],
+	"menu/heading_plaque": [
+		22,
+		14,
+		22,
+		14
+	],
+	"menu/previous_run_panel": [
+		16,
+		15,
+		16,
+		15
+	],
+	"menu/primary_disabled": [
+		41,
+		29,
+		41,
+		29
+	],
+	"menu/primary_hover": [
+		41,
+		29,
+		41,
+		29
+	],
+	"menu/primary_normal": [
+		41,
+		29,
+		41,
+		29
+	],
+	"menu/primary_pressed": [
+		41,
+		29,
+		41,
+		29
+	],
+	"menu/secondary_disabled": [
+		28,
+		20,
+		28,
+		20
+	],
+	"menu/secondary_hover": [
+		28,
+		20,
+		28,
+		20
+	],
+	"menu/secondary_normal": [
+		28,
+		20,
+		28,
+		20
+	],
+	"menu/secondary_pressed": [
+		28,
+		20,
+		28,
+		20
+	],
+	"setup/back_button": [
+		28,
+		15,
+		28,
+		15
+	],
+	"setup/briefing_panel": [
+		17,
+		16,
+		17,
+		16
+	],
+	"setup/choice_disabled": [
+		14,
+		13,
+		14,
+		13
+	],
+	"setup/choice_normal": [
+		16,
+		15,
+		16,
+		15
+	],
+	"setup/choice_selected": [
+		16,
+		15,
+		16,
+		15
+	],
+	"setup/section_heading": [
+		24,
+		13,
+		24,
+		13
+	],
+	"setup/section_panel": [
+		19,
+		18,
+		19,
+		18
+	],
+	"setup/seed_field": [
+		24,
+		14,
+		24,
+		14
+	],
+	"setup/start_button": [
+		40,
+		28,
+		40,
+		28
+	],
+	"setup/title_banner": [
+		33,
+		23,
+		33,
+		23
+	]
+}

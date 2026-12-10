@@ -1,0 +1,114 @@
+[
+ {
+  "id": "judgment",
+  "name": "Judgment Engine",
+  "unlock": "",
+  "desc": "Balanced wheels: plenty of Elysium, a little of everything else.",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": []
+ },
+ {
+  "id": "ferryman",
+  "name": "Ferryman's Engine",
+  "unlock": "machine_ferryman",
+  "desc": "Obol-heavy wheels and Spare Change: rich in Soul Points, thinner in salvation.",
+  "wheels": [
+   {
+    "elysium": 3,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 3
+   },
+   {
+    "elysium": 3,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1,
+    "obol": 2
+   },
+   {
+    "elysium": 3,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 3
+   }
+  ],
+  "upgrades": [
+   "spare_change"
+  ]
+ },
+ {
+  "id": "mourning",
+  "name": "Mourning Engine",
+  "unlock": "machine_mourning",
+  "desc": "More Tartarus on the wheels, but every dead spin feeds Consolation.",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 2
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 2,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 2
+   }
+  ],
+  "upgrades": [
+   "consolation"
+  ]
+ },
+ {
+  "id": "infernal",
+  "name": "Infernal Engine",
+  "unlock": "machine_infernal",
+  "desc": "Tartarus-heavy wheels with Hellfire Harvest and Cerberus' Watch: the damned become fuel.",
+  "wheels": [
+   {
+    "elysium": 3,
+    "asphodel": 2,
+    "tartarus": 3
+   },
+   {
+    "elysium": 3,
+    "asphodel": 2,
+    "tartarus": 3,
+    "wild": 1
+   },
+   {
+    "elysium": 3,
+    "asphodel": 2,
+    "tartarus": 3
+   }
+  ],
+  "upgrades": [
+   "hellfire_harvest",
+   "cerberus_watch"
+  ]
+ }
+]

@@ -1,0 +1,157 @@
+{
+ "base_rows": 1,
+ "base_holds": 1,
+ "base_nudges": 1,
+ "base_wager_odds": 50,
+ "wager_loss_penalty": 5,
+ "min_line": 3,
+ "length_factor": [
+  0,
+  0,
+  0.5,
+  1,
+  2,
+  3,
+  4.5,
+  6,
+  8,
+  10,
+  12
+ ],
+ "chorus_mult": 0.5,
+ "card_steps": 5,
+ "boon_rarity_weights": {
+  "common": 55,
+  "rare": 30,
+  "epic": 12,
+  "legendary": 3
+ },
+ "shop_rarity_weights": {
+  "common": 50,
+  "rare": 33,
+  "epic": 13,
+  "legendary": 4
+ },
+ "premium_rarity_weights": {
+  "epic": 75,
+  "legendary": 25
+ },
+ "structure_rarity_weights": {
+  "common": 40,
+  "rare": 40,
+  "epic": 30,
+  "legendary": 20
+ },
+ "prices": {
+  "common": 5,
+  "rare": 8,
+  "epic": 13,
+  "legendary": 20
+ },
+ "price_growth_per_round": 0.08,
+ "structure_prices": {
+  "add_wheel": [
+   15,
+   10
+  ],
+  "rows_add": [
+   10,
+   10
+  ],
+  "line_add": [
+   8,
+   5
+  ]
+ },
+ "wheel_gate": [
+  0,
+  0,
+  0,
+  3,
+  7,
+  12,
+  18,
+  25,
+  33,
+  42
+ ],
+ "new_wheel": {
+  "elysium": 4,
+  "asphodel": 2,
+  "tartarus": 1,
+  "void": 1,
+  "obol": 1
+ },
+ "round_reward": {
+  "base": 3,
+  "per_round": 2,
+  "per_spare_spin": 1
+ },
+ "reroll_base_cost": 2,
+ "reroll_cost_step": 2,
+ "reroll_limit": 3,
+ "rounds": [
+  {
+   "spins": 9,
+   "target": 25,
+   "purpose": "Learn lines, holds and nudges."
+  },
+  {
+   "spins": 9,
+   "target": 50,
+   "purpose": "Buy a first row or a wheel."
+  },
+  {
+   "spins": 9,
+   "target": 110,
+   "purpose": "Introduce a meaningful round condition."
+  },
+  {
+   "spins": 9,
+   "target": 200,
+   "purpose": "Lines and the Chorus should start to multiply."
+  },
+  {
+   "spins": 9,
+   "target": 380,
+   "purpose": "Midpoint trial."
+  },
+  {
+   "spins": 9,
+   "target": 700,
+   "purpose": "Specialise: families and duets."
+  },
+  {
+   "spins": 9,
+   "target": 1250,
+   "purpose": "Test recovery and reliability."
+  },
+  {
+   "spins": 9,
+   "target": 2200,
+   "purpose": "Demand strong combinations."
+  },
+  {
+   "spins": 9,
+   "target": 3700,
+   "purpose": "Final preparation and a difficult pairing."
+  },
+  {
+   "spins": 9,
+   "target": 6000,
+   "purpose": "Final judgment: the completed machine proves itself."
+  }
+ ],
+ "round_names": [
+  "The First Procession",
+  "The Weeping Ferry",
+  "Lanterns on the Styx",
+  "The Crowded Shore",
+  "Midnight Tribunal",
+  "The Long Night",
+  "Ash and Lilies",
+  "The Great Lament",
+  "Eve of Judgment",
+  "Final Judgment"
+ ]
+}

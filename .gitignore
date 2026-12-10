@@ -1,0 +1,9 @@
+.godot/
+*.tmp
+.DS_Store
+override.cfg
+# Rendered trailer output (re-render with tools/make_sizzle.sh)
+sizzle/*.mp4
+sizzle/*.avi
+sizzle/*.wav
+sizzle/frames/

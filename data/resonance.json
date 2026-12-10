@@ -1,0 +1,520 @@
+{
+ "thresholds": [
+  2,
+  4,
+  6
+ ],
+ "families": [
+  {
+   "id": "laurel",
+   "name": "Laurel",
+   "color": "#f2d27a",
+   "theme": "Elysium lines: richer laurels, longer lines, bigger multipliers.",
+   "tiers": [
+    {
+     "name": "Hymn",
+     "desc": "Elysium lines save +8 souls.",
+     "effects": [
+      {
+       "kind": "line_bonus",
+       "params": {
+        "symbol": "elysium",
+        "souls": 8
+       }
+      }
+     ]
+    },
+    {
+     "name": "Chorus",
+     "desc": "Elysium lines add +1 Mult.",
+     "effects": [
+      {
+       "kind": "line_mult",
+       "params": {
+        "symbol": "elysium",
+        "mult": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Paradise Choir",
+     "desc": "x1.5 Mult whenever an Elysium line of 4+ wins.",
+     "effects": [
+      {
+       "kind": "xmult_symbol",
+       "params": {
+        "symbol": "elysium",
+        "min_len": 4,
+        "x": 1.5
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "mercy",
+   "name": "Mercy",
+   "color": "#8fd8c0",
+   "theme": "Asphodel, second chances and comebacks: bad spins hurt less.",
+   "tiers": [
+    {
+     "name": "Kindness",
+     "desc": "Asphodel lines save +6 souls.",
+     "effects": [
+      {
+       "kind": "line_bonus",
+       "params": {
+        "symbol": "asphodel",
+        "souls": 6
+       }
+      }
+     ]
+    },
+    {
+     "name": "Clemency",
+     "desc": "Dead spins store +1 Mult for the next win; Tartarus claims 25% less.",
+     "effects": [
+      {
+       "kind": "comeback",
+       "params": {
+        "mult": 1
+       }
+      },
+      {
+       "kind": "claim_reduce",
+       "params": {
+        "pct": 25
+       }
+      }
+     ]
+    },
+    {
+     "name": "Absolution",
+     "desc": "Every winning line adds +1 Mult.",
+     "effects": [
+      {
+       "kind": "line_mult",
+       "params": {
+        "symbol": "any",
+        "mult": 1
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ferry",
+   "name": "Ferry",
+   "color": "#e0b04a",
+   "theme": "Obols and Soul Points: a richer Forge.",
+   "tiers": [
+    {
+     "name": "Fare",
+     "desc": "Visible Obols pay +1 Soul Point; Forge 10% cheaper.",
+     "effects": [
+      {
+       "kind": "obol_points",
+       "params": {
+        "points": 1
+       }
+      },
+      {
+       "kind": "forge_discount",
+       "params": {
+        "pct": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "Toll",
+     "desc": "Winning lines pay +1 Soul Point; Forge a further 10% cheaper; +25% Fortune.",
+     "effects": [
+      {
+       "kind": "line_points",
+       "params": {
+        "points": 1
+       }
+      },
+      {
+       "kind": "forge_discount",
+       "params": {
+        "pct": 10
+       }
+      },
+      {
+       "kind": "fortune",
+       "params": {
+        "pct": 25
+       }
+      }
+     ]
+    },
+    {
+     "name": "Charon's Favour",
+     "desc": "Obols count as Wilds in lines.",
+     "effects": [
+      {
+       "kind": "obol_wild",
+       "params": {}
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fate",
+   "name": "Fate",
+   "color": "#7fe6ff",
+   "theme": "Holds, nudges, wagers and time: bend the spin to your will.",
+   "tiers": [
+    {
+     "name": "Thread",
+     "desc": "+1 Nudge each round.",
+     "effects": [
+      {
+       "kind": "nudges_add",
+       "params": {
+        "n": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Measure",
+     "desc": "+1 Hold each round; wagers win 10% more often.",
+     "effects": [
+      {
+       "kind": "holds_add",
+       "params": {
+        "n": 1
+       }
+      },
+      {
+       "kind": "wager_odds",
+       "params": {
+        "pct": 10
+       }
+      }
+     ]
+    },
+    {
+     "name": "The Shears Withheld",
+     "desc": "Held wheels add +2 Mult each; nudged results +3 Mult.",
+     "effects": [
+      {
+       "kind": "held_mult",
+       "params": {
+        "mult": 2
+       }
+      },
+      {
+       "kind": "nudge_mult",
+       "params": {
+        "mult": 3
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "abyss",
+   "name": "Abyss",
+   "color": "#e0473f",
+   "theme": "Tartarus: from the thing you fear to the thing you farm.",
+   "tiers": [
+    {
+     "name": "Brimstone",
+     "desc": "Tartarus claims 50% less.",
+     "effects": [
+      {
+       "kind": "claim_reduce",
+       "params": {
+        "pct": 50
+       }
+      }
+     ]
+    },
+    {
+     "name": "Embers",
+     "desc": "+1 Mult per visible Tartarus.",
+     "effects": [
+      {
+       "kind": "mult_per_visible",
+       "params": {
+        "symbol": "tartarus",
+        "mult": 1
+       }
+      }
+     ]
+    },
+    {
+     "name": "Crown of Ash",
+     "desc": "Tartarus lines pay exactly like Elysium lines.",
+     "effects": [
+      {
+       "kind": "tartarus_as_elysium",
+       "params": {}
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "duets": [
+  {
+   "id": "golden_hymn",
+   "name": "Golden Hymn",
+   "requires": [
+    "golden_laurels",
+    "choir_of_heroes"
+   ],
+   "desc": "Elysium lines save +10 more souls.",
+   "effects": [
+    {
+     "kind": "line_bonus",
+     "params": {
+      "symbol": "elysium",
+      "souls": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "royal_road",
+   "name": "The Royal Road",
+   "requires": [
+    "golden_road",
+    "paradise_found"
+   ],
+   "desc": "Lines of 5+ add +3 Mult.",
+   "effects": [
+    {
+     "kind": "length_bonus",
+     "params": {
+      "min": 5,
+      "mult": 3
+     }
+    }
+   ]
+  },
+  {
+   "id": "meadow_chorus",
+   "name": "Meadow Chorus",
+   "requires": [
+    "meadow_song",
+    "quiet_fields"
+   ],
+   "desc": "Asphodel lines save +8 more souls.",
+   "effects": [
+    {
+     "kind": "line_bonus",
+     "params": {
+      "symbol": "asphodel",
+      "souls": 8
+     }
+    }
+   ]
+  },
+  {
+   "id": "mercy_unending",
+   "name": "Mercy Unending",
+   "requires": [
+    "second_chance",
+    "consolation"
+   ],
+   "desc": "Dead spins store +1 more Mult.",
+   "effects": [
+    {
+     "kind": "comeback",
+     "params": {
+      "mult": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "lamplit_fields",
+   "name": "Lamplit Fields",
+   "requires": [
+    "thousand_lamps",
+    "fields_without_end"
+   ],
+   "desc": "+1 more soul per tile in winning lines.",
+   "effects": [
+    {
+     "kind": "cell_souls",
+     "params": {
+      "souls": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "charons_ledger",
+   "name": "Charon's Ledger",
+   "requires": [
+    "spare_change",
+    "toll_road"
+   ],
+   "desc": "Winning lines pay +1 more Soul Point.",
+   "effects": [
+    {
+     "kind": "line_points",
+     "params": {
+      "points": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gilded_crown",
+   "name": "Gilded Crown",
+   "requires": [
+    "gilded_oars",
+    "charons_favour"
+   ],
+   "desc": "Visible Obols add +1 more Mult.",
+   "effects": [
+    {
+     "kind": "mult_per_visible",
+     "params": {
+      "symbol": "obol",
+      "mult": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "steady_fortune",
+   "name": "Steady Fortune",
+   "requires": [
+    "steady_hand",
+    "lachesis_measure"
+   ],
+   "desc": "+1 Hold each round.",
+   "effects": [
+    {
+     "kind": "holds_add",
+     "params": {
+      "n": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "cut_thread",
+   "name": "The Cut Thread",
+   "requires": [
+    "clothos_thread",
+    "atropos_touch"
+   ],
+   "desc": "+1 Nudge each round.",
+   "effects": [
+    {
+     "kind": "nudges_add",
+     "params": {
+      "n": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "gamblers_ruin",
+   "name": "Gambler's Ruin",
+   "requires": [
+    "loaded_coin",
+    "triple_or_nothing"
+   ],
+   "desc": "Wagers win 10% more often.",
+   "effects": [
+    {
+     "kind": "wager_odds",
+     "params": {
+      "pct": 10
+     }
+    }
+   ]
+  },
+  {
+   "id": "endless_night",
+   "name": "Endless Night",
+   "requires": [
+    "the_longer_night",
+    "momentum"
+   ],
+   "desc": "+1 more Mult per scoring spin in a row.",
+   "effects": [
+    {
+     "kind": "streak_mult",
+     "params": {
+      "mult": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "infernal_engine",
+   "name": "The Infernal Engine",
+   "requires": [
+    "hellfire_harvest",
+    "infernal_pact"
+   ],
+   "desc": "+1 more Mult per visible Tartarus.",
+   "effects": [
+    {
+     "kind": "mult_per_visible",
+     "params": {
+      "symbol": "tartarus",
+      "mult": 1
+     }
+    }
+   ]
+  },
+  {
+   "id": "wardens_of_the_gate",
+   "name": "Wardens of the Gate",
+   "requires": [
+    "cerberus_watch",
+    "infernal_tithe"
+   ],
+   "desc": "Tartarus claims a further 25% less and pays 1 Soul Point per 2 claimed.",
+   "effects": [
+    {
+     "kind": "claim_reduce",
+     "params": {
+      "pct": 25
+     }
+    },
+    {
+     "kind": "claim_points",
+     "params": {
+      "per": 2
+     }
+    }
+   ]
+  },
+  {
+   "id": "wild_harmony",
+   "name": "Wild Harmony",
+   "requires": [
+    "wild_bloom",
+    "harmony_of_spheres"
+   ],
+   "desc": "x1.25 Mult when 2 or more lines win at once.",
+   "effects": [
+    {
+     "kind": "xmult_lines",
+     "params": {
+      "min_lines": 2,
+      "x": 1.25
+     }
+    }
+   ]
+  }
+ ]
+}

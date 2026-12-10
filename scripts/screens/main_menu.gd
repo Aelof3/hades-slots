@@ -1,0 +1,291 @@
+extends Control
+## Giant Hades behind the dormant machine; the menu and a last-run panel.
+
+var main: Node
+var _stage: Stage
+var _confirm: Control = null
+var _place_plaque := Callable()
+
+func _process(_delta: float) -> void:
+	if _place_plaque.is_valid():
+		_place_plaque.call()
+
+func setup(_args: Dictionary) -> void:
+	_stage = Stage.new()
+	add_child(_stage)
+	_stage.stream.intensity = 0.15
+	_stage.set_eye_glow.call_deferred(0.2)
+	var demo: Array = []
+	for comp: Dictionary in ContentDB.db().machines["judgment"]["wheels"]:
+		demo.append(RunFlow.build_wheel(comp, func() -> int: return randi()))
+	_stage.set_wheels(demo)
+	# The lever works on the menu too, just for the joy of pulling it.
+	_stage.machine.lever_clicked.connect(func() -> void:
+		_stage.machine.pull()
+		Sfx.play("charge"))
+	for r in _stage.reels:
+		r.set_index(r.wheel_index * 3)
+		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var shade := ColorRect.new()
+	shade.color = Color(0.02, 0.0, 0.06, 0.45)
+	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(shade)
+
+	# Left column (main-menu-design-1.png): logo, tagline, BEGIN RUN, a 2x3
+	# grid of icon buttons, then Credits * Quit.
+	var col := Control.new()
+	col.position = Vector2(36, 14)
+	col.size = Vector2(520, 690)
+	add_child(col)
+	var logo := UI.title_logo(452)
+	logo.position = Vector2(34, 0)
+	col.add_child(logo)
+	var tag := UI.label("You are Hades. Judging the dead got boring, so you made it a game.", 17, Color("#d8cdee"))
+	tag.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	tag.position = Vector2(0, 224)
+	tag.size = Vector2(520, 24)
+	tag.visible = false   # hidden for now
+	col.add_child(tag)
+	var first: Button = null
+	var cont: Button = null
+	var grid_btns: Array[Button] = []
+	var y := 244.0
+	if Game.has_continue():
+		first = _primary("Continue", _continue)
+		cont = first
+		first.position = Vector2(26, y)
+		col.add_child(first)
+		y += 78
+	var begin := _primary("Begin Run", _begin) if first == null else _secondary("Begin New Run", "", _begin)
+	begin.position = Vector2(26, y)
+	if first != null:
+		begin.size = Vector2(468, 46)
+	col.add_child(begin)
+	if first == null:
+		first = begin
+	y += begin.size.y + 22
+	var grid := [
+		["The Chronicle", "menu/chronicle", func() -> void: main.show_screen("chronicle"), "Story mode: judge the dead of history's great catastrophes, age by age."],
+		["How to Play", "menu/how_to_play", _how_to_play, "A guided practice run that explains everything as it happens."],
+		["The Underworld", "menu/underworld", func() -> void: main.show_screen("underworld"), "Spend Legacy on permanent unlocks and Dominion ranks."],
+		["Codex", "@res://assets/icons/extra/grimoire.png", func() -> void: main.show_screen("codex", {"back": "menu"}), "Every tile, upgrade, condition and rule."],
+		["Achievements", "menu/achievement", func() -> void: main.show_screen("achievements"), ""],
+		["Settings", "@gear", func() -> void: main.show_screen("settings", {"back": "menu"}), ""],
+	]
+	for i in grid.size():
+		var g: Array = grid[i]
+		var b := _secondary(String(g[0]), String(g[1]), g[2])
+		b.tooltip_text = String(g[3])
+		b.position = Vector2(4 + (i % 2) * 268, y + (i / 2) * 60)
+		col.add_child(b)
+		grid_btns.append(b)
+	y += 3 * 60 + 16
+	var foot := UI.hbox(14)
+	foot.alignment = BoxContainer.ALIGNMENT_CENTER
+	foot.position = Vector2(0, y)
+	foot.size = Vector2(520, 38)
+	var credits := _footer("Credits", func() -> void: main.show_screen("credits"))
+	foot.add_child(credits)
+	var star := UI.label("\u2726", 18, UI.GOLD)
+	foot.add_child(star)
+	var quit := _footer("Quit", func() -> void: get_tree().quit())
+	foot.add_child(quit)
+	_wire_nav.call_deferred(cont, begin, grid_btns, credits, quit)
+	col.add_child(foot)
+	first.grab_focus.call_deferred()
+
+	# Previous judgment: a framed panel with a gold plaque on its top edge.
+	var last := UI.vbox(3)
+	var hist: Array = Persist.profile.get("history", [])
+	if hist.is_empty():
+		last.add_child(UI.label("No runs yet. The souls are waiting.", 17))
+	else:
+		var h: Dictionary = hist[0]
+		var mname: String = ContentDB.db().machines.get(h["machine"], {}).get("name", h["machine"])
+		if String(h.get("mode", "standard")) == "story":
+			mname = "Chronicle: " + String(ContentDB.db().chapter(String(h.get("chapter", ""))).get("title", "?"))
+		last.add_child(UI.label("%s - %s" % [String(h["status"]).capitalize(), mname], 16))
+		last.add_child(UI.label("Rounds cleared %d   Souls saved %s" % [int(h["rounds_cleared"]), UI.big(int(h["score"]))], 15, UI.DIM))
+		last.add_child(UI.label("Best spin %s   Legacy +%d" % [UI.big(int(h["best_spin"])), int(h["legacy"])], 15, UI.DIM))
+	last.add_child(UI.label("Legacy available: %d" % int(Persist.profile.get("legacy", 0)), 17, UI.CYAN))
+	var lp := PanelContainer.new()
+	lp.add_theme_stylebox_override("panel", UI.sbox("menu/previous_run_panel", Color.WHITE, Vector4(14, 22, 14, 10)))
+	lp.add_child(last)
+	add_child(lp)
+	lp.anchor_left = 1.0
+	lp.anchor_right = 1.0
+	lp.anchor_top = 1.0
+	lp.anchor_bottom = 1.0
+	lp.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	lp.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	lp.offset_right = -22
+	lp.offset_bottom = -40
+	lp.offset_left = -330
+	lp.offset_top = -40
+	# The plaque straddles the panel's top edge (a sibling, not a child, so the
+	# panel's layout does not stretch it).
+	var plaque := PanelContainer.new()
+	plaque.add_theme_stylebox_override("panel", UI.sbox("menu/heading_plaque", Color.WHITE, Vector4(12, -4, 12, -4)))
+	plaque.add_child(UI.heading("Previous Judgment", 15))
+	plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(plaque)
+	var place := func() -> void:
+		plaque.size = plaque.get_combined_minimum_size()
+		plaque.position = lp.position + Vector2((lp.size.x - plaque.size.x) * 0.5, -plaque.size.y * 0.5)
+	_place_plaque = place
+	Sfx.track("menu")
+
+## Arrow keys move through the layout as it looks: up/down between rows,
+## left/right between the two grid columns (and Credits / Quit), wrapping
+## from the bottom back to the top.
+func _wire_nav(cont: Button, begin: Button, grid: Array[Button], credits: Button, quit: Button) -> void:
+	var rows: Array = []
+	if cont != null:
+		rows.append([cont])
+	rows.append([begin])
+	for i in range(0, grid.size(), 2):
+		rows.append([grid[i], grid[i + 1]])
+	rows.append([credits, quit])
+	for r in rows.size():
+		var row: Array = rows[r]
+		var above: Array = rows[(r - 1 + rows.size()) % rows.size()]
+		var below: Array = rows[(r + 1) % rows.size()]
+		for c in row.size():
+			var b: Button = row[c]
+			var up: Button = above[mini(c, above.size() - 1)]
+			var dn: Button = below[mini(c, below.size() - 1)]
+			b.focus_neighbor_top = b.get_path_to(up)
+			b.focus_neighbor_bottom = b.get_path_to(dn)
+			b.focus_previous = b.get_path_to(up)
+			b.focus_next = b.get_path_to(dn)
+			var left: Button = row[(c - 1 + row.size()) % row.size()]
+			var right: Button = row[(c + 1) % row.size()]
+			b.focus_neighbor_left = b.get_path_to(left)
+			b.focus_neighbor_right = b.get_path_to(right)
+
+func _style_text(b: Button, size: int, color: Color) -> void:
+	b.add_theme_font_override("font", UI.title_font())
+	b.add_theme_font_size_override("font_size", UI.fs(size))
+	b.add_theme_color_override("font_color", color)
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_focus_color", Color.WHITE)
+	b.add_theme_color_override("font_pressed_color", UI.GOLD)
+	b.add_theme_constant_override("outline_size", 6)
+	b.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
+
+## The big gold-framed button (BEGIN RUN / CONTINUE).
+func _primary(text: String, cb: Callable) -> Button:
+	var b := UI.button(text.to_upper(), cb)
+	UI.skin_button(b, "menu/primary")
+	b.add_theme_stylebox_override("focus", UI.sbox("menu/primary_hover"))
+	_style_text(b, 32, Color("#efe4ff"))
+	b.size = Vector2(468, 70)
+	b.custom_minimum_size = b.size
+	return b
+
+## Grid button with an icon on the left. icon: a sheet piece, "@res://..." or "@gear".
+func _secondary(text: String, icon: String, cb: Callable) -> Button:
+	var b := UI.button(text.to_upper(), cb)
+	UI.skin_button(b, "menu/secondary", true, Vector4(44, 0, 8, 0) if icon != "" else Vector4(8, 0, 8, 0))
+	b.add_theme_stylebox_override("focus", UI.sbox("menu/secondary_hover"))
+	_style_text(b, 17, Color("#e6dcf5"))
+	var t: Texture2D = null
+	if icon == "@gear":
+		t = UI.ui_tex("btn_settings")
+	elif icon.begins_with("@"):
+		t = UI.tex(icon.substr(1))
+	elif icon != "":
+		t = UI.stex(icon)
+	if t != null:
+		var ir := UI.icon_rect(t, 30)
+		ir.position = Vector2(18, 9)
+		ir.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		b.add_child(ir)
+	b.add_theme_constant_override("h_separation", 12)
+	b.size = Vector2(250, 48)
+	b.custom_minimum_size = b.size
+	return b
+
+func _footer(text: String, cb: Callable) -> Button:
+	var b := UI.button(text.to_upper(), cb)
+	b.add_theme_stylebox_override("hover", UI.sbox("menu/footer_button", Color(1.25, 1.18, 1.35)))
+	b.add_theme_stylebox_override("pressed", UI.sbox("menu/footer_button", Color(1.3, 1.15, 0.85)))
+	b.add_theme_stylebox_override("hover_pressed", UI.sbox("menu/footer_button", Color(1.3, 1.15, 0.85)))
+	b.add_theme_stylebox_override("normal", UI.sbox("menu/footer_button"))
+	b.add_theme_stylebox_override("disabled", UI.sbox("menu/footer_button", Color(0.6, 0.6, 0.6)))
+	b.add_theme_stylebox_override("focus", UI.sbox("menu/footer_button", Color(1.25, 1.18, 1.35)))
+	_style_text(b, 14, Color("#e6dcf5"))
+	b.custom_minimum_size = Vector2(132, 36)
+	return b
+
+## The hands-on tutorial: a scripted practice run where Hades teaches each
+## feature by having the player use it.
+func _how_to_play() -> void:
+	if Game.has_continue():
+		main.show_toast("Finish or abandon your current run first (Begin Run).")
+		return
+	Game.new_tutorial()
+	main.go_to_run()
+
+func _continue() -> void:
+	if Game.continue_run():
+		main.go_to_run()
+	else:
+		main.show_toast("The saved run could not be restored.")
+		main.show_screen("menu")
+
+func _begin() -> void:
+	if Game.has_continue():
+		_ask_abandon()
+	elif not bool(Persist.settings.get("tutorial_done", false)):
+		_ask_tutorial()
+	else:
+		main.show_screen("setup")
+
+## First run: offer the hands-on tutorial.
+func _ask_tutorial() -> void:
+	_confirm = Control.new()
+	_confirm.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_confirm)
+	_confirm.add_child(UI.dim_overlay())
+	var v := UI.vbox(10)
+	v.add_child(UI.label("New to your own machine, Lord Hades?", 22, UI.GOLD, true))
+	v.add_child(UI.label("Charon will walk you through one short round of your new game, hands on.", 15))
+	var h := UI.hbox(10)
+	var yes := UI.button("Teach me", func() -> void:
+		_confirm.queue_free()
+		_how_to_play(), 200)
+	h.add_child(yes)
+	h.add_child(UI.button("I know the way", func() -> void:
+		Persist.settings["tutorial_done"] = true
+		Persist.save_settings()
+		_confirm.queue_free()
+		main.show_screen("setup"), 220))
+	v.add_child(h)
+	UI.center_in(_confirm, UI.skinned(v, "modal_frame"))
+	yes.grab_focus.call_deferred()
+
+func _ask_abandon() -> void:
+	_confirm = Control.new()
+	_confirm.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_confirm)
+	_confirm.add_child(UI.dim_overlay())
+	var v := UI.vbox(10)
+	v.add_child(UI.label("Abandon the current run?", 22, UI.GOLD, true))
+	v.add_child(UI.label("A run is in progress. Starting another ends it without Legacy.", 15))
+	var h := UI.hbox(10)
+	var keep := UI.button("Keep my run", func() -> void: _confirm.queue_free(), 200)
+	h.add_child(keep)
+	h.add_child(UI.button("Abandon and begin", func() -> void:
+		Game.continue_run()
+		Game.abandon_run()
+		main.show_screen("setup"), 220))
+	v.add_child(h)
+	UI.center_in(_confirm, UI.skinned(v, "modal_frame"))
+	keep.grab_focus.call_deferred()
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") and _confirm != null and is_instance_valid(_confirm):
+		_confirm.queue_free()
+		get_viewport().set_input_as_handled()

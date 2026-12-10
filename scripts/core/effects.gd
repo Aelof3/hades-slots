@@ -1,0 +1,354 @@
+class_name Effects
+extends RefCounted
+## Effect kinds shared by upgrades (boons + Forge) and round conditions.
+## An upgrade definition names a `kind` plus `params`; this file owns:
+##   - which kinds exist and whether they are instant wheel edits or passives,
+##   - targeting rules and validity,
+##   - application of wheel edits,
+##   - assembling the ordered list of active passive effects for a spin.
+## Passive kinds are interpreted by SpinResolver.
+
+const EDIT_KINDS: Array[String] = [
+	"add_tiles", "replace_tiles", "replace_all", "remove_tile", "duplicate_tile", "adjacency_bless", "copy_wheel",
+	"add_wheel",
+]
+
+const PASSIVE_KINDS: Array[String] = [
+	# structure
+	"rows_add", "line_add", "spins_add", "combo_add",
+	# souls (added before the multiplier)
+	"line_bonus", "glimmer", "cell_souls", "short_lines", "symbol_pay", "retrigger",
+	# multiplier
+	"line_mult", "length_bonus", "mult_per_visible", "flat_mult", "row_mult", "streak_mult", "comeback",
+	"held_mult", "nudge_mult",
+	# x multipliers
+	"xmult_lines", "xmult_symbol", "xmult_flat", "spin_xmult",
+	# Tartarus
+	"claim_reduce", "claim_mult", "tartarus_pays", "tartarus_as_elysium", "claim_points",
+	# Obols and Soul Points
+	"obol_points", "line_points", "interest", "spare_spin_points", "obol_wild", "forge_discount", "shop_extra_offer",
+	"forge_slots", "fortune",
+	# fate: agency and luck
+	"holds_add", "nudges_add", "wager_odds", "wager_x", "wager_safety", "reroll_dead", "two_futures", "weight_mult",
+	# condition setup
+	"setup_add", "wandering_wild",
+	# combinations (see Resonance)
+	"family_scale",
+]
+
+static var KNOWN_KINDS: Array[String] = EDIT_KINDS + PASSIVE_KINDS
+
+# Deterministic processing order of effect sources.
+const SOURCE_ORDER := {"condition": 0, "pact": 1, "run": 2, "boon": 3, "resonance": 4}
+
+static func is_edit(def: Dictionary) -> bool:
+	return EDIT_KINDS.has(String(def.get("kind", "")))
+
+static func wheels_param(def: Dictionary) -> Variant:
+	return (def.get("params", {}) as Dictionary).get("wheels", null)
+
+## Describes the targeting needed to apply an upgrade.
+## {pick: int wheels the player chooses, choose_type: bool, ordered: bool}
+static func target_spec(def: Dictionary) -> Dictionary:
+	var kind: String = def.get("kind", "")
+	var w: Variant = wheels_param(def)
+	var spec := {"pick": 0, "choose_type": false, "ordered": false}
+	match kind:
+		"add_tiles", "replace_tiles", "replace_all", "adjacency_bless", "weight_mult", "wider":
+			if w is float or w is int:
+				spec["pick"] = int(w)
+		"remove_tile", "duplicate_tile":
+			spec["pick"] = 1
+			spec["choose_type"] = true
+		"copy_wheel":
+			spec["pick"] = 2
+			spec["ordered"] = true
+	return spec
+
+static func needs_targets(def: Dictionary) -> bool:
+	var spec := target_spec(def)
+	return int(spec["pick"]) > 0 or bool(spec["choose_type"])
+
+static func _count_param(p: Dictionary) -> int:
+	var c: Variant = p.get("count", 1)
+	if c is String:
+		return -1 if c == "all" else -2  # -2 = half_up
+	return int(c)
+
+## Wheels that can legally be chosen for this upgrade.
+static func valid_wheels(def: Dictionary, wheels: Array) -> Array[int]:
+	var kind: String = def.get("kind", "")
+	var p: Dictionary = def.get("params", {})
+	var out: Array[int] = []
+	for i in wheels.size():
+		var wheel: Array = wheels[i]
+		var ok := true
+		match kind:
+			"replace_tiles":
+				var from: String = p["from"]
+				var to: String = p["to"]
+				if from == "any_non_wild":
+					ok = false
+					for t: Dictionary in wheel:
+						if t["type"] != "wild" and t["type"] != to:
+							ok = true
+							break
+				else:
+					ok = WheelOps.count_type(wheel, from) > 0
+			"replace_all":
+				ok = not WheelOps.all_of_type(wheel, String(p["to"]))
+			"remove_tile":
+				ok = wheel.size() >= 2 and not valid_types(def, wheel).is_empty()
+			"duplicate_tile":
+				ok = not valid_types(def, wheel).is_empty()
+			"adjacency_bless":
+				ok = WheelOps.ring_candidates(wheel) > 0 if p.get("mode", "single") == "ring" else WheelOps.single_bless_possible(wheel)
+		if ok:
+			out.append(i)
+	return out
+
+static func valid_types(def: Dictionary, wheel: Array) -> Array[String]:
+	var out: Array[String] = []
+	for ty in WheelOps.types_present(wheel):
+		if ty != "wild":
+			out.append(ty)
+	return out
+
+## Whether the upgrade has at least one complete valid target set.
+static func has_valid_targets(def: Dictionary, wheels: Array) -> bool:
+	if not is_edit(def):
+		return true
+	var kind: String = def["kind"]
+	if kind == "add_wheel":
+		return wheels.size() < Grid.MAX_WHEELS
+	if kind == "copy_wheel":
+		for i in wheels.size():
+			for j in wheels.size():
+				if i != j and _wheel_signature(wheels[i]) != _wheel_signature(wheels[j]):
+					return true
+		return false
+	var valid := valid_wheels(def, wheels)
+	var w: Variant = wheels_param(def)
+	if w is String:  # "all": at least one wheel must change
+		return not valid.is_empty()
+	return valid.size() >= int(target_spec(def)["pick"])
+
+static func _wheel_signature(wheel: Array) -> String:
+	var parts: PackedStringArray = []
+	for t: Dictionary in wheel:
+		parts.append(String(t["type"]))
+	return ",".join(parts)
+
+static func validate_targets(def: Dictionary, targets: Dictionary, wheels: Array) -> bool:
+	var spec := target_spec(def)
+	var picked: Array = targets.get("wheels", [])
+	if int(spec["pick"]) != picked.size():
+		return false
+	var seen := {}
+	for w: Variant in picked:
+		var wi := int(w)
+		if wi < 0 or wi >= wheels.size() or seen.has(wi):
+			return false
+		seen[wi] = true
+	if def["kind"] == "copy_wheel":
+		return picked.size() == 2 and _wheel_signature(wheels[int(picked[0])]) != _wheel_signature(wheels[int(picked[1])])
+	if is_edit(def):
+		var valid := valid_wheels(def, wheels)
+		for w: Variant in picked:
+			if not valid.has(int(w)):
+				return false
+	if bool(spec["choose_type"]):
+		var ty: String = targets.get("type", "")
+		if picked.is_empty() or not valid_types(def, wheels[int(picked[0])]).has(ty):
+			return false
+	return true
+
+## Applies an instant wheel edit. Returns a human-readable summary, or "" on failure.
+static func apply_edit(def: Dictionary, targets: Dictionary, wheels: Array, uid_source: Callable) -> String:
+	var kind: String = def["kind"]
+	if kind == "add_wheel":
+		if wheels.size() >= Grid.MAX_WHEELS:
+			return ""
+		wheels.append(RunFlow.build_wheel(ContentDB.db().rules["new_wheel"], uid_source))
+		return "%s: wheel %d joins the machine." % [def.get("name", kind), wheels.size()]
+	if not validate_targets(def, targets, wheels):
+		return ""
+	var p: Dictionary = def.get("params", {})
+	var picked: Array[int] = []
+	var w: Variant = wheels_param(def)
+	if w is String and w == "all":
+		for i in wheels.size():
+			picked.append(i)
+	else:
+		for x: Variant in targets.get("wheels", []):
+			picked.append(int(x))
+	var changed := 0
+	match kind:
+		"add_tiles":
+			for wi in picked:
+				WheelOps.add_tiles(wheels[wi], String(p["type"]), int(p["count"]), uid_source)
+				changed += int(p["count"])
+		"replace_tiles":
+			var c := _count_param(p)
+			for wi in picked:
+				var n := c
+				if c == -2:
+					n = int(ceil(WheelOps.count_type(wheels[wi], String(p["from"])) / 2.0))
+				changed += WheelOps.replace_tiles(wheels[wi], String(p["from"]), String(p["to"]), n)
+		"replace_all":
+			for wi in picked:
+				changed += WheelOps.replace_all(wheels[wi], String(p["to"]))
+		"remove_tile":
+			if WheelOps.remove_one(wheels[picked[0]], String(targets["type"])):
+				changed = 1
+		"duplicate_tile":
+			if WheelOps.duplicate_type(wheels[picked[0]], String(targets["type"]), int(p.get("copies", 2)), uid_source):
+				changed = int(p.get("copies", 2))
+		"adjacency_bless":
+			changed = WheelOps.adjacency_bless(wheels[picked[0]], String(p.get("mode", "single")))
+		"copy_wheel":
+			wheels[picked[1]] = WheelOps.copy_wheel_into(wheels[picked[0]], uid_source)
+			changed = (wheels[picked[1]] as Array).size()
+	if changed <= 0 and kind != "copy_wheel":
+		return "%s had no effect." % def.get("name", kind)
+	return "%s: %d tile(s) changed." % [def.get("name", kind), changed]
+
+## Heuristic targets for simulations and quick-pick. Deterministic given rng.
+static func auto_targets(def: Dictionary, wheels: Array, rng: RandomNumberGenerator) -> Dictionary:
+	var spec := target_spec(def)
+	var pick := int(spec["pick"])
+	var out := {"wheels": []}
+	if pick == 0 and not bool(spec["choose_type"]):
+		return out
+	if def["kind"] == "copy_wheel":
+		var best := 0
+		var worst := 0
+		for i in wheels.size():
+			if _e_frac(wheels[i]) > _e_frac(wheels[best]):
+				best = i
+			if _e_frac(wheels[i]) < _e_frac(wheels[worst]):
+				worst = i
+		if best == worst:
+			worst = (best + 1) % wheels.size()
+		out["wheels"] = [best, worst]
+		return out
+	var valid: Array[int] = valid_wheels(def, wheels) if is_edit(def) else _all_indices(wheels.size())
+	valid.sort_custom(func(a: int, b: int) -> bool: return _e_frac(wheels[a]) < _e_frac(wheels[b]))
+	var chosen: Array = []
+	for i in mini(pick, valid.size()):
+		chosen.append(valid[i])
+	out["wheels"] = chosen
+	if bool(spec["choose_type"]) and not chosen.is_empty():
+		var types := valid_types(def, wheels[int(chosen[0])])
+		if def["kind"] == "remove_tile":
+			for pr in WheelOps.REPLACE_PRIORITY:
+				if types.has(pr):
+					out["type"] = pr
+					break
+		else:
+			for pr in ["elysium", "asphodel", "obol", "key", "tartarus", "void"]:
+				if types.has(pr):
+					out["type"] = pr
+					break
+	return out
+
+static func _all_indices(n: int) -> Array[int]:
+	var out: Array[int] = []
+	for i in n:
+		out.append(i)
+	return out
+
+static func _e_frac(wheel: Array) -> float:
+	if wheel.is_empty():
+		return 0.0
+	return float(WheelOps.count_type(wheel, "elysium") + WheelOps.count_type(wheel, "wild")) / wheel.size()
+
+## Builds one active effect entry.
+static func make_entry(source: String, idx: int, id: String, name: String, kind: String, params: Dictionary, targets: Dictionary) -> Dictionary:
+	return {
+		"key": "%s:%d:%s" % [source, idx, id], "id": id, "name": name, "kind": kind,
+		"params": params, "targets": targets, "source": source,
+	}
+
+## Ordered active passive effects: conditions, pact, run upgrades, round
+## boons, then resonance (family tiers and duets). Capstones are expanded.
+static func active_effects(run: RunState) -> Array:
+	var db := ContentDB.db()
+	var out: Array = []
+	var cnt := Resonance.counts(run)
+	var rs := run.round
+	if rs != null:
+		for ci in rs.conditions.size():
+			var cid: String = rs.conditions[ci]
+			var c: Dictionary = db.conditions.get(cid, {})
+			var ei := 0
+			for e: Dictionary in c.get("effects", []):
+				var params: Dictionary = (e["params"] as Dictionary).duplicate()
+				var targets := {}
+				if params.get("wheels", null) is String and params["wheels"] == "marked":
+					targets["wheels"] = [int(rs.cond_params.get("marked_wheel", 0))]
+					params["wheels"] = 1
+				out.append(make_entry("condition", ci * 10 + ei, cid, String(c["name"]), String(e["kind"]), params, targets))
+				ei += 1
+	if run.pact == "pact_burden":
+		out.append(make_entry("pact", 0, "pact_burden", "Heavy Tithe", "flat_mult", {"mult": 1}, {}))
+	for i in run.upgrades.size():
+		var owned: Dictionary = run.upgrades[i]
+		var def := db.upgrade(String(owned["id"]))
+		if def.is_empty() or is_edit(def):
+			continue
+		_push(out, make_entry("run", i, String(def["id"]), String(def["name"]), String(def["kind"]), def["params"], owned.get("targets", {})), cnt)
+	if rs != null and not rs.finished:
+		for i in rs.boons.size():
+			var b: Dictionary = rs.boons[i]
+			var def := db.upgrade(String(b["id"]))
+			if def.is_empty() or is_edit(def):
+				continue
+			_push(out, make_entry("boon", i, String(def["id"]), String(def["name"]), String(def["kind"]), def["params"], b.get("targets", {})), cnt)
+	out.append_array(Resonance.effects(run, cnt))
+	return out
+
+static func _push(out: Array, entry: Dictionary, cnt: Dictionary) -> void:
+	if entry["kind"] == Resonance.SCALE_KIND:
+		out.append_array(Resonance.expand_scale(entry, cnt))
+	else:
+		out.append(entry)
+
+static func of_kind(effects: Array, kind: String) -> Array:
+	var out: Array = []
+	for e: Dictionary in effects:
+		if e["kind"] == kind:
+			out.append(e)
+	return out
+
+static func has_kind(effects: Array, kind: String) -> bool:
+	for e: Dictionary in effects:
+		if e["kind"] == kind:
+			return true
+	return false
+
+static func sum_param(effects: Array, kind: String, key: String) -> float:
+	var s := 0.0
+	for e: Dictionary in effects:
+		if e["kind"] == kind:
+			s += float((e["params"] as Dictionary).get(key, 0))
+	return s
+
+static func max_param(effects: Array, kind: String, key: String) -> float:
+	var m := 0.0
+	for e: Dictionary in effects:
+		if e["kind"] == kind:
+			m = maxf(m, float((e["params"] as Dictionary).get(key, 0)))
+	return m
+
+## Effect applies to wheel `wi`? (all wheels when no wheel targets were set)
+static func applies_to_wheel(e: Dictionary, wi: int) -> bool:
+	var p: Dictionary = e["params"]
+	var w: Variant = p.get("wheels", "all")
+	if w is String:
+		return true
+	var tw: Array = (e.get("targets", {}) as Dictionary).get("wheels", [])
+	for x: Variant in tw:
+		if int(x) == wi:
+			return true
+	return false

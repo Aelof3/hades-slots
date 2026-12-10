@@ -1,0 +1,339 @@
+[
+ {
+  "id": "still_waters",
+  "name": "Still Waters",
+  "tier": "mild",
+  "min_round": 1,
+  "max_round": 10,
+  "groups": [],
+  "effects": [],
+  "desc": "No additional restrictions.",
+  "decision": "A clean round for testing the build."
+ },
+ {
+  "id": "elysian_alignment",
+  "name": "Elysian Alignment",
+  "tier": "mild",
+  "min_round": 2,
+  "max_round": 10,
+  "groups": [
+   "wheel_mark"
+  ],
+  "effects": [
+   {
+    "kind": "weight_mult",
+    "params": {
+     "type": "elysium",
+     "mult": 1.6,
+     "wheels": "marked"
+    }
+   }
+  ],
+  "desc": "Elysium lands far more often on the marked wheel.",
+  "decision": "Hold the marked wheel when it shows laurels."
+ },
+ {
+  "id": "favourable_winds",
+  "name": "Favourable Winds",
+  "tier": "mild",
+  "min_round": 2,
+  "max_round": 10,
+  "groups": [
+   "mult"
+  ],
+  "effects": [
+   {
+    "kind": "flat_mult",
+    "params": {
+     "mult": 1
+    }
+   }
+  ],
+  "desc": "+1 Mult on every spin.",
+  "decision": "A gentle round: push for spare spins."
+ },
+ {
+  "id": "ferrymans_market",
+  "name": "Ferryman's Market",
+  "tier": "mild",
+  "min_round": 2,
+  "max_round": 9,
+  "groups": [
+   "obol"
+  ],
+  "effects": [
+   {
+    "kind": "obol_points",
+    "params": {
+     "points": 1
+    }
+   },
+   {
+    "kind": "shop_extra_offer",
+    "params": {}
+   }
+  ],
+  "desc": "Visible Obols pay +1 Soul Point. The next Forge shows an extra offer.",
+  "decision": "Spin for coins as well as souls."
+ },
+ {
+  "id": "wandering_star",
+  "name": "The Wandering Star",
+  "tier": "mild",
+  "min_round": 2,
+  "max_round": 10,
+  "groups": [
+   "wheel_mark"
+  ],
+  "effects": [
+   {
+    "kind": "wandering_wild",
+    "params": {}
+   }
+  ],
+  "desc": "A temporary Wild joins the marked wheel for this round.",
+  "decision": "Chase lines through the star."
+ },
+ {
+  "id": "generous_judge",
+  "name": "The Generous Judge",
+  "tier": "mild",
+  "min_round": 2,
+  "max_round": 10,
+  "groups": [
+   "wager"
+  ],
+  "effects": [
+   {
+    "kind": "wager_odds",
+    "params": {
+     "pct": 15
+    }
+   }
+  ],
+  "desc": "Wagers win 15% more often this round.",
+  "decision": "A good round to gamble."
+ },
+ {
+  "id": "short_crossing",
+  "name": "Short Crossing",
+  "tier": "medium",
+  "min_round": 3,
+  "max_round": 10,
+  "groups": [
+   "spins"
+  ],
+  "effects": [
+   {
+    "kind": "spins_add",
+    "params": {
+     "n": -1
+    }
+   }
+  ],
+  "desc": "One fewer spin this round.",
+  "decision": "Every spin matters: hold and nudge with care."
+ },
+ {
+  "id": "dimmed_laurels",
+  "name": "Dimmed Laurels",
+  "tier": "medium",
+  "min_round": 3,
+  "max_round": 10,
+  "groups": [
+   "pay"
+  ],
+  "effects": [
+   {
+    "kind": "symbol_pay",
+    "params": {
+     "symbol": "elysium",
+     "pct": 60
+    }
+   }
+  ],
+  "desc": "Elysium lines pay 40% less.",
+  "decision": "Lean on Asphodel, Chorus and multipliers."
+ },
+ {
+  "id": "burning_gate",
+  "name": "The Burning Gate",
+  "tier": "medium",
+  "min_round": 3,
+  "max_round": 10,
+  "groups": [
+   "tartarus"
+  ],
+  "effects": [
+   {
+    "kind": "claim_mult",
+    "params": {
+     "pct": 100
+    }
+   }
+  ],
+  "desc": "Tartarus claims twice as many souls.",
+  "decision": "Avoid Tartarus lines, or make them pay."
+ },
+ {
+  "id": "bound_hands",
+  "name": "Bound Hands",
+  "tier": "medium",
+  "min_round": 4,
+  "max_round": 10,
+  "groups": [
+   "agency"
+  ],
+  "effects": [
+   {
+    "kind": "holds_add",
+    "params": {
+     "n": -2
+    }
+   },
+   {
+    "kind": "nudges_add",
+    "params": {
+     "n": -1
+    }
+   }
+  ],
+  "desc": "Two fewer Holds and one fewer Nudge this round.",
+  "decision": "Trust the wheels."
+ },
+ {
+  "id": "loaded_dice",
+  "name": "The Fates' Loaded Dice",
+  "tier": "medium",
+  "min_round": 4,
+  "max_round": 10,
+  "groups": [
+   "wager"
+  ],
+  "effects": [
+   {
+    "kind": "wager_odds",
+    "params": {
+     "pct": -20
+    }
+   }
+  ],
+  "desc": "Wagers win 20% less often.",
+  "decision": "Think twice before gambling."
+ },
+ {
+  "id": "rising_flames",
+  "name": "Rising Flames",
+  "tier": "medium",
+  "min_round": 3,
+  "max_round": 10,
+  "groups": [
+   "wheel_mark",
+   "tartarus_add"
+  ],
+  "effects": [
+   {
+    "kind": "setup_add",
+    "params": {
+     "type": "tartarus",
+     "count": 2,
+     "wheels": "marked"
+    }
+   }
+  ],
+  "desc": "The marked wheel gains 2 Tartarus for this round.",
+  "decision": "Hold other wheels; nudge away from the fire."
+ },
+ {
+  "id": "hungry_void",
+  "name": "The Hungry Void",
+  "tier": "hard",
+  "min_round": 5,
+  "max_round": 10,
+  "groups": [
+   "void"
+  ],
+  "effects": [
+   {
+    "kind": "setup_add",
+    "params": {
+     "type": "void",
+     "count": 1,
+     "wheels": "all"
+    }
+   }
+  ],
+  "desc": "Every wheel gains a Void for this round.",
+  "decision": "Wilds and nudges repair broken lines."
+ },
+ {
+  "id": "judgment_of_fire",
+  "name": "Judgment of Fire",
+  "tier": "hard",
+  "min_round": 6,
+  "max_round": 10,
+  "groups": [
+   "tartarus",
+   "tartarus_add"
+  ],
+  "effects": [
+   {
+    "kind": "setup_add",
+    "params": {
+     "type": "tartarus",
+     "count": 1,
+     "wheels": "all"
+    }
+   },
+   {
+    "kind": "claim_mult",
+    "params": {
+     "pct": 50
+    }
+   }
+  ],
+  "desc": "Every wheel gains a Tartarus, and Tartarus claims 50% more.",
+  "decision": "Abyss builds feast; others must dodge."
+ },
+ {
+  "id": "pale_meadows",
+  "name": "Pale Meadows",
+  "tier": "hard",
+  "min_round": 6,
+  "max_round": 10,
+  "groups": [
+   "pay"
+  ],
+  "effects": [
+   {
+    "kind": "symbol_pay",
+    "params": {
+     "symbol": "asphodel",
+     "pct": 25
+    }
+   }
+  ],
+  "desc": "Asphodel lines pay 75% less.",
+  "decision": "Only Elysium (or the Abyss) will do."
+ },
+ {
+  "id": "the_long_wait",
+  "name": "The Long Wait",
+  "tier": "hard",
+  "min_round": 7,
+  "max_round": 10,
+  "groups": [
+   "spins"
+  ],
+  "effects": [
+   {
+    "kind": "spins_add",
+    "params": {
+     "n": -2
+    }
+   }
+  ],
+  "desc": "Two fewer spins this round.",
+  "decision": "A build that scores big, fast."
+ }
+]

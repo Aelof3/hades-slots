@@ -1,0 +1,776 @@
+[
+ {
+  "id": "deluge",
+  "title": "The Great Deluge",
+  "era": "Age of Myth",
+  "place": "The drowned world",
+  "summary": "Every people remembers a flood. When the waters rose over the old world, the first great procession came down to the Underworld, bewildered and soaked in silt. The Judgment Engine was new, and so were you.",
+  "epilogue": "The waters drew back. The few who were saved remembered a gate of gold beneath the waves, and named it paradise.",
+  "legacy": 8,
+  "kit": {
+   "grace": 0,
+   "upgrades": [],
+   "edits": []
+  },
+  "waves": [
+   {
+    "name": "First Rains",
+    "text": "A steady trickle of the drowned, still clutching the things they could not save.",
+    "conditions": [
+     "still_waters"
+    ],
+    "target": 15
+   },
+   {
+    "name": "Forty Days",
+    "text": "The rain does not stop. Every third hour the sky splits open.",
+    "conditions": [
+     "favourable_winds"
+    ],
+    "target": 30
+   },
+   {
+    "name": "The Waters Recede",
+    "text": "The last of the drowned arrive as the world drains. Meadows wait for the stragglers.",
+    "conditions": [
+     "wandering_star"
+    ],
+    "target": 50
+   }
+  ],
+  "scale": 1.33,
+  "spins": 9
+ },
+ {
+  "id": "troy",
+  "title": "The Fall of Troy",
+  "era": "c. 1180 BCE",
+  "place": "Ilion, on the Hellespont",
+  "summary": "Ten years of siege end in a single night of fire. Heroes arrive bloodied and proud; the townsfolk arrive with nothing at all.",
+  "epilogue": "Poets will sing of the heroes for three thousand years. You remember the ones nobody sang about.",
+  "legacy": 10,
+  "kit": {
+   "grace": 6,
+   "upgrades": [
+    "steady_hand"
+   ],
+   "edits": []
+  },
+  "waves": [
+   {
+    "name": "Before the Walls",
+    "text": "Champions fall in single combat. One wheel favours the heroic dead.",
+    "conditions": [
+     "elysian_alignment"
+    ],
+    "target": 25
+   },
+   {
+    "name": "The Wooden Horse",
+    "text": "The gates open from within. The dead crowd the ferry.",
+    "conditions": [
+     "generous_judge"
+    ],
+    "target": 50
+   },
+   {
+    "name": "The Burning City",
+    "text": "Troy burns through the night. A great procession demands a great judgment.",
+    "conditions": [
+     "favourable_winds"
+    ],
+    "target": 85
+   }
+  ],
+  "scale": 1.48,
+  "spins": 9
+ },
+ {
+  "id": "thera",
+  "title": "The Wrath of Thera",
+  "era": "c. 1600 BCE",
+  "place": "The Aegean Sea",
+  "summary": "A mountain in the sea tears itself apart. Ash buries island towns and waves strike every shore of the Aegean.",
+  "epilogue": "A whole island civilisation sank into legend. Some say it became Atlantis. You know where its people went.",
+  "legacy": 12,
+  "kit": {
+   "grace": 8,
+   "upgrades": [
+    "wider_window"
+   ],
+   "edits": []
+  },
+  "waves": [
+   {
+    "name": "The Mountain Speaks",
+    "text": "Early tremors. The machine still hums with borrowed favour, for now.",
+    "conditions": [
+     "wandering_star"
+    ],
+    "target": 35
+   },
+   {
+    "name": "Ash and Pumice",
+    "text": "Ash clogs the gears of judgment. One wheel grinds with dead tiles.",
+    "conditions": [
+     "short_crossing"
+    ],
+    "target": 70
+   },
+   {
+    "name": "The Great Wave",
+    "text": "Walls of water strike the coasts. Light gathers as the souls pour in.",
+    "conditions": [
+     "rising_flames"
+    ],
+    "target": 120
+   }
+  ],
+  "scale": 1.41,
+  "spins": 9
+ },
+ {
+  "id": "athens",
+  "title": "The Plague of Athens",
+  "era": "430 BCE",
+  "place": "Athens, in the Peloponnesian War",
+  "summary": "Crowded behind their long walls during a siege, the Athenians are struck by a fever no physician understands. Even Pericles is taken.",
+  "epilogue": "Thucydides survived the fever and wrote it all down, so that the living would recognise it if it came again.",
+  "legacy": 14,
+  "kit": {
+   "grace": 8,
+   "upgrades": [
+    "wider_window",
+    "clothos_thread"
+   ],
+   "edits": []
+  },
+  "waves": [
+   {
+    "name": "Fever in the Port",
+    "text": "Sickness arrives with the grain ships. The Judge is patient with the first mistake.",
+    "conditions": [
+     "generous_judge"
+    ],
+    "target": 50
+   },
+   {
+    "name": "Behind the Long Walls",
+    "text": "The dead are buried in haste, and some do not stay buried.",
+    "conditions": [
+     "bound_hands"
+    ],
+    "target": 100
+   },
+   {
+    "name": "The Funeral Oration",
+    "text": "The city mourns its leader. The ferry is narrow and the line is long.",
+    "conditions": [
+     "dimmed_laurels"
+    ],
+    "target": 170
+   }
+  ],
+  "scale": 1.39,
+  "spins": 9
+ },
+ {
+  "id": "vesuvius",
+  "title": "The Burying of Pompeii",
+  "era": "79 CE",
+  "place": "The Bay of Naples",
+  "summary": "Vesuvius wakes after centuries of sleep. Pompeii and Herculaneum vanish beneath ash and searing clouds in a single day.",
+  "epilogue": "The towns slept under the ash for seventeen centuries, their last moments preserved like a held breath.",
+  "legacy": 16,
+  "kit": {
+   "grace": 10,
+   "upgrades": [
+    "wider_window",
+    "golden_laurels"
+   ],
+   "edits": [
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "The Pine-Shaped Cloud",
+    "text": "A column of ash rises over the bay. The fires below grow hungry.",
+    "conditions": [
+     "burning_gate"
+    ],
+    "target": 70
+   },
+   {
+    "name": "Falling Pumice",
+    "text": "Roofs collapse under the weight. One wheel is choked with cinders.",
+    "conditions": [
+     "rising_flames"
+    ],
+    "target": 140
+   },
+   {
+    "name": "The Burning Cloud",
+    "text": "The final surge sweeps the towns. The dead are generous with their thanks.",
+    "conditions": [
+     "favourable_winds"
+    ],
+    "target": 230
+   }
+  ],
+  "scale": 1.52,
+  "spins": 9
+ },
+ {
+  "id": "justinian",
+  "title": "The Plague of Justinian",
+  "era": "541 CE",
+  "place": "Constantinople and the Mediterranean",
+  "summary": "Rats in the grain fleets carry a new plague into the greatest city of the age. At its height, thousands die each day.",
+  "epilogue": "The plague returned again and again for two centuries, and the old Roman world never fully recovered.",
+  "legacy": 18,
+  "kit": {
+   "grace": 12,
+   "upgrades": [
+    "wider_window",
+    "wider_window",
+    "consolation"
+   ],
+   "edits": [
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "The Grain Fleets",
+    "text": "The first sick arrive from the harbour. The graves are restless.",
+    "conditions": [
+     "loaded_dice"
+    ],
+    "target": 90
+   },
+   {
+    "name": "Thousands a Day",
+    "text": "Hope fades as the bodies pile up in the towers.",
+    "conditions": [
+     "short_crossing"
+    ],
+    "target": 170
+   },
+   {
+    "name": "The Emperor Sickens",
+    "text": "Even Justinian falls ill. The Judge spares the first failure.",
+    "conditions": [
+     "dimmed_laurels"
+    ],
+    "target": 280
+   },
+   {
+    "name": "Empty Streets",
+    "text": "The city falls silent. The ferry runs full on every crossing.",
+    "conditions": [
+     "elysian_alignment",
+     "burning_gate"
+    ],
+    "target": 420
+   }
+  ],
+  "scale": 1.44,
+  "spins": 9
+ },
+ {
+  "id": "mongols",
+  "title": "The Mongol Conquests",
+  "era": "1206 to 1260s",
+  "place": "From the steppe to the Danube",
+  "summary": "Horsemen from the steppe build the largest land empire the world has seen. Cities that resist are emptied.",
+  "epilogue": "The empire connected East and West for a century. Along those same roads, something worse would soon travel.",
+  "legacy": 20,
+  "kit": {
+   "grace": 14,
+   "upgrades": [
+    "wider_window",
+    "wider_window",
+    "line_serpent",
+    "steady_hand"
+   ],
+   "edits": [
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "Riders on the Steppe",
+    "text": "Whole armies arrive at once. Commit in force.",
+    "conditions": [
+     "burning_gate"
+    ],
+    "target": 120
+   },
+   {
+    "name": "The Siege Engines",
+    "text": "Fire and stone fall on walled cities. Tartarus hungers.",
+    "conditions": [
+     "rising_flames"
+    ],
+    "target": 230
+   },
+   {
+    "name": "Cities of Ash",
+    "text": "Entire cities arrive together. Reward the great processions.",
+    "conditions": [
+     "short_crossing"
+    ],
+    "target": 380
+   },
+   {
+    "name": "The Wandering Horde",
+    "text": "A wild star rides from wheel to wheel like the horsemen themselves.",
+    "conditions": [
+     "wandering_star",
+     "loaded_dice"
+    ],
+    "target": 560
+   }
+  ],
+  "scale": 1.42,
+  "spins": 9
+ },
+ {
+  "id": "black_death",
+  "title": "The Black Death",
+  "era": "1347 to 1351",
+  "place": "Europe, the Middle East and North Africa",
+  "summary": "Plague arrives in the ports of the Mediterranean and spreads along every road. In four years perhaps a third of Europe dies.",
+  "epilogue": "Bells tolled until there was no one left to ring them. Those who survived inherited a changed world.",
+  "legacy": 24,
+  "kit": {
+   "grace": 16,
+   "upgrades": [
+    "wider_window",
+    "wider_window",
+    "line_descent",
+    "meadow_song"
+   ],
+   "edits": [
+    "new_wheel",
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "Ships of the Dead",
+    "text": "Galleys drift into harbour with no living crew. The graves will not stay shut, and hope dims.",
+    "conditions": [
+     "hungry_void"
+    ],
+    "target": 160
+   },
+   {
+    "name": "The Dance of Death",
+    "text": "Every street has its cart. Light gathers as the multitude descends.",
+    "conditions": [
+     "dimmed_laurels"
+    ],
+    "target": 300
+   },
+   {
+    "name": "Flagellants",
+    "text": "Fear and fury spread faster than the plague. The fires of Tartarus burn high.",
+    "conditions": [
+     "burning_gate",
+     "short_crossing"
+    ],
+    "target": 500
+   },
+   {
+    "name": "A Third of the World",
+    "text": "The great dying peaks. The meadows overflow and the ferry is packed.",
+    "conditions": [
+     "pale_meadows",
+     "bound_hands"
+    ],
+    "target": 760
+   }
+  ],
+  "scale": 1.16,
+  "spins": 9
+ },
+ {
+  "id": "thirty_years",
+  "title": "The Thirty Years' War",
+  "era": "1618 to 1648",
+  "place": "The Holy Roman Empire",
+  "summary": "A war of faith and crowns tears across central Europe for a generation. Armies, hunger and disease empty whole regions.",
+  "epilogue": "The Peace of Westphalia redrew the map of Europe. The villages it described were often empty.",
+  "legacy": 26,
+  "kit": {
+   "grace": 18,
+   "upgrades": [
+    "wider_window",
+    "wider_window",
+    "line_serpent",
+    "line_descent",
+    "clothos_thread"
+   ],
+   "edits": [
+    "new_wheel",
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "The Defenestration",
+    "text": "Mercenaries are paid in plunder. Obols flow freely through the machine.",
+    "conditions": [
+     "ferrymans_market"
+    ],
+    "target": 200
+   },
+   {
+    "name": "The Sack of Magdeburg",
+    "text": "A city of thirty thousand burns in a day.",
+    "conditions": [
+     "judgment_of_fire"
+    ],
+    "target": 380
+   },
+   {
+    "name": "Hunger Follows the Armies",
+    "text": "The broken land grinds the machine; the dead come in crowds.",
+    "conditions": [
+     "hungry_void",
+     "loaded_dice"
+    ],
+    "target": 620
+   },
+   {
+    "name": "A Generation Lost",
+    "text": "The last years of war. Great processions and restless graves.",
+    "conditions": [
+     "dimmed_laurels",
+     "short_crossing"
+    ],
+    "target": 900
+   }
+  ],
+  "scale": 1.56,
+  "spins": 9
+ },
+ {
+  "id": "lisbon",
+  "title": "The Lisbon Earthquake",
+  "era": "1 November 1755",
+  "place": "Lisbon, Portugal",
+  "summary": "On All Saints' Day the earth heaves beneath one of Europe's richest cities. Fire follows the quake, and a tsunami follows the fire.",
+  "epilogue": "Philosophers argued for decades over what the disaster meant. The city was rebuilt on a grid designed to stand.",
+  "legacy": 28,
+  "kit": {
+   "grace": 20,
+   "upgrades": [
+    "wider_window",
+    "wider_window",
+    "line_ascent",
+    "line_descent",
+    "golden_laurels"
+   ],
+   "edits": [
+    "new_wheel",
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "Candles on All Saints' Day",
+    "text": "Churches collapse on their congregations. One wheel is shaken loose.",
+    "conditions": [
+     "rising_flames"
+    ],
+    "target": 240
+   },
+   {
+    "name": "The Second Shock",
+    "text": "The ground keeps moving. The favourable wheel moves with it.",
+    "conditions": [
+     "wandering_star"
+    ],
+    "target": 450
+   },
+   {
+    "name": "The City Burns",
+    "text": "Fires rage for five days as hope fades.",
+    "conditions": [
+     "burning_gate",
+     "hungry_void"
+    ],
+    "target": 720
+   },
+   {
+    "name": "The Sea Returns",
+    "text": "The harbour empties, then the ocean comes back. Every third wave is the worst.",
+    "conditions": [
+     "the_long_wait"
+    ],
+    "target": 1060
+   }
+  ],
+  "scale": 1.34,
+  "spins": 9
+ },
+ {
+  "id": "famine",
+  "title": "The Great Hunger",
+  "era": "1845 to 1852",
+  "place": "Ireland",
+  "summary": "Blight rots the potato harvest year after year. Food is still shipped away while a million people starve.",
+  "epilogue": "A million died and a million more emigrated. The island's population did not recover for over a century.",
+  "legacy": 30,
+  "kit": {
+   "grace": 22,
+   "upgrades": [
+    "wider_window",
+    "wider_window",
+    "wider_window",
+    "line_serpent",
+    "line_valley",
+    "meadow_song"
+   ],
+   "edits": [
+    "new_wheel",
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "Black Fields",
+    "text": "The harvest rots overnight. Even the coins of the ferryman count only as meadow.",
+    "conditions": [
+     "pale_meadows"
+    ],
+    "target": 280
+   },
+   {
+    "name": "The Soup Kitchens",
+    "text": "Relief comes too little and too late. Hope fades.",
+    "conditions": [
+     "dimmed_laurels"
+    ],
+    "target": 520
+   },
+   {
+    "name": "Fever Sheds",
+    "text": "Famine fever follows hunger. The graves are restless; the Judge is patient.",
+    "conditions": [
+     "bound_hands",
+     "hungry_void"
+    ],
+    "target": 850
+   },
+   {
+    "name": "Coffin Ships",
+    "text": "Emigrant ships cross the Atlantic, and too many souls cross another sea instead.",
+    "conditions": [
+     "judgment_of_fire",
+     "short_crossing"
+    ],
+    "target": 1250
+   }
+  ],
+  "scale": 1.15,
+  "spins": 9
+ },
+ {
+  "id": "krakatoa",
+  "title": "The Voice of Krakatoa",
+  "era": "27 August 1883",
+  "place": "The Sunda Strait",
+  "summary": "A volcanic island destroys itself with the loudest sound in recorded history. Tsunamis sweep the coasts of Java and Sumatra.",
+  "epilogue": "Ash circled the globe. For months, sunsets on the far side of the world burned red.",
+  "legacy": 32,
+  "kit": {
+   "grace": 24,
+   "upgrades": [
+    "wider_window",
+    "wider_window",
+    "wider_window",
+    "line_descent",
+    "line_ascent",
+    "cerberus_watch"
+   ],
+   "edits": [
+    "new_wheel",
+    "new_wheel",
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "The Mountain Clears Its Throat",
+    "text": "Pumice rains on passing ships. The deep fires stir.",
+    "conditions": [
+     "burning_gate"
+    ],
+    "target": 330
+   },
+   {
+    "name": "The Loudest Sound",
+    "text": "The blast is heard four thousand kilometres away. The machine is shaken and its blessing fades.",
+    "conditions": [
+     "hungry_void",
+     "dimmed_laurels"
+    ],
+    "target": 620
+   },
+   {
+    "name": "The Great Waves",
+    "text": "Walls of water roll from coast to coast, carrying the favoured wheel with them.",
+    "conditions": [
+     "wandering_star"
+    ],
+    "target": 1000
+   },
+   {
+    "name": "The Red Sky",
+    "text": "The final count arrives at once, beneath a burning sky.",
+    "conditions": [
+     "judgment_of_fire",
+     "the_long_wait"
+    ],
+    "target": 1500
+   }
+  ],
+  "scale": 1.04,
+  "spins": 9
+ },
+ {
+  "id": "great_war",
+  "title": "The Great War",
+  "era": "1914 to 1918",
+  "place": "The Western and Eastern Fronts",
+  "summary": "Industrial war comes to Europe. Machine guns, artillery and gas turn a few miles of mud into the deadliest ground on Earth.",
+  "epilogue": "They called it the war to end all wars. The Judgment Engine was not retired.",
+  "legacy": 36,
+  "kit": {
+   "grace": 30,
+   "upgrades": [
+    "wider_window",
+    "wider_window",
+    "wider_window",
+    "line_serpent",
+    "line_descent",
+    "line_ascent",
+    "steady_hand"
+   ],
+   "edits": [
+    "new_wheel",
+    "new_wheel",
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "Over by Christmas",
+    "text": "Whole regiments arrive together. Commit in force.",
+    "conditions": [
+     "favourable_winds"
+    ],
+    "target": 400
+   },
+   {
+    "name": "The Trenches",
+    "text": "Shellfire and mud. The fires below roar, and the graves will not lie still.",
+    "conditions": [
+     "burning_gate",
+     "bound_hands"
+    ],
+    "target": 750
+   },
+   {
+    "name": "The Somme",
+    "text": "Tens of thousands in a single morning. The machine shudders under the barrage.",
+    "conditions": [
+     "hungry_void",
+     "loaded_dice"
+    ],
+    "target": 1200
+   },
+   {
+    "name": "The Last Offensive",
+    "text": "Exhausted armies throw everything into the final year as hope runs thin.",
+    "conditions": [
+     "judgment_of_fire",
+     "short_crossing"
+    ],
+    "target": 1800
+   }
+  ],
+  "scale": 1.29,
+  "spins": 9
+ },
+ {
+  "id": "influenza",
+  "title": "The Influenza of 1918",
+  "era": "1918 to 1920",
+  "place": "Every continent",
+  "summary": "As the war ends, a new influenza circles the globe in three waves. It kills more people than the war itself, the young and healthy most of all.",
+  "epilogue": "The pandemic faded as quietly as it came. Your machine, refined across the ages, saved more souls than anyone will ever count.",
+  "legacy": 50,
+  "kit": {
+   "grace": 30,
+   "upgrades": [
+    "wider_window",
+    "wider_window",
+    "wider_window",
+    "line_valley",
+    "line_crown",
+    "line_descent",
+    "consolation"
+   ],
+   "edits": [
+    "new_wheel",
+    "new_wheel",
+    "new_wheel",
+    "new_wheel"
+   ]
+  },
+  "waves": [
+   {
+    "name": "The Spring Wave",
+    "text": "A mild illness in army camps. The graves are uneasy.",
+    "conditions": [
+     "pale_meadows"
+    ],
+    "target": 480
+   },
+   {
+    "name": "The Deadly Autumn",
+    "text": "The second wave kills within days. Hope fades and the ferry overflows.",
+    "conditions": [
+     "dimmed_laurels",
+     "short_crossing"
+    ],
+    "target": 900
+   },
+   {
+    "name": "No Coffins Left",
+    "text": "Cities run out of gravediggers. The meadows fill, and the fires burn.",
+    "conditions": [
+     "burning_gate",
+     "hungry_void"
+    ],
+    "target": 1450
+   },
+   {
+    "name": "The Third Wave",
+    "text": "The last and largest procession of the chronicle. Every soul you have learned to save, save now.",
+    "conditions": [
+     "judgment_of_fire",
+     "the_long_wait"
+    ],
+    "target": 2200
+   }
+  ],
+  "scale": 1.22,
+  "spins": 9
+ }
+]
