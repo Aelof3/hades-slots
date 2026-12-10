@@ -1,0 +1,445 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": "tiles-new",
+      "kind": "sheet",
+      "columns": 7,
+      "rows": 2,
+      "ids": [
+        "lantern",
+        "fury",
+        "mirror",
+        "pomegranate",
+        "cerberus",
+        "hourglass",
+        "bough",
+        "ferry",
+        "bomb",
+        "plague",
+        "chains",
+        "cursed_coin",
+        "shade",
+        "rot"
+      ],
+      "prompt": "Remove ALL background haze and texture from this 14-icon atlas. Preserve the 14 pixel art objects exactly and preserve layout, but replace every pixel between and around the icons with fully transparent alpha=0. Hard clean cutout silhouettes. No ground shadows, no glow outside silhouettes, no background colors, no noise, no checkerboard. Icons should be opaque, gutters entirely empty alpha. This is a game sprite atlas for automated slicing.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-faf008bd-eb27-4558-830e-327fffb44563.png"
+    },
+    {
+      "id": "upgrades-new-20",
+      "kind": "sheet",
+      "columns": 5,
+      "rows": 4,
+      "ids": [
+        "ench_gild",
+        "ench_haunt",
+        "ench_crack",
+        "ench_seal",
+        "exile",
+        "purify",
+        "transmute",
+        "arsenal",
+        "demolition_rites",
+        "pestilence_choir",
+        "unbound",
+        "lamentations",
+        "warded_purse",
+        "salted_earth",
+        "connoisseur_of_ruin",
+        "infernal_bargain",
+        "plague_doctors_gift",
+        "chained_fortune",
+        "rotten_riches",
+        "mourners_veil"
+      ],
+      "prompt": "Use case: stylized-concept. Production sprite sheet for a dark gothic pixel-art game about Hades. True transparent background: completely empty alpha=0 gutters, no background texture, no shadows outside sprites, no glow haze. Sharp pixel clusters, bold readable silhouettes, dark plum and navy outlines, lavender metal highlights, restrained gold, crimson and spectral teal accents. No words, numbers, labels, grid lines or surrounding panels. Generous spacing and outer margin. Icons opaque with crisp cutout edges, centered, uniformly scaled. 20 distinct upgrade symbols in EXACT 5 columns and 4 rows on a square canvas. Each within central 65% of its cell. Row1: gilding brush painting gold leaf on a stone tile; violet spirit wrapping a tile; fractured glass tile; crimson wax seal with skull; tile ejected through broken iron gate. Row2: silver censer with clean blue smoke; golden alchemical transmutation circle; gothic reliquary shelf holding three relics; iron pincers cutting skull-bomb fuse; plague mask behind protective silver bell. Row3: snapping broken shackles; black mourning lyre with blue teardrop; purple coin purse protected by silver ward; salt shaker pouring crystals on wilted fungus; ornate chalice holding broken relic fragments. Row4: infernal signed scroll and red claw; plague doctor's green elixir gift; gold lucky coin bound by chains; open treasure chest with pale fungus; torn mourning veil with single lavender tear. Clearly separate isolated objects, no connecting ornaments.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-1b11d3d7-0dfe-49cd-b893-c41ceeb8f80b.png"
+    },
+    {
+      "id": "upgrades-legacy-1",
+      "kind": "sheet",
+      "columns": 5,
+      "rows": 4,
+      "ids": [
+        "new_wheel",
+        "wider_window",
+        "line_serpent",
+        "line_descent",
+        "line_ascent",
+        "line_valley",
+        "line_crown",
+        "borrowed_wheel",
+        "glimpse_beyond",
+        "fleeting_serpent",
+        "borrowed_hour",
+        "laurel_seeds",
+        "elysian_bloom",
+        "elysian_tide",
+        "golden_laurels",
+        "choir_of_heroes",
+        "radiant_glimmer",
+        "golden_road",
+        "paradise_found",
+        "short_path"
+      ],
+      "prompt": "Use case: stylized-concept. Production sprite sheet for a dark gothic pixel-art game about Hades. True transparent background: completely empty alpha=0 gutters, no background texture, no shadows outside sprites, no glow haze. Sharp pixel clusters, bold readable silhouettes, dark plum and navy outlines, lavender metal highlights, restrained gold, crimson and spectral teal accents. No words, numbers, labels, grid lines or surrounding panels. Generous spacing and outer margin. Icons opaque with crisp cutout edges, centered, uniformly scaled. EXACT 5 columns by 4 rows, 20 separate icons, square canvas, ample empty gutters. Row1: forge hammer striking a slot wheel; gothic window widening outward; serpent bent into a zigzag payline; descending stair of gold tiles; ascending stair of silver tiles. Row2: five gems in a V valley; five gems making a peaked crown; spectral borrowed cogwheel; eye peering through a narrow rift; fading ghost serpent. Row3: hourglass carried by a wing; small pouch spilling laurel seeds; blooming laurel sprig; wave of golden leaves; golden laurel wreath around a purple gemstone. Row4: three spectral hero helmets singing; single gold star shining through darkness; gold paved road curving into gate; miniature paradise temple with radiant entrance; short stepping stone path between two pillars.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-b49d9a65-08f8-4f5c-9cea-c11135b7e801.png",
+      "pre_spacing_source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-37c98e77-b287-47c4-ab82-62b7c8e2f358.png",
+      "spacing_prompt": "Edit this exact 20-icon sprite sheet. Keep ALL TWENTY existing icon subjects, colors, pixel-art style, reading order and 5-column by 4-row layout. Change only spacing and scale: shrink each complete icon to 75 percent of its current size and center it in its own equal grid cell. Every icon INCLUDING all detached particles, threads, wisps and flourishes must fit entirely within central 70 percent of its cell. This must create wide, completely clear transparent alpha=0 gutters horizontally and vertically between every icon. Do not join neighbouring icons. Do not add backing shapes or background. Preserve crisp opaque sprite cutouts. No text."
+    },
+    {
+      "id": "upgrades-legacy-2",
+      "kind": "sheet",
+      "columns": 5,
+      "rows": 4,
+      "ids": [
+        "blessed_neighbours",
+        "echoing_laurel",
+        "paradise_echo",
+        "fervour",
+        "hymn_of_the_fields",
+        "pale_lilies",
+        "meadow_song",
+        "quiet_fields",
+        "second_chance",
+        "consolation",
+        "thousand_lamps",
+        "fields_without_end",
+        "purge_the_flames",
+        "meadow_mercy",
+        "respite",
+        "ledger_of_mercy",
+        "coins_for_the_ferryman",
+        "coins_in_the_dust",
+        "spare_change",
+        "toll_road"
+      ],
+      "prompt": "Use case: stylized-concept. Production sprite sheet for a dark gothic pixel-art game about Hades. True transparent background: completely empty alpha=0 gutters, no background texture, no shadows outside sprites, no glow haze. Sharp pixel clusters, bold readable silhouettes, dark plum and navy outlines, lavender metal highlights, restrained gold, crimson and spectral teal accents. No words, numbers, labels, grid lines or surrounding panels. Generous spacing and outer margin. Icons opaque with crisp cutout edges, centered, uniformly scaled. EXACT 5 columns by 4 rows, 20 separate icons, square canvas, ample empty gutters. Row1: two adjacent stone tiles linked by a gold halo; laurel leaf with two ghostly echoes; temple echoed in a silver mirror; burning gold heart; open hymn book with laurel and musical note. Row2: three pale lilies; violet meadow flower shaped like musical note; tuft of pale grass beneath a crescent; cracked hourglass restored with gold; comforting skeletal hand holding a blue soul. Row3: cluster of tiny hanging lamps; field of pale flowers winding into infinity; silver chalice extinguishing a red flame; lily cupped by two gentle hands; small stone bench below a crescent. Row4: open ledger with blue soul seal; two gold coins beside ferry oar; coins half buried in purple dust; small stack of loose silver coins; stone toll arch with a dangling coin.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-50504e84-b828-4908-9a90-8a12314c3c91.png"
+    },
+    {
+      "id": "upgrades-legacy-4",
+      "kind": "sheet",
+      "columns": 5,
+      "rows": 4,
+      "ids": [
+        "last_light",
+        "gate_keys",
+        "weavers_loom",
+        "stoke_the_fires",
+        "cerberus_watch",
+        "hellfire_harvest",
+        "infernal_tithe",
+        "bone_pit",
+        "infernal_pact",
+        "crown_of_ash",
+        "favour_of_hades",
+        "brimstone_shield",
+        "throne_of_ash",
+        "hephaestus_anvil",
+        "fortunes_thread",
+        "combo_pillar",
+        "combo_block",
+        "combo_host",
+        "combo_corners",
+        "combo_cross"
+      ],
+      "prompt": "Use case: stylized-concept. Production sprite sheet for a dark gothic pixel-art game about Hades. True transparent background: completely empty alpha=0 gutters, no background texture, no shadows outside sprites, no glow haze. Sharp pixel clusters, bold readable silhouettes, dark plum and navy outlines, lavender metal highlights, restrained gold, crimson and spectral teal accents. No words, numbers, labels, grid lines or surrounding panels. Generous spacing and outer margin. Icons opaque with crisp cutout edges, centered, uniformly scaled. EXACT 5 columns by 4 rows, 20 icons, square canvas, ample empty gutters. Row1: solitary candle inside dark lantern; three ornate gate keys; small fate-weaving loom; iron bellows feeding a red brazier; three-headed Cerberus guard bust. Row2: sickle harvesting brimstone crystals; burning red coin atop tithe bowl; shallow pit of bones; red wax pact with skeletal handshake; crown made of gray ash and garnets. Row3: dark hand rolling cosmic dice; obsidian shield inset with red sulfur gem; empty black throne dusted with ash; Hephaestus anvil and gold hammer; gold thread encircling lucky star. Row4: three violet tiles stacked as pillar; four purple tiles forming square sanctum; fan of gold laurel-bearing tiles; four corner gate towers arranged around empty center; five tiles in cross shape.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-2535e9d0-6281-4d42-a88d-725803a5b82f.png",
+      "pre_spacing_source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-6074cb03-050b-4a97-806d-deb7dd139b34.png",
+      "spacing_prompt": "Edit this exact 20-icon sprite sheet. Keep ALL TWENTY existing icon subjects, colors, pixel-art style, reading order and 5-column by 4-row layout. Change only spacing and scale: shrink each complete icon to 75 percent of its current size and center it in its own equal grid cell. Every icon INCLUDING all detached particles, threads, wisps and flourishes must fit entirely within central 70 percent of its cell. This must create wide, completely clear transparent alpha=0 gutters horizontally and vertically between every icon. Do not join neighbouring icons. Do not add backing shapes or background. Preserve crisp opaque sprite cutouts. No text."
+    },
+    {
+      "id": "upgrades-legacy-3",
+      "kind": "sheet",
+      "columns": 5,
+      "rows": 4,
+      "ids": [
+        "ferrymans_interest",
+        "charons_discount",
+        "gilded_oars",
+        "charons_favour",
+        "unspent_time",
+        "ferrymans_hoard",
+        "steady_hand",
+        "clothos_thread",
+        "lachesis_measure",
+        "atropos_touch",
+        "loaded_coin",
+        "triple_or_nothing",
+        "hedged_bet",
+        "the_longer_night",
+        "two_futures",
+        "momentum",
+        "harmony_of_spheres",
+        "wild_bloom",
+        "wild_seed",
+        "mirror_of_souls"
+      ],
+      "prompt": "Use case: stylized-concept. Production sprite sheet for a dark gothic pixel-art game about Hades. True transparent background: completely empty alpha=0 gutters, no background texture, no shadows outside sprites, no glow haze. Sharp pixel clusters, bold readable silhouettes, dark plum and navy outlines, lavender metal highlights, restrained gold, crimson and spectral teal accents. No words, numbers, labels, grid lines or surrounding panels. Generous spacing and outer margin. Icons opaque with crisp cutout edges, centered, uniformly scaled. EXACT 5 columns by 4 rows, 20 icons, square canvas, ample empty gutters. Row1: gold coin sprouting smaller coins; ferry ticket pierced by an obol; crossed gilded oars; hooded ferryman holding blessing coin; hourglass with silver sand saved in bottom. Row2: treasure pile in small ferry boat; steady armored hand holding wheel; violet thread wound on spindle; silver measuring thread and ruler; dark scissors cutting luminous thread. Row3: weighted coin with tiny hidden lead weight; three dice stacked above void; coin protected by thorn hedge; long crescent moon wrapping hourglass; forked divination mirror showing two stars. Row4: spinning cog with three directional trailing arcs; three orbiting silver celestial spheres; violet wildflower with star petals; iridescent star-shaped seed; ornate mirror with spectral face.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-81ec9d82-9156-4496-b9cc-9daa85c1082f.png",
+      "original_source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-8890cfaf-c586-4aeb-ab40-ea2d39121cc7.png",
+      "cleanup_prompt": "Edit this game sprite atlas: remove ALL background pixels, colored haze, glow, noise, and shadows between sprites and inside hollow frames. Background must be entirely alpha=0 transparent, not black paint. Preserve the exact existing 20 icon illustrations and their locations, colors, dimensions. Keep only the crisp pixel-art foreground objects as opaque cutouts. No soft effects outside silhouettes. Do not add new objects or change layout.",
+      "pre_spacing_source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-f735a6a5-140c-48ab-9215-cd2f12e17490.png",
+      "spacing_prompt": "Edit this exact 20-icon sprite sheet. Keep ALL TWENTY existing icon subjects, colors, pixel-art style, reading order and 5-column by 4-row layout. Change only spacing and scale: shrink each complete icon to 75 percent of its current size and center it in its own equal grid cell. Every icon INCLUDING all detached particles, threads, wisps and flourishes must fit entirely within central 70 percent of its cell. This must create wide, completely clear transparent alpha=0 gutters horizontally and vertically between every icon. Do not join neighbouring icons. Do not add backing shapes or background. Preserve crisp opaque sprite cutouts. No text."
+    },
+    {
+      "id": "upgrades-legacy-5-and-resonances",
+      "columns": 5,
+      "rows": 2,
+      "ids": [
+        "combo_balance",
+        "combo_unanimous",
+        "line_chalice",
+        "line_steps",
+        "line_twin_peaks",
+        "resonance_laurel",
+        "resonance_mercy",
+        "resonance_ferry",
+        "resonance_fate",
+        "resonance_abyss"
+      ],
+      "detail": "Exactly 5 columns by 2 rows, wide canvas. Ten compact distinct icons. Row1: balance scales holding white lily and crimson skull; three matching verdict seals bound together; chalice-shaped arrangement of purple gemstones; staircase of three gold gems; twin mountain peak arrangement of five violet gems. Row2: simple gold laurel wreath; silver cupped hand cradling pale lily; dark ferry boat with single gold oar; three silver fate threads intertwined around spindle; jagged violet abyss rift inside dark circular stone. No text.",
+      "kind": "sheet",
+      "prompt": "Use case: stylized-concept. Production sprite sheet for a dark gothic pixel-art game about Hades. True transparent background: completely empty alpha=0 gutters, no background texture, no shadows outside sprites, no glow haze. Sharp pixel clusters, bold readable silhouettes, dark plum and navy outlines, lavender metal highlights, restrained gold, crimson and spectral teal accents. No words, numbers, labels, grid lines or surrounding panels. Generous spacing and outer margin. Icons opaque with crisp cutout edges, centered, uniformly scaled. Exactly 5 columns by 2 rows, wide canvas. Ten compact distinct icons. Row1: balance scales holding white lily and crimson skull; three matching verdict seals bound together; chalice-shaped arrangement of purple gemstones; staircase of three gold gems; twin mountain peak arrangement of five violet gems. Row2: simple gold laurel wreath; silver cupped hand cradling pale lily; dark ferry boat with single gold oar; three silver fate threads intertwined around spindle; jagged violet abyss rift inside dark circular stone. No text.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-439bf45b-6e63-4cea-8228-ba5684a5e1bf.png"
+    },
+    {
+      "id": "conditions-21",
+      "columns": 7,
+      "rows": 3,
+      "ids": [
+        "still_waters",
+        "elysian_alignment",
+        "favourable_winds",
+        "ferrymans_market",
+        "wandering_star",
+        "generous_judge",
+        "short_crossing",
+        "dimmed_laurels",
+        "burning_gate",
+        "bound_hands",
+        "loaded_dice",
+        "rising_flames",
+        "hungry_void",
+        "judgment_of_fire",
+        "pale_meadows",
+        "the_long_wait",
+        "bound_in_chains",
+        "tribute_of_the_damned",
+        "planted_charges",
+        "the_weeping",
+        "pestilence"
+      ],
+      "detail": "EXACT 7 columns by 3 rows. 21 simple heraldic symbols with large empty gutters. Row1: still water ripple; aligned golden laurel and star; curling favorable breeze; coin beneath ferry sail; wandering star with tail; scales of justice bearing gift; short broken oar. Row2: dim wilted laurel; burning iron gate; bound gauntlet wrists; loaded purple dice; three rising red flames; jagged hungry black void mouth; gavel crowned with flame. Row3: pale meadow lilies; hourglass inside long crescent; locked iron chains; tarnished coin on offering bowl; planted skull bomb; weeping hooded shade with one blue tear; green plague mask.",
+      "kind": "sheet",
+      "prompt": "Use case: stylized-concept. Production sprite sheet for a dark gothic pixel-art game about Hades. True transparent background: completely empty alpha=0 gutters, no background texture, no shadows outside sprites, no glow haze. Sharp pixel clusters, bold readable silhouettes, dark plum and navy outlines, lavender metal highlights, restrained gold, crimson and spectral teal accents. No words, numbers, labels, grid lines or surrounding panels. Generous spacing and outer margin. Icons opaque with crisp cutout edges, centered, uniformly scaled. EXACT 7 columns by 3 rows. 21 simple heraldic symbols with large empty gutters. Row1: still water ripple; aligned golden laurel and star; curling favorable breeze; coin beneath ferry sail; wandering star with tail; scales of justice bearing gift; short broken oar. Row2: dim wilted laurel; burning iron gate; bound gauntlet wrists; loaded purple dice; three rising red flames; jagged hungry black void mouth; gavel crowned with flame. Row3: pale meadow lilies; hourglass inside long crescent; locked iron chains; tarnished coin on offering bowl; planted skull bomb; weeping hooded shade with one blue tear; green plague mask.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0cbacd70-9ae0-4ea1-bbf8-68c4393ef53b.png"
+    },
+    {
+      "id": "ui-endless-and-pips",
+      "columns": 2,
+      "rows": 3,
+      "ids": [
+        "endless_off",
+        "endless_on",
+        "endless_hover_off",
+        "endless_hover_on",
+        "special_slot_empty",
+        "special_slot_filled"
+      ],
+      "detail": "UI CONTROL ASSET SHEET, EXACT 2 columns by 3 rows. Row1 two identical compact horizontal toggle switch frames, gothic dark purple iron beveled edges and restrained diamond corner details; first OFF with gray amethyst thumb at LEFT, second ON with luminous violet thumb at RIGHT. Row2 same two switches with thin pale cyan HOVER outline, first hover-off LEFT, second hover-on RIGHT. Row3 two matching small diamond gem sockets: EMPTY dark indigo socket, FILLED violet cut gem. Controls must remain simple and readable when toggles are downscaled to 48x24 pixels and pips to 16x16. No text or icons on switches. Leave generous fully transparent gaps. Exact same frame shape and size for all four switches.",
+      "kind": "sheet",
+      "prompt": "Use case: stylized-concept. Production sprite sheet for a dark gothic pixel-art game about Hades. True transparent background: completely empty alpha=0 gutters, no background texture, no shadows outside sprites, no glow haze. Sharp pixel clusters, bold readable silhouettes, dark plum and navy outlines, lavender metal highlights, restrained gold, crimson and spectral teal accents. No words, numbers, labels, grid lines or surrounding panels. Generous spacing and outer margin. Icons opaque with crisp cutout edges, centered, uniformly scaled. UI CONTROL ASSET SHEET, EXACT 2 columns by 3 rows. Row1 two identical compact horizontal toggle switch frames, gothic dark purple iron beveled edges and restrained diamond corner details; first OFF with gray amethyst thumb at LEFT, second ON with luminous violet thumb at RIGHT. Row2 same two switches with thin pale cyan HOVER outline, first hover-off LEFT, second hover-on RIGHT. Row3 two matching small diamond gem sockets: EMPTY dark indigo socket, FILLED violet cut gem. Controls must remain simple and readable when toggles are downscaled to 48x24 pixels and pips to 16x16. No text or icons on switches. Leave generous fully transparent gaps. Exact same frame shape and size for all four switches.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-78c5bc71-511a-4a80-9199-97a75a375a27.png"
+    },
+    {
+      "id": "enchantment-overlays",
+      "kind": "sheet",
+      "columns": 3,
+      "rows": 2,
+      "ids": [
+        "gilded",
+        "haunted",
+        "cracked_1",
+        "cracked_2",
+        "cracked_3",
+        "sealed"
+      ],
+      "prompt": "Use case: stylized-concept. Production sprite sheet for a dark gothic pixel-art game about Hades. True transparent background: completely empty alpha=0 gutters, no background texture, no shadows outside sprites, no glow haze. Sharp pixel clusters, bold readable silhouettes, dark plum and navy outlines, lavender metal highlights, restrained gold, crimson and spectral teal accents. No words, numbers, labels, grid lines or surrounding panels. Generous spacing and outer margin. Icons opaque with crisp cutout edges, centered, uniformly scaled. Six TILE OVERLAYS in EXACT 3 columns by 2 rows, equal square cells. All six overlays designed for same square tile, identical square footprint inset 20% from cell edges. Crucial: tile interiors are EMPTY TRANSPARENT alpha=0, no solid tile base, no solid backing, no dark squares. Row1: thin gilded gold-leaf SQUARE border with transparent center; a SQUARE ring of sparse violet ghost wisps hugging edges leaving transparent center; ONE thin diagonal silver glass crack suspended on transparency. Row2: TWO thin branching silver glass cracks on transparency; THREE thin branching silver glass cracks on transparency; single small crimson skull wax seal in bottom-right corner of its otherwise empty tile footprint, two short ribbon ends. No background or sample tiles. Clean alpha cutout overlay elements only.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-c0446474-b615-496a-92b6-10d655232ed7.png",
+      "original_source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-c23b0c87-b3cf-444d-b4f8-9fe9cde2ab6e.png",
+      "cleanup_prompt": "Edit this game sprite atlas: remove ALL background pixels, colored haze, glow, noise, and shadows between sprites and inside hollow frames. Background must be entirely alpha=0 transparent, not black paint. Preserve the exact existing six overlays, including fine crack lines and fully hollow frame centers and their locations, colors, dimensions. Keep only the crisp pixel-art foreground objects as opaque cutouts. No soft effects outside silhouettes. Do not add new objects or change layout.",
+      "selected_version": "Detailed first cleanup: transparent centers verified"
+    },
+    {
+      "id": "background-great_deluge",
+      "title": "The Great Deluge",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: A drowned ancient world: immense storm-blue floodwater, half-submerged stone columns at the sides, distant ark-like boat silhouette, pale lightning in purple storm clouds.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-86f9ac6c-eec2-467d-9953-dfaee9f0ced8.png"
+    },
+    {
+      "id": "background-wrath_of_thera",
+      "title": "The Wrath of Thera",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Minoan island catastrophe: shattered sea-facing painted columns at outer edges, Aegean waters, enormous distant volcanic ash plume to the upper left, dark blue waves and faint magenta lava.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-7ffc05e9-ed6f-4337-9f8c-ea82fe0eb19e.png"
+    },
+    {
+      "id": "background-fall_of_troy",
+      "title": "The Fall of Troy",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Ruined Bronze Age Troy at night: broken limestone battlements, fallen bronze shield at far left, distant wooden horse silhouette near left skyline, distant crimson embers and smoky violet sky.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-1b46cc3d-46bb-42e1-a3ae-19e1a9f5904d.png"
+    },
+    {
+      "id": "background-plague_of_athens",
+      "title": "The Plague of Athens",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Silent ancient Athens under sickly violet twilight: deserted Doric porticoes, abandoned terracotta water jars at side, Acropolis far left in mist, cold blue air and restrained muted green atmospheric accents.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a2b7d562-dfd9-4c48-a0f8-25171bddb24e.png"
+    },
+    {
+      "id": "background-burying_of_pompeii",
+      "title": "The Burying of Pompeii",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Ash-buried Pompeii: ruined Roman porticoes at edges, ash-coated roof silhouettes, Vesuvius smoking in distant upper left, few tiny red embers against indigo ash clouds; no people or bodies.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-f74ecaf8-04c1-441d-af03-c0adf9f5246b.png"
+    },
+    {
+      "id": "background-plague_of_justinian",
+      "title": "The Plague of Justinian",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Deserted Byzantine Constantinople at night: shadowed domes and arches at far sides, distant domed basilica left of center, abandoned market cloth, sparse blue lamps and purple mist.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-2a7fb14d-2c3c-47aa-b713-3bad08a8aa91.png",
+      "final_prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: The Plague of Justinian: deserted sixth-century Byzantine city in the distance, one low domed Christian basilica to the left, NO minarets or tall thin towers, sparse Byzantine arches, deserted market stalls at edges with burgundy cloth and dim blue lamps. Preserve reference foreground stage and gothic side framing, dark empty center. Match reference canvas exactly 1672 pixels wide by 941 pixels tall."
+    },
+    {
+      "id": "background-mongol_conquests",
+      "title": "The Mongol Conquests",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Desolate medieval steppe frontier: broken fortress walls at edges, torn horsehair standard far left, distant empty felt tents and mountain ridges under immense dark indigo sky.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-008927e6-8f74-4625-99f6-49d27e4415dd.png"
+    },
+    {
+      "id": "background-thirty_years_war",
+      "title": "The Thirty Years' War",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Ruined early-modern central European town: shattered timber houses at sides, broken pike and tattered banner far left, distant ruined church silhouette, cold violet smoke beneath navy sky.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-57fdb15e-15fd-4c99-ac9f-bfdf96743559.png"
+    },
+    {
+      "id": "background-black_death",
+      "title": "The Black Death",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Abandoned medieval European city under purple moon: steep gabled roofs and gothic bell tower at sides, deserted cart at far left, closed shutters, thick blue fog, no people or bodies.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9c7fbf94-4710-42be-ac27-bb528c9c8d05.png"
+    },
+    {
+      "id": "background-lisbon_earthquake",
+      "title": "The Lisbon Earthquake",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Shattered eighteenth-century Lisbon: broken baroque stone arches at edges, tilted bell tower in distance, cracked quay and dim storm-blue harbor, distant waves and restrained ember-red horizon.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-6b58ae95-5206-4cbf-8186-b10b94b64fa3.png"
+    },
+    {
+      "id": "background-great_hunger",
+      "title": "The Great Hunger",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Desolate nineteenth-century Irish landscape: ruined cottage walls at sides, empty furrowed fields in distance, withered potato stalks near far left edge, distant stone church beneath cold blue rainclouds; solemn no people.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-015fccaa-6a04-40a5-af7d-1b1e09b1eab5.png"
+    },
+    {
+      "id": "background-voice_of_krakatoa",
+      "title": "The Voice of Krakatoa",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Volcanic strait at night: dark tropical cliff silhouettes at side edges, gigantic distant Krakatoa eruption plume to upper left, violet lightning and dim crimson volcanic glow above dark blue sea.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-07de4cd1-acdd-4c24-899c-c68b60f96195.png"
+    },
+    {
+      "id": "background-great_war",
+      "title": "The Great War",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Empty World War One battlefield at night: ruined stone fortification sides, splintered bare trees and barbed wire at edges, distant trench silhouettes, cold navy mist and tiny muted crimson distant flashes; no soldiers or bodies.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9e7725c2-07f2-4304-92d9-b7d1eff8e018.png"
+    },
+    {
+      "id": "background-influenza_1918",
+      "title": "The Influenza of 1918",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Silent early-twentieth-century city after midnight: deserted brick hospital facades at side edges, shuttered windows, old street lamp far left, distant hospital windows and low violet fog; no people, no text.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-e3171a38-5c0c-4148-80af-db10c6fb68da.png"
+    },
+    {
+      "id": "background-abyss_01",
+      "title": "The Abyss \u2014 Shallows",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Underworld cavern of immeasurable depth instead of open sky. No moon. Broken gothic spires at sides descend into deep blue fog, immense hanging chains far sides, tiny violet mineral seams. Central area dark empty navy void, ominous and readable. Retain foreground stone stage exactly.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-bb4d44f5-fb6f-4d02-9eb5-c7b64d8e8e99.png"
+    },
+    {
+      "id": "background-abyss_02",
+      "title": "The Abyss \u2014 Depths",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Deepest underworld void. Much darker than reference. No sky, no moon, no clouds. Near-black violet abyss, fractured obsidian ribs towering at extreme sides, sparse tiny cold purple fissures in edges. Distant architecture nearly swallowed by darkness. Central area clean near-black indigo. Stone foreground stage faint violet rimlight, readable silhouettes. Oppressive huge scale.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-ce0b4d81-693c-4b52-8fad-ff578714eb00.png"
+    },
+    {
+      "id": "background-standard_styx",
+      "title": "Standard \u2014 Banks of the Styx",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Quiet River Styx at midnight. Gothic stone framing and stage, low winding dark-blue river through distant ruins, very small boat silhouette far left, cold violet moon upper right. Few restrained cyan lamps at edges.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-7bd689cc-aede-4dd8-a3c6-ff2b1414bb24.png"
+    },
+    {
+      "id": "background-standard_meadows",
+      "title": "Standard \u2014 Asphodel Mist",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Underworld asphodel meadows under violet crescent moon. Gothic framing and stone stage, pale ghostly flowers only along outer edges, distant rolling blue mist and broken aqueducts, center dark navy.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-f1cfde4d-ff24-4ace-9986-b5b4bc4f725e.png"
+    },
+    {
+      "id": "background-standard_eclipse",
+      "title": "Standard \u2014 Eclipse Court",
+      "kind": "background",
+      "prompt": "Use case: stylized-concept. Standalone full-screen gameplay BACKGROUND for gothic pixel-art Hades slot game. Widescreen 16:9, target 1672x941. Reference image is COMPOSITION AND PIXEL STYLE only. Preserve composition: foreground horizontal dark stone stage runs across bottom at y=80% with shallow front face below; tall ruined architectural framing confined to far left 15% and far right 15%; center 65% and lower center remain dark quiet open negative space for separately rendered giant Hades and slot machine. Horizon low; larger story motifs placed in upper left or far sides. Deep navy blue, midnight purple and muted lavender, small restrained thematic accents, crisp large pixel clusters matching reference, flat layered 2D scenery not painted realism. No Hades, no machine, no UI, no portals, no characters, no text, no border. Chapter atmosphere: Court of Hades during a violet lunar eclipse. Gothic framing and stone stage, purple-black eclipsed moon upper right with faint crimson rim, distant castle silhouettes, torn burgundy banners at sides and sparse falling ash. Central negative space deep blue.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-57de071a-f8ee-4b9d-ac58-6ccc2be8abd4.png"
+    },
+    {
+      "id": "chapter-cards-1",
+      "kind": "sheet",
+      "columns": 4,
+      "rows": 2,
+      "ids": [
+        "great_deluge",
+        "fall_of_troy",
+        "wrath_of_thera",
+        "plague_of_athens",
+        "burying_of_pompeii",
+        "plague_of_justinian",
+        "mongol_conquests",
+        "black_death"
+      ],
+      "prompt": "Use case: stylized-concept. Sprite atlas of 8 distinct SQUARE CHAPTER ILLUSTRATION CARDS for a gothic pixel-art game. EXACT 4 columns and 2 rows, all same size square panels. Each panel has a simple thin dark violet iron square border, opaque scene inside, generous fully transparent gutters outside. No labels, no words, no numbers. Bold readable environmental compositions with a strong focal object per panel, intended at 200px square. Crisp pixel-art clusters, midnight blue and deep purple, lavender edges, restrained crimson and cold teal accents; solemn, haunted, never cute. No characters, no bodies, no gore. Reading order left to right then next row: Card 1: A drowned ancient world: immense storm-blue floodwater, half-submerged stone columns at the sides, distant ark-like boat silhouette, pale lightning in purple storm clouds. Card 2: Ruined Bronze Age Troy at night: broken limestone battlements, fallen bronze shield at far left, distant wooden horse silhouette near left skyline, distant crimson embers and smoky violet sky. Card 3: Minoan island catastrophe: shattered sea-facing painted columns at outer edges, Aegean waters, enormous distant volcanic ash plume to the upper left, dark blue waves and faint magenta lava. Card 4: Silent ancient Athens under sickly violet twilight: deserted Doric porticoes, abandoned terracotta water jars at side, Acropolis far left in mist, cold blue air and restrained muted green atmospheric accents. Card 5: Ash-buried Pompeii: ruined Roman porticoes at edges, ash-coated roof silhouettes, Vesuvius smoking in distant upper left, few tiny red embers against indigo ash clouds; no people or bodies. Card 6: Deserted Byzantine Constantinople at night: shadowed domes and arches at far sides, distant domed basilica left of center, abandoned market cloth, sparse blue lamps and purple mist. Card 7: Desolate medieval steppe frontier: broken fortress walls at edges, torn horsehair standard far left, distant empty felt tents and mountain ridges under immense dark indigo sky. Card 8: Abandoned medieval European city under purple moon: steep gabled roofs and gothic bell tower at sides, deserted cart at far left, closed shutters, thick blue fog, no people or bodies. Each scene is a separate close composition, not a continuous panorama. No extra cards. For Byzantine chapter use domed sixth-century basilica WITHOUT minarets.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-193720b5-19a2-4d75-aabf-0028bd7f3989.png"
+    },
+    {
+      "id": "chapter-cards-2",
+      "kind": "sheet",
+      "columns": 3,
+      "rows": 2,
+      "ids": [
+        "thirty_years_war",
+        "lisbon_earthquake",
+        "great_hunger",
+        "voice_of_krakatoa",
+        "great_war",
+        "influenza_1918"
+      ],
+      "prompt": "Use case: stylized-concept. Sprite atlas of 6 distinct SQUARE CHAPTER ILLUSTRATION CARDS for a gothic pixel-art game. EXACT 3 columns and 2 rows, all same size square panels. Each panel has a simple thin dark violet iron square border, opaque scene inside, generous fully transparent gutters outside. No labels, no words, no numbers. Bold readable environmental compositions with a strong focal object per panel, intended at 200px square. Crisp pixel-art clusters, midnight blue and deep purple, lavender edges, restrained crimson and cold teal accents; solemn, haunted, never cute. No characters, no bodies, no gore. Reading order left to right then next row: Card 1: Ruined early-modern central European town: shattered timber houses at sides, broken pike and tattered banner far left, distant ruined church silhouette, cold violet smoke beneath navy sky. Card 2: Shattered eighteenth-century Lisbon: broken baroque stone arches at edges, tilted bell tower in distance, cracked quay and dim storm-blue harbor, distant waves and restrained ember-red horizon. Card 3: Desolate nineteenth-century Irish landscape: ruined cottage walls at sides, empty furrowed fields in distance, withered potato stalks near far left edge, distant stone church beneath cold blue rainclouds; solemn no people. Card 4: Volcanic strait at night: dark tropical cliff silhouettes at side edges, gigantic distant Krakatoa eruption plume to upper left, violet lightning and dim crimson volcanic glow above dark blue sea. Card 5: Empty World War One battlefield at night: ruined stone fortification sides, splintered bare trees and barbed wire at edges, distant trench silhouettes, cold navy mist and tiny muted crimson distant flashes; no soldiers or bodies. Card 6: Silent early-twentieth-century city after midnight: deserted brick hospital facades at side edges, shuttered windows, old street lamp far left, distant hospital windows and low violet fog; no people, no text. Each scene is a separate close composition, not a continuous panorama. No extra cards. For Byzantine chapter use domed sixth-century basilica WITHOUT minarets.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-5b7b7fa4-f21f-425d-a8ee-6b016e992836.png",
+      "cleanup_prompt": "Remove the purple background outside the six square picture frames. Keep the six complete framed pictures unchanged and opaque. Transparent empty gutters between the frames."
+    }
+  ]
+}

@@ -2,6 +2,8 @@
 
 A checklist of art and audio that is still missing or uses a placeholder. Tick items off as they land.
 
+**Image art generated (2026-12-10):** [Visual catalog](output/imagegen/remaining-assets/index.html) · [Asset index and usage](output/imagegen/remaining-assets/README.md). Includes optional image items. Checkmarks below mean the artwork is generated **and wired into the game** (2026-12-10): `tools/import_generated_assets.gd` cuts it into `assets/` (`godot --headless --path . -s tools/import_generated_assets.gd`; re-run after replacing any sheet). Audio and music are still to do.
+
 Nothing is missing for the sound effects already in use (each has a recorded file) or for the four machine portraits.
 
 **Suggested order:** tile sheet → new upgrade icons → backgrounds.
@@ -19,23 +21,23 @@ These currently borrow another icon and recolour it (the `tint` field in `data/t
 
 ### Special tiles
 
-- [ ] **Charon's Lantern**: Charon's lantern with a green soul-flame. *(placeholder: lantern)*
-- [ ] **Fury**: a winged Erinys or a whip, red. *(placeholder: bat)*
-- [ ] **Mirror of Lethe**: silver hand-mirror with river-water glass. *(placeholder: urn)*
-- [ ] **Pomegranate**: split pomegranate with glowing seeds. *(the current art could stay)*
-- [ ] **Head of Cerberus**: one snarling hound head. *(placeholder: cerberus)*
-- [ ] **Hourglass of Clotho**: hourglass wound with thread. *(placeholder: hourglass)*
-- [ ] **Golden Bough**: golden branch with leaves. *(placeholder: rose)*
-- [ ] **Styx Ferry**: small boat or oar on black water. *(placeholder: scythe)*
+- [x] **Charon's Lantern**: Charon's lantern with a green soul-flame. *(placeholder: lantern)*
+- [x] **Fury**: a winged Erinys or a whip, red. *(placeholder: bat)*
+- [x] **Mirror of Lethe**: silver hand-mirror with river-water glass. *(placeholder: urn)*
+- [x] **Pomegranate**: split pomegranate with glowing seeds. *(the current art could stay)*
+- [x] **Head of Cerberus**: one snarling hound head. *(placeholder: cerberus)*
+- [x] **Hourglass of Clotho**: hourglass wound with thread. *(placeholder: hourglass)*
+- [x] **Golden Bough**: golden branch with leaves. *(placeholder: rose)*
+- [x] **Styx Ferry**: small boat or oar on black water. *(placeholder: scythe)*
 
 ### Hazard tiles
 
-- [ ] **Soul Bomb**: cracked skull-urn with a lit fuse. *(placeholder: skull)*
-- [ ] **Plague**: plague-doctor mask or a sickly green raven. *(placeholder: raven)*
-- [ ] **Chains of Tartarus**: burning shackles. *(placeholder: chain)*
-- [ ] **Cursed Coin**: tarnished green obol. *(placeholder: obol)*
-- [ ] **Weeping Shade**: hooded weeping ghost. *(placeholder: tombstone)*
-- [ ] **Rot**: rotting, fungus-covered tile. *(placeholder: coffin)*
+- [x] **Soul Bomb**: cracked skull-urn with a lit fuse. *(placeholder: skull)*
+- [x] **Plague**: plague-doctor mask or a sickly green raven. *(placeholder: raven)*
+- [x] **Chains of Tartarus**: burning shackles. *(placeholder: chain)*
+- [x] **Cursed Coin**: tarnished green obol. *(placeholder: obol)*
+- [x] **Weeping Shade**: hooded weeping ghost. *(placeholder: tombstone)*
+- [x] **Rot**: rotting, fungus-covered tile. *(placeholder: coffin)*
 
 ---
 
@@ -48,49 +50,49 @@ There are 115 upgrades but only 25 distinct icons. The 8 tile-purchase upgrades 
 
 ### Enchantments
 
-- [ ] **Gild**: gold leaf or gilding brush. `ench_gild`
-- [ ] **Haunt**: wisp circling a tile. `ench_haunt`
-- [ ] **Crack**: cracked glass tile. `ench_crack`
-- [ ] **Seal**: wax seal. `ench_seal`
+- [x] **Gild**: gold leaf or gilding brush. `ench_gild`
+- [x] **Haunt**: wisp circling a tile. `ench_haunt`
+- [x] **Crack**: cracked glass tile. `ench_crack`
+- [x] **Seal**: wax seal. `ench_seal`
 
 ### Curation
 
-- [ ] **Exile**: tile being cast out. `exile`
-- [ ] **Purify**: cleansing flame or censer. `purify`
-- [ ] **Transmute**: alchemical circle. `transmute`
+- [x] **Exile**: tile being cast out. `exile`
+- [x] **Purify**: cleansing flame or censer. `purify`
+- [x] **Transmute**: alchemical circle. `transmute`
 
 ### Structure
 
-- [ ] **Hall of Relics**: reliquary shelf. `arsenal`
+- [x] **Hall of Relics**: reliquary shelf. `arsenal`
 
 ### Counter-relics
 
-- [ ] **Demolition Rites**: counters Soul Bomb. `demolition_rites`
-- [ ] **Pestilence Choir**: counters Plague. `pestilence_choir`
-- [ ] **Unbound**: counters Chains. `unbound`
-- [ ] **Lamentations**: counters Weeping Shade. `lamentations`
-- [ ] **Warded Purse**: counters Cursed Coin. `warded_purse`
-- [ ] **Salted Earth**: counters Rot. `salted_earth`
-- [ ] **Connoisseur of Ruin**: general hazard bonus. `connoisseur_of_ruin`
+- [x] **Demolition Rites**: counters Soul Bomb. `demolition_rites`
+- [x] **Pestilence Choir**: counters Plague. `pestilence_choir`
+- [x] **Unbound**: counters Chains. `unbound`
+- [x] **Lamentations**: counters Weeping Shade. `lamentations`
+- [x] **Warded Purse**: counters Cursed Coin. `warded_purse`
+- [x] **Salted Earth**: counters Rot. `salted_earth`
+- [x] **Connoisseur of Ruin**: general hazard bonus. `connoisseur_of_ruin`
 
 ### Cursed bargains (power with a hazard attached)
 
-- [ ] **Infernal Bargain**: `infernal_bargain`
-- [ ] **Plague Doctor's Gift**: `plague_doctors_gift`
-- [ ] **Chained Fortune**: `chained_fortune`
-- [ ] **Rotten Riches**: `rotten_riches`
-- [ ] **Mourner's Veil**: `mourners_veil`
+- [x] **Infernal Bargain**: `infernal_bargain`
+- [x] **Plague Doctor's Gift**: `plague_doctors_gift`
+- [x] **Chained Fortune**: `chained_fortune`
+- [x] **Rotten Riches**: `rotten_riches`
+- [x] **Mourner's Veil**: `mourners_veil`
 
 ### Later
 
-- [ ] Unique icons for the older 85 upgrades. Many share an icon five to eight times.
+- [x] Unique icons for the older 85 upgrades. Many share an icon five to eight times.
 
 ---
 
 ## 3. UI pieces (must have)
 
-- [ ] **Endless toggle**: setup screen, bottom right. Right now it is Godot's default switch. Needs off, on and hover states in the gothic skin, sized to fit beside a 14 px label. Slice it with `tools/slice_screens.gd` (setup sheet), or add it to `gothic-controls-sheet.png`.
-- [ ] **Special-slot pip** (optional): small gem or socket, filled and empty, for the load-out line in the Forge.
+- [x] **Endless toggle**: setup screen, bottom right. Right now it is Godot's default switch. Needs off, on and hover states in the gothic skin, sized to fit beside a 14 px label. Slice it with `tools/slice_screens.gd` (setup sheet), or add it to `gothic-controls-sheet.png`.
+- [x] **Special-slot pip** (optional): small gem or socket, filled and empty, for the load-out line in the Forge.
 
 ---
 
@@ -100,31 +102,31 @@ The game currently has one background and view. Each background should be the sa
 
 ### Chronicle chapters (14)
 
-- [ ] The Great Deluge
-- [ ] The Fall of Troy
-- [ ] The Wrath of Thera
-- [ ] The Plague of Athens
-- [ ] The Burying of Pompeii
-- [ ] The Plague of Justinian
-- [ ] The Mongol Conquests
-- [ ] The Black Death
-- [ ] The Thirty Years' War
-- [ ] The Lisbon Earthquake
-- [ ] The Great Hunger
-- [ ] The Voice of Krakatoa
-- [ ] The Great War
-- [ ] The Influenza of 1918
+- [x] The Great Deluge
+- [x] The Fall of Troy
+- [x] The Wrath of Thera
+- [x] The Plague of Athens
+- [x] The Burying of Pompeii
+- [x] The Plague of Justinian
+- [x] The Mongol Conquests
+- [x] The Black Death
+- [x] The Thirty Years' War
+- [x] The Lisbon Earthquake
+- [x] The Great Hunger
+- [x] The Voice of Krakatoa
+- [x] The Great War
+- [x] The Influenza of 1918
 
 ### Modes
 
-- [ ] **The Abyss**: one or two backgrounds, darker as you go deeper (endless mode).
-- [ ] **Standard runs** (optional): a few variants to cycle by round.
+- [x] **The Abyss**: one or two backgrounds, darker as you go deeper (endless mode).
+- [x] **Standard runs** (optional): a few variants to cycle by round.
 
 ---
 
 ## 5. Chapter cards (should have)
 
-- [ ] One illustration per Chronicle chapter (14), for the Chronicle list and the chapter briefing. Portrait or square, roughly the size of the machine art on the setup screen (about 200 px). Chapters are text only right now.
+- [x] One illustration per Chronicle chapter (14), for the Chronicle list and the chapter briefing. Portrait or square, roughly the size of the machine art on the setup screen (about 200 px). Chapters are text only right now.
 
 ---
 
@@ -132,10 +134,10 @@ The game currently has one background and view. Each background should be the sa
 
 These are currently drawn in code (`ReelView._draw_tile_state`). Painted overlays would look richer. Each would be a transparent PNG laid over a tile, same size as the tile.
 
-- [ ] **Gilded**: gold frame or gold-leaf edge.
-- [ ] **Haunted**: wisps around the tile (or a few animation frames).
-- [ ] **Cracked**: three stages (1, 2 and 3 cracks).
-- [ ] **Sealed**: wax seal in a corner.
+- [x] **Gilded**: gold frame or gold-leaf edge.
+- [x] **Haunted**: wisps around the tile (or a few animation frames).
+- [x] **Cracked**: three stages (1, 2 and 3 cracks).
+- [x] **Sealed**: wax seal in a corner.
 
 ---
 
@@ -164,5 +166,5 @@ Music lives in `assets/audio/music/`. Playlists are matched by file-name prefix.
 
 ## 9. Small icons (nice to have)
 
-- [ ] **Round conditions (21)**: text only right now (`data/conditions.json`).
-- [ ] **Resonance families (5)**: laurel, mercy, ferry, fate, abyss (`data/resonance.json`).
+- [x] **Round conditions (21)**: text only right now (`data/conditions.json`).
+- [x] **Resonance families (5)**: laurel, mercy, ferry, fate, abyss (`data/resonance.json`).

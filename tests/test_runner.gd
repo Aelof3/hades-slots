@@ -16,7 +16,7 @@ func _init() -> void:
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
-		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits", "test_overtime_and_abyss",
+		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits", "test_overtime_and_abyss", "test_backdrops",
 	]
 	for t in tests:
 		_current = t
@@ -695,6 +695,23 @@ func test_overtime_and_abyss() -> void:
 	RunFlow.complete_round(r3)
 	check(r3.round_total() == n + 1 and r3.status == "active", "the Abyss adds a deeper round")
 	check(int(r3.plan[n]["target"]) > int(r3.plan[n - 1]["target"]), "abyss targets keep climbing")
+
+## Every point of a run has a background that exists.
+func test_backdrops() -> void:
+	var run := make_run(41)
+	check(Scenery.backdrop_for(run) == Scenery.DEFAULT, "round 1 keeps the familiar hall")
+	run.round.index = 8
+	check(Scenery.backdrop_for(run).ends_with("standard_eclipse.png"), "late rounds move to the eclipse")
+	run.round.index = ContentDB.db().round_count() + 4
+	check(Scenery.backdrop_for(run).ends_with("abyss_02.png"), "deep Abyss rounds use the darkest scene")
+	for id in ContentDB.db().chapter_order:
+		var story := RunFlow.new_story_run(5, id, [] as Array[String])
+		var path := Scenery.backdrop_for(story)
+		check(path.contains(id) and ResourceLoader.exists(path), "chapter %s has its scene" % id)
+		check(ResourceLoader.exists(String(ContentDB.db().chapter(id)["card"])), "chapter %s has its card" % id)
+	for uid in ContentDB.db().upgrade_order:
+		var ic := ContentDB.db().icon_path(String(ContentDB.db().upgrade(uid).get("icon", "")))
+		check(ResourceLoader.exists(ic), "upgrade %s icon exists" % uid)
 
 func test_every_upgrade_applies() -> void:
 	var db := ContentDB.db()

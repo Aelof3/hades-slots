@@ -173,7 +173,7 @@ func _page_families() -> void:
 		for t: Dictionary in f["tiers"]:
 			tiers.append("[b]%d · %s[/b]: %s" % [int(th[ti]), t["name"], t["desc"]])
 			ti += 1
-		_card(_icon_tex(String(fam_icon.get(f["id"], "extra/chalice"))), String(f["name"]), Color(String(f["color"])),
+		_card(_icon_tex(String(f.get("icon", fam_icon.get(f["id"], "extra/chalice")))), String(f["name"]), Color(String(f["color"])),
 			String(f["theme"]), "\n".join(tiers) + "\n[color=#9d90bd]Members: %s[/color]" % ", ".join(members))
 	_section("Duets")
 	for d: Dictionary in Resonance.data().get("duets", []):
@@ -192,7 +192,7 @@ func _page_conditions() -> void:
 	for id in db.condition_order:
 		var c: Dictionary = db.conditions[id]
 		var tier := String(c["tier"])
-		_card(_icon_tex(String(tier_icon.get(tier, "extra/skull"))), String(c["name"]), tier_col.get(tier, LIGHT) as Color,
+		_card(_icon_tex(String(c.get("icon", tier_icon.get(tier, "extra/skull")))), String(c["name"]), tier_col.get(tier, LIGHT) as Color,
 			"%s · rounds %d-%d" % [tier.capitalize(), int(c["min_round"]), int(c["max_round"])],
 			"%s\n[color=#9d90bd][i]%s[/i][/color]" % [c["desc"], c["decision"]])
 

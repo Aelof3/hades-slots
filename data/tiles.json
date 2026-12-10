@@ -85,8 +85,7 @@
  {
   "id": "lantern",
   "name": "Charon's Lantern",
-  "icon": "res://assets/icons/extra/lantern.png",
-  "tint": "#ffe9a3",
+  "icon": "res://assets/icons/tiles/lantern.png",
   "weight": 1.0,
   "dest": "",
   "color": "#ffd36a",
@@ -98,8 +97,7 @@
  {
   "id": "fury",
   "name": "Fury",
-  "icon": "res://assets/icons/extra/bat.png",
-  "tint": "#ff8a7a",
+  "icon": "res://assets/icons/tiles/fury.png",
   "weight": 1.0,
   "dest": "",
   "color": "#ff6a5a",
@@ -111,8 +109,7 @@
  {
   "id": "mirror",
   "name": "Mirror of Lethe",
-  "icon": "res://assets/icons/extra/urn.png",
-  "tint": "#9fe4ff",
+  "icon": "res://assets/icons/tiles/mirror.png",
   "weight": 1.0,
   "dest": "",
   "color": "#7fe6ff",
@@ -124,7 +121,7 @@
  {
   "id": "pomegranate",
   "name": "Pomegranate",
-  "icon": "res://assets/icons/extra/pomegranate.png",
+  "icon": "res://assets/icons/tiles/pomegranate.png",
   "weight": 1.0,
   "dest": "",
   "color": "#e0566a",
@@ -135,7 +132,7 @@
  {
   "id": "cerberus",
   "name": "Head of Cerberus",
-  "icon": "res://assets/icons/extra/cerberus.png",
+  "icon": "res://assets/icons/tiles/cerberus.png",
   "weight": 1.0,
   "dest": "",
   "color": "#c58cff",
@@ -146,7 +143,7 @@
  {
   "id": "hourglass",
   "name": "Hourglass of Clotho",
-  "icon": "res://assets/icons/extra/hourglass.png",
+  "icon": "res://assets/icons/tiles/hourglass.png",
   "weight": 1.0,
   "dest": "",
   "color": "#7fe6ff",
@@ -157,8 +154,7 @@
  {
   "id": "bough",
   "name": "Golden Bough",
-  "icon": "res://assets/icons/extra/rose.png",
-  "tint": "#ffe08a",
+  "icon": "res://assets/icons/tiles/bough.png",
   "weight": 1.0,
   "dest": "",
   "color": "#f4c95d",
@@ -169,8 +165,7 @@
  {
   "id": "ferry",
   "name": "Styx Ferry",
-  "icon": "res://assets/icons/extra/scythe.png",
-  "tint": "#9fe4ff",
+  "icon": "res://assets/icons/tiles/ferry.png",
   "weight": 1.0,
   "dest": "",
   "color": "#7fe6ff",
@@ -181,8 +176,7 @@
  {
   "id": "bomb",
   "name": "Soul Bomb",
-  "icon": "res://assets/icons/extra/skull.png",
-  "tint": "#ff9a4a",
+  "icon": "res://assets/icons/tiles/bomb.png",
   "weight": 1.0,
   "dest": "",
   "color": "#ff7a3a",
@@ -193,8 +187,7 @@
  {
   "id": "plague",
   "name": "Plague",
-  "icon": "res://assets/icons/extra/raven.png",
-  "tint": "#8fe07a",
+  "icon": "res://assets/icons/tiles/plague.png",
   "weight": 1.0,
   "dest": "",
   "color": "#7ad06a",
@@ -205,8 +198,7 @@
  {
   "id": "chains",
   "name": "Chains of Tartarus",
-  "icon": "res://assets/icons/extra/chain.png",
-  "tint": "#ff8a8a",
+  "icon": "res://assets/icons/tiles/chains.png",
   "weight": 1.0,
   "dest": "",
   "color": "#d06a6a",
@@ -217,8 +209,7 @@
  {
   "id": "cursed_coin",
   "name": "Cursed Coin",
-  "icon": "res://assets/icons/tiles/obol.png",
-  "tint": "#8fe07a",
+  "icon": "res://assets/icons/tiles/cursed_coin.png",
   "weight": 1.0,
   "dest": "",
   "color": "#8fe07a",
@@ -229,8 +220,7 @@
  {
   "id": "shade",
   "name": "Weeping Shade",
-  "icon": "res://assets/icons/extra/tombstone.png",
-  "tint": "#9fb4ff",
+  "icon": "res://assets/icons/tiles/shade.png",
   "weight": 1.0,
   "dest": "",
   "color": "#8a9fe0",
@@ -241,8 +231,7 @@
  {
   "id": "rot",
   "name": "Rot",
-  "icon": "res://assets/icons/extra/coffin.png",
-  "tint": "#a8c06a",
+  "icon": "res://assets/icons/tiles/rot.png",
   "weight": 1.0,
   "dest": "",
   "color": "#90a060",

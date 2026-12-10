@@ -69,10 +69,23 @@ func _show_detail() -> void:
 	var c := db.chapter(_selected)
 	var idx := db.chapter_order.find(_selected) + 1
 	_detail.add_child(UI.banner("CHAPTER %s - %s" % [UI.roman(idx), String(c["title"]).to_upper()], 18))
-	_detail.add_child(UI.label("%s  -  %s" % [c["era"], c["place"]], 15, UI.CYAN, true))
+	# The chapter's card beside its era and summary.
+	var head := UI.hbox(14)
+	if c.has("card") and ResourceLoader.exists(String(c["card"])):
+		var art := TextureRect.new()
+		art.texture = UI.tex(String(c["card"]))
+		art.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		art.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		art.custom_minimum_size = Vector2(150, 150)
+		head.add_child(art)
+	var hv := UI.vbox(4)
+	hv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hv.add_child(UI.label("%s  -  %s" % [c["era"], c["place"]], 15, UI.CYAN, true))
 	var sm := UI.rich("[i]%s[/i]" % c["summary"], 15)
-	sm.custom_minimum_size.x = 680
-	_detail.add_child(sm)
+	sm.custom_minimum_size.x = 516
+	hv.add_child(sm)
+	head.add_child(hv)
+	_detail.add_child(head)
 	_detail.add_child(UI.divider())
 	var waves := db.chapter_waves(_selected)
 	var total := 0

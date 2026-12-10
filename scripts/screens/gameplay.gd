@@ -58,6 +58,7 @@ var _coach: Coach = null
 func setup(_args: Dictionary) -> void:
 	stage = Stage.new()
 	add_child(stage)
+	stage.set_backdrop(Scenery.backdrop_for(Game.run), 0.0)
 	# Clicking the cabinet's lever is the same as pressing SPIN.
 	stage.machine.lever_clicked.connect(func() -> void:
 		if _spin_btn != null and not _spin_btn.disabled and _spin_btn.visible:
@@ -456,6 +457,7 @@ func _refresh() -> void:
 	var r := run()
 	var round := rs()
 	var db := ContentDB.db()
+	stage.set_backdrop(Scenery.backdrop_for(r))
 	var title := "WAVE" if r.is_story() else "ROUND"
 	_round_lbl.text = "%s %s / %s" % [title, UI.roman(round.index + 1), UI.roman(r.round_total())]
 	if r.endless and round.index >= ContentDB.db().round_count():
@@ -486,7 +488,7 @@ func _refresh() -> void:
 		var mark := ""
 		if String(cd["desc"]).contains("marked"):
 			mark = " - wheel %d" % (int(round.cond_params.get("marked_wheel", 0)) + 1)
-		_tags.add_child(_tag("[b]%s[/b]%s" % [cd["name"], mark], "%s\n%s" % [cd["desc"], cd["decision"]], UI.CYAN))
+		_tags.add_child(_tag("%s[b]%s[/b]%s" % [UI.condition_img(String(cid), 22), cd["name"], mark], "%s\n%s" % [cd["desc"], cd["decision"]], UI.CYAN))
 	var o := round.objective
 	if not o.is_empty():
 		var st: String = {"active": "[color=#b79cf2]Goal[/color]", "done": "[color=#8be38b]Done[/color]", "failed": "[color=#e0473f]Missed[/color]"}[String(o["status"])]
@@ -767,7 +769,7 @@ func _show_briefing() -> void:
 		var wnote := ""
 		if String(cd["desc"]).contains("marked"):
 			wnote = " Marked wheel: %d." % (int(round.cond_params.get("marked_wheel", 0)) + 1)
-		v.add_child(UI.rich("Condition: [b]%s[/b]\n[color=#c8bde6]%s%s[/color]\n[color=#9d90bd]%s[/color]" % [cd["name"], cd["desc"], wnote, cd["decision"]], 15))
+		v.add_child(UI.rich("%sCondition: [b]%s[/b]\n[color=#c8bde6]%s%s[/color]\n[color=#9d90bd]%s[/color]" % [UI.condition_img(String(cid), 34), cd["name"], cd["desc"], wnote, cd["decision"]], 15))
 	if not round.objective.is_empty():
 		v.add_child(UI.rich("Optional objective: [color=#b79cf2]%s[/color] (+%d Soul Points)" % [round.objective["desc"], int(round.objective["reward"])], 15))
 	if run().pending_boons > 0:

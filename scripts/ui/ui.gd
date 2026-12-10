@@ -329,6 +329,16 @@ static func tile_icon(tile: Dictionary, size: int) -> TextureRect:
 	r.mouse_filter = Control.MOUSE_FILTER_PASS
 	return r
 
+## A condition's icon path (res://), or "" when it has none.
+static func condition_icon(cid: String) -> String:
+	var c: Dictionary = ContentDB.db().conditions.get(cid, {})
+	return ContentDB.db().icon_path(String(c["icon"])) if c.has("icon") else ""
+
+## BBCode for an inline condition icon at `size` px (empty when it has none).
+static func condition_img(cid: String, size: int) -> String:
+	var path := condition_icon(cid)
+	return "[img=%dx%d]%s[/img] " % [size, size, path] if path != "" else ""
+
 static func upgrade_tex(def: Dictionary) -> Texture2D:
 	return tex(ContentDB.db().icon_path(String(def.get("icon", "extra/skull"))))
 

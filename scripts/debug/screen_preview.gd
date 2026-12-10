@@ -102,7 +102,7 @@ func _run() -> void:
 	# Deck-building showcase: special tiles, hazards and enchantments in view.
 	if OS.get_cmdline_user_args().has("--tiles"):
 		var rs: RoundState = Game.run.round
-		var show := [["lantern", "gilded"], ["bomb", ""], ["elysium", "cracked"]]
+		var show := [["lantern", "gilded"], ["bomb", "sealed"], ["elysium", "cracked"]]
 		for c in 3:
 			var w: Array = rs.wheels[c]
 			var t: Dictionary = w[int(rs.stops[c]) % w.size()]
@@ -122,6 +122,14 @@ func _run() -> void:
 		main.current._scroll.scroll_vertical = 700
 		await wait(0.3)
 		await snap("codex_tiles2")
+		main.show_screen("chronicle", {"select": "black_death"})
+		await wait(0.6)
+		await snap("chronicle_card")
+		# A later standard round: the hall has changed.
+		Game.run.round.index = 8
+		main.go_to_run()
+		await wait(1.6)
+		await snap("late_round")
 		get_tree().quit()
 		return
 	var st: Stage = g.get("stage")

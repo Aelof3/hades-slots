@@ -1,0 +1,9 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://output/imagegen/remaining-assets/tiles-new.png" id="1"]
+
+[resource]
+atlas = ExtResource("1")
+region = Rect2(1550, 380, 294, 332)
+filter_clip = true
+margin = Rect2(23, 4, 46, 8)

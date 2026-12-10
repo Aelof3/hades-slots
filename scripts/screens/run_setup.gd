@@ -19,7 +19,7 @@ var _brief_spins: Label
 var _brief_cond: RichTextLabel
 var _brief_obj: RichTextLabel
 var _begin: Button
-var _endless: CheckButton
+var _endless: Button
 
 const MACHINE_ART := {"judgment": "setup/judgment_engine", "ferryman": "setup/ferryman", "mourning": "setup/mourning", "infernal": "setup/infernal"}
 const DIFF_ART := {"mortal": "setup/laurel", "judge": "setup/crown", "fated": "setup/eclipse"}
@@ -179,11 +179,9 @@ func setup(_args: Dictionary) -> void:
 	back.position = Vector2(818, 612)
 	back.size = Vector2(392, 40)
 	canvas.add_child(back)
-	_endless = CheckButton.new()
-	_endless.text = "Endless: keep descending after round %s" % UI.roman(ContentDB.db().round_count())
+	_endless = _switch("Endless: keep descending after round %s" % UI.roman(ContentDB.db().round_count()))
 	_endless.tooltip_text = "The Abyss: when the last round is won the run carries on, round after round, with ever higher targets and harsher conditions."
-	_endless.add_theme_font_size_override("font_size", UI.fs(14))
-	_endless.position = Vector2(818, 660)
+	_endless.position = Vector2(822, 664)
 	canvas.add_child(_endless)
 	_refresh()
 	_begin.grab_focus.call_deferred()
@@ -340,6 +338,45 @@ func _unlock_name(id: String) -> String:
 	if u.is_empty():
 		return "earned through achievements" if id != "" else ""
 	return "%s (%d Legacy)" % [u["name"], int(u["cost"])]
+
+## A gothic on/off switch with a label: the painted switch swaps between its
+## off / on / hover states; focus shows the usual flame aura.
+func _switch(text: String) -> Button:
+	var b := Button.new()
+	b.toggle_mode = true
+	b.focus_mode = Control.FOCUS_ALL
+	b.custom_minimum_size = Vector2(390, 40)
+	b.size = b.custom_minimum_size
+	var empty := StyleBoxEmpty.new()
+	for st in ["normal", "hover", "pressed", "hover_pressed", "focus", "disabled"]:
+		b.add_theme_stylebox_override(st, empty)
+	var h := UI.hbox(10)
+	h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var sw := TextureRect.new()
+	sw.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	sw.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	sw.custom_minimum_size = Vector2(70, 38)
+	sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(sw)
+	var l := UI.label(text, 14, Color("#d8cdee"))
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	h.add_child(l)
+	b.add_child(h)
+	var paint := func() -> void:
+		var hot := b.is_hovered() or b.has_focus()
+		sw.texture = UI.tex("res://assets/ui/endless/endless_%s%s.png" % ["hover_" if hot else "", "on" if b.button_pressed else "off"])
+		l.add_theme_color_override("font_color", UI.GOLD if b.button_pressed else Color("#d8cdee"))
+	b.toggled.connect(func(_on: bool) -> void:
+		Sfx.play("commit", 0.9)
+		paint.call())
+	b.mouse_entered.connect(paint)
+	b.mouse_exited.connect(paint)
+	b.focus_entered.connect(paint)
+	b.focus_exited.connect(paint)
+	paint.call()
+	return b
 
 func _start() -> void:
 	Game.new_run(machine, difficulty, pact, seed_value, false, _endless != null and _endless.button_pressed)

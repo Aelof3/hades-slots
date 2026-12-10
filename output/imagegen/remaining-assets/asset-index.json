@@ -1,0 +1,4245 @@
+[
+  {
+    "id": "tiles-new",
+    "kind": "sheet",
+    "file": "tiles-new.png",
+    "width": 2172,
+    "height": 724,
+    "transparent_fraction": 0.51611545231627,
+    "columns": 7,
+    "rows": 2,
+    "sprites": [
+      {
+        "content_rect": [
+          39,
+          23,
+          236,
+          319
+        ],
+        "cut_alpha_count": 0,
+        "id": "lantern",
+        "rect": [
+          0,
+          0,
+          310,
+          362
+        ],
+        "atlas_region": [
+          36,
+          20,
+          242,
+          325
+        ],
+        "resource": "atlas/tiles-new/lantern.tres"
+      },
+      {
+        "content_rect": [
+          360,
+          29,
+          281,
+          307
+        ],
+        "cut_alpha_count": 0,
+        "id": "fury",
+        "rect": [
+          310,
+          0,
+          331,
+          362
+        ],
+        "atlas_region": [
+          357,
+          26,
+          284,
+          313
+        ],
+        "resource": "atlas/tiles-new/fury.tres"
+      },
+      {
+        "content_rect": [
+          695,
+          17,
+          209,
+          328
+        ],
+        "cut_alpha_count": 0,
+        "id": "mirror",
+        "rect": [
+          641,
+          0,
+          290,
+          362
+        ],
+        "atlas_region": [
+          692,
+          14,
+          215,
+          334
+        ],
+        "resource": "atlas/tiles-new/mirror.tres"
+      },
+      {
+        "content_rect": [
+          937,
+          40,
+          292,
+          283
+        ],
+        "cut_alpha_count": 0,
+        "id": "pomegranate",
+        "rect": [
+          931,
+          0,
+          310,
+          362
+        ],
+        "atlas_region": [
+          934,
+          37,
+          298,
+          289
+        ],
+        "resource": "atlas/tiles-new/pomegranate.tres"
+      },
+      {
+        "content_rect": [
+          1264,
+          37,
+          293,
+          295
+        ],
+        "cut_alpha_count": 0,
+        "id": "cerberus",
+        "rect": [
+          1241,
+          0,
+          316,
+          362
+        ],
+        "atlas_region": [
+          1261,
+          34,
+          296,
+          301
+        ],
+        "resource": "atlas/tiles-new/cerberus.tres"
+      },
+      {
+        "content_rect": [
+          1586,
+          18,
+          233,
+          314
+        ],
+        "cut_alpha_count": 0,
+        "id": "hourglass",
+        "rect": [
+          1557,
+          0,
+          305,
+          362
+        ],
+        "atlas_region": [
+          1583,
+          15,
+          239,
+          320
+        ],
+        "resource": "atlas/tiles-new/hourglass.tres"
+      },
+      {
+        "content_rect": [
+          1874,
+          31,
+          282,
+          298
+        ],
+        "cut_alpha_count": 0,
+        "id": "bough",
+        "rect": [
+          1862,
+          0,
+          310,
+          362
+        ],
+        "atlas_region": [
+          1871,
+          28,
+          288,
+          304
+        ],
+        "resource": "atlas/tiles-new/bough.tres"
+      },
+      {
+        "content_rect": [
+          16,
+          426,
+          305,
+          245
+        ],
+        "cut_alpha_count": 0,
+        "id": "ferry",
+        "rect": [
+          0,
+          362,
+          321,
+          362
+        ],
+        "atlas_region": [
+          13,
+          423,
+          308,
+          251
+        ],
+        "resource": "atlas/tiles-new/ferry.tres"
+      },
+      {
+        "content_rect": [
+          363,
+          379,
+          208,
+          303
+        ],
+        "cut_alpha_count": 0,
+        "id": "bomb",
+        "rect": [
+          321,
+          362,
+          290,
+          362
+        ],
+        "atlas_region": [
+          360,
+          376,
+          214,
+          309
+        ],
+        "resource": "atlas/tiles-new/bomb.tres"
+      },
+      {
+        "content_rect": [
+          612,
+          397,
+          292,
+          302
+        ],
+        "cut_alpha_count": 0,
+        "id": "plague",
+        "rect": [
+          611,
+          362,
+          320,
+          362
+        ],
+        "atlas_region": [
+          611,
+          394,
+          296,
+          308
+        ],
+        "resource": "atlas/tiles-new/plague.tres"
+      },
+      {
+        "content_rect": [
+          937,
+          390,
+          300,
+          279
+        ],
+        "cut_alpha_count": 0,
+        "id": "chains",
+        "rect": [
+          931,
+          362,
+          310,
+          362
+        ],
+        "atlas_region": [
+          934,
+          387,
+          306,
+          285
+        ],
+        "resource": "atlas/tiles-new/chains.tres"
+      },
+      {
+        "content_rect": [
+          1266,
+          393,
+          261,
+          273
+        ],
+        "cut_alpha_count": 0,
+        "id": "cursed_coin",
+        "rect": [
+          1241,
+          362,
+          309,
+          362
+        ],
+        "atlas_region": [
+          1263,
+          390,
+          267,
+          279
+        ],
+        "resource": "atlas/tiles-new/cursed_coin.tres"
+      },
+      {
+        "content_rect": [
+          1551,
+          383,
+          290,
+          326
+        ],
+        "cut_alpha_count": 0,
+        "id": "shade",
+        "rect": [
+          1550,
+          362,
+          312,
+          362
+        ],
+        "atlas_region": [
+          1550,
+          380,
+          294,
+          332
+        ],
+        "resource": "atlas/tiles-new/shade.tres"
+      },
+      {
+        "content_rect": [
+          1874,
+          395,
+          280,
+          283
+        ],
+        "cut_alpha_count": 0,
+        "id": "rot",
+        "rect": [
+          1862,
+          362,
+          310,
+          362
+        ],
+        "atlas_region": [
+          1871,
+          392,
+          286,
+          289
+        ],
+        "resource": "atlas/tiles-new/rot.tres"
+      }
+    ]
+  },
+  {
+    "id": "upgrades-new-20",
+    "kind": "sheet",
+    "file": "upgrades-new-20.png",
+    "width": 1254,
+    "height": 1254,
+    "transparent_fraction": 0.466651531685528,
+    "columns": 5,
+    "rows": 4,
+    "sprites": [
+      {
+        "content_rect": [
+          34,
+          61,
+          223,
+          276
+        ],
+        "cut_alpha_count": 0,
+        "id": "ench_gild",
+        "rect": [
+          0,
+          0,
+          257,
+          349
+        ],
+        "atlas_region": [
+          31,
+          58,
+          226,
+          282
+        ],
+        "resource": "atlas/upgrades-new-20/ench_gild.tres"
+      },
+      {
+        "content_rect": [
+          262,
+          77,
+          227,
+          272
+        ],
+        "cut_alpha_count": 0,
+        "id": "ench_haunt",
+        "rect": [
+          257,
+          0,
+          245,
+          349
+        ],
+        "atlas_region": [
+          259,
+          74,
+          233,
+          275
+        ],
+        "resource": "atlas/upgrades-new-20/ench_haunt.tres"
+      },
+      {
+        "content_rect": [
+          518,
+          129,
+          196,
+          194
+        ],
+        "cut_alpha_count": 0,
+        "id": "ench_crack",
+        "rect": [
+          502,
+          0,
+          244,
+          349
+        ],
+        "atlas_region": [
+          515,
+          126,
+          202,
+          200
+        ],
+        "resource": "atlas/upgrades-new-20/ench_crack.tres"
+      },
+      {
+        "content_rect": [
+          747,
+          107,
+          220,
+          238
+        ],
+        "cut_alpha_count": 0,
+        "id": "ench_seal",
+        "rect": [
+          746,
+          0,
+          241,
+          349
+        ],
+        "atlas_region": [
+          746,
+          104,
+          224,
+          244
+        ],
+        "resource": "atlas/upgrades-new-20/ench_seal.tres"
+      },
+      {
+        "content_rect": [
+          988,
+          102,
+          233,
+          229
+        ],
+        "cut_alpha_count": 0,
+        "id": "exile",
+        "rect": [
+          987,
+          0,
+          267,
+          349
+        ],
+        "atlas_region": [
+          987,
+          99,
+          237,
+          235
+        ],
+        "resource": "atlas/upgrades-new-20/exile.tres"
+      },
+      {
+        "content_rect": [
+          30,
+          367,
+          181,
+          278
+        ],
+        "cut_alpha_count": 0,
+        "id": "purify",
+        "rect": [
+          0,
+          349,
+          235,
+          301
+        ],
+        "atlas_region": [
+          27,
+          364,
+          187,
+          284
+        ],
+        "resource": "atlas/upgrades-new-20/purify.tres"
+      },
+      {
+        "content_rect": [
+          236,
+          383,
+          250,
+          261
+        ],
+        "cut_alpha_count": 0,
+        "id": "transmute",
+        "rect": [
+          235,
+          349,
+          258,
+          301
+        ],
+        "atlas_region": [
+          235,
+          380,
+          254,
+          267
+        ],
+        "resource": "atlas/upgrades-new-20/transmute.tres"
+      },
+      {
+        "content_rect": [
+          494,
+          374,
+          245,
+          266
+        ],
+        "cut_alpha_count": 0,
+        "id": "arsenal",
+        "rect": [
+          493,
+          349,
+          259,
+          301
+        ],
+        "atlas_region": [
+          493,
+          371,
+          249,
+          272
+        ],
+        "resource": "atlas/upgrades-new-20/arsenal.tres"
+      },
+      {
+        "content_rect": [
+          760,
+          371,
+          248,
+          279
+        ],
+        "cut_alpha_count": 0,
+        "id": "demolition_rites",
+        "rect": [
+          752,
+          349,
+          256,
+          301
+        ],
+        "atlas_region": [
+          757,
+          368,
+          251,
+          282
+        ],
+        "resource": "atlas/upgrades-new-20/demolition_rites.tres"
+      },
+      {
+        "content_rect": [
+          1010,
+          363,
+          219,
+          284
+        ],
+        "cut_alpha_count": 0,
+        "id": "pestilence_choir",
+        "rect": [
+          1008,
+          349,
+          246,
+          301
+        ],
+        "atlas_region": [
+          1008,
+          360,
+          224,
+          290
+        ],
+        "resource": "atlas/upgrades-new-20/pestilence_choir.tres"
+      },
+      {
+        "content_rect": [
+          17,
+          713,
+          230,
+          205
+        ],
+        "cut_alpha_count": 0,
+        "id": "unbound",
+        "rect": [
+          0,
+          650,
+          251,
+          290
+        ],
+        "atlas_region": [
+          14,
+          710,
+          236,
+          211
+        ],
+        "resource": "atlas/upgrades-new-20/unbound.tres"
+      },
+      {
+        "content_rect": [
+          280,
+          678,
+          189,
+          240
+        ],
+        "cut_alpha_count": 0,
+        "id": "lamentations",
+        "rect": [
+          251,
+          650,
+          247,
+          290
+        ],
+        "atlas_region": [
+          277,
+          675,
+          195,
+          246
+        ],
+        "resource": "atlas/upgrades-new-20/lamentations.tres"
+      },
+      {
+        "content_rect": [
+          499,
+          682,
+          232,
+          234
+        ],
+        "cut_alpha_count": 0,
+        "id": "warded_purse",
+        "rect": [
+          498,
+          650,
+          254,
+          290
+        ],
+        "atlas_region": [
+          498,
+          679,
+          236,
+          240
+        ],
+        "resource": "atlas/upgrades-new-20/warded_purse.tres"
+      },
+      {
+        "content_rect": [
+          766,
+          669,
+          198,
+          251
+        ],
+        "cut_alpha_count": 0,
+        "id": "salted_earth",
+        "rect": [
+          752,
+          650,
+          251,
+          290
+        ],
+        "atlas_region": [
+          763,
+          666,
+          204,
+          257
+        ],
+        "resource": "atlas/upgrades-new-20/salted_earth.tres"
+      },
+      {
+        "content_rect": [
+          1026,
+          672,
+          185,
+          248
+        ],
+        "cut_alpha_count": 0,
+        "id": "connoisseur_of_ruin",
+        "rect": [
+          1003,
+          650,
+          251,
+          290
+        ],
+        "atlas_region": [
+          1023,
+          669,
+          191,
+          254
+        ],
+        "resource": "atlas/upgrades-new-20/connoisseur_of_ruin.tres"
+      },
+      {
+        "content_rect": [
+          23,
+          949,
+          212,
+          278
+        ],
+        "cut_alpha_count": 0,
+        "id": "infernal_bargain",
+        "rect": [
+          0,
+          940,
+          251,
+          314
+        ],
+        "atlas_region": [
+          20,
+          946,
+          218,
+          284
+        ],
+        "resource": "atlas/upgrades-new-20/infernal_bargain.tres"
+      },
+      {
+        "content_rect": [
+          256,
+          964,
+          219,
+          241
+        ],
+        "cut_alpha_count": 0,
+        "id": "plague_doctors_gift",
+        "rect": [
+          251,
+          940,
+          249,
+          314
+        ],
+        "atlas_region": [
+          253,
+          961,
+          225,
+          247
+        ],
+        "resource": "atlas/upgrades-new-20/plague_doctors_gift.tres"
+      },
+      {
+        "content_rect": [
+          501,
+          981,
+          204,
+          208
+        ],
+        "cut_alpha_count": 0,
+        "id": "chained_fortune",
+        "rect": [
+          500,
+          940,
+          229,
+          314
+        ],
+        "atlas_region": [
+          500,
+          978,
+          208,
+          214
+        ],
+        "resource": "atlas/upgrades-new-20/chained_fortune.tres"
+      },
+      {
+        "content_rect": [
+          730,
+          966,
+          244,
+          237
+        ],
+        "cut_alpha_count": 0,
+        "id": "rotten_riches",
+        "rect": [
+          729,
+          940,
+          266,
+          314
+        ],
+        "atlas_region": [
+          729,
+          963,
+          248,
+          243
+        ],
+        "resource": "atlas/upgrades-new-20/rotten_riches.tres"
+      },
+      {
+        "content_rect": [
+          996,
+          962,
+          228,
+          244
+        ],
+        "cut_alpha_count": 0,
+        "id": "mourners_veil",
+        "rect": [
+          995,
+          940,
+          259,
+          314
+        ],
+        "atlas_region": [
+          995,
+          959,
+          232,
+          250
+        ],
+        "resource": "atlas/upgrades-new-20/mourners_veil.tres"
+      }
+    ]
+  },
+  {
+    "id": "upgrades-legacy-1",
+    "kind": "sheet",
+    "file": "upgrades-legacy-1.png",
+    "width": 1254,
+    "height": 1254,
+    "transparent_fraction": 0.773767643699651,
+    "columns": 5,
+    "rows": 4,
+    "sprites": [
+      {
+        "content_rect": [
+          76,
+          137,
+          137,
+          148
+        ],
+        "cut_alpha_count": 0,
+        "id": "new_wheel",
+        "rect": [
+          0,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          73,
+          134,
+          143,
+          154
+        ],
+        "resource": "atlas/upgrades-legacy-1/new_wheel.tres"
+      },
+      {
+        "content_rect": [
+          310,
+          122,
+          147,
+          155
+        ],
+        "cut_alpha_count": 0,
+        "id": "wider_window",
+        "rect": [
+          251,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          307,
+          119,
+          153,
+          161
+        ],
+        "resource": "atlas/upgrades-legacy-1/wider_window.tres"
+      },
+      {
+        "content_rect": [
+          548,
+          150,
+          150,
+          129
+        ],
+        "cut_alpha_count": 0,
+        "id": "line_serpent",
+        "rect": [
+          502,
+          0,
+          250,
+          313
+        ],
+        "atlas_region": [
+          545,
+          147,
+          156,
+          135
+        ],
+        "resource": "atlas/upgrades-legacy-1/line_serpent.tres"
+      },
+      {
+        "content_rect": [
+          795,
+          154,
+          148,
+          121
+        ],
+        "cut_alpha_count": 0,
+        "id": "line_descent",
+        "rect": [
+          752,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          792,
+          151,
+          154,
+          127
+        ],
+        "resource": "atlas/upgrades-legacy-1/line_descent.tres"
+      },
+      {
+        "content_rect": [
+          1029,
+          151,
+          141,
+          124
+        ],
+        "cut_alpha_count": 0,
+        "id": "line_ascent",
+        "rect": [
+          1003,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          1026,
+          148,
+          147,
+          130
+        ],
+        "resource": "atlas/upgrades-legacy-1/line_ascent.tres"
+      },
+      {
+        "content_rect": [
+          75,
+          431,
+          139,
+          106
+        ],
+        "cut_alpha_count": 0,
+        "id": "line_valley",
+        "rect": [
+          0,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          72,
+          428,
+          145,
+          112
+        ],
+        "resource": "atlas/upgrades-legacy-1/line_valley.tres"
+      },
+      {
+        "content_rect": [
+          310,
+          418,
+          147,
+          109
+        ],
+        "cut_alpha_count": 0,
+        "id": "line_crown",
+        "rect": [
+          251,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          307,
+          415,
+          153,
+          115
+        ],
+        "resource": "atlas/upgrades-legacy-1/line_crown.tres"
+      },
+      {
+        "content_rect": [
+          550,
+          399,
+          146,
+          155
+        ],
+        "cut_alpha_count": 0,
+        "id": "borrowed_wheel",
+        "rect": [
+          502,
+          313,
+          250,
+          314
+        ],
+        "atlas_region": [
+          547,
+          396,
+          152,
+          161
+        ],
+        "resource": "atlas/upgrades-legacy-1/borrowed_wheel.tres"
+      },
+      {
+        "content_rect": [
+          817,
+          403,
+          94,
+          158
+        ],
+        "cut_alpha_count": 0,
+        "id": "glimpse_beyond",
+        "rect": [
+          752,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          814,
+          400,
+          100,
+          164
+        ],
+        "resource": "atlas/upgrades-legacy-1/glimpse_beyond.tres"
+      },
+      {
+        "content_rect": [
+          1041,
+          416,
+          136,
+          130
+        ],
+        "cut_alpha_count": 0,
+        "id": "fleeting_serpent",
+        "rect": [
+          1003,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          1038,
+          413,
+          142,
+          136
+        ],
+        "resource": "atlas/upgrades-legacy-1/fleeting_serpent.tres"
+      },
+      {
+        "content_rect": [
+          72,
+          671,
+          137,
+          149
+        ],
+        "cut_alpha_count": 0,
+        "id": "borrowed_hour",
+        "rect": [
+          0,
+          627,
+          251,
+          310
+        ],
+        "atlas_region": [
+          69,
+          668,
+          143,
+          155
+        ],
+        "resource": "atlas/upgrades-legacy-1/borrowed_hour.tres"
+      },
+      {
+        "content_rect": [
+          310,
+          695,
+          150,
+          115
+        ],
+        "cut_alpha_count": 0,
+        "id": "laurel_seeds",
+        "rect": [
+          251,
+          627,
+          251,
+          310
+        ],
+        "atlas_region": [
+          307,
+          692,
+          156,
+          121
+        ],
+        "resource": "atlas/upgrades-legacy-1/laurel_seeds.tres"
+      },
+      {
+        "content_rect": [
+          558,
+          671,
+          119,
+          149
+        ],
+        "cut_alpha_count": 0,
+        "id": "elysian_bloom",
+        "rect": [
+          502,
+          627,
+          250,
+          310
+        ],
+        "atlas_region": [
+          555,
+          668,
+          125,
+          155
+        ],
+        "resource": "atlas/upgrades-legacy-1/elysian_bloom.tres"
+      },
+      {
+        "content_rect": [
+          777,
+          686,
+          154,
+          126
+        ],
+        "cut_alpha_count": 0,
+        "id": "elysian_tide",
+        "rect": [
+          752,
+          627,
+          251,
+          310
+        ],
+        "atlas_region": [
+          774,
+          683,
+          160,
+          132
+        ],
+        "resource": "atlas/upgrades-legacy-1/elysian_tide.tres"
+      },
+      {
+        "content_rect": [
+          1031,
+          675,
+          146,
+          142
+        ],
+        "cut_alpha_count": 0,
+        "id": "golden_laurels",
+        "rect": [
+          1003,
+          627,
+          251,
+          310
+        ],
+        "atlas_region": [
+          1028,
+          672,
+          152,
+          148
+        ],
+        "resource": "atlas/upgrades-legacy-1/golden_laurels.tres"
+      },
+      {
+        "content_rect": [
+          76,
+          939,
+          149,
+          162
+        ],
+        "cut_alpha_count": 0,
+        "id": "choir_of_heroes",
+        "rect": [
+          0,
+          937,
+          251,
+          317
+        ],
+        "atlas_region": [
+          73,
+          937,
+          155,
+          167
+        ],
+        "resource": "atlas/upgrades-legacy-1/choir_of_heroes.tres"
+      },
+      {
+        "content_rect": [
+          319,
+          945,
+          133,
+          148
+        ],
+        "cut_alpha_count": 0,
+        "id": "radiant_glimmer",
+        "rect": [
+          251,
+          937,
+          251,
+          317
+        ],
+        "atlas_region": [
+          316,
+          942,
+          139,
+          154
+        ],
+        "resource": "atlas/upgrades-legacy-1/radiant_glimmer.tres"
+      },
+      {
+        "content_rect": [
+          539,
+          942,
+          152,
+          151
+        ],
+        "cut_alpha_count": 0,
+        "id": "golden_road",
+        "rect": [
+          502,
+          937,
+          250,
+          317
+        ],
+        "atlas_region": [
+          536,
+          939,
+          158,
+          157
+        ],
+        "resource": "atlas/upgrades-legacy-1/golden_road.tres"
+      },
+      {
+        "content_rect": [
+          788,
+          938,
+          152,
+          158
+        ],
+        "cut_alpha_count": 0,
+        "id": "paradise_found",
+        "rect": [
+          752,
+          937,
+          251,
+          317
+        ],
+        "atlas_region": [
+          785,
+          937,
+          158,
+          162
+        ],
+        "resource": "atlas/upgrades-legacy-1/paradise_found.tres"
+      },
+      {
+        "content_rect": [
+          1027,
+          940,
+          147,
+          154
+        ],
+        "cut_alpha_count": 0,
+        "id": "short_path",
+        "rect": [
+          1003,
+          937,
+          251,
+          317
+        ],
+        "atlas_region": [
+          1024,
+          937,
+          153,
+          160
+        ],
+        "resource": "atlas/upgrades-legacy-1/short_path.tres"
+      }
+    ]
+  },
+  {
+    "id": "upgrades-legacy-2",
+    "kind": "sheet",
+    "file": "upgrades-legacy-2.png",
+    "width": 1254,
+    "height": 1254,
+    "transparent_fraction": 0.538369084956846,
+    "columns": 5,
+    "rows": 4,
+    "sprites": [
+      {
+        "content_rect": [
+          20,
+          90,
+          227,
+          209
+        ],
+        "cut_alpha_count": 0,
+        "id": "blessed_neighbours",
+        "rect": [
+          0,
+          0,
+          251,
+          317
+        ],
+        "atlas_region": [
+          17,
+          87,
+          233,
+          215
+        ],
+        "resource": "atlas/upgrades-legacy-2/blessed_neighbours.tres"
+      },
+      {
+        "content_rect": [
+          289,
+          85,
+          194,
+          218
+        ],
+        "cut_alpha_count": 0,
+        "id": "echoing_laurel",
+        "rect": [
+          251,
+          0,
+          239,
+          317
+        ],
+        "atlas_region": [
+          286,
+          82,
+          200,
+          224
+        ],
+        "resource": "atlas/upgrades-legacy-2/echoing_laurel.tres"
+      },
+      {
+        "content_rect": [
+          491,
+          62,
+          253,
+          248
+        ],
+        "cut_alpha_count": 0,
+        "id": "paradise_echo",
+        "rect": [
+          490,
+          0,
+          262,
+          317
+        ],
+        "atlas_region": [
+          490,
+          59,
+          257,
+          254
+        ],
+        "resource": "atlas/upgrades-legacy-2/paradise_echo.tres"
+      },
+      {
+        "content_rect": [
+          780,
+          45,
+          189,
+          272
+        ],
+        "cut_alpha_count": 0,
+        "id": "fervour",
+        "rect": [
+          752,
+          0,
+          243,
+          317
+        ],
+        "atlas_region": [
+          777,
+          42,
+          195,
+          275
+        ],
+        "resource": "atlas/upgrades-legacy-2/fervour.tres"
+      },
+      {
+        "content_rect": [
+          996,
+          97,
+          243,
+          213
+        ],
+        "cut_alpha_count": 0,
+        "id": "hymn_of_the_fields",
+        "rect": [
+          995,
+          0,
+          259,
+          317
+        ],
+        "atlas_region": [
+          995,
+          94,
+          247,
+          219
+        ],
+        "resource": "atlas/upgrades-legacy-2/hymn_of_the_fields.tres"
+      },
+      {
+        "content_rect": [
+          24,
+          374,
+          220,
+          252
+        ],
+        "cut_alpha_count": 0,
+        "id": "pale_lilies",
+        "rect": [
+          0,
+          317,
+          251,
+          338
+        ],
+        "atlas_region": [
+          21,
+          371,
+          226,
+          258
+        ],
+        "resource": "atlas/upgrades-legacy-2/pale_lilies.tres"
+      },
+      {
+        "content_rect": [
+          284,
+          385,
+          178,
+          241
+        ],
+        "cut_alpha_count": 0,
+        "id": "meadow_song",
+        "rect": [
+          251,
+          317,
+          251,
+          338
+        ],
+        "atlas_region": [
+          281,
+          382,
+          184,
+          247
+        ],
+        "resource": "atlas/upgrades-legacy-2/meadow_song.tres"
+      },
+      {
+        "content_rect": [
+          514,
+          373,
+          203,
+          249
+        ],
+        "cut_alpha_count": 0,
+        "id": "quiet_fields",
+        "rect": [
+          502,
+          317,
+          250,
+          338
+        ],
+        "atlas_region": [
+          511,
+          370,
+          209,
+          255
+        ],
+        "resource": "atlas/upgrades-legacy-2/quiet_fields.tres"
+      },
+      {
+        "content_rect": [
+          774,
+          374,
+          180,
+          242
+        ],
+        "cut_alpha_count": 0,
+        "id": "second_chance",
+        "rect": [
+          752,
+          317,
+          251,
+          338
+        ],
+        "atlas_region": [
+          771,
+          371,
+          186,
+          248
+        ],
+        "resource": "atlas/upgrades-legacy-2/second_chance.tres"
+      },
+      {
+        "content_rect": [
+          1008,
+          359,
+          210,
+          296
+        ],
+        "cut_alpha_count": 0,
+        "id": "consolation",
+        "rect": [
+          1003,
+          317,
+          251,
+          338
+        ],
+        "atlas_region": [
+          1005,
+          356,
+          216,
+          299
+        ],
+        "resource": "atlas/upgrades-legacy-2/consolation.tres"
+      },
+      {
+        "content_rect": [
+          19,
+          690,
+          212,
+          217
+        ],
+        "cut_alpha_count": 0,
+        "id": "thousand_lamps",
+        "rect": [
+          0,
+          655,
+          251,
+          285
+        ],
+        "atlas_region": [
+          16,
+          687,
+          218,
+          223
+        ],
+        "resource": "atlas/upgrades-legacy-2/thousand_lamps.tres"
+      },
+      {
+        "content_rect": [
+          254,
+          742,
+          258,
+          141
+        ],
+        "cut_alpha_count": 0,
+        "id": "fields_without_end",
+        "rect": [
+          251,
+          655,
+          261,
+          285
+        ],
+        "atlas_region": [
+          251,
+          739,
+          261,
+          147
+        ],
+        "resource": "atlas/upgrades-legacy-2/fields_without_end.tres"
+      },
+      {
+        "content_rect": [
+          547,
+          669,
+          133,
+          247
+        ],
+        "cut_alpha_count": 0,
+        "id": "purge_the_flames",
+        "rect": [
+          512,
+          655,
+          237,
+          285
+        ],
+        "atlas_region": [
+          544,
+          666,
+          139,
+          253
+        ],
+        "resource": "atlas/upgrades-legacy-2/purge_the_flames.tres"
+      },
+      {
+        "content_rect": [
+          750,
+          700,
+          224,
+          233
+        ],
+        "cut_alpha_count": 0,
+        "id": "meadow_mercy",
+        "rect": [
+          749,
+          655,
+          245,
+          285
+        ],
+        "atlas_region": [
+          749,
+          697,
+          228,
+          239
+        ],
+        "resource": "atlas/upgrades-legacy-2/meadow_mercy.tres"
+      },
+      {
+        "content_rect": [
+          995,
+          698,
+          249,
+          215
+        ],
+        "cut_alpha_count": 0,
+        "id": "respite",
+        "rect": [
+          994,
+          655,
+          260,
+          285
+        ],
+        "atlas_region": [
+          994,
+          695,
+          253,
+          221
+        ],
+        "resource": "atlas/upgrades-legacy-2/respite.tres"
+      },
+      {
+        "content_rect": [
+          11,
+          1009,
+          245,
+          211
+        ],
+        "cut_alpha_count": 0,
+        "id": "ledger_of_mercy",
+        "rect": [
+          0,
+          940,
+          256,
+          314
+        ],
+        "atlas_region": [
+          8,
+          1006,
+          248,
+          217
+        ],
+        "resource": "atlas/upgrades-legacy-2/ledger_of_mercy.tres"
+      },
+      {
+        "content_rect": [
+          277,
+          990,
+          213,
+          222
+        ],
+        "cut_alpha_count": 0,
+        "id": "coins_for_the_ferryman",
+        "rect": [
+          256,
+          940,
+          246,
+          314
+        ],
+        "atlas_region": [
+          274,
+          987,
+          219,
+          228
+        ],
+        "resource": "atlas/upgrades-legacy-2/coins_for_the_ferryman.tres"
+      },
+      {
+        "content_rect": [
+          503,
+          1070,
+          233,
+          147
+        ],
+        "cut_alpha_count": 0,
+        "id": "coins_in_the_dust",
+        "rect": [
+          502,
+          940,
+          248,
+          314
+        ],
+        "atlas_region": [
+          502,
+          1067,
+          237,
+          153
+        ],
+        "resource": "atlas/upgrades-legacy-2/coins_in_the_dust.tres"
+      },
+      {
+        "content_rect": [
+          751,
+          1058,
+          216,
+          152
+        ],
+        "cut_alpha_count": 0,
+        "id": "spare_change",
+        "rect": [
+          750,
+          940,
+          241,
+          314
+        ],
+        "atlas_region": [
+          750,
+          1055,
+          220,
+          158
+        ],
+        "resource": "atlas/upgrades-legacy-2/spare_change.tres"
+      },
+      {
+        "content_rect": [
+          992,
+          977,
+          252,
+          238
+        ],
+        "cut_alpha_count": 0,
+        "id": "toll_road",
+        "rect": [
+          991,
+          940,
+          263,
+          314
+        ],
+        "atlas_region": [
+          991,
+          974,
+          256,
+          244
+        ],
+        "resource": "atlas/upgrades-legacy-2/toll_road.tres"
+      }
+    ]
+  },
+  {
+    "id": "upgrades-legacy-4",
+    "kind": "sheet",
+    "file": "upgrades-legacy-4.png",
+    "width": 1254,
+    "height": 1254,
+    "transparent_fraction": 0.775707210610258,
+    "columns": 5,
+    "rows": 4,
+    "sprites": [
+      {
+        "content_rect": [
+          93,
+          96,
+          110,
+          178
+        ],
+        "cut_alpha_count": 0,
+        "id": "last_light",
+        "rect": [
+          0,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          90,
+          93,
+          116,
+          184
+        ],
+        "resource": "atlas/upgrades-legacy-4/last_light.tres"
+      },
+      {
+        "content_rect": [
+          313,
+          122,
+          150,
+          133
+        ],
+        "cut_alpha_count": 0,
+        "id": "gate_keys",
+        "rect": [
+          251,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          310,
+          119,
+          156,
+          139
+        ],
+        "resource": "atlas/upgrades-legacy-4/gate_keys.tres"
+      },
+      {
+        "content_rect": [
+          558,
+          103,
+          138,
+          161
+        ],
+        "cut_alpha_count": 0,
+        "id": "weavers_loom",
+        "rect": [
+          502,
+          0,
+          250,
+          313
+        ],
+        "atlas_region": [
+          555,
+          100,
+          144,
+          167
+        ],
+        "resource": "atlas/upgrades-legacy-4/weavers_loom.tres"
+      },
+      {
+        "content_rect": [
+          785,
+          125,
+          151,
+          132
+        ],
+        "cut_alpha_count": 0,
+        "id": "stoke_the_fires",
+        "rect": [
+          752,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          782,
+          122,
+          157,
+          138
+        ],
+        "resource": "atlas/upgrades-legacy-4/stoke_the_fires.tres"
+      },
+      {
+        "content_rect": [
+          1026,
+          115,
+          153,
+          143
+        ],
+        "cut_alpha_count": 0,
+        "id": "cerberus_watch",
+        "rect": [
+          1003,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          1023,
+          112,
+          159,
+          149
+        ],
+        "resource": "atlas/upgrades-legacy-4/cerberus_watch.tres"
+      },
+      {
+        "content_rect": [
+          74,
+          404,
+          144,
+          149
+        ],
+        "cut_alpha_count": 0,
+        "id": "hellfire_harvest",
+        "rect": [
+          0,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          71,
+          401,
+          150,
+          155
+        ],
+        "resource": "atlas/upgrades-legacy-4/hellfire_harvest.tres"
+      },
+      {
+        "content_rect": [
+          321,
+          385,
+          128,
+          179
+        ],
+        "cut_alpha_count": 0,
+        "id": "infernal_tithe",
+        "rect": [
+          251,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          318,
+          382,
+          134,
+          185
+        ],
+        "resource": "atlas/upgrades-legacy-4/infernal_tithe.tres"
+      },
+      {
+        "content_rect": [
+          546,
+          422,
+          159,
+          120
+        ],
+        "cut_alpha_count": 0,
+        "id": "bone_pit",
+        "rect": [
+          502,
+          313,
+          250,
+          314
+        ],
+        "atlas_region": [
+          543,
+          419,
+          165,
+          126
+        ],
+        "resource": "atlas/upgrades-legacy-4/bone_pit.tres"
+      },
+      {
+        "content_rect": [
+          795,
+          399,
+          135,
+          168
+        ],
+        "cut_alpha_count": 0,
+        "id": "infernal_pact",
+        "rect": [
+          752,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          792,
+          396,
+          141,
+          174
+        ],
+        "resource": "atlas/upgrades-legacy-4/infernal_pact.tres"
+      },
+      {
+        "content_rect": [
+          1023,
+          405,
+          158,
+          144
+        ],
+        "cut_alpha_count": 0,
+        "id": "crown_of_ash",
+        "rect": [
+          1003,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          1020,
+          402,
+          164,
+          150
+        ],
+        "resource": "atlas/upgrades-legacy-4/crown_of_ash.tres"
+      },
+      {
+        "content_rect": [
+          80,
+          696,
+          137,
+          139
+        ],
+        "cut_alpha_count": 0,
+        "id": "favour_of_hades",
+        "rect": [
+          0,
+          627,
+          251,
+          313
+        ],
+        "atlas_region": [
+          77,
+          693,
+          143,
+          145
+        ],
+        "resource": "atlas/upgrades-legacy-4/favour_of_hades.tres"
+      },
+      {
+        "content_rect": [
+          329,
+          678,
+          116,
+          172
+        ],
+        "cut_alpha_count": 0,
+        "id": "brimstone_shield",
+        "rect": [
+          251,
+          627,
+          251,
+          313
+        ],
+        "atlas_region": [
+          326,
+          675,
+          122,
+          178
+        ],
+        "resource": "atlas/upgrades-legacy-4/brimstone_shield.tres"
+      },
+      {
+        "content_rect": [
+          546,
+          678,
+          163,
+          166
+        ],
+        "cut_alpha_count": 0,
+        "id": "throne_of_ash",
+        "rect": [
+          502,
+          627,
+          250,
+          313
+        ],
+        "atlas_region": [
+          543,
+          675,
+          169,
+          172
+        ],
+        "resource": "atlas/upgrades-legacy-4/throne_of_ash.tres"
+      },
+      {
+        "content_rect": [
+          786,
+          698,
+          145,
+          135
+        ],
+        "cut_alpha_count": 0,
+        "id": "hephaestus_anvil",
+        "rect": [
+          752,
+          627,
+          251,
+          313
+        ],
+        "atlas_region": [
+          783,
+          695,
+          151,
+          141
+        ],
+        "resource": "atlas/upgrades-legacy-4/hephaestus_anvil.tres"
+      },
+      {
+        "content_rect": [
+          1030,
+          695,
+          143,
+          147
+        ],
+        "cut_alpha_count": 0,
+        "id": "fortunes_thread",
+        "rect": [
+          1003,
+          627,
+          251,
+          313
+        ],
+        "atlas_region": [
+          1027,
+          692,
+          149,
+          153
+        ],
+        "resource": "atlas/upgrades-legacy-4/fortunes_thread.tres"
+      },
+      {
+        "content_rect": [
+          121,
+          961,
+          56,
+          166
+        ],
+        "cut_alpha_count": 0,
+        "id": "combo_pillar",
+        "rect": [
+          0,
+          940,
+          251,
+          314
+        ],
+        "atlas_region": [
+          118,
+          958,
+          62,
+          172
+        ],
+        "resource": "atlas/upgrades-legacy-4/combo_pillar.tres"
+      },
+      {
+        "content_rect": [
+          320,
+          984,
+          133,
+          132
+        ],
+        "cut_alpha_count": 0,
+        "id": "combo_block",
+        "rect": [
+          251,
+          940,
+          251,
+          314
+        ],
+        "atlas_region": [
+          317,
+          981,
+          139,
+          138
+        ],
+        "resource": "atlas/upgrades-legacy-4/combo_block.tres"
+      },
+      {
+        "content_rect": [
+          544,
+          999,
+          156,
+          111
+        ],
+        "cut_alpha_count": 0,
+        "id": "combo_host",
+        "rect": [
+          502,
+          940,
+          250,
+          314
+        ],
+        "atlas_region": [
+          541,
+          996,
+          162,
+          117
+        ],
+        "resource": "atlas/upgrades-legacy-4/combo_host.tres"
+      },
+      {
+        "content_rect": [
+          790,
+          965,
+          136,
+          157
+        ],
+        "cut_alpha_count": 0,
+        "id": "combo_corners",
+        "rect": [
+          752,
+          940,
+          251,
+          314
+        ],
+        "atlas_region": [
+          787,
+          962,
+          142,
+          163
+        ],
+        "resource": "atlas/upgrades-legacy-4/combo_corners.tres"
+      },
+      {
+        "content_rect": [
+          1028,
+          978,
+          146,
+          146
+        ],
+        "cut_alpha_count": 0,
+        "id": "combo_cross",
+        "rect": [
+          1003,
+          940,
+          251,
+          314
+        ],
+        "atlas_region": [
+          1025,
+          975,
+          152,
+          152
+        ],
+        "resource": "atlas/upgrades-legacy-4/combo_cross.tres"
+      }
+    ]
+  },
+  {
+    "id": "upgrades-legacy-3",
+    "kind": "sheet",
+    "file": "upgrades-legacy-3.png",
+    "width": 1254,
+    "height": 1254,
+    "transparent_fraction": 0.798447201809075,
+    "columns": 5,
+    "rows": 4,
+    "sprites": [
+      {
+        "content_rect": [
+          71,
+          127,
+          125,
+          161
+        ],
+        "cut_alpha_count": 0,
+        "id": "ferrymans_interest",
+        "rect": [
+          0,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          68,
+          124,
+          131,
+          167
+        ],
+        "resource": "atlas/upgrades-legacy-3/ferrymans_interest.tres"
+      },
+      {
+        "content_rect": [
+          312,
+          130,
+          137,
+          162
+        ],
+        "cut_alpha_count": 0,
+        "id": "charons_discount",
+        "rect": [
+          251,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          309,
+          127,
+          143,
+          168
+        ],
+        "resource": "atlas/upgrades-legacy-3/charons_discount.tres"
+      },
+      {
+        "content_rect": [
+          565,
+          145,
+          124,
+          142
+        ],
+        "cut_alpha_count": 0,
+        "id": "gilded_oars",
+        "rect": [
+          502,
+          0,
+          250,
+          313
+        ],
+        "atlas_region": [
+          562,
+          142,
+          130,
+          148
+        ],
+        "resource": "atlas/upgrades-legacy-3/gilded_oars.tres"
+      },
+      {
+        "content_rect": [
+          796,
+          131,
+          141,
+          158
+        ],
+        "cut_alpha_count": 0,
+        "id": "charons_favour",
+        "rect": [
+          752,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          793,
+          128,
+          147,
+          164
+        ],
+        "resource": "atlas/upgrades-legacy-3/charons_favour.tres"
+      },
+      {
+        "content_rect": [
+          1065,
+          127,
+          107,
+          161
+        ],
+        "cut_alpha_count": 0,
+        "id": "unspent_time",
+        "rect": [
+          1003,
+          0,
+          251,
+          313
+        ],
+        "atlas_region": [
+          1062,
+          124,
+          113,
+          167
+        ],
+        "resource": "atlas/upgrades-legacy-3/unspent_time.tres"
+      },
+      {
+        "content_rect": [
+          65,
+          416,
+          140,
+          145
+        ],
+        "cut_alpha_count": 0,
+        "id": "ferrymans_hoard",
+        "rect": [
+          0,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          62,
+          413,
+          146,
+          151
+        ],
+        "resource": "atlas/upgrades-legacy-3/ferrymans_hoard.tres"
+      },
+      {
+        "content_rect": [
+          314,
+          408,
+          139,
+          154
+        ],
+        "cut_alpha_count": 0,
+        "id": "steady_hand",
+        "rect": [
+          251,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          311,
+          405,
+          145,
+          160
+        ],
+        "resource": "atlas/upgrades-legacy-3/steady_hand.tres"
+      },
+      {
+        "content_rect": [
+          584,
+          402,
+          104,
+          162
+        ],
+        "cut_alpha_count": 0,
+        "id": "clothos_thread",
+        "rect": [
+          502,
+          313,
+          250,
+          314
+        ],
+        "atlas_region": [
+          581,
+          399,
+          110,
+          168
+        ],
+        "resource": "atlas/upgrades-legacy-3/clothos_thread.tres"
+      },
+      {
+        "content_rect": [
+          805,
+          420,
+          139,
+          132
+        ],
+        "cut_alpha_count": 0,
+        "id": "lachesis_measure",
+        "rect": [
+          752,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          802,
+          417,
+          145,
+          138
+        ],
+        "resource": "atlas/upgrades-legacy-3/lachesis_measure.tres"
+      },
+      {
+        "content_rect": [
+          1042,
+          413,
+          150,
+          138
+        ],
+        "cut_alpha_count": 0,
+        "id": "atropos_touch",
+        "rect": [
+          1003,
+          313,
+          251,
+          314
+        ],
+        "atlas_region": [
+          1039,
+          410,
+          156,
+          144
+        ],
+        "resource": "atlas/upgrades-legacy-3/atropos_touch.tres"
+      },
+      {
+        "content_rect": [
+          72,
+          683,
+          115,
+          146
+        ],
+        "cut_alpha_count": 0,
+        "id": "loaded_coin",
+        "rect": [
+          0,
+          627,
+          251,
+          313
+        ],
+        "atlas_region": [
+          69,
+          680,
+          121,
+          152
+        ],
+        "resource": "atlas/upgrades-legacy-3/loaded_coin.tres"
+      },
+      {
+        "content_rect": [
+          307,
+          685,
+          146,
+          147
+        ],
+        "cut_alpha_count": 0,
+        "id": "triple_or_nothing",
+        "rect": [
+          251,
+          627,
+          251,
+          313
+        ],
+        "atlas_region": [
+          304,
+          682,
+          152,
+          153
+        ],
+        "resource": "atlas/upgrades-legacy-3/triple_or_nothing.tres"
+      },
+      {
+        "content_rect": [
+          548,
+          685,
+          154,
+          146
+        ],
+        "cut_alpha_count": 0,
+        "id": "hedged_bet",
+        "rect": [
+          502,
+          627,
+          250,
+          313
+        ],
+        "atlas_region": [
+          545,
+          682,
+          160,
+          152
+        ],
+        "resource": "atlas/upgrades-legacy-3/hedged_bet.tres"
+      },
+      {
+        "content_rect": [
+          802,
+          686,
+          138,
+          144
+        ],
+        "cut_alpha_count": 0,
+        "id": "the_longer_night",
+        "rect": [
+          752,
+          627,
+          251,
+          313
+        ],
+        "atlas_region": [
+          799,
+          683,
+          144,
+          150
+        ],
+        "resource": "atlas/upgrades-legacy-3/the_longer_night.tres"
+      },
+      {
+        "content_rect": [
+          1048,
+          689,
+          141,
+          140
+        ],
+        "cut_alpha_count": 0,
+        "id": "two_futures",
+        "rect": [
+          1003,
+          627,
+          251,
+          313
+        ],
+        "atlas_region": [
+          1045,
+          686,
+          147,
+          146
+        ],
+        "resource": "atlas/upgrades-legacy-3/two_futures.tres"
+      },
+      {
+        "content_rect": [
+          70,
+          948,
+          136,
+          155
+        ],
+        "cut_alpha_count": 0,
+        "id": "momentum",
+        "rect": [
+          0,
+          940,
+          251,
+          314
+        ],
+        "atlas_region": [
+          67,
+          945,
+          142,
+          161
+        ],
+        "resource": "atlas/upgrades-legacy-3/momentum.tres"
+      },
+      {
+        "content_rect": [
+          316,
+          955,
+          128,
+          126
+        ],
+        "cut_alpha_count": 0,
+        "id": "harmony_of_spheres",
+        "rect": [
+          251,
+          940,
+          251,
+          314
+        ],
+        "atlas_region": [
+          313,
+          952,
+          134,
+          132
+        ],
+        "resource": "atlas/upgrades-legacy-3/harmony_of_spheres.tres"
+      },
+      {
+        "content_rect": [
+          560,
+          942,
+          131,
+          158
+        ],
+        "cut_alpha_count": 0,
+        "id": "wild_bloom",
+        "rect": [
+          502,
+          940,
+          250,
+          314
+        ],
+        "atlas_region": [
+          557,
+          940,
+          137,
+          163
+        ],
+        "resource": "atlas/upgrades-legacy-3/wild_bloom.tres"
+      },
+      {
+        "content_rect": [
+          804,
+          957,
+          129,
+          142
+        ],
+        "cut_alpha_count": 0,
+        "id": "wild_seed",
+        "rect": [
+          752,
+          940,
+          251,
+          314
+        ],
+        "atlas_region": [
+          801,
+          954,
+          135,
+          148
+        ],
+        "resource": "atlas/upgrades-legacy-3/wild_seed.tres"
+      },
+      {
+        "content_rect": [
+          1051,
+          943,
+          136,
+          160
+        ],
+        "cut_alpha_count": 0,
+        "id": "mirror_of_souls",
+        "rect": [
+          1003,
+          940,
+          251,
+          314
+        ],
+        "atlas_region": [
+          1048,
+          940,
+          142,
+          166
+        ],
+        "resource": "atlas/upgrades-legacy-3/mirror_of_souls.tres"
+      }
+    ]
+  },
+  {
+    "id": "upgrades-legacy-5-and-resonances",
+    "kind": "sheet",
+    "file": "upgrades-legacy-5-and-resonances.png",
+    "width": 1983,
+    "height": 793,
+    "transparent_fraction": 0.465071646193146,
+    "columns": 5,
+    "rows": 2,
+    "sprites": [
+      {
+        "content_rect": [
+          25,
+          16,
+          382,
+          362
+        ],
+        "cut_alpha_count": 0,
+        "id": "combo_balance",
+        "rect": [
+          0,
+          0,
+          407,
+          396
+        ],
+        "atlas_region": [
+          22,
+          13,
+          385,
+          368
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/combo_balance.tres"
+      },
+      {
+        "content_rect": [
+          434,
+          30,
+          353,
+          348
+        ],
+        "cut_alpha_count": 0,
+        "id": "combo_unanimous",
+        "rect": [
+          407,
+          0,
+          386,
+          396
+        ],
+        "atlas_region": [
+          431,
+          27,
+          359,
+          354
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/combo_unanimous.tres"
+      },
+      {
+        "content_rect": [
+          848,
+          43,
+          288,
+          335
+        ],
+        "cut_alpha_count": 0,
+        "id": "line_chalice",
+        "rect": [
+          793,
+          0,
+          397,
+          396
+        ],
+        "atlas_region": [
+          845,
+          40,
+          294,
+          341
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/line_chalice.tres"
+      },
+      {
+        "content_rect": [
+          1196,
+          57,
+          354,
+          310
+        ],
+        "cut_alpha_count": 0,
+        "id": "line_steps",
+        "rect": [
+          1190,
+          0,
+          387,
+          396
+        ],
+        "atlas_region": [
+          1193,
+          54,
+          360,
+          316
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/line_steps.tres"
+      },
+      {
+        "content_rect": [
+          1578,
+          41,
+          395,
+          329
+        ],
+        "cut_alpha_count": 0,
+        "id": "line_twin_peaks",
+        "rect": [
+          1577,
+          0,
+          406,
+          396
+        ],
+        "atlas_region": [
+          1577,
+          38,
+          399,
+          335
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/line_twin_peaks.tres"
+      },
+      {
+        "content_rect": [
+          22,
+          440,
+          363,
+          318
+        ],
+        "cut_alpha_count": 0,
+        "id": "resonance_laurel",
+        "rect": [
+          0,
+          396,
+          397,
+          397
+        ],
+        "atlas_region": [
+          19,
+          437,
+          369,
+          324
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/resonance_laurel.tres"
+      },
+      {
+        "content_rect": [
+          419,
+          422,
+          325,
+          353
+        ],
+        "cut_alpha_count": 0,
+        "id": "resonance_mercy",
+        "rect": [
+          397,
+          396,
+          372,
+          397
+        ],
+        "atlas_region": [
+          416,
+          419,
+          331,
+          359
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/resonance_mercy.tres"
+      },
+      {
+        "content_rect": [
+          770,
+          431,
+          407,
+          315
+        ],
+        "cut_alpha_count": 0,
+        "id": "resonance_ferry",
+        "rect": [
+          769,
+          396,
+          421,
+          397
+        ],
+        "atlas_region": [
+          769,
+          428,
+          411,
+          321
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/resonance_ferry.tres"
+      },
+      {
+        "content_rect": [
+          1227,
+          411,
+          316,
+          363
+        ],
+        "cut_alpha_count": 0,
+        "id": "resonance_fate",
+        "rect": [
+          1190,
+          396,
+          396,
+          397
+        ],
+        "atlas_region": [
+          1224,
+          408,
+          322,
+          369
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/resonance_fate.tres"
+      },
+      {
+        "content_rect": [
+          1591,
+          414,
+          371,
+          353
+        ],
+        "cut_alpha_count": 0,
+        "id": "resonance_abyss",
+        "rect": [
+          1586,
+          396,
+          397,
+          397
+        ],
+        "atlas_region": [
+          1588,
+          411,
+          377,
+          359
+        ],
+        "resource": "atlas/upgrades-legacy-5-and-resonances/resonance_abyss.tres"
+      }
+    ]
+  },
+  {
+    "id": "conditions-21",
+    "kind": "sheet",
+    "file": "conditions-21.png",
+    "width": 1914,
+    "height": 822,
+    "transparent_fraction": 0.557325711176705,
+    "columns": 7,
+    "rows": 3,
+    "sprites": [
+      {
+        "content_rect": [
+          30,
+          62,
+          246,
+          177
+        ],
+        "cut_alpha_count": 0,
+        "id": "still_waters",
+        "rect": [
+          0,
+          0,
+          276,
+          274
+        ],
+        "atlas_region": [
+          27,
+          59,
+          249,
+          183
+        ],
+        "resource": "atlas/conditions-21/still_waters.tres"
+      },
+      {
+        "content_rect": [
+          326,
+          50,
+          222,
+          206
+        ],
+        "cut_alpha_count": 0,
+        "id": "elysian_alignment",
+        "rect": [
+          276,
+          0,
+          272,
+          274
+        ],
+        "atlas_region": [
+          323,
+          47,
+          225,
+          212
+        ],
+        "resource": "atlas/conditions-21/elysian_alignment.tres"
+      },
+      {
+        "content_rect": [
+          583,
+          53,
+          232,
+          170
+        ],
+        "cut_alpha_count": 0,
+        "id": "favourable_winds",
+        "rect": [
+          548,
+          0,
+          272,
+          274
+        ],
+        "atlas_region": [
+          580,
+          50,
+          238,
+          176
+        ],
+        "resource": "atlas/conditions-21/favourable_winds.tres"
+      },
+      {
+        "content_rect": [
+          858,
+          32,
+          234,
+          225
+        ],
+        "cut_alpha_count": 0,
+        "id": "ferrymans_market",
+        "rect": [
+          820,
+          0,
+          274,
+          274
+        ],
+        "atlas_region": [
+          855,
+          29,
+          239,
+          231
+        ],
+        "resource": "atlas/conditions-21/ferrymans_market.tres"
+      },
+      {
+        "content_rect": [
+          1136,
+          41,
+          219,
+          213
+        ],
+        "cut_alpha_count": 0,
+        "id": "wandering_star",
+        "rect": [
+          1094,
+          0,
+          273,
+          274
+        ],
+        "atlas_region": [
+          1133,
+          38,
+          225,
+          219
+        ],
+        "resource": "atlas/conditions-21/wandering_star.tres"
+      },
+      {
+        "content_rect": [
+          1390,
+          39,
+          227,
+          218
+        ],
+        "cut_alpha_count": 0,
+        "id": "generous_judge",
+        "rect": [
+          1367,
+          0,
+          274,
+          274
+        ],
+        "atlas_region": [
+          1387,
+          36,
+          233,
+          224
+        ],
+        "resource": "atlas/conditions-21/generous_judge.tres"
+      },
+      {
+        "content_rect": [
+          1661,
+          43,
+          206,
+          214
+        ],
+        "cut_alpha_count": 0,
+        "id": "short_crossing",
+        "rect": [
+          1641,
+          0,
+          273,
+          274
+        ],
+        "atlas_region": [
+          1658,
+          40,
+          212,
+          220
+        ],
+        "resource": "atlas/conditions-21/short_crossing.tres"
+      },
+      {
+        "content_rect": [
+          31,
+          326,
+          226,
+          194
+        ],
+        "cut_alpha_count": 0,
+        "id": "dimmed_laurels",
+        "rect": [
+          0,
+          274,
+          273,
+          274
+        ],
+        "atlas_region": [
+          28,
+          323,
+          232,
+          200
+        ],
+        "resource": "atlas/conditions-21/dimmed_laurels.tres"
+      },
+      {
+        "content_rect": [
+          311,
+          288,
+          247,
+          224
+        ],
+        "cut_alpha_count": 0,
+        "id": "burning_gate",
+        "rect": [
+          273,
+          274,
+          285,
+          274
+        ],
+        "atlas_region": [
+          308,
+          285,
+          250,
+          230
+        ],
+        "resource": "atlas/conditions-21/burning_gate.tres"
+      },
+      {
+        "content_rect": [
+          606,
+          304,
+          195,
+          209
+        ],
+        "cut_alpha_count": 0,
+        "id": "bound_hands",
+        "rect": [
+          558,
+          274,
+          262,
+          274
+        ],
+        "atlas_region": [
+          603,
+          301,
+          201,
+          215
+        ],
+        "resource": "atlas/conditions-21/bound_hands.tres"
+      },
+      {
+        "content_rect": [
+          865,
+          333,
+          208,
+          178
+        ],
+        "cut_alpha_count": 0,
+        "id": "loaded_dice",
+        "rect": [
+          820,
+          274,
+          274,
+          274
+        ],
+        "atlas_region": [
+          862,
+          330,
+          214,
+          184
+        ],
+        "resource": "atlas/conditions-21/loaded_dice.tres"
+      },
+      {
+        "content_rect": [
+          1126,
+          301,
+          211,
+          215
+        ],
+        "cut_alpha_count": 0,
+        "id": "rising_flames",
+        "rect": [
+          1094,
+          274,
+          273,
+          274
+        ],
+        "atlas_region": [
+          1123,
+          298,
+          217,
+          221
+        ],
+        "resource": "atlas/conditions-21/rising_flames.tres"
+      },
+      {
+        "content_rect": [
+          1379,
+          305,
+          246,
+          223
+        ],
+        "cut_alpha_count": 0,
+        "id": "hungry_void",
+        "rect": [
+          1367,
+          274,
+          274,
+          274
+        ],
+        "atlas_region": [
+          1376,
+          302,
+          252,
+          229
+        ],
+        "resource": "atlas/conditions-21/hungry_void.tres"
+      },
+      {
+        "content_rect": [
+          1673,
+          284,
+          219,
+          246
+        ],
+        "cut_alpha_count": 0,
+        "id": "judgment_of_fire",
+        "rect": [
+          1641,
+          274,
+          273,
+          274
+        ],
+        "atlas_region": [
+          1670,
+          281,
+          225,
+          252
+        ],
+        "resource": "atlas/conditions-21/judgment_of_fire.tres"
+      },
+      {
+        "content_rect": [
+          25,
+          578,
+          239,
+          218
+        ],
+        "cut_alpha_count": 0,
+        "id": "pale_meadows",
+        "rect": [
+          0,
+          548,
+          273,
+          274
+        ],
+        "atlas_region": [
+          22,
+          575,
+          245,
+          224
+        ],
+        "resource": "atlas/conditions-21/pale_meadows.tres"
+      },
+      {
+        "content_rect": [
+          304,
+          566,
+          229,
+          238
+        ],
+        "cut_alpha_count": 0,
+        "id": "the_long_wait",
+        "rect": [
+          273,
+          548,
+          274,
+          274
+        ],
+        "atlas_region": [
+          301,
+          563,
+          235,
+          244
+        ],
+        "resource": "atlas/conditions-21/the_long_wait.tres"
+      },
+      {
+        "content_rect": [
+          568,
+          573,
+          234,
+          217
+        ],
+        "cut_alpha_count": 0,
+        "id": "bound_in_chains",
+        "rect": [
+          547,
+          548,
+          273,
+          274
+        ],
+        "atlas_region": [
+          565,
+          570,
+          240,
+          223
+        ],
+        "resource": "atlas/conditions-21/bound_in_chains.tres"
+      },
+      {
+        "content_rect": [
+          829,
+          586,
+          223,
+          205
+        ],
+        "cut_alpha_count": 0,
+        "id": "tribute_of_the_damned",
+        "rect": [
+          820,
+          548,
+          260,
+          274
+        ],
+        "atlas_region": [
+          826,
+          583,
+          229,
+          211
+        ],
+        "resource": "atlas/conditions-21/tribute_of_the_damned.tres"
+      },
+      {
+        "content_rect": [
+          1081,
+          572,
+          264,
+          219
+        ],
+        "cut_alpha_count": 0,
+        "id": "planted_charges",
+        "rect": [
+          1080,
+          548,
+          287,
+          274
+        ],
+        "atlas_region": [
+          1080,
+          569,
+          268,
+          225
+        ],
+        "resource": "atlas/conditions-21/planted_charges.tres"
+      },
+      {
+        "content_rect": [
+          1376,
+          566,
+          231,
+          239
+        ],
+        "cut_alpha_count": 0,
+        "id": "the_weeping",
+        "rect": [
+          1367,
+          548,
+          268,
+          274
+        ],
+        "atlas_region": [
+          1373,
+          563,
+          237,
+          245
+        ],
+        "resource": "atlas/conditions-21/the_weeping.tres"
+      },
+      {
+        "content_rect": [
+          1636,
+          585,
+          254,
+          216
+        ],
+        "cut_alpha_count": 0,
+        "id": "pestilence",
+        "rect": [
+          1635,
+          548,
+          279,
+          274
+        ],
+        "atlas_region": [
+          1635,
+          582,
+          258,
+          222
+        ],
+        "resource": "atlas/conditions-21/pestilence.tres"
+      }
+    ]
+  },
+  {
+    "id": "ui-endless-and-pips",
+    "kind": "sheet",
+    "file": "ui-endless-and-pips.png",
+    "width": 1330,
+    "height": 1182,
+    "transparent_fraction": 0.618054018294467,
+    "columns": 2,
+    "rows": 3,
+    "sprites": [
+      {
+        "content_rect": [
+          94,
+          89,
+          539,
+          287
+        ],
+        "cut_alpha_count": 0,
+        "id": "endless_off",
+        "rect": [
+          0,
+          0,
+          665,
+          394
+        ],
+        "atlas_region": [
+          0,
+          0,
+          665,
+          394
+        ],
+        "resource": "atlas/ui-endless-and-pips/endless_off.tres"
+      },
+      {
+        "content_rect": [
+          693,
+          89,
+          540,
+          287
+        ],
+        "cut_alpha_count": 0,
+        "id": "endless_on",
+        "rect": [
+          665,
+          0,
+          665,
+          394
+        ],
+        "atlas_region": [
+          665,
+          0,
+          665,
+          394
+        ],
+        "resource": "atlas/ui-endless-and-pips/endless_on.tres"
+      },
+      {
+        "content_rect": [
+          86,
+          430,
+          555,
+          301
+        ],
+        "cut_alpha_count": 0,
+        "id": "endless_hover_off",
+        "rect": [
+          0,
+          394,
+          665,
+          394
+        ],
+        "atlas_region": [
+          0,
+          394,
+          665,
+          394
+        ],
+        "resource": "atlas/ui-endless-and-pips/endless_hover_off.tres"
+      },
+      {
+        "content_rect": [
+          686,
+          430,
+          556,
+          301
+        ],
+        "cut_alpha_count": 0,
+        "id": "endless_hover_on",
+        "rect": [
+          665,
+          394,
+          665,
+          394
+        ],
+        "atlas_region": [
+          665,
+          394,
+          665,
+          394
+        ],
+        "resource": "atlas/ui-endless-and-pips/endless_hover_on.tres"
+      },
+      {
+        "content_rect": [
+          206,
+          793,
+          310,
+          301
+        ],
+        "cut_alpha_count": 0,
+        "id": "special_slot_empty",
+        "rect": [
+          0,
+          788,
+          665,
+          394
+        ],
+        "atlas_region": [
+          0,
+          788,
+          665,
+          394
+        ],
+        "resource": "atlas/ui-endless-and-pips/special_slot_empty.tres"
+      },
+      {
+        "content_rect": [
+          812,
+          793,
+          311,
+          301
+        ],
+        "cut_alpha_count": 0,
+        "id": "special_slot_filled",
+        "rect": [
+          665,
+          788,
+          665,
+          394
+        ],
+        "atlas_region": [
+          665,
+          788,
+          665,
+          394
+        ],
+        "resource": "atlas/ui-endless-and-pips/special_slot_filled.tres"
+      }
+    ]
+  },
+  {
+    "id": "enchantment-overlays",
+    "kind": "sheet",
+    "file": "enchantment-overlays.png",
+    "width": 1536,
+    "height": 1024,
+    "transparent_fraction": 0.854436874389648,
+    "columns": 3,
+    "rows": 2,
+    "sprites": [
+      {
+        "content_rect": [
+          104,
+          73,
+          372,
+          370
+        ],
+        "cut_alpha_count": 0,
+        "id": "gilded",
+        "rect": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "atlas_region": [
+          0,
+          0,
+          512,
+          512
+        ],
+        "resource": "atlas/enchantment-overlays/gilded.tres"
+      },
+      {
+        "content_rect": [
+          570,
+          69,
+          396,
+          377
+        ],
+        "cut_alpha_count": 0,
+        "id": "haunted",
+        "rect": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "atlas_region": [
+          512,
+          0,
+          512,
+          512
+        ],
+        "resource": "atlas/enchantment-overlays/haunted.tres"
+      },
+      {
+        "content_rect": [
+          1068,
+          71,
+          358,
+          370
+        ],
+        "cut_alpha_count": 0,
+        "id": "cracked_1",
+        "rect": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "atlas_region": [
+          1024,
+          0,
+          512,
+          512
+        ],
+        "resource": "atlas/enchantment-overlays/cracked_1.tres"
+      },
+      {
+        "content_rect": [
+          102,
+          566,
+          374,
+          377
+        ],
+        "cut_alpha_count": 0,
+        "id": "cracked_2",
+        "rect": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "atlas_region": [
+          0,
+          512,
+          512,
+          512
+        ],
+        "resource": "atlas/enchantment-overlays/cracked_2.tres"
+      },
+      {
+        "content_rect": [
+          571,
+          558,
+          391,
+          387
+        ],
+        "cut_alpha_count": 0,
+        "id": "cracked_3",
+        "rect": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "atlas_region": [
+          512,
+          512,
+          512,
+          512
+        ],
+        "resource": "atlas/enchantment-overlays/cracked_3.tres"
+      },
+      {
+        "content_rect": [
+          1311,
+          792,
+          123,
+          160
+        ],
+        "cut_alpha_count": 0,
+        "id": "sealed",
+        "rect": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "atlas_region": [
+          1024,
+          512,
+          512,
+          512
+        ],
+        "resource": "atlas/enchantment-overlays/sealed.tres"
+      }
+    ]
+  },
+  {
+    "id": "background-great_deluge",
+    "kind": "background",
+    "file": "background-great_deluge.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "deluge"
+  },
+  {
+    "id": "background-wrath_of_thera",
+    "kind": "background",
+    "file": "background-wrath_of_thera.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "thera"
+  },
+  {
+    "id": "background-fall_of_troy",
+    "kind": "background",
+    "file": "background-fall_of_troy.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "troy"
+  },
+  {
+    "id": "background-plague_of_athens",
+    "kind": "background",
+    "file": "background-plague_of_athens.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "athens"
+  },
+  {
+    "id": "background-burying_of_pompeii",
+    "kind": "background",
+    "file": "background-burying_of_pompeii.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "vesuvius"
+  },
+  {
+    "id": "background-plague_of_justinian",
+    "kind": "background",
+    "file": "background-plague_of_justinian.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "justinian"
+  },
+  {
+    "id": "background-mongol_conquests",
+    "kind": "background",
+    "file": "background-mongol_conquests.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "mongols"
+  },
+  {
+    "id": "background-thirty_years_war",
+    "kind": "background",
+    "file": "background-thirty_years_war.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "thirty_years"
+  },
+  {
+    "id": "background-black_death",
+    "kind": "background",
+    "file": "background-black_death.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "black_death"
+  },
+  {
+    "id": "background-lisbon_earthquake",
+    "kind": "background",
+    "file": "background-lisbon_earthquake.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "lisbon"
+  },
+  {
+    "id": "background-great_hunger",
+    "kind": "background",
+    "file": "background-great_hunger.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "famine"
+  },
+  {
+    "id": "background-voice_of_krakatoa",
+    "kind": "background",
+    "file": "background-voice_of_krakatoa.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "krakatoa"
+  },
+  {
+    "id": "background-great_war",
+    "kind": "background",
+    "file": "background-great_war.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "great_war"
+  },
+  {
+    "id": "background-influenza_1918",
+    "kind": "background",
+    "file": "background-influenza_1918.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0,
+    "chapter_id": "influenza"
+  },
+  {
+    "id": "background-abyss_01",
+    "kind": "background",
+    "file": "background-abyss_01.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0
+  },
+  {
+    "id": "background-abyss_02",
+    "kind": "background",
+    "file": "background-abyss_02.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0
+  },
+  {
+    "id": "background-standard_styx",
+    "kind": "background",
+    "file": "background-standard_styx.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0
+  },
+  {
+    "id": "background-standard_meadows",
+    "kind": "background",
+    "file": "background-standard_meadows.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0
+  },
+  {
+    "id": "background-standard_eclipse",
+    "kind": "background",
+    "file": "background-standard_eclipse.png",
+    "width": 1672,
+    "height": 941,
+    "transparent_fraction": 0.0
+  },
+  {
+    "id": "chapter-cards-1",
+    "kind": "sheet",
+    "file": "chapter-cards-1.png",
+    "width": 1774,
+    "height": 887,
+    "transparent_fraction": 0.0379762039429617,
+    "columns": 4,
+    "rows": 2,
+    "sprites": [
+      {
+        "content_rect": [
+          13,
+          11,
+          422,
+          422
+        ],
+        "cut_alpha_count": 0,
+        "id": "great_deluge",
+        "rect": [
+          0,
+          0,
+          443,
+          443
+        ],
+        "atlas_region": [
+          10,
+          8,
+          428,
+          428
+        ],
+        "resource": "atlas/chapter-cards-1/great_deluge.tres"
+      },
+      {
+        "content_rect": [
+          456,
+          11,
+          421,
+          422
+        ],
+        "cut_alpha_count": 0,
+        "id": "fall_of_troy",
+        "rect": [
+          443,
+          0,
+          444,
+          443
+        ],
+        "atlas_region": [
+          453,
+          8,
+          427,
+          428
+        ],
+        "resource": "atlas/chapter-cards-1/fall_of_troy.tres"
+      },
+      {
+        "content_rect": [
+          898,
+          11,
+          422,
+          422
+        ],
+        "cut_alpha_count": 0,
+        "id": "wrath_of_thera",
+        "rect": [
+          887,
+          0,
+          443,
+          443
+        ],
+        "atlas_region": [
+          895,
+          8,
+          428,
+          428
+        ],
+        "resource": "atlas/chapter-cards-1/wrath_of_thera.tres"
+      },
+      {
+        "content_rect": [
+          1341,
+          11,
+          422,
+          422
+        ],
+        "cut_alpha_count": 0,
+        "id": "plague_of_athens",
+        "rect": [
+          1330,
+          0,
+          444,
+          443
+        ],
+        "atlas_region": [
+          1338,
+          8,
+          428,
+          428
+        ],
+        "resource": "atlas/chapter-cards-1/plague_of_athens.tres"
+      },
+      {
+        "content_rect": [
+          14,
+          453,
+          421,
+          422
+        ],
+        "cut_alpha_count": 0,
+        "id": "burying_of_pompeii",
+        "rect": [
+          0,
+          443,
+          443,
+          444
+        ],
+        "atlas_region": [
+          11,
+          450,
+          427,
+          428
+        ],
+        "resource": "atlas/chapter-cards-1/burying_of_pompeii.tres"
+      },
+      {
+        "content_rect": [
+          456,
+          453,
+          422,
+          422
+        ],
+        "cut_alpha_count": 0,
+        "id": "plague_of_justinian",
+        "rect": [
+          443,
+          443,
+          444,
+          444
+        ],
+        "atlas_region": [
+          453,
+          450,
+          428,
+          428
+        ],
+        "resource": "atlas/chapter-cards-1/plague_of_justinian.tres"
+      },
+      {
+        "content_rect": [
+          899,
+          453,
+          421,
+          422
+        ],
+        "cut_alpha_count": 0,
+        "id": "mongol_conquests",
+        "rect": [
+          887,
+          443,
+          443,
+          444
+        ],
+        "atlas_region": [
+          896,
+          450,
+          427,
+          428
+        ],
+        "resource": "atlas/chapter-cards-1/mongol_conquests.tres"
+      },
+      {
+        "content_rect": [
+          1341,
+          453,
+          422,
+          422
+        ],
+        "cut_alpha_count": 0,
+        "id": "black_death",
+        "rect": [
+          1330,
+          443,
+          444,
+          444
+        ],
+        "atlas_region": [
+          1338,
+          450,
+          428,
+          428
+        ],
+        "resource": "atlas/chapter-cards-1/black_death.tres"
+      }
+    ]
+  },
+  {
+    "id": "chapter-cards-2",
+    "kind": "sheet",
+    "file": "chapter-cards-2.png",
+    "width": 1536,
+    "height": 1024,
+    "transparent_fraction": 0.106409072875977,
+    "columns": 3,
+    "rows": 2,
+    "sprites": [
+      {
+        "content_rect": [
+          42,
+          32,
+          476,
+          473
+        ],
+        "cut_alpha_count": 0,
+        "id": "thirty_years_war",
+        "rect": [
+          0,
+          0,
+          518,
+          512
+        ],
+        "atlas_region": [
+          39,
+          29,
+          479,
+          479
+        ],
+        "resource": "atlas/chapter-cards-2/thirty_years_war.tres"
+      },
+      {
+        "content_rect": [
+          530,
+          32,
+          475,
+          473
+        ],
+        "cut_alpha_count": 0,
+        "id": "lisbon_earthquake",
+        "rect": [
+          518,
+          0,
+          500,
+          512
+        ],
+        "atlas_region": [
+          527,
+          29,
+          481,
+          479
+        ],
+        "resource": "atlas/chapter-cards-2/lisbon_earthquake.tres"
+      },
+      {
+        "content_rect": [
+          1019,
+          32,
+          476,
+          473
+        ],
+        "cut_alpha_count": 0,
+        "id": "great_hunger",
+        "rect": [
+          1018,
+          0,
+          518,
+          512
+        ],
+        "atlas_region": [
+          1018,
+          29,
+          480,
+          479
+        ],
+        "resource": "atlas/chapter-cards-2/great_hunger.tres"
+      },
+      {
+        "content_rect": [
+          42,
+          517,
+          476,
+          474
+        ],
+        "cut_alpha_count": 0,
+        "id": "voice_of_krakatoa",
+        "rect": [
+          0,
+          512,
+          518,
+          512
+        ],
+        "atlas_region": [
+          39,
+          514,
+          479,
+          480
+        ],
+        "resource": "atlas/chapter-cards-2/voice_of_krakatoa.tres"
+      },
+      {
+        "content_rect": [
+          530,
+          517,
+          475,
+          474
+        ],
+        "cut_alpha_count": 0,
+        "id": "great_war",
+        "rect": [
+          518,
+          512,
+          500,
+          512
+        ],
+        "atlas_region": [
+          527,
+          514,
+          481,
+          480
+        ],
+        "resource": "atlas/chapter-cards-2/great_war.tres"
+      },
+      {
+        "content_rect": [
+          1019,
+          517,
+          476,
+          474
+        ],
+        "cut_alpha_count": 0,
+        "id": "influenza_1918",
+        "rect": [
+          1018,
+          512,
+          518,
+          512
+        ],
+        "atlas_region": [
+          1018,
+          514,
+          480,
+          480
+        ],
+        "resource": "atlas/chapter-cards-2/influenza_1918.tres"
+      }
+    ]
+  }
+]

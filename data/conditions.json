@@ -8,7 +8,8 @@
   "groups": [],
   "effects": [],
   "desc": "No additional restrictions.",
-  "decision": "A clean round for testing the build."
+  "decision": "A clean round for testing the build.",
+  "icon": "conditions/still_waters"
  },
  {
   "id": "elysian_alignment",
@@ -30,7 +31,8 @@
    }
   ],
   "desc": "Elysium lands far more often on the marked wheel.",
-  "decision": "Hold the marked wheel when it shows laurels."
+  "decision": "Hold the marked wheel when it shows laurels.",
+  "icon": "conditions/elysian_alignment"
  },
  {
   "id": "favourable_winds",
@@ -50,7 +52,8 @@
    }
   ],
   "desc": "+1 Mult on every spin.",
-  "decision": "A gentle round: push for spare spins."
+  "decision": "A gentle round: push for spare spins.",
+  "icon": "conditions/favourable_winds"
  },
  {
   "id": "ferrymans_market",
@@ -74,7 +77,8 @@
    }
   ],
   "desc": "Visible Obols pay +1 Soul Point. The next Forge shows an extra offer.",
-  "decision": "Spin for coins as well as souls."
+  "decision": "Spin for coins as well as souls.",
+  "icon": "conditions/ferrymans_market"
  },
  {
   "id": "wandering_star",
@@ -92,7 +96,8 @@
    }
   ],
   "desc": "A temporary Wild joins the marked wheel for this round.",
-  "decision": "Chase lines through the star."
+  "decision": "Chase lines through the star.",
+  "icon": "conditions/wandering_star"
  },
  {
   "id": "generous_judge",
@@ -112,7 +117,8 @@
    }
   ],
   "desc": "Wagers win 15% more often this round.",
-  "decision": "A good round to gamble."
+  "decision": "A good round to gamble.",
+  "icon": "conditions/generous_judge"
  },
  {
   "id": "short_crossing",
@@ -132,7 +138,8 @@
    }
   ],
   "desc": "One fewer spin this round.",
-  "decision": "Every spin matters: hold and nudge with care."
+  "decision": "Every spin matters: hold and nudge with care.",
+  "icon": "conditions/short_crossing"
  },
  {
   "id": "dimmed_laurels",
@@ -153,7 +160,8 @@
    }
   ],
   "desc": "Elysium lines pay 40% less.",
-  "decision": "Lean on Asphodel, Chorus and multipliers."
+  "decision": "Lean on Asphodel, Chorus and multipliers.",
+  "icon": "conditions/dimmed_laurels"
  },
  {
   "id": "burning_gate",
@@ -173,7 +181,8 @@
    }
   ],
   "desc": "Tartarus claims twice as many souls.",
-  "decision": "Avoid Tartarus lines, or make them pay."
+  "decision": "Avoid Tartarus lines, or make them pay.",
+  "icon": "conditions/burning_gate"
  },
  {
   "id": "bound_hands",
@@ -199,7 +208,8 @@
    }
   ],
   "desc": "Two fewer Holds and one fewer Nudge this round.",
-  "decision": "Trust the wheels."
+  "decision": "Trust the wheels.",
+  "icon": "conditions/bound_hands"
  },
  {
   "id": "loaded_dice",
@@ -219,7 +229,8 @@
    }
   ],
   "desc": "Wagers win 20% less often.",
-  "decision": "Think twice before gambling."
+  "decision": "Think twice before gambling.",
+  "icon": "conditions/loaded_dice"
  },
  {
   "id": "rising_flames",
@@ -242,7 +253,8 @@
    }
   ],
   "desc": "The marked wheel gains 2 Tartarus for this round.",
-  "decision": "Hold other wheels; nudge away from the fire."
+  "decision": "Hold other wheels; nudge away from the fire.",
+  "icon": "conditions/rising_flames"
  },
  {
   "id": "hungry_void",
@@ -264,7 +276,8 @@
    }
   ],
   "desc": "Every wheel gains a Void for this round.",
-  "decision": "Wilds and nudges repair broken lines."
+  "decision": "Wilds and nudges repair broken lines.",
+  "icon": "conditions/hungry_void"
  },
  {
   "id": "judgment_of_fire",
@@ -293,7 +306,8 @@
    }
   ],
   "desc": "Every wheel gains a Tartarus, and Tartarus claims 50% more.",
-  "decision": "Abyss builds feast; others must dodge."
+  "decision": "Abyss builds feast; others must dodge.",
+  "icon": "conditions/judgment_of_fire"
  },
  {
   "id": "pale_meadows",
@@ -314,7 +328,8 @@
    }
   ],
   "desc": "Asphodel lines pay 75% less.",
-  "decision": "Only Elysium (or the Abyss) will do."
+  "decision": "Only Elysium (or the Abyss) will do.",
+  "icon": "conditions/pale_meadows"
  },
  {
   "id": "the_long_wait",
@@ -334,7 +349,8 @@
    }
   ],
   "desc": "Two fewer spins this round.",
-  "decision": "A build that scores big, fast."
+  "decision": "A build that scores big, fast.",
+  "icon": "conditions/the_long_wait"
  },
  {
   "id": "bound_in_chains",
@@ -357,7 +373,8 @@
    }
   ],
   "desc": "Chains of Tartarus bind the marked wheel this round.",
-  "decision": "Plan holds and nudges around the chains."
+  "decision": "Plan holds and nudges around the chains.",
+  "icon": "conditions/bound_in_chains"
  },
  {
   "id": "tribute_of_the_damned",
@@ -379,7 +396,8 @@
    }
   ],
   "desc": "A Cursed Coin lies on the marked wheel this round.",
-  "decision": "Wager when it is hidden, or bet big when it shows."
+  "decision": "Wager when it is hidden, or bet big when it shows.",
+  "icon": "conditions/tribute_of_the_damned"
  },
  {
   "id": "planted_charges",
@@ -402,7 +420,8 @@
    }
   ],
   "desc": "Two Soul Bombs are wired into the marked wheel this round.",
-  "decision": "Count the fuses; nudge bombs out of view before they blow."
+  "decision": "Count the fuses; nudge bombs out of view before they blow.",
+  "icon": "conditions/planted_charges"
  },
  {
   "id": "the_weeping",
@@ -424,7 +443,8 @@
    }
   ],
   "desc": "A Weeping Shade haunts every wheel this round.",
-  "decision": "Raw souls matter more than Mult this round."
+  "decision": "Raw souls matter more than Mult this round.",
+  "icon": "conditions/the_weeping"
  },
  {
   "id": "pestilence",
@@ -447,6 +467,7 @@
    }
   ],
   "desc": "Plague takes every wheel this round, and it spreads each time it is seen.",
-  "decision": "Score early, before the sickness spreads."
+  "decision": "Score early, before the sickness spreads.",
+  "icon": "conditions/pestilence"
  }
 ]

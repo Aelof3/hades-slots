@@ -51,7 +51,8 @@
       }
      ]
     }
-   ]
+   ],
+   "icon": "families/laurel"
   },
   {
    "id": "mercy",
@@ -103,7 +104,8 @@
       }
      ]
     }
-   ]
+   ],
+   "icon": "families/mercy"
   },
   {
    "id": "ferry",
@@ -163,7 +165,8 @@
       }
      ]
     }
-   ]
+   ],
+   "icon": "families/ferry"
   },
   {
    "id": "fate",
@@ -219,7 +222,8 @@
       }
      ]
     }
-   ]
+   ],
+   "icon": "families/fate"
   },
   {
    "id": "abyss",
@@ -262,7 +266,8 @@
       }
      ]
     }
-   ]
+   ],
+   "icon": "families/abyss"
   }
  ],
  "duets": [

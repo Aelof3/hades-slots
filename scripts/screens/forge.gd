@@ -265,7 +265,10 @@ func _loadout_line(run: RunState) -> String:
 	for w: Array in run.wheels:
 		hazards += WheelOps.hazard_count(w)
 		tiles += w.size()
-	return "Load-out: [color=#f4c95d]%d / %d special kinds[/color]%s   Tiles %d / %d   %s" % [specials.size(), int(lim["special_slots"]),
+	var pips := ""
+	for k in int(lim["special_slots"]):
+		pips += "[img=16x16]res://assets/ui/endless/special_slot_%s.png[/img]" % ("filled" if k < specials.size() else "empty")
+	return "Load-out: %s [color=#f4c95d]%d / %d special kinds[/color]%s   Tiles %d / %d   %s" % [pips, specials.size(), int(lim["special_slots"]),
 		(" (" + ", ".join(names) + ")") if not names.is_empty() else "", tiles, int(lim["capacity"]) * run.wheels.size(),
 		("[color=#ff8a7a]%d hazard%s aboard[/color]" % [hazards, "" if hazards == 1 else "s"]) if hazards > 0 else "no hazards"]
 

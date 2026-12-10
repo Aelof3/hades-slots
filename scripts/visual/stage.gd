@@ -46,11 +46,26 @@ var _kick_vel := Vector2.ZERO
 ## on his face land; in play he recedes with depth as the camera zooms.
 var hades_parallax := true
 
+var _backdrop := Scenery.DEFAULT
+
+## Cross-fades to another background (no-op when it is already showing).
+func set_backdrop(path: String, fade: float = 0.8) -> void:
+	if path == _backdrop or not ResourceLoader.exists(path):
+		return
+	_backdrop = path
+	if fade <= 0.0 or not is_inside_tree():
+		bg.texture = UI.tex(path)
+		return
+	var tw := create_tween()
+	tw.tween_property(bg, "self_modulate", Color(0, 0, 0), fade * 0.5)
+	tw.tween_callback(func() -> void: bg.texture = UI.tex(path))
+	tw.tween_property(bg, "self_modulate", Color.WHITE, fade * 0.5)
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg = TextureRect.new()
-	bg.texture = UI.tex("res://assets/source/background.png")
+	bg.texture = UI.tex(_backdrop)
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED

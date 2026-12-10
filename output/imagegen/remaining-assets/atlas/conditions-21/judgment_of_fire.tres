@@ -1,0 +1,9 @@
+[gd_resource type="AtlasTexture" load_steps=2 format=3]
+
+[ext_resource type="Texture2D" path="res://output/imagegen/remaining-assets/conditions-21.png" id="1"]
+
+[resource]
+atlas = ExtResource("1")
+region = Rect2(1670, 281, 225, 252)
+filter_clip = true
+margin = Rect2(17, 4, 35, 8)

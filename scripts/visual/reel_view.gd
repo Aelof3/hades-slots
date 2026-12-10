@@ -201,27 +201,19 @@ func _draw_tile_state(t: Dictionary, rect: Rect2) -> void:
 	var c := rect.get_center()
 	match ench:
 		"gilded":
-			draw_rect(rect.grow(-1), Color(UI.GOLD, 0.85), false, 2.0)
-			SoulArt.glow(self, rect.position + Vector2(rect.size.x * 0.82, rect.size.y * 0.18), rect.size.x * 0.18, Color(1, 0.95, 0.7, 0.7))
+			draw_texture_rect(UI.tex("res://assets/ui/enchant/gilded.png"), rect.grow(rect.size.x * 0.06), false)
 		"haunted":
-			for k in 3:
-				var a := _clock * 1.5 + k * TAU / 3.0
-				SoulArt.glow(self, c + Vector2(cos(a), sin(a)) * rect.size.x * 0.36, rect.size.x * 0.12, Color("#c9a8ff", 0.55))
+			# The wisps breathe a little so the tile reads as alive.
+			var g := rect.size.x * (0.06 + 0.02 * sin(_clock * 2.4))
+			draw_texture_rect(UI.tex("res://assets/ui/enchant/haunted.png"), rect.grow(g), false, Color(1, 1, 1, 0.8 + 0.2 * sin(_clock * 3.1)))
 		"cracked":
-			var crack := Color(0.95, 0.9, 1.0, 0.75)
-			var p0 := rect.position + rect.size * Vector2(0.2, 0.15)
-			var p1 := rect.position + rect.size * Vector2(0.42, 0.45)
-			var p2 := rect.position + rect.size * Vector2(0.36, 0.7)
-			var p3 := rect.position + rect.size * Vector2(0.6, 0.88)
-			draw_polyline(PackedVector2Array([p0, p1, p2, p3]), crack, 1.5)
-			draw_line(p1, rect.position + rect.size * Vector2(0.7, 0.38), crack, 1.0)
-			var left := int(ContentDB.db().rules.get("crack_limit", 3)) - int(t.get("cracks", 0))
+			var cracks := int(t.get("cracks", 0))
+			var stage := clampi(cracks + 1, 1, 3)
+			draw_texture_rect(UI.tex("res://assets/ui/enchant/cracked_%d.png" % stage), rect, false)
+			var left := int(ContentDB.db().rules.get("crack_limit", 3)) - cracks
 			_badge(rect, str(left), Color("#e8dcff"))
 		"sealed":
-			var sc := rect.position + rect.size * Vector2(0.8, 0.8)
-			draw_circle(sc, rect.size.x * 0.13, Color("#5a0d10"))
-			draw_circle(sc, rect.size.x * 0.13, Color(UI.GOLD, 0.9), false, 1.5)
-			draw_circle(sc, rect.size.x * 0.04, UI.GOLD)
+			draw_texture_rect(UI.tex("res://assets/ui/enchant/sealed.png"), rect, false)
 	match String(t["type"]):
 		"bomb":
 			var fuse := int(t.get("fuse", 3))
@@ -270,7 +262,7 @@ func _draw() -> void:
 			# Hazards sit on a sickly red underglow so they read at a glance.
 			SoulArt.glow(self, rect.get_center(), sz * 0.62, Color(UI.CRIMSON, 0.28 + 0.1 * sin(_clock * 3.0 + i)))
 		elif bool(tdef.get("special", false)):
-			SoulArt.glow(self, rect.get_center(), sz * 0.6, Color(UI.tile_tint(ty) if tdef.has("tint") else ContentDB.db().tile_color(ty), 0.22))
+			SoulArt.glow(self, rect.get_center(), sz * 0.6, Color(ContentDB.db().tile_color(ty), 0.22))
 		if tx:
 			if _spinning and _velocity > 8.0 and not bool(Prefs.s("reduced_motion")):
 				var trail := minf(16, _velocity * 0.15)

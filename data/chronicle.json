@@ -39,7 +39,9 @@
    }
   ],
   "scale": 1.33,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/deluge.png",
+  "background": "res://assets/scene/backgrounds/deluge.png"
  },
  {
   "id": "troy",
@@ -83,7 +85,9 @@
    }
   ],
   "scale": 1.48,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/troy.png",
+  "background": "res://assets/scene/backgrounds/troy.png"
  },
  {
   "id": "thera",
@@ -127,7 +131,9 @@
    }
   ],
   "scale": 1.41,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/thera.png",
+  "background": "res://assets/scene/backgrounds/thera.png"
  },
  {
   "id": "athens",
@@ -172,7 +178,9 @@
    }
   ],
   "scale": 1.39,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/athens.png",
+  "background": "res://assets/scene/backgrounds/athens.png"
  },
  {
   "id": "vesuvius",
@@ -219,7 +227,9 @@
    }
   ],
   "scale": 1.52,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/vesuvius.png",
+  "background": "res://assets/scene/backgrounds/vesuvius.png"
  },
  {
   "id": "justinian",
@@ -276,7 +286,9 @@
    }
   ],
   "scale": 1.44,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/justinian.png",
+  "background": "res://assets/scene/backgrounds/justinian.png"
  },
  {
   "id": "mongols",
@@ -334,7 +346,9 @@
    }
   ],
   "scale": 1.42,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/mongols.png",
+  "background": "res://assets/scene/backgrounds/mongols.png"
  },
  {
   "id": "black_death",
@@ -394,7 +408,9 @@
    }
   ],
   "scale": 1.16,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/black_death.png",
+  "background": "res://assets/scene/backgrounds/black_death.png"
  },
  {
   "id": "thirty_years",
@@ -455,7 +471,9 @@
    }
   ],
   "scale": 1.56,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/thirty_years.png",
+  "background": "res://assets/scene/backgrounds/thirty_years.png"
  },
  {
   "id": "lisbon",
@@ -515,7 +533,9 @@
    }
   ],
   "scale": 1.34,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/lisbon.png",
+  "background": "res://assets/scene/backgrounds/lisbon.png"
  },
  {
   "id": "famine",
@@ -577,7 +597,9 @@
    }
   ],
   "scale": 1.15,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/famine.png",
+  "background": "res://assets/scene/backgrounds/famine.png"
  },
  {
   "id": "krakatoa",
@@ -640,7 +662,9 @@
    }
   ],
   "scale": 1.04,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/krakatoa.png",
+  "background": "res://assets/scene/backgrounds/krakatoa.png"
  },
  {
   "id": "great_war",
@@ -705,7 +729,9 @@
    }
   ],
   "scale": 1.29,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/great_war.png",
+  "background": "res://assets/scene/backgrounds/great_war.png"
  },
  {
   "id": "influenza",
@@ -771,6 +797,8 @@
    }
   ],
   "scale": 1.22,
-  "spins": 9
+  "spins": 9,
+  "card": "res://assets/chronicle/cards/influenza.png",
+  "background": "res://assets/scene/backgrounds/influenza.png"
  }
 ]
