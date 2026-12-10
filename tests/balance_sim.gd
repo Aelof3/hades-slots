@@ -164,6 +164,7 @@ func _play_round(run: RunState) -> void:
 				if score > 0 and score < need and rs.souls + score * 2 >= rs.target * 0.5:
 					score = int(SpinResolver.new(run).wager()["score"])
 		SpinResolver.new(run).collect()
+		RunFlow.close_round(run)   # the bot banks the win (no Overtime)
 		if run.pending_boons > 0 and not run.round.finished:
 			run.phase = P.BOON_SELECTION
 			_pick_boon(run)

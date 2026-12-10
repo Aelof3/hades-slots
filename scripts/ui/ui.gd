@@ -309,6 +309,26 @@ static func tex(path: String) -> Texture2D:
 static func tile_tex(type: String) -> Texture2D:
 	return tex(String(ContentDB.db().tile(type).get("icon", "res://assets/icons/tiles/void.png")))
 
+## Placeholder tint for tiles whose art is borrowed (until their own art is
+## sliced in): tiles.json "tint", else white.
+static func tile_tint(type: String) -> Color:
+	var t: Dictionary = ContentDB.db().tile(type)
+	return Color(String(t["tint"])) if t.has("tint") else Color.WHITE
+
+## A tile icon with its tint and a tooltip (name, enchantment).
+static func tile_icon(tile: Dictionary, size: int) -> TextureRect:
+	var ty := String(tile.get("type", "void"))
+	var r := icon_rect(tile_tex(ty), size)
+	r.modulate = tile_tint(ty)
+	var tip := ContentDB.db().tile_name(ty)
+	if String(tile.get("ench", "")) != "":
+		tip += " (%s)" % String(tile["ench"]).capitalize()
+	if bool(tile.get("temp", false)):
+		tip += " (temporary)"
+	r.tooltip_text = tip
+	r.mouse_filter = Control.MOUSE_FILTER_PASS
+	return r
+
 static func upgrade_tex(def: Dictionary) -> Texture2D:
 	return tex(ContentDB.db().icon_path(String(def.get("icon", "extra/skull"))))
 
@@ -428,9 +448,15 @@ static func wheel_strip(wheel: Array, icon: int, max_per_row: int = 30) -> Contr
 	g.add_theme_constant_override("h_separation", 1)
 	g.add_theme_constant_override("v_separation", 1)
 	for t: Dictionary in wheel:
-		var r := icon_rect(tile_tex(String(t["type"])), icon)
-		r.tooltip_text = ContentDB.db().tile_name(String(t["type"])) + (" (temporary)" if bool(t.get("temp", false)) else "")
-		r.mouse_filter = Control.MOUSE_FILTER_PASS
+		var r := tile_icon(t, icon)
+		if String(t.get("ench", "")) != "":
+			# A small coloured pip marks an enchanted tile.
+			var pip := ColorRect.new()
+			pip.color = {"gilded": GOLD, "haunted": VIOLET, "cracked": Color("#e8dcff"), "sealed": CRIMSON}.get(String(t["ench"]), GOLD)
+			pip.size = Vector2(5, 5)
+			pip.position = Vector2(icon - 6, 1)
+			pip.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			r.add_child(pip)
 		g.add_child(r)
 	return g
 

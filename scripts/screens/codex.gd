@@ -6,7 +6,7 @@ extends GrimoireScreen
 
 const CHAPTERS := [
 	["rules", "The Rules", "extra/grimoire"],
-	["tiles", "Symbols", "tiles/elysium"],
+	["tiles", "Tiles", "tiles/elysium"],
 	["upgrades", "Upgrades", "extra/scythe"],
 	["combos", "Combos & Lines", "extra/serpent"],
 	["families", "Families", "extra/chalice"],
@@ -57,15 +57,40 @@ func _page_rules() -> void:
 
 func _page_tiles() -> void:
 	var db := ContentDB.db()
-	for id in db.tile_order:
-		var t: Dictionary = db.tiles[id]
-		var locked := String(t.get("unlock", "")) != "" and not Persist.is_unlocked(String(t["unlock"]))
-		var tags: PackedStringArray = []
-		if t.has("line_souls"): tags.append("Line %d souls" % int(t["line_souls"]))
-		if t.has("claim"): tags.append("Claims %d" % int(t["claim"]))
-		if t.has("line_points"): tags.append("%d SP per line" % int(t["line_points"]))
-		if t.has("weight"): tags.append("weight %s" % str(t["weight"]))
-		_card(UI.tile_tex(id), String(t["name"]), Color(String(t.get("color", "#e8dcff"))), " · ".join(tags), String(t["desc"]), locked, "Unlock in the Underworld.")
+	var counters := {"bomb": "Demolition Rites", "plague": "Pestilence Choir", "chains": "Unbound", "shade": "Lamentations",
+		"cursed_coin": "Warded Purse", "rot": "Salted Earth"}
+	for group: Array in [["Symbols", "base"], ["Special tiles", "special"], ["Hazards", "hazard"]]:
+		_section(String(group[0]))
+		for id in db.tile_order:
+			var t: Dictionary = db.tiles[id]
+			var kind := "special" if db.is_special(id) else ("hazard" if db.is_hazard(id) else "base")
+			if kind != String(group[1]):
+				continue
+			var locked := String(t.get("unlock", "")) != "" and not Persist.is_unlocked(String(t["unlock"]))
+			var tags: PackedStringArray = []
+			if kind == "special":
+				tags.append("Special: counts toward your load-out")
+			elif kind == "hazard":
+				tags.append("Hazard: forced on you; ignores limits")
+				if counters.has(id):
+					tags.append("Countered by %s" % counters[id])
+			if t.has("line_souls"): tags.append("Line %d souls" % int(t["line_souls"]))
+			if t.has("claim"): tags.append("Claims %d" % int(t["claim"]))
+			if t.has("line_points"): tags.append("%d SP per line" % int(t["line_points"]))
+			_card(UI.tile_icon({"type": id}, 52), String(t["name"]), Color(String(t.get("color", "#e8dcff"))), " \u00b7 ".join(tags), String(t["desc"]), locked, "Unlock in the Underworld.")
+	_section("Enchantments")
+	var r: Dictionary = db.rules
+	for e: Array in [
+		["Gilded", UI.GOLD, "+%d souls to any winning line through the tile." % int(r.get("gilded_souls", 5)), "extra/chalice"],
+		["Haunted", UI.VIOLET, "+%s Mult whenever the tile is visible." % str(r.get("haunted_mult", 0.5)), "extra/raven"],
+		["Cracked", Color("#e8dcff"), "Winning lines through it pay double, but after %d wins it shatters into a Void for good." % int(r.get("crack_limit", 3)), "extra/skull"],
+		["Sealed", UI.CRIMSON, "While visible, its wheel holds for free on the next spin (once per round).", "extra/key"],
+	]:
+		_card(_icon_tex(String(e[3])), String(e[0]), e[1] as Color, "Enchantment: added in the Forge, copied by duplicates", String(e[2]))
+	_section("The load-out")
+	_card(_icon_tex("extra/urn"), "Machine limits", UI.GOLD, "Wheel capacity \u00b7 type cap \u00b7 special kinds",
+		"Each wheel holds up to %d tiles, and no more than %d of any one type. Your machine carries at most %d different kinds of special tile (Hall of Relics and the Armoury of the Dead add more, up to %d). Hazards ignore the limits, but they take up space until you Exile or Purify them." % [
+		int(r.get("wheel_capacity", 16)), int(r.get("type_cap", 8)), int(r.get("special_slots", 3)), int(r.get("special_slots_max", 5))])
 
 func _page_upgrades() -> void:
 	var db := ContentDB.db()

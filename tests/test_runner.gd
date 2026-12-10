@@ -16,7 +16,7 @@ func _init() -> void:
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
-		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits",
+		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits", "test_overtime_and_abyss",
 	]
 	for t in tests:
 		_current = t
@@ -113,6 +113,7 @@ func play_round_random(run: RunState, rng: RandomNumberGenerator) -> void:
 		if int(run.round.pending["score"]) > 0 and rng.randf() < 0.2:
 			SpinResolver.new(run).wager()
 		SpinResolver.new(run).collect()
+		RunFlow.close_round(run)   # tests take the win as soon as it is met
 		auto_boons(run)
 
 # --------------------------------------------------------------- tests ---
@@ -515,7 +516,8 @@ func test_collect_cards_and_round_end() -> void:
 	run.round.boons.clear()
 	set_round_wheels(run, ["elysium", "elysium", "elysium"])
 	c = sc(run)
-	check(run.round.finished and run.round.outcome == "victory", "reaching the target wins the round")
+	check(not run.round.finished and bool(run.round.counters.get("overtime", false)), "reaching the target with spins left enters Overtime")
+	check(RunFlow.close_round(run) and run.round.finished and run.round.outcome == "victory", "closing the judgment wins the round")
 	check(run.round.cards_given == 2 and int(c["cards"]) == 0, "the spin that clears the round earns no cards")
 	var r3 := make_run(25)
 	set_round_wheels(r3, ["elysium", "elysium", "elysium"])
@@ -656,6 +658,43 @@ func test_structure_limits() -> void:
 	var res := SpinResolver.new(run).spin([])
 	check(bool(res["ok"]) and (res["pending"]["ev"]["window"] as Array).size() == 10, "10 x 5 grid evaluates")
 	check(SpinResolver.line_count(run) == 5, "5 rows -> 5 lines")
+
+## Overtime pays an Overkill bonus; the Abyss keeps generating rounds.
+func test_overtime_and_abyss() -> void:
+	var run := make_run(31)
+	set_round_wheels(run, ["elysium", "elysium", "elysium"])
+	run.round.target = 10
+	sc(run)
+	check(bool(run.round.counters.get("overtime", false)) and not run.round.finished, "overtime begins")
+	sc(run)   # keep judging past the target
+	check(run.round.souls > run.round.target, "overtime souls keep counting")
+	RunFlow.close_round(run)
+	var summary := RunFlow.complete_round(run)
+	var overkill := false
+	for rw: Array in summary["rewards"]:
+		if String(rw[0]).begins_with("Overkill"):
+			overkill = true
+	check(overkill, "souls past the target pay an Overkill bonus")
+	# Spins running out in Overtime still win.
+	var r2 := make_run(32)
+	set_round_wheels(r2, ["elysium", "elysium", "elysium"])
+	r2.round.target = 10
+	r2.round.spins_total = 2
+	sc(r2)
+	sc(r2)
+	check(r2.round.finished and r2.round.outcome == "victory", "running out of spins in Overtime is still a win")
+	# The Abyss: an endless run extends its plan instead of ending.
+	var r3 := make_run(33)
+	r3.endless = true
+	var n := r3.round_total()
+	r3.round_index = n - 1
+	RunFlow.start_round(r3, n - 1)
+	r3.round.souls = r3.round.target
+	r3.round.counters["closed"] = true
+	SpinResolver.check_round_end(r3)
+	RunFlow.complete_round(r3)
+	check(r3.round_total() == n + 1 and r3.status == "active", "the Abyss adds a deeper round")
+	check(int(r3.plan[n]["target"]) > int(r3.plan[n - 1]["target"]), "abyss targets keep climbing")
 
 func test_every_upgrade_applies() -> void:
 	var db := ContentDB.db()

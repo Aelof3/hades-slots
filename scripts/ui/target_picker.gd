@@ -52,6 +52,19 @@ func open(p_def: Dictionary, p_wheels: Array) -> void:
 	UI.center_in(self, UI.panel(v, Color(UI.PANEL, 0.97), UI.BORDER_HI))
 	_rebuild()
 
+## Why wheel i can't take this edit (load-out limits), for the tooltip.
+func _why_not(i: int) -> String:
+	var p: Dictionary = def.get("params", {})
+	var ty := String(p.get("type", p.get("to", "")))
+	if ty != "":
+		var why: Array = []
+		WheelOps.room_for(wheels, i, ty, Effects.limits(), why)
+		match String(why[0]) if not why.is_empty() else "":
+			"full": return "This wheel is full (%d tiles)." % int(Effects.limits()["capacity"])
+			"type": return "This wheel already holds the most %s it can." % ContentDB.db().tile_name(ty)
+			"loadout": return "Your machine's special load-out is full: no room for a new kind of special tile."
+	return "Nothing on this wheel can take this."
+
 func _spec() -> Dictionary:
 	return Effects.target_spec(def)
 
@@ -86,6 +99,8 @@ func _rebuild() -> void:
 		b.text = "Wheel %d%s" % [i + 1, tag]
 		b.custom_minimum_size.x = 170
 		b.disabled = not valid.has(i) and not picked.has(i)
+		if b.disabled:
+			b.tooltip_text = _why_not(i)
 		b.mouse_default_cursor_shape = Control.CURSOR_FORBIDDEN if b.disabled else Control.CURSOR_CROSS
 		b.pressed.connect(func() -> void:
 			Sfx.play("ui")

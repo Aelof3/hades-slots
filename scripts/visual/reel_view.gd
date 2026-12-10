@@ -195,6 +195,52 @@ func _process(_d: float) -> void:
 			Sfx.reel_tick(randf_range(0.9, 1.1) + _tease * 0.6)
 		queue_redraw()
 
+## Enchantments and tile state drawn over the tile art.
+func _draw_tile_state(t: Dictionary, rect: Rect2) -> void:
+	var ench := String(t.get("ench", ""))
+	var c := rect.get_center()
+	match ench:
+		"gilded":
+			draw_rect(rect.grow(-1), Color(UI.GOLD, 0.85), false, 2.0)
+			SoulArt.glow(self, rect.position + Vector2(rect.size.x * 0.82, rect.size.y * 0.18), rect.size.x * 0.18, Color(1, 0.95, 0.7, 0.7))
+		"haunted":
+			for k in 3:
+				var a := _clock * 1.5 + k * TAU / 3.0
+				SoulArt.glow(self, c + Vector2(cos(a), sin(a)) * rect.size.x * 0.36, rect.size.x * 0.12, Color("#c9a8ff", 0.55))
+		"cracked":
+			var crack := Color(0.95, 0.9, 1.0, 0.75)
+			var p0 := rect.position + rect.size * Vector2(0.2, 0.15)
+			var p1 := rect.position + rect.size * Vector2(0.42, 0.45)
+			var p2 := rect.position + rect.size * Vector2(0.36, 0.7)
+			var p3 := rect.position + rect.size * Vector2(0.6, 0.88)
+			draw_polyline(PackedVector2Array([p0, p1, p2, p3]), crack, 1.5)
+			draw_line(p1, rect.position + rect.size * Vector2(0.7, 0.38), crack, 1.0)
+			var left := int(ContentDB.db().rules.get("crack_limit", 3)) - int(t.get("cracks", 0))
+			_badge(rect, str(left), Color("#e8dcff"))
+		"sealed":
+			var sc := rect.position + rect.size * Vector2(0.8, 0.8)
+			draw_circle(sc, rect.size.x * 0.13, Color("#5a0d10"))
+			draw_circle(sc, rect.size.x * 0.13, Color(UI.GOLD, 0.9), false, 1.5)
+			draw_circle(sc, rect.size.x * 0.04, UI.GOLD)
+	match String(t["type"]):
+		"bomb":
+			var fuse := int(t.get("fuse", 3))
+			_badge(rect, str(fuse), Color("#ffb03a") if fuse > 1 else Color(1, 0.3, 0.2))
+			if fuse <= 1:
+				SoulArt.glow(self, c, rect.size.x * (0.5 + 0.12 * sin(_clock * 14.0)), Color(1, 0.4, 0.1, 0.45))
+		"bough":
+			var bonus := int(t.get("bonus", 0))
+			if bonus > 0:
+				_badge(rect, "+%d" % (bonus + 1), UI.GOLD)
+
+func _badge(rect: Rect2, text: String, color: Color) -> void:
+	var f := UI.number_font()
+	var fs := int(clampf(rect.size.x * 0.3, 10, 18))
+	var at := rect.position + Vector2(rect.size.x * 0.7, rect.size.y * 0.32)
+	draw_circle(at - Vector2(-fs * 0.3, fs * 0.33), fs * 0.62, Color(0.05, 0.01, 0.09, 0.85))
+	draw_string_outline(f, at - Vector2(0, 0), text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 4, Color(0.05, 0.01, 0.09))
+	draw_string(f, at, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, color)
+
 func _row_rect(r: int, center: float) -> Rect2:
 	var st := step()
 	return Rect2(Vector2(2, center + r * st - st * 0.5), Vector2(size.x - 4, st))
@@ -218,11 +264,19 @@ func _draw() -> void:
 		var tx := UI.tile_tex(ty)
 		var sz := st * 0.86
 		var rect := Rect2(Vector2((size.x - sz) * 0.5, y - sz * 0.5), Vector2(sz, sz))
+		var tdef := ContentDB.db().tile(ty)
+		var tint := UI.tile_tint(ty)
+		if bool(tdef.get("hazard", false)):
+			# Hazards sit on a sickly red underglow so they read at a glance.
+			SoulArt.glow(self, rect.get_center(), sz * 0.62, Color(UI.CRIMSON, 0.28 + 0.1 * sin(_clock * 3.0 + i)))
+		elif bool(tdef.get("special", false)):
+			SoulArt.glow(self, rect.get_center(), sz * 0.6, Color(UI.tile_tint(ty) if tdef.has("tint") else ContentDB.db().tile_color(ty), 0.22))
 		if tx:
 			if _spinning and _velocity > 8.0 and not bool(Prefs.s("reduced_motion")):
 				var trail := minf(16, _velocity * 0.15)
 				draw_texture_rect(tx, Rect2(rect.position - Vector2(0, trail), rect.size), false, Color(0.65, 0.45, 1.0, 0.18))
-			draw_texture_rect(tx, rect, false)
+			draw_texture_rect(tx, rect, false, tint)
+		_draw_tile_state(t, rect)
 		if bool(t.get("temp", false)):
 			draw_rect(rect.grow(1), Color(UI.CYAN, 0.6), false, 1)
 		if labels:

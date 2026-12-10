@@ -27,12 +27,13 @@ func phase_name() -> String:
 
 # ----------------------------------------------------------------- runs ---
 
-func new_run(machine: String, difficulty: String, pact: String, seed_value: int = -1, practice: bool = false) -> void:
+func new_run(machine: String, difficulty: String, pact: String, seed_value: int = -1, practice: bool = false, endless: bool = false) -> void:
 	if seed_value < 0:
 		var r := RandomNumberGenerator.new()
 		r.randomize()
 		seed_value = r.randi() % 1000000000
 	run = RunFlow.new_run(seed_value, machine, difficulty, pact, Persist.unlocked(), practice)
+	run.endless = endless
 	presenting = false
 	last_result = {}
 	run_end_info = {}
@@ -141,6 +142,29 @@ func collect() -> Dictionary:
 		Persist.save_profile()
 		achievements_unlocked.emit(got)
 	return result
+
+## Overtime: ends the round now (the target is already met).
+func close_round() -> bool:
+	if phase() != P.READY or presenting or run == null:
+		return false
+	if not RunFlow.close_round(run):
+		return false
+	_complete_round()
+	_save()
+	state_changed.emit()
+	return true
+
+## After winning the final round: keep descending into the Abyss.
+func descend() -> bool:
+	if run == null or phase() != P.RUN_VICTORY or run.is_story() or run.is_tutorial():
+		return false
+	run.endless = true
+	run.status = "active"
+	run.plan.append(RunFlow.endless_round(run, run.round_index))
+	run.phase = P.ROUND_COMPLETE
+	_save()
+	state_changed.emit()
+	return true
 
 func presentation_done() -> void:
 	presenting = false

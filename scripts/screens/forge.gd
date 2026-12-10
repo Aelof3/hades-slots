@@ -248,9 +248,26 @@ func _refresh() -> void:
 		if not Effects.is_edit(d):
 			relics.append("[color=%s]%s[/color]" % [UI.rarity_color(String(d["rarity"])).to_html(false), d["name"]])
 	var res := Resonance.summary_lines(run, false)
-	_build_lbl.text = "[b]Build[/b]\nRelics: %s\n%sSaved %s   Soul Points earned %d / spent %d%s" % [
-		", ".join(relics) if not relics.is_empty() else "none", ("Resonance: " + "\n".join(res) + "\n") if not res.is_empty() else "", UI.big(run.score), run.grace_earned, run.grace_spent,
+	_build_lbl.text = "[b]Build[/b]\n%s\nRelics: %s\n%sSaved %s   Soul Points earned %d / spent %d%s" % [
+		_loadout_line(run), ", ".join(relics) if not relics.is_empty() else "none", ("Resonance: " + "\n".join(res) + "\n") if not res.is_empty() else "", UI.big(run.score), run.grace_earned, run.grace_spent,
 		"\n%d boon(s) deferred to next round" % run.pending_boons if run.pending_boons > 0 else ""]
+
+## The machine's load-out: special tile kinds carried vs slots, hazards aboard.
+func _loadout_line(run: RunState) -> String:
+	Effects.active_effects(run)   # refresh the run's special-slot bonus
+	var lim := Effects.limits()
+	var specials := WheelOps.special_types(run.wheels)
+	var names: PackedStringArray = []
+	for ty in specials:
+		names.append(ContentDB.db().tile_name(ty))
+	var hazards := 0
+	var tiles := 0
+	for w: Array in run.wheels:
+		hazards += WheelOps.hazard_count(w)
+		tiles += w.size()
+	return "Load-out: [color=#f4c95d]%d / %d special kinds[/color]%s   Tiles %d / %d   %s" % [specials.size(), int(lim["special_slots"]),
+		(" (" + ", ".join(names) + ")") if not names.is_empty() else "", tiles, int(lim["capacity"]) * run.wheels.size(),
+		("[color=#ff8a7a]%d hazard%s aboard[/color]" % [hazards, "" if hazards == 1 else "s"]) if hazards > 0 else "no hazards"]
 
 func _buy(i: int) -> void:
 	var run := Game.run

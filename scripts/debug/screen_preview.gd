@@ -87,6 +87,31 @@ func _run() -> void:
 	await wait(2.0)
 	await snap("game")
 	var g: Node = main.current
+	# Deck-building showcase: special tiles, hazards and enchantments in view.
+	if OS.get_cmdline_user_args().has("--tiles"):
+		var rs: RoundState = Game.run.round
+		var show := [["lantern", "gilded"], ["bomb", ""], ["elysium", "cracked"]]
+		for c in 3:
+			var w: Array = rs.wheels[c]
+			var t: Dictionary = w[int(rs.stops[c]) % w.size()]
+			t["type"] = show[c][0]
+			if show[c][1] != "":
+				t["ench"] = show[c][1]
+			if t["type"] == "bomb":
+				t["fuse"] = 1
+		g.call("_resync_reels")
+		await wait(0.6)
+		await snap("tiles_reels")
+		main.show_screen("codex", {"back": "menu"})
+		await wait(0.4)
+		main.current.call("_open", "tiles")
+		await wait(0.5)
+		await snap("codex_tiles")
+		main.current._scroll.scroll_vertical = 700
+		await wait(0.3)
+		await snap("codex_tiles2")
+		get_tree().quit()
+		return
 	var st: Stage = g.get("stage")
 	st.cast("beam", st.machine_center(), UI.GOLD, 1, 1.4)
 	await wait(0.55)

@@ -83,6 +83,14 @@ func setup(_args: Dictionary) -> void:
 	else:
 		again = UI.button("Begin a new run", func() -> void: main.show_screen("setup"), 220)
 	again.icon = UI.ui_tex("btn_play")
+	if won and not story and not run.is_tutorial() and Game.phase() == RunState.Phase.RUN_VICTORY:
+		# The Abyss: keep the machine and descend into endless rounds.
+		var down := UI.button("Descend into the Abyss", func() -> void:
+			if Game.descend():
+				main.go_to_run(), 260)
+		down.tooltip_text = "Keep your machine and keep judging: endless rounds, ever higher targets, harsher conditions."
+		down.add_theme_color_override("font_color", Color("#ff9a8a"))
+		h.add_child(down)
 	h.add_child(again)
 	if story:
 		h.add_child(UI.button("Chronicle", func() -> void: main.show_screen("chronicle", {"select": run.chapter}), 150))

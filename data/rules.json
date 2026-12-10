@@ -170,5 +170,9 @@
  "pomegranate_mult": 0.5,
  "ferry_rescue": 3,
  "shade_mult": 1.0,
- "cursed_coin_odds": 10
+ "cursed_coin_odds": 10,
+ "overtime": true,
+ "overkill_per_100": 10,
+ "overkill_cap": 25,
+ "endless_growth": 1.45
 }

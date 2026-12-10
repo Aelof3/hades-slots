@@ -15,6 +15,7 @@ var pact: String = "none"
 var practice: bool = false
 var mode: String = "standard"            # standard | story
 var chapter: String = ""                 # Chronicle chapter id in story mode
+var endless := false                     # the Abyss: rounds keep generating past the table
 var unlocked: Array[String] = []        # snapshot of profile unlocks at run start
 
 var round_index: int = 0
@@ -82,7 +83,7 @@ func owns(id: String) -> bool:
 func to_dict() -> Dictionary:
 	return {
 		"version": VERSION, "seed": seed_value, "machine": machine, "difficulty": difficulty, "pact": pact,
-		"practice": practice, "mode": mode, "chapter": chapter, "unlocked": Array(unlocked), "round_index": round_index, "plan": plan,
+		"practice": practice, "mode": mode, "chapter": chapter, "endless": endless, "unlocked": Array(unlocked), "round_index": round_index, "plan": plan,
 		"wheels": wheels, "upgrades": upgrades, "next_uid": next_uid, "grace": grace,
 		"grace_earned": grace_earned, "grace_spent": grace_spent, "score": score,
 		"pending_boons": pending_boons, "boon_offer": boon_offer,
@@ -106,6 +107,7 @@ static func from_dict(d: Dictionary) -> RunState:
 	r.practice = bool(d.get("practice", false))
 	r.mode = String(d.get("mode", "standard"))
 	r.chapter = String(d.get("chapter", ""))
+	r.endless = bool(d.get("endless", false))
 	r.unlocked.assign(d.get("unlocked", []))
 	r.round_index = int(d["round_index"])
 	r.plan = d["plan"]

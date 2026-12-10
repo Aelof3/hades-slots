@@ -427,6 +427,10 @@ func _toggle_hold(i: int) -> void:
 	if held.has(i):
 		held.erase(i)
 		Sfx.play("commit", 0.8)
+	elif SpinResolver.chained_wheels(run()).has(i):
+		main.show_toast("Chains of Tartarus bind that wheel: it cannot be held.")
+		Sfx.play("ui", 0.6)
+		return
 	else:
 		if held.size() >= SpinResolver.holds_left(run()):
 			main.show_toast("No holds left this round." if SpinResolver.holds_left(run()) == 0 else "You can hold %d wheel(s) this round." % SpinResolver.holds_left(run()))
@@ -454,6 +458,10 @@ func _refresh() -> void:
 	var db := ContentDB.db()
 	var title := "WAVE" if r.is_story() else "ROUND"
 	_round_lbl.text = "%s %s / %s" % [title, UI.roman(round.index + 1), UI.roman(r.round_total())]
+	if r.endless and round.index >= ContentDB.db().round_count():
+		_round_lbl.text = "THE ABYSS \u00b7 DEPTH %d" % (round.index - ContentDB.db().round_count() + 1)
+	elif r.endless:
+		_round_lbl.text += "  \u00b7 ENDLESS"
 	_spins_lbl.text = "SPINS %d / %d" % [SpinResolver.spins_left(r), SpinResolver.spins_total(r)]
 	_grace_lbl.text = "SOUL POINTS %d" % r.grace
 	_score_lbl.text = "SAVED %s" % UI.big(r.score)
@@ -526,8 +534,8 @@ func _refresh_buttons() -> void:
 		_spin_btn.text = "COLLECT & SPIN" if spins_after else "COLLECT"
 		_spin_btn.add_theme_font_size_override("font_size", UI.fs(22 if spins_after else 28))
 	else:
-		_spin_btn.text = "SPIN"
-		_spin_btn.add_theme_font_size_override("font_size", UI.fs(30))
+		_spin_btn.text = "OVERTIME SPIN" if bool(round.counters.get("overtime", false)) else "SPIN"
+		_spin_btn.add_theme_font_size_override("font_size", UI.fs(24 if bool(round.counters.get("overtime", false)) else 30))
 	_spin_btn.tooltip_text = "Spin the wheels [%s]. A pending result is collected first." % Prefs.key_label("spin")
 	_spin_btn.disabled = not can_act or (not pending and left <= 0)
 	var score := int(round.pending.get("score", 0)) if pending else 0
@@ -535,19 +543,24 @@ func _refresh_buttons() -> void:
 	# odds and amount, so nothing gives the result away early.
 	if not _wager_freeze.is_empty():
 		score = int(_wager_freeze["score"])
-	_collect_btn.visible = pending
+	var overtime_idle := not pending and bool(round.counters.get("overtime", false))
+	_collect_btn.visible = pending or overtime_idle
 	_collect_btn.disabled = not can_act
 	_collect_btn.text = "COLLECT  +%s" % UI.big(score) if score >= 0 else "ACCEPT  %s" % UI.big(score)
 	_collect_btn.tooltip_text = "Bank this result [%s]." % Prefs.key_label("collect")
+	if overtime_idle:
+		_collect_btn.text = "CLOSE THE JUDGMENT"
+		_collect_btn.tooltip_text = "The round is won. End it now (spare spins still pay), or keep spinning in Overtime for an Overkill bonus."
 	_wager_btn.visible = pending and score > 0
 	var odds := SpinResolver.wager_odds(r) if _wager_freeze.is_empty() else int(_wager_freeze["odds"])
 	_wager_btn.disabled = not can_act or odds <= 0
 	_wager_btn.text = "WAGER  x%d  (%d%%)" % [SpinResolver.wager_multiplier(r), odds] if odds > 0 else "THE FATES REFUSE"
 	_wager_btn.tooltip_text = ("Double or nothing against the Fates [%s]: win and the result is multiplied, lose and it is gone. Every lost wager this round lowers the odds by 5%%." % Prefs.key_label("wager")) if odds > 0 else "You have lost too often: the Fates take no more wagers this round."
 	var can_nudge := pending and can_act and SpinResolver.nudges_left(r) > 0 and int(round.pending.get("wagers", 0)) == 0
-	for pair: Array in _nudge_btns:
-		for b: Button in pair:
-			b.visible = can_nudge
+	var chained: Array = (round.pending.get("ev", {}) as Dictionary).get("chained", []) if pending else []
+	for pi in _nudge_btns.size():
+		for b: Button in _nudge_btns[pi]:
+			b.visible = can_nudge and not chained.has(pi)
 	var holds := SpinResolver.holds_left(r)
 	for i in stage.reels.size():
 		stage.reels[i].hold_hint = can_act and holds > held.size()
@@ -564,6 +577,8 @@ func _collect_interrupts(round: RoundState) -> bool:
 	if round.target <= 0:
 		return false
 	var after := maxi(0, round.souls + int(round.pending.get("score", 0)))
+	if bool(round.counters.get("overtime", false)):
+		return false   # already in Overtime: spins simply continue
 	if after >= round.target:
 		return true
 	var steps := int(ContentDB.db().rules["card_steps"])
@@ -873,7 +888,12 @@ func _on_spin_pressed() -> void:
 	_do_spin()
 
 func _on_collect_pressed() -> void:
-	if not _can_act() or rs().pending.is_empty() or not _coach_allows("collect"):
+	if not _can_act() or not _coach_allows("collect"):
+		return
+	if rs().pending.is_empty():
+		if bool(rs().counters.get("overtime", false)) and Game.close_round():
+			Sfx.play("commit")
+			_sync_phase()
 		return
 	_do_collect()
 
@@ -1261,6 +1281,13 @@ func _do_wager() -> void:
 	fade.tween_property(coin, "modulate:a", 0.0, T(0.4))
 	fade.tween_callback(coin.queue_free)
 	await _wait(0.5)
+	if int(res.get("cursed_wheel", -1)) >= 0:
+		var cw := int(res["cursed_wheel"])
+		_resync_reels()
+		stage.reel_impact(cw, Color("#8fe07a"), true)
+		stage.impact.caption("A CURSED COIN FALLS", stage.machine_center() - Vector2(0, 110), Color("#8fe07a"), true)
+		Sfx.play("laugh", 1.2)
+		await _wait(0.5)
 	stage.cam_reset(0.7)
 	_busy = false
 	_refresh()
@@ -1275,11 +1302,14 @@ func _do_collect() -> bool:
 	# when the last soul lands).
 	for k: String in stage.portals:
 		(stage.portals[k] as Portal).hold()
+	var was_overtime := bool(rs().counters.get("overtime", false))
 	var res := Game.collect()
 	if res.is_empty():
 		for k: String in stage.portals:
 			(stage.portals[k] as Portal).release()
 		return false
+	if not was_overtime and rs() != null and bool(rs().counters.get("overtime", false)):
+		_announce_overtime.call_deferred()
 	_busy = true
 	_refresh_buttons()
 	var score := int(res["score"])
@@ -1311,6 +1341,7 @@ func _do_collect() -> bool:
 	if int(res["cards"]) > 0:
 		Sfx.play("upgrade")
 		stage.impact.caption("BOON EARNED" if int(res["cards"]) == 1 else "%d BOONS EARNED" % int(res["cards"]), Vector2(646, 112), UI.GOLD, true)
+	await _present_tile_effects(res.get("tiles", {}), p)
 	stage.lines.clear()
 	for reel in stage.reels:
 		reel.win_rows = []
@@ -1323,6 +1354,61 @@ func _do_collect() -> bool:
 		_sync_phase()
 		return false
 	return true
+
+## The target is met with spins to spare: the round is won, and the player
+## may keep judging for an Overkill bonus or close it.
+func _announce_overtime() -> void:
+	stage.slam(2, [])
+	stage.impact.caption("TARGET REACHED: OVERTIME", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
+	main.show_toast("The round is won. Keep spinning for Overkill Soul Points, or Close the Judgment.")
+
+## Shows what the banked result's tiles did: Soul Bombs exploding, Plague
+## spreading, Cracked tiles shattering, the Hourglass giving a spin back.
+func _present_tile_effects(fx: Dictionary, p: Dictionary) -> void:
+	if fx.is_empty():
+		return
+	var stops: Array = p.get("stops", rs().stops)
+	var R := SpinResolver.rows(run())
+	var spots := {}   # uid -> cell centre (before the wheels change)
+	var win := Grid.window(rs().wheels, stops, R)
+	for c in win.size():
+		for r in R:
+			spots[int((win[c] as Array)[r]["uid"])] = stage.lines.cell_center(c, r)
+	var any := false
+	for uid: int in fx.get("exploded", []):
+		var at: Vector2 = spots.get(uid, stage.machine_center())
+		stage.impact.burst(at, Color(1, 0.5, 0.15), 2.2)
+		stage.impact.ring_at(at, Color(1, 0.45, 0.1), 90)
+		stage.shake(9.0)
+		stage.cam_kick(0.05, 3.0)
+		Sfx.play("boom", 1.2)
+		stage.impact.caption("SOUL BOMB!", at - Vector2(0, 50), Color(1, 0.6, 0.2), true)
+		any = true
+	if not (fx.get("infected", []) as Array).is_empty():
+		stage.impact.caption("THE PLAGUE SPREADS", stage.machine_center() - Vector2(0, 90), Color("#8fe07a"), true)
+		Sfx.play("tartarus", 1.3)
+		any = true
+	for uid2: int in fx.get("shattered", []):
+		var at2: Vector2 = spots.get(uid2, stage.machine_center())
+		stage.impact.burst(at2, Color("#e8dcff"), 1.4)
+		stage.impact.caption("SHATTERED", at2 - Vector2(0, 40), Color("#e8dcff"))
+		Sfx.play("stop", 0.7)
+		any = true
+	if bool(fx.get("hourglass", false)):
+		stage.impact.caption("THE HOURGLASS TURNS: +1 SPIN", stage.machine_center() - Vector2(0, 130), UI.CYAN, true)
+		stage.cast("spiral", stage.machine_center(), UI.CYAN, 2, 0.8)
+		Sfx.play("refund")
+		any = true
+	_resync_reels()
+	if any:
+		await _wait(0.6)
+
+## Re-reads the round's wheels into the reels after tiles changed.
+func _resync_reels() -> void:
+	for i in mini(stage.reels.size(), rs().wheels.size()):
+		stage.reels[i].set_tiles(rs().wheels[i])
+		if i < rs().stops.size():
+			stage.reels[i].set_index(int(rs().stops[i]))
 
 # -------------------------------------------------------------- overlays ---
 

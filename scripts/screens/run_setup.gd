@@ -19,6 +19,7 @@ var _brief_spins: Label
 var _brief_cond: RichTextLabel
 var _brief_obj: RichTextLabel
 var _begin: Button
+var _endless: CheckButton
 
 const MACHINE_ART := {"judgment": "setup/judgment_engine", "ferryman": "setup/ferryman", "mourning": "setup/mourning", "infernal": "setup/infernal"}
 const DIFF_ART := {"mortal": "setup/laurel", "judge": "setup/crown", "fated": "setup/eclipse"}
@@ -178,6 +179,12 @@ func setup(_args: Dictionary) -> void:
 	back.position = Vector2(818, 612)
 	back.size = Vector2(392, 40)
 	canvas.add_child(back)
+	_endless = CheckButton.new()
+	_endless.text = "Endless: keep descending after round %s" % UI.roman(ContentDB.db().round_count())
+	_endless.tooltip_text = "The Abyss: when the last round is won the run carries on, round after round, with ever higher targets and harsher conditions."
+	_endless.add_theme_font_size_override("font_size", UI.fs(14))
+	_endless.position = Vector2(818, 660)
+	canvas.add_child(_endless)
 	_refresh()
 	_begin.grab_focus.call_deferred()
 
@@ -332,7 +339,7 @@ func _unlock_name(id: String) -> String:
 	return "%s (%d Legacy)" % [u["name"], int(u["cost"])]
 
 func _start() -> void:
-	Game.new_run(machine, difficulty, pact, seed_value, false)
+	Game.new_run(machine, difficulty, pact, seed_value, false, _endless != null and _endless.button_pressed)
 	main.go_to_run()
 
 func _unhandled_input(event: InputEvent) -> void:

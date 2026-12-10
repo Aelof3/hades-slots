@@ -435,11 +435,21 @@ func _apply_tile_effects(p: Dictionary) -> Dictionary:
 		out["hourglass"] = true
 	return out
 
+## Overtime: reaching the target with spins to spare does not end the round.
+## The victory is locked in, and the player may keep judging (boons still
+## live) for an Overkill bonus, or close the judgment (RunFlow.close_round).
+static func overtime_allowed(p_run: RunState) -> bool:
+	return bool(ContentDB.db().rules.get("overtime", true)) and not p_run.is_tutorial()
+
 static func check_round_end(p_run: RunState) -> void:
 	var r := p_run.round
 	if r == null or r.finished or not r.pending.is_empty():
 		return
-	if r.souls >= r.target:
+	var won := r.souls >= r.target or bool(r.counters.get("overtime", false))
+	if won and spins_left(p_run) > 0 and overtime_allowed(p_run) and not bool(r.counters.get("closed", false)):
+		r.counters["overtime"] = true
+		return
+	if won:
 		r.finished = true
 		r.outcome = "victory"
 	elif spins_left(p_run) <= 0:

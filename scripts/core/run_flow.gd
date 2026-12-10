@@ -277,6 +277,32 @@ static func choose_objective(run: RunState) -> Dictionary:
 	}
 
 ## Called once the round is finished. Returns the round summary.
+## Ends an Overtime round now (the target is met; nothing is pending).
+static func close_round(run: RunState) -> bool:
+	var rs := run.round
+	if rs == null or rs.finished or not rs.pending.is_empty() or not bool(rs.counters.get("overtime", false)):
+		return false
+	rs.counters["closed"] = true
+	SpinResolver.check_round_end(run)
+	return rs.finished
+
+## The Abyss: the next generated round past the table. Targets keep climbing
+## (rules.endless_growth per round), more conditions stack, hazards loom.
+static func endless_round(run: RunState, idx: int) -> Dictionary:
+	var db := ContentDB.db()
+	var r: Dictionary = db.rules
+	var last: Dictionary = run.plan[run.plan.size() - 1]
+	var depth := idx - db.round_count() + 1
+	var target := int(ceil(float(last["target"]) * float(r.get("endless_growth", 1.45))))
+	var count := mini(3, 2 + depth / 4)
+	var used: Dictionary = {}
+	for i in run.plan.size():
+		for c: Variant in run.plan[i]["conditions"]:
+			used[c] = int(used.get(c, 0)) + 1
+	var conds := pick_conditions(run.meta_rng, mini(idx, 9), count, used)
+	return {"spins": int(last["spins"]), "target": target, "conditions": conds,
+		"cond_params": {"marked_wheel": run.meta_rng.randi_range(0, 2)}, "name": "The Abyss, depth %d" % depth}
+
 static func complete_round(run: RunState) -> Dictionary:
 	var db := ContentDB.db()
 	var rs := run.round
@@ -304,6 +330,12 @@ static func complete_round(run: RunState) -> Dictionary:
 					rewards.append([String(e["name"]), gain])
 		if not o.is_empty() and o["status"] == "done":
 			rewards.append(["Objective: %s" % o["name"], int(o["reward"])])
+		# Overkill: souls judged past the target in Overtime.
+		if rs.souls > rs.target and rs.target > 0:
+			var over := float(rs.souls - rs.target) / float(rs.target)
+			var ok := mini(int(db.rules.get("overkill_cap", 25)), int(over * float(db.rules.get("overkill_per_100", 10))))
+			if ok > 0:
+				rewards.append(["Overkill +%d%%" % int(over * 100.0), ok])
 	var bonus := 0
 	for r: Array in rewards:
 		bonus += int(r[1])
@@ -328,6 +360,8 @@ static func complete_round(run: RunState) -> Dictionary:
 	run.charges["stops"] = rs.stops.duplicate()
 	if rs.outcome == "victory":
 		run.round_index = rs.index + 1
+		if run.endless and run.round_index >= run.round_total():
+			run.plan.append(endless_round(run, run.round_index))
 		if run.round_index >= run.round_total():
 			run.status = "victory"
 			run.phase = P.RUN_VICTORY
