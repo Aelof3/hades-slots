@@ -250,8 +250,9 @@ func _choice(box: VBoxContainer, id: String, title: String, desc: String, art: S
 	h.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	h.offset_left = 14
 	h.offset_right = -14
-	h.offset_top = 6
-	h.offset_bottom = -6
+	var pad := 6 if tall >= 90 or tall < 50 else 3
+	h.offset_top = pad
+	h.offset_bottom = -pad
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if art != "":
 		var ic := UI.icon_rect(UI.stex(art), int(minf(tall - 12, 150 if tall > 100 else 64)))
@@ -266,12 +267,12 @@ func _choice(box: VBoxContainer, id: String, title: String, desc: String, art: S
 	var v := UI.vbox(0)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	var nm := UI.heading(title, 19 if tall > 50 else 17, (UI.GOLD if selected else LIGHT) if unlocked else Color("#9d90bd"))
+	var nm := UI.heading(title, (19 if tall >= 90 else 17) if tall > 50 else 17, (UI.GOLD if selected else LIGHT) if unlocked else Color("#9d90bd"))
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if tall > 50 else HORIZONTAL_ALIGNMENT_CENTER
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(nm)
 	if tall > 50:
-		var d := UI.label(desc, 14, Color("#d8cdee") if unlocked else Color("#8d82a8"))
+		var d := UI.label(desc, 14 if tall >= 90 else 13, Color("#d8cdee") if unlocked else Color("#8d82a8"))
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(d)
 	h.add_child(v)
@@ -319,10 +320,12 @@ func _refresh() -> void:
 	else:
 		for id in db.pact_order:
 			var p: Dictionary = db.pacts[id]
-			_choice(_pact_box, id, String(p["name"]), String(p["desc"]), "", Persist.is_unlocked(String(p["unlock"])), id == pact,
+			var pb := _choice(_pact_box, id, String(p["name"]), String(p.get("short", p["desc"])), "", Persist.is_unlocked(String(p["unlock"])), id == pact,
 				func(x: String) -> void:
 					pact = x
-					_refresh(), _unlock_name(String(p["unlock"])), 70.0)
+					_refresh(), _unlock_name(String(p["unlock"])), 74.0)
+			# The card shows the short form; the tooltip carries the full terms.
+			pb.tooltip_text = String(p["desc"]) if not pb.disabled else "%s\nUnlock in the Underworld: %s" % [p["desc"], _unlock_name(String(p["unlock"]))]
 	var preview := RunFlow.new_run(seed_value, machine, difficulty, pact, Persist.unlocked())
 	var rs := preview.round
 	var cond: Dictionary = db.conditions[rs.conditions[0]]

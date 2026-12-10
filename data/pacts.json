@@ -1,9 +1,6 @@
 [
-  {"id": "none", "name": "No Pact", "unlock": "", "desc": "Begin without a pact."},
-  {"id": "pact_thread", "name": "Pact of the Thread", "unlock": "pact_thread",
-   "desc": "Boon: begin with an extra Wild tile on wheel 1. Burden: the first Forge's prices are +50%."},
-  {"id": "pact_mourning", "name": "Pact of Mourning", "unlock": "pact_mourning",
-   "desc": "Boon: begin with Consolation (dead spins build Mult for the next win). Burden: each wheel loses 1 Elysium tile."},
-  {"id": "pact_burden", "name": "Pact of the Heavy Tithe", "unlock": "pact_burden",
-   "desc": "Boon: +1 Mult on every spin. Burden: all soul targets +15%."}
+  {"id": "none", "name": "No Pact", "unlock": "", "desc": "Begin without a pact.", "short": "Begin without a pact."},
+  {"id": "pact_thread", "name": "Pact of the Thread", "unlock": "pact_thread", "desc": "Boon: begin with an extra Wild tile on wheel 1. Burden: the first Forge's prices are +50%.", "short": "Boon: +1 Wild on wheel 1.\nBurden: first Forge +50% prices."},
+  {"id": "pact_mourning", "name": "Pact of Mourning", "unlock": "pact_mourning", "desc": "Boon: begin with Consolation (dead spins build Mult for the next win). Burden: each wheel loses 1 Elysium tile.", "short": "Boon: start with Consolation.\nBurden: each wheel loses 1 Elysium."},
+  {"id": "pact_burden", "name": "Pact of the Heavy Tithe", "unlock": "pact_burden", "desc": "Boon: +1 Mult on every spin. Burden: all soul targets +15%.", "short": "Boon: +1 Mult on every spin.\nBurden: soul targets +15%."}
 ]

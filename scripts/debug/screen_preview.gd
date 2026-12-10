@@ -78,6 +78,18 @@ func _run() -> void:
 	main.show_screen("setup")
 	await wait(1.0)
 	await snap("setup")
+	if OS.get_cmdline_user_args().has("--pacts"):
+		# Pact cards with real text (the smoke profile has none unlocked).
+		var un: Array = Persist.profile.get("unlocked", [])
+		var added := false
+		if not un.has("pact_burden"):
+			un.append("pact_burden")
+			added = true
+		main.show_screen("setup")
+		await wait(1.0)
+		await snap("setup_pacts")
+		if added:
+			un.erase("pact_burden")
 	Game.new_run("judgment", "mortal", "none", 2024, true)
 	main.go_to_run()
 	await wait(1.6)
