@@ -323,7 +323,7 @@ func _build_score_panel() -> void:
 	var th := UI.hbox(5)
 	th.add_child(_tool_tile("holds", "HOLDS", "hud/hold", "Holds left this round: click a wheel before spinning to keep it in place.", UI.CYAN))
 	th.add_child(_tool_tile("nudges", "NUDGES", "hud/nudge", "Nudges left this round: after a spin, shift a wheel one tile.", UI.CYAN))
-	th.add_child(_tool_tile("wager", "WAGER", "hud/wager", "Wager odds: double or nothing against the Fates. Each wager lost this round lowers them by 5%, down to 0%.", UI.GOLD))
+	th.add_child(_tool_tile("wager", "WAGER", "hud/wager", "Wager odds: double or nothing against the Fates. Each wager lost this round lowers them by 5%, down to 0%; a win made at under 50% gives 5% back.", UI.GOLD))
 	tv.add_child(th)
 	_agency = UI.rich("", 15)
 	_agency.custom_minimum_size = Vector2(SIDE_W - 20, 0)
@@ -1281,6 +1281,8 @@ func _do_wager() -> void:
 		stage.cast("beam", stage.machine_center(), UI.GOLD, -1, 0.8)
 		stage.cam_kick(0.09, -2.0)
 		stage.impact.caption("THE FATES YIELD  x%d" % int(res["x"]), stage.machine_center() - Vector2(0, 110), UI.GOLD, true)
+		if int(res.get("restored", 0)) > 0:
+			stage.impact.caption("A BOLD WIN: +%d%% WAGER ODDS BACK" % int(res["restored"]), stage.machine_center() - Vector2(0, 70), UI.CYAN, false)
 		Sfx.play("jackpot")
 		stage.hades.react({"ev": {"e_pct": 100}, "saved": 6})
 	else:

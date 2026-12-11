@@ -24,7 +24,7 @@ static func rows() -> Array:
 		["Score", "(Souls - claims) x Mult x xMult. If claims outweigh souls, the difference is lost unmultiplied."],
 		["Hold", "Click a wheel before spinning to keep it in place. Holds per round: %d + upgrades." % int(db.rules["base_holds"])],
 		["Nudge", "After a spin, shift one wheel up or down by a tile; the result is re-judged. Nudges per round: %d + upgrades. Not after a wager." % int(db.rules["base_nudges"])],
-		["Wager", "Double or nothing against the Fates on the pending result (%d%% to win, before upgrades). Every wager lost lowers the odds by 5%% for the rest of the round, down to 0%%." % int(db.rules["base_wager_odds"])],
+		["Wager", "Double or nothing against the Fates on the pending result (%d%% to win, before upgrades). Every wager lost lowers the odds by 5%% for the rest of the round, down to 0%%; a wager won at under 50%% gives 5%% of that back." % int(db.rules["base_wager_odds"])],
 		["Boon cards", "Every 20% of the round's soul target earns a boon card. Boons last for the round."],
 		["Soul Points", "Earned by delivering souls (lines and Obols) plus round rewards (+1 per spare spin). Spend them in the Forge between rounds."],
 		["The Forge", "Shows %d to %d offers between rounds. Hephaestus' Anvil adds a guaranteed offer; Fortune gives each remaining slot a chance to open." % [RunFlow.MIN_OFFERS, RunFlow.MAX_OFFERS]],

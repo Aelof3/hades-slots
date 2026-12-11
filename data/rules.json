@@ -3,6 +3,8 @@
  "base_holds": 1,
  "base_nudges": 1,
  "base_wager_odds": 50,
+ "wager_win_restore": 5,
+ "wager_restore_below": 50,
  "wager_loss_penalty": 5,
  "min_line": 3,
  "length_factor": [

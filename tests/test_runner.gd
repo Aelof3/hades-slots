@@ -12,7 +12,7 @@ var _current := ""
 func _init() -> void:
 	var tests: Array[String] = [
 		"test_content_loads", "test_grid_lines", "test_read_line", "test_scoring_basic", "test_long_lines_and_chorus",
-		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_abyss_rewards", "test_dive_into_the_abyss", "test_wild_shared_by_two_lines", "test_stacked_descriptions", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
+		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_wager_restore", "test_abyss_rewards", "test_dive_into_the_abyss", "test_wild_shared_by_two_lines", "test_stacked_descriptions", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
@@ -436,6 +436,29 @@ func test_combos() -> void:
 	check((score_at(r3, zeros(3))["combos"] as Array).size() == 1, "an Elysium pillar still counts beside a Tartarus one")
 	set_round_wheels(r3, ["tartarus", "void", "void"])
 	check((score_at(r3, zeros(3))["combos"] as Array).is_empty(), "a Tartarus pillar does not pay while Tartarus claims")
+
+func test_wager_restore() -> void:
+	var run := make_run(91)
+	var rs := run.round
+	var base := SpinResolver.wager_odds(run)
+	rs.stats["wagers_lost"] = 1
+	check(SpinResolver.wager_odds(run) == base - 5, "a lost wager costs 5%")
+	# A won wager at 45% (under 50%) gives 5% back; never past the start.
+	var won := false
+	for attempt in 200:
+		rs.pending = {"score": 10, "wagers": 0, "wager_log": [], "ev": {"cursed": 0}}
+		var before := SpinResolver.wager_odds(run)
+		var r := SpinResolver.new(run).wager()
+		if bool(r["won"]):
+			won = true
+			check(before < 50 or int(r["restored"]) == 0, "only bold wins restore")
+			break
+		rs.stats["wagers_lost"] = 1 + 0 * attempt
+	check(won, "a wager was won")
+	if base - 5 < 50:
+		check(SpinResolver.wager_odds(run) == base, "a bold win restores the 5% lost")
+	rs.counters["wager_restore"] = 50
+	check(SpinResolver.wager_odds(run) == base, "restores never raise odds past the round's start")
 
 func test_abyss_rewards() -> void:
 	var db := ContentDB.db()

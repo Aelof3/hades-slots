@@ -94,7 +94,10 @@ static func wager_odds(p_run: RunState) -> int:
 	if p_run.round != null and not p_run.round.pending.is_empty() and not Effects.has_kind(effs, "curse_ward"):
 		o -= int(ContentDB.db().rules.get("cursed_coin_odds", 10)) * int((p_run.round.pending["ev"] as Dictionary).get("cursed", 0))
 	if p_run.round != null:
-		o -= int(ContentDB.db().rules.get("wager_loss_penalty", 5)) * int(p_run.round.stats.get("wagers_lost", 0))
+		# Each lost wager costs odds; a won wager made below 50% gives some
+		# back (never more than the losses took: wager_restore counter).
+		var lost := int(ContentDB.db().rules.get("wager_loss_penalty", 5)) * int(p_run.round.stats.get("wagers_lost", 0))
+		o -= lost - mini(lost, int(p_run.round.counters.get("wager_restore", 0)))
 	return maxi(0, o)
 
 static func wager_multiplier(p_run: RunState) -> int:
@@ -305,9 +308,16 @@ func wager() -> Dictionary:
 		won = bool(forced)
 	var saved_half := false
 	var cursed_wheel := -1
+	var restored := 0
 	if won:
 		score *= x
 		rs.stats["wagers_won"] = int(rs.stats["wagers_won"]) + 1
+		# A bold win (odds under 50%) restores some of the odds lost this round.
+		var lost := int(db.rules.get("wager_loss_penalty", 5)) * int(rs.stats.get("wagers_lost", 0))
+		var have := int(rs.counters.get("wager_restore", 0))
+		if odds < int(db.rules.get("wager_restore_below", 50)) and have < lost:
+			restored = mini(int(db.rules.get("wager_win_restore", 5)), lost - have)
+			rs.counters["wager_restore"] = have + restored
 	else:
 		rs.stats["wagers_lost"] = int(rs.stats["wagers_lost"]) + 1
 		if Effects.has_kind(effects, "wager_safety") and not bool(rs.counters.get("hedge_used", false)):
@@ -328,7 +338,7 @@ func wager() -> Dictionary:
 	(rs.pending["wager_log"] as Array).append({"won": won, "score": score})
 	if won and not run.practice:
 		run.charges["wagers_won_total"] = int(run.charges.get("wagers_won_total", 0)) + 1
-	return {"ok": true, "won": won, "score": score, "odds": odds, "x": x, "hedged": saved_half, "cursed_wheel": cursed_wheel}
+	return {"ok": true, "won": won, "score": score, "odds": odds, "x": x, "hedged": saved_half, "cursed_wheel": cursed_wheel, "restored": restored}
 
 ## Banks the pending result.
 func collect() -> Dictionary:
