@@ -82,6 +82,9 @@ func _run() -> void:
 		main.show_screen("tileset", {"page": pg})
 		await wait(0.6)
 		await snap("tileset_" + pg)
+	main.show_screen("saves")
+	await wait(0.6)
+	await snap("threads")
 	if OS.get_cmdline_user_args().has("--pacts"):
 		# Pact cards with real text (the smoke profile has none unlocked).
 		var un: Array = Persist.profile.get("unlocked", [])
@@ -120,6 +123,26 @@ func _run() -> void:
 	await wait(2.0)
 	await snap("game")
 	var g: Node = main.current
+	if OS.get_cmdline_user_args().has("--coins"):
+		# A won wager: small obols burst out from behind the big coin.
+		var st0: Stage = g.get("stage")
+		var coin := SpinningCoin.new()
+		coin.face = UI.tile_tex("obol")
+		coin.radius = 66.0
+		coin.size = Vector2(240, 260)
+		coin.position = st0.machine_center() - coin.size * 0.5 - Vector2(0, 30)
+		st0.world.add_child(coin)
+		coin.glow = 1.0
+		var spray := CoinBurst.new()
+		spray.position = coin.position + coin.size * 0.5
+		st0.world.add_child(spray)
+		st0.world.move_child(spray, coin.get_index())
+		spray.burst(48, 1.25)
+		for k in 3:
+			await wait(0.18)
+			await snap("coins_%d" % k)
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--showcase"):
 		# A picked card in the spotlight: rays centred on it, running off-screen.
 		RunFlow.make_boon_offer(Game.run)

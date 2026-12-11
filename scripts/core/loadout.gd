@@ -144,6 +144,10 @@ static func tilesets(profile: Dictionary) -> Array:
 		profile.erase("decks")
 		profile.erase("deck")
 	var d: Array = profile.get("tilesets", [])
+	for ts: Variant in d:
+		# Presets saved before the rename were called "<Engine> Deck".
+		if ts is Dictionary and String((ts as Dictionary).get("name", "")).ends_with(" Deck"):
+			(ts as Dictionary)["name"] = String(ts["name"]).trim_suffix(" Deck") + " Tileset"
 	if d.is_empty():
 		d.append(preset("judgment"))
 		profile["tilesets"] = d
@@ -212,15 +216,35 @@ static func poolable(id: String) -> bool:
 	var def := ContentDB.db().upgrade(id)
 	return String(def.get("slot", "")) != "structure"
 
+## Upgrades are discovered "in the wild": picked as a boon or bought in the
+## Forge (profile.discovered). Only a discovered upgrade may be left out of a
+## pool; undiscovered ones always stay in (a ban on one is ignored).
+static func discovered(profile: Dictionary, id: String) -> bool:
+	return (profile.get("discovered", []) as Array).has(id)
+
+## Records upgrades the run has taken. Returns the newly discovered ids.
+static func discover(profile: Dictionary, ids: Array) -> Array:
+	var known: Array = profile.get("discovered", [])
+	profile["discovered"] = known
+	var fresh: Array = []
+	for id: Variant in ids:
+		if poolable(String(id)) and not known.has(String(id)):
+			known.append(String(id))
+			fresh.append(String(id))
+	return fresh
+
+## Whether this tileset leaves the upgrade out (only discovered ones can be).
+static func is_banned(profile: Dictionary, tileset: Dictionary, id: String) -> bool:
+	return poolable(id) and discovered(profile, id) and (tileset.get("banned", []) as Array).has(id)
+
 ## Ids the Forge and boons may offer in a run with this tileset: open upgrades
-## not banned (Structure always stays).
+## not banned (Structure and undiscovered upgrades always stay).
 static func pool(profile: Dictionary, tileset: Dictionary) -> Array:
-	var banned: Array = tileset.get("banned", [])
 	var out: Array = []
 	for id: String in ContentDB.db().upgrade_order:
 		if not upgrade_open(profile, id):
 			continue
-		if poolable(id) and banned.has(id):
+		if is_banned(profile, tileset, id):
 			continue
 		out.append(id)
 	return out

@@ -747,6 +747,13 @@ func test_tileset_building() -> void:
 	var d3 := Loadout.preset("judgment")
 	var pool := Loadout.pool(fresh, d3)
 	check(not pool.has("ench_gild") and pool.has("new_wheel"), "the pool holds open upgrades and Structure")
+	# Undiscovered upgrades cannot be left out; taking one in a run discovers it.
+	(d3["banned"] as Array).append("golden_laurels")
+	check(Loadout.pool(fresh, d3).has("golden_laurels"), "an undiscovered upgrade stays in the pool")
+	check(Loadout.discover(fresh, ["golden_laurels", "new_wheel", "golden_laurels"]) == ["golden_laurels"], "discovery records each poolable upgrade once")
+	check(not Loadout.pool(fresh, d3).has("golden_laurels"), "a discovered upgrade can be left out")
+	(d3["banned"] as Array).clear()
+	Loadout.discover(fresh, pool)
 	for id in pool:
 		if Loadout.poolable(String(id)) and Loadout.pool_size(fresh, d3) > Loadout.min_pool(fresh):
 			(d3["banned"] as Array).append(id)

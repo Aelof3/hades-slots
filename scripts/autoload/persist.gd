@@ -38,6 +38,31 @@ func _ready() -> void:
 	settings = _load_dict(SETTINGS_PATH, DEFAULT_SETTINGS)
 	_use_slot(clampi(int(settings.get("slot", 1)), 1, SLOTS))
 
+## Time played on the thread in use (profile.playtime, seconds) ticks while
+## the game runs; it is written with every profile save and on quit.
+func _process(delta: float) -> void:
+	if not profile.is_empty():
+		profile["playtime"] = float(profile.get("playtime", 0.0)) + delta
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and not profile.is_empty():
+		save_profile()
+
+## "3h 12m" / "12m" / "under a minute".
+static func playtime_text(seconds: float) -> String:
+	var m := int(seconds / 60.0)
+	if m < 1:
+		return "under a minute"
+	return "%dh %02dm" % [m / 60, m % 60] if m >= 60 else "%dm" % m
+
+## Overall progress (0..100): Chronicle chapters cleared and achievements earned.
+static func progress_of(p: Dictionary) -> int:
+	var db := ContentDB.db()
+	var story: Dictionary = p.get("story", {})
+	var ch := float((story.get("cleared", []) as Array).size()) / maxf(1.0, db.chapter_order.size())
+	var ach := float((p.get("achievements", {}) as Dictionary).size()) / maxf(1.0, db.achievement_order.size())
+	return clampi(int(round(100.0 * (ch + ach) * 0.5)), 0, 100)
+
 # ------------------------------------------------------------ save slots ---
 
 ## Slot 1 keeps the original file names, so saves from before slots existed
@@ -55,8 +80,20 @@ func _use_slot(n: int) -> void:
 	PROFILE_PATH = profile_path(n)
 	RUN_PATH = run_path(n)
 	profile = _load_dict(PROFILE_PATH, DEFAULT_PROFILE)
-	if not profile.has("name"):
-		profile["name"] = "Save %d" % n
+	if String(profile.get("name", "Save %d" % n)) == "Save %d" % n:
+		profile["name"] = default_name(n)
+
+const ROMAN := ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+
+## Saves are "Threads of Fate": slot n's default name is "Thread <roman n>"
+## (old "Save n" defaults are renamed on load).
+func default_name(n: int) -> String:
+	return "Thread %s" % (ROMAN[n] if n < ROMAN.size() else str(n))
+
+## The display name stored in a profile (old "Save n" defaults read as threads).
+func _slot_name(p: Dictionary, n: int) -> String:
+	var nm := String(p.get("name", ""))
+	return default_name(n) if nm == "" or nm == "Save %d" % n else nm
 
 func slot_exists(n: int) -> bool:
 	return FileAccess.file_exists(profile_path(n))
@@ -64,20 +101,21 @@ func slot_exists(n: int) -> bool:
 ## A slot's summary without switching to it ({} when empty).
 func slot_info(n: int) -> Dictionary:
 	if n == current_slot():
-		return _info(profile, has_run())
+		return _info(profile, has_run(), n)
 	if not slot_exists(n):
 		return {}
 	var data: Variant = _read(profile_path(n))
 	if not (data is Dictionary):
-		return {"name": "Save %d" % n, "damaged": true}
-	return _info((data as Dictionary).get("data", {}), FileAccess.file_exists(run_path(n)))
+		return {"name": default_name(n), "damaged": true}
+	return _info((data as Dictionary).get("data", {}), FileAccess.file_exists(run_path(n)), n)
 
-func _info(p: Dictionary, run: bool) -> Dictionary:
+func _info(p: Dictionary, run: bool, n: int) -> Dictionary:
 	var story: Dictionary = p.get("story", {})
-	return {"name": String(p.get("name", "Save")), "legacy": int(p.get("legacy", 0)), "runs": int(p.get("runs", 0)),
+	return {"name": _slot_name(p, n), "legacy": int(p.get("legacy", 0)), "runs": int(p.get("runs", 0)),
 		"wins": int(p.get("wins", 0)), "chapters": (story.get("cleared", []) as Array).size(),
 		"achievements": (p.get("achievements", {}) as Dictionary).size(), "played": int(p.get("played", 0)), "run": run,
-		"tilesets": maxi(1, (p.get("tilesets", p.get("decks", [])) as Array).size())}
+		"tilesets": maxi(1, (p.get("tilesets", p.get("decks", [])) as Array).size()),
+		"playtime": float(p.get("playtime", 0.0)), "progress": progress_of(p)}
 
 ## Switches to slot n (creating it when empty). The open run is dropped from
 ## memory; it stays saved in its own slot.
@@ -115,7 +153,7 @@ func copy_slot(from: int, to: int) -> bool:
 	if not (data is Dictionary):
 		return false
 	var p: Dictionary = ((data as Dictionary).get("data", {}) as Dictionary).duplicate(true)
-	p["name"] = "%s (copy)" % String(p.get("name", "Save %d" % from))
+	p["name"] = "%s (copy)" % _slot_name(p, from)
 	_write(profile_path(to), p)
 	if FileAccess.file_exists(run_path(from)):
 		DirAccess.copy_absolute(ProjectSettings.globalize_path(run_path(from)), ProjectSettings.globalize_path(run_path(to)))

@@ -76,16 +76,35 @@ func _target_rect() -> Rect2:
 			return Rect2(r.position - global_position, r.size).grow(6)
 	return Rect2()
 
+var _arrow: Texture2D
+const ARROW_H := 58.0
+var _side := "above"   # where the prompt sits relative to the target
+
 func _place() -> void:
 	_panel.size = _panel.get_combined_minimum_size()
 	_hole = _target_rect()
 	var ps := _panel.size
 	var pos := Vector2((size.x - ps.x) * 0.5, size.y * 0.18)
+	_side = "above"
 	if _hole.size != Vector2.ZERO:
+		# Above, below, then beside the target; a target too big for any of
+		# those (the whole machine) gets the prompt over its lower part and the
+		# arrow from above, so the prompt never hides the arrow.
+		var cy := clampf(_hole.get_center().y - ps.y * 0.5, 12, size.y - ps.y - 12)
 		if _hole.position.y - 70 - ps.y > 0:
 			pos = Vector2(_hole.get_center().x - ps.x * 0.5, _hole.position.y - 64 - ps.y)
-		else:
+		elif _hole.end.y + 64 + ps.y < size.y - 6:
 			pos = Vector2(_hole.get_center().x - ps.x * 0.5, _hole.end.y + 64)
+			_side = "below"
+		elif _hole.position.x - 70 - ps.x > 0:
+			pos = Vector2(_hole.position.x - 64 - ps.x, cy)
+			_side = "left"
+		elif _hole.end.x + 70 + ps.x < size.x:
+			pos = Vector2(_hole.end.x + 64, cy)
+			_side = "right"
+		else:
+			pos = Vector2(_hole.get_center().x - ps.x * 0.5, size.y - ps.y - 12)
+			_side = "inside"
 	pos.x = clampf(pos.x, 12, size.x - ps.x - 12)
 	pos.y = clampf(pos.y, 12, size.y - ps.y - 12)
 	_panel.position = pos.floor()
@@ -119,13 +138,30 @@ func _draw() -> void:
 	for g in 3:
 		draw_rect(r.grow(g * 3), Color(UI.GOLD, (0.95 - g * 0.3) * pulse), false, 2.0)
 	# Bobbing arrow pointing at the target from the prompt's side.
-	var above := _panel.position.y < r.position.y
 	var bob := sin(_clock * 6.0) * 7.0
-	var tip := Vector2(r.get_center().x, (r.position.y - 8 + bob) if above else (r.end.y + 8 - bob))
-	var dir := 1.0 if above else -1.0
-	var pts := PackedVector2Array([tip, tip + Vector2(-16, -26 * dir), tip + Vector2(-6, -26 * dir), tip + Vector2(-6, -48 * dir),
-		tip + Vector2(6, -48 * dir), tip + Vector2(6, -26 * dir), tip + Vector2(16, -26 * dir)])
-	SoulArt.glow(self, tip - Vector2(0, 24 * dir), 40, Color(UI.GOLD, 0.35))
-	draw_colored_polygon(pts, UI.GOLD)
-	pts.append(tip)
-	draw_polyline(pts, Color(0.2, 0.1, 0.0, 0.9), 2.0, true)
+	# Unit vector the arrow points along (from the prompt's side to the target).
+	var d := Vector2.DOWN
+	var tip := Vector2(r.get_center().x, r.position.y - 8 + bob)
+	match _side:
+		"inside":
+			# Points down into the top of the target, well clear of the prompt.
+			tip = Vector2(r.get_center().x, r.position.y + 18 + bob)
+		"below":
+			d = Vector2.UP
+			tip = Vector2(r.get_center().x, r.end.y + 8 - bob)
+		"left":
+			d = Vector2.RIGHT
+			tip = Vector2(r.position.x - 8 + bob, _panel.position.y + _panel.size.y * 0.5)
+		"right":
+			d = Vector2.LEFT
+			tip = Vector2(r.end.x + 8 - bob, _panel.position.y + _panel.size.y * 0.5)
+	# The gothic arrow (tools/bake_control_icons.gd; drawn pointing up, tip at
+	# the top centre) turned to point along d with its tip on the target.
+	SoulArt.glow(self, tip - d * 28, 42, Color(UI.GOLD, 0.35))
+	if _arrow == null:
+		_arrow = UI.tex("res://assets/icons/controls/coach_arrow.png")
+	if _arrow != null:
+		var sz := Vector2(_arrow.get_size()) * (ARROW_H / float(_arrow.get_height()))
+		draw_set_transform(tip, d.angle() + PI * 0.5, Vector2.ONE)
+		draw_texture_rect(_arrow, Rect2(-sz.x * 0.5, 0, sz.x, sz.y), false)
+		draw_set_transform(Vector2.ZERO, 0.0, Vector2.ONE)

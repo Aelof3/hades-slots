@@ -182,6 +182,7 @@ func choose_boon(idx: int, targets: Dictionary) -> String:
 	var err := RunFlow.choose_boon(run, idx, targets)
 	if err == "":
 		_announce_resonance(before)
+		_discover()
 		var got := Achievements.check_wheels(Persist.profile, run)
 		if not got.is_empty():
 			Persist.save_profile()
@@ -189,6 +190,21 @@ func choose_boon(idx: int, targets: Dictionary) -> String:
 		_save()
 		state_changed.emit()
 	return err
+
+## Upgrades taken in a run (boons and Forge buys, not kits or machine relics)
+## become discovered: from then on a tileset may leave them out of its pool.
+func _discover() -> void:
+	if run == null or run.is_tutorial():
+		return
+	var ids: Array = []
+	for u: Dictionary in run.upgrades:
+		if String(u.get("source", "forge")) == "forge":
+			ids.append(String(u["id"]))
+	if run.round != null:
+		for b: Dictionary in run.round.boons:
+			ids.append(String(b["id"]))
+	if not Loadout.discover(Persist.profile, ids).is_empty():
+		Persist.save_profile()
 
 func _complete_round() -> void:
 	last_summary = RunFlow.complete_round(run)
@@ -260,6 +276,7 @@ func purchase(idx: int, targets: Dictionary) -> String:
 	var err := RunFlow.purchase(run, idx, targets)
 	if err == "":
 		_announce_resonance(before)
+		_discover()
 		var got := Achievements.check_wheels(Persist.profile, run)
 		if not got.is_empty():
 			Persist.save_profile()

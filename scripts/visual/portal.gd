@@ -74,6 +74,8 @@ func _layout() -> void:
 	_count_label.size = Vector2(96, 24)
 	_name_label.position = Vector2(inner, 7)
 	_name_label.size = Vector2(size.x - inner * 2 - 66, 24)
+	if caption == "-":
+		_name_label.size.x = size.x - inner * 2
 	_arch = _arch_points(_scene)
 	if _tex == null:
 		return
@@ -106,7 +108,25 @@ func set_count(c: int, tgt: int = 0) -> void:
 		shown = c
 	_show_count()
 
+## Reuses the gate as a framed card (the Threads of Fate screen): its own
+## title and right-hand text on the nameplate instead of the soul count.
+var caption := ""
+
+## right = "" shows only the title, centred across the nameplate.
+func set_title(title: String, right: String = "") -> void:
+	_name_label.text = title.to_upper()
+	caption = right if right != "" else "-"
+	tooltip_text = ""
+	_count_label.visible = right != ""
+	if right == "":
+		_name_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_layout()
+	_show_count()
+
 func _show_count() -> void:
+	if caption != "":
+		_count_label.text = caption
+		return
 	_count_label.text = "%d / %d" % [shown, target] if dest == "elysium" and target > 0 else str(shown)
 
 func hold() -> void:

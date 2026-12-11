@@ -172,9 +172,13 @@ func _open(id: String) -> void:
 	_chapter = id
 	for k: String in _index_btns:
 		(_index_btns[k] as Button).set_pressed_no_signal(k == id)
+	# Detach before freeing: _section's column parity counts the children,
+	# and queued ones would still be counted (misplacing headings and cards).
 	for c in _grid.get_children():
+		_grid.remove_child(c)
 		c.queue_free()
 	for c in _filters.get_children():
+		_filters.remove_child(c)
 		c.queue_free()
 	_search.text = ""
 	_filter_val = ""

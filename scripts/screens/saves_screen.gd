@@ -1,5 +1,5 @@
 extends GrimoireScreen
-## Save slots: separate save files, each with its own progress, Legacy,
+## Threads of Fate (save slots): separate save files, each with its own progress, Legacy,
 ## unlocks, Chronicle, tilesets and run in progress (settings are shared).
 ## Load / start a slot, rename, copy into an empty slot, delete (with a
 ## confirmation; the slot in use cannot be deleted). See Persist.*_slot.
@@ -7,56 +7,138 @@ extends GrimoireScreen
 func setup(args: Dictionary) -> void:
 	back_target = String(args.get("back", "menu"))
 	card_w = 580.0
-	build_grimoire("Save Slots", "Separate save files: each keeps its own progress, Legacy, unlocks, Chronicle and its own tilesets.", [], false)
+	build_grimoire("Threads of Fate", "Each thread is a separate save file with its own progress, Legacy, unlocks, Chronicle and tilesets.", [], false)
 	_open("slots")
 
 func _fill_page(_id: String) -> void:
-	_page_title.text = "SAVE SLOTS"
+	_page_title.text = "THREADS OF FATE"
 	var cur := Persist.current_slot()
-	var head := UI.label("In use: %s" % Persist.profile.get("name", "Save %d" % cur), 17, UI.GOLD, true)
+	var head := UI.label("Following: %s" % Persist.profile.get("name", Persist.default_name(cur)), 17, UI.GOLD, true)
 	_filters.add_child(head)
-	_grid.columns = 1
+	_grid.columns = Persist.SLOTS
+	_grid.add_theme_constant_override("h_separation", 10)
 	var focus: Control = null
 	for n in range(1, Persist.SLOTS + 1):
-		var info := Persist.slot_info(n)
-		var acts := UI.hbox(6)
-		var slot := n
-		if info.is_empty():
-			acts.add_child(_small("New game", func() -> void: _load(slot), 130))
-			_card(UI.tex("res://assets/icons/extra/grimoire.png"), "Slot %d — empty" % n, Color("#9d90bd"), "", "Start fresh: no Legacy, no unlocks, a clean Chronicle.", false, "", true, acts)
-			continue
-		if n == cur:
-			var on := UI.label("IN USE", 15, UI.GOLD, true)
-			on.custom_minimum_size = Vector2(90, 34)
-			on.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			acts.add_child(on)
-		else:
-			var lb := _small("Load", func() -> void: _load(slot), 90)
-			acts.add_child(lb)
-			if focus == null:
-				focus = lb
-		acts.add_child(_small("Rename", func() -> void: _rename(slot), 100))
-		if Persist.first_empty_slot() > 0:
+		var b := _thread_card(n, cur)
+		if focus == null and b != null:
+			focus = b
+	if focus != null:
+		focus.grab_focus.call_deferred()
+
+const CARD_W := 228.0
+
+## One thread as a gate like the Elysium / Asphodel / Tartarus portals: the
+## nameplate carries its name, the painted arch its overall progress (the
+## thread in use opens on Elysium, others on Asphodel, an unspun one is a
+## faded Asphodel, a damaged save Tartarus), a plaque below lists progress
+## and time played, then the actions. Returns the button to focus first.
+func _thread_card(n: int, cur: int) -> Button:
+	var info := Persist.slot_info(n)
+	var empty := info.is_empty()
+	var damaged := bool(info.get("damaged", false))
+	var slot := n
+	var col := UI.vbox(6)
+	col.custom_minimum_size = Vector2(CARD_W, 0)
+	var gate := Portal.new()
+	gate.setup("tartarus" if damaged else ("elysium" if n == cur else "asphodel"))
+	gate.custom_minimum_size = Vector2(CARD_W, 222)
+	gate.set_title(String(info.get("name", Persist.default_name(n))) if not empty else Persist.default_name(n))
+	if empty:
+		gate.modulate = Color(0.62, 0.6, 0.72)
+	if n != cur and not damaged:
+		gate.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		gate.mouse_entered.connect(func() -> void: gate.pulse = 0.6)
+		gate.gui_input.connect(func(e: InputEvent) -> void:
+			if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+				_load(slot))
+	col.add_child(gate)
+	# Progress inside the arch.
+	var inside := UI.vbox(0)
+	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	inside.position = Vector2(28, 138)
+	inside.size = Vector2(CARD_W - 56, 76)
+	inside.alignment = BoxContainer.ALIGNMENT_END
+	gate.add_child(inside)
+	if empty:
+		inside.add_child(_center(UI.heading("UNSPUN", 20, Color("#e6dcff"))))
+	elif damaged:
+		inside.add_child(_center(UI.heading("FRAYED", 20, Color("#ff8a7a"))))
+	else:
+		var pct := int(info.get("progress", 0))
+		var big := UI.number("%d%%" % pct, 30, Color.WHITE, 7)
+		big.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		inside.add_child(big)
+		var bar := ProgressBar.new()
+		bar.show_percentage = false
+		bar.max_value = 100
+		bar.value = pct
+		bar.custom_minimum_size = Vector2(0, 12)
+		bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inside.add_child(bar)
+	# The plaque.
+	var plaque := PanelContainer.new()
+	plaque.add_theme_stylebox_override("panel", UI.sbox("setup/briefing_panel", Color(0.9, 0.85, 1.0), Vector4(12, 12, 12, 10)))
+	plaque.custom_minimum_size = Vector2(CARD_W, 128)
+	var t := ""
+	if empty:
+		t = "[color=#9d90bd]A new save: no Legacy, no unlocks, a clean Chronicle.[/color]"
+	elif damaged:
+		t = "[color=#ff8a7a]This save could not be read.[/color]"
+	else:
+		var played := ""
+		if int(info.get("played", 0)) > 0:
+			played = Time.get_datetime_string_from_unix_time(int(info["played"])).left(10)
+		var lines: Array[String] = [
+			"[color=#9d90bd]Time played[/color]  [b]%s[/b]" % Persist.playtime_text(float(info.get("playtime", 0.0))),
+			"[color=#9d90bd]Chronicle[/color]  [b]%d / %d[/b]" % [int(info.get("chapters", 0)), ContentDB.db().chapter_order.size()],
+			"[color=#9d90bd]Achievements[/color]  [b]%d / %d[/b]" % [int(info.get("achievements", 0)), ContentDB.db().achievement_order.size()],
+			"[color=#9d90bd]Runs won[/color]  [b]%d / %d[/b]" % [int(info.get("wins", 0)), int(info.get("runs", 0))],
+			"[color=#9d90bd]Legacy[/color]  [b]%d[/b]   [color=#9d90bd]Tilesets[/color]  [b]%d[/b]" % [int(info.get("legacy", 0)), int(info.get("tilesets", 1))],
+		]
+		if played != "":
+			lines.append("[color=#9d90bd]Last played %s[/color]" % played)
+		if bool(info.get("run", false)):
+			lines.append("[color=#8fe9ff]A run is in progress.[/color]")
+		t = "\n".join(lines)
+	var rt := UI.rich(t, 14)
+	rt.fit_content = true
+	rt.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	plaque.add_child(rt)
+	col.add_child(plaque)
+	# Actions.
+	var acts := GridContainer.new()
+	acts.columns = 2
+	acts.add_theme_constant_override("h_separation", 6)
+	acts.add_theme_constant_override("v_separation", 6)
+	var first: Button = null
+	var bw := int((CARD_W - 6) / 2)
+	if empty:
+		acts.columns = 1
+		first = _small("Spin thread", func() -> void: _load(slot), int(CARD_W))
+		acts.add_child(first)
+	else:
+		if n != cur and not damaged:
+			first = _small("Follow", func() -> void: _load(slot), bw)
+			acts.add_child(first)
+		if not damaged:
+			acts.add_child(_small("Rename", func() -> void: _rename(slot), bw))
+		if Persist.first_empty_slot() > 0 and not damaged:
 			acts.add_child(_small("Copy", func() -> void:
 				var to := Persist.first_empty_slot()
 				if Persist.copy_slot(slot, to):
 					Sfx.play("commit")
-					main.show_toast("Copied into slot %d." % to)
-				_open("slots"), 80))
+					main.show_toast("Copied into %s." % Persist.default_name(to))
+				_open("slots"), bw))
 		if n != cur:
-			acts.add_child(_small("Delete", func() -> void: _confirm_delete(slot), 90))
-		var played := ""
-		if int(info.get("played", 0)) > 0:
-			played = Time.get_datetime_string_from_unix_time(int(info["played"])).replace("T", " ").left(16)
-		var tags := "Slot %d%s" % [n, (" · last played " + played) if played != "" else ""]
-		var desc := "Legacy %d · runs %d · wins %d · Chronicle %d / %d · achievements %d · tilesets %d%s" % [int(info.get("legacy", 0)), int(info.get("runs", 0)), int(info.get("wins", 0)),
-			int(info.get("chapters", 0)), ContentDB.db().chapter_order.size(), int(info.get("achievements", 0)), int(info.get("tilesets", 1)),
-			"\n[color=#8fe9ff]A run is in progress.[/color]" if bool(info.get("run", false)) else ""]
-		if bool(info.get("damaged", false)):
-			desc = "[color=#ff8a7a]This save could not be read.[/color]"
-		_card(UI.tex("res://assets/icons/extra/soulgem.png"), String(info.get("name", "Save %d" % n)), UI.GOLD if n == cur else LIGHT, tags, desc, false, "", true, acts)
-	if focus != null:
-		focus.grab_focus.call_deferred()
+			acts.add_child(_small("Cut", func() -> void: _confirm_delete(slot), bw))
+	col.add_child(acts)
+	_grid.add_child(col)
+	return first
+
+func _center(c: Control) -> Control:
+	if c is Label:
+		(c as Label).horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	return c
 
 func _small(text: String, cb: Callable, w: int) -> Button:
 	var b := UI.button(text, cb, w)
@@ -67,7 +149,7 @@ func _small(text: String, cb: Callable, w: int) -> Button:
 func _load(n: int) -> void:
 	Sfx.play("commit")
 	Persist.switch_slot(n)
-	main.show_toast("Now playing: %s" % Persist.profile.get("name", "Save %d" % n))
+	main.show_toast("Now following: %s" % Persist.profile.get("name", Persist.default_name(n)))
 	main.show_screen("menu")
 
 func _modal(title: String, body: Control, ok_text: String, ok: Callable) -> void:
@@ -91,16 +173,16 @@ func _modal(title: String, body: Control, ok_text: String, ok: Callable) -> void
 
 func _rename(n: int) -> void:
 	var e := LineEdit.new()
-	e.text = String(Persist.slot_info(n).get("name", "Save %d" % n))
+	e.text = String(Persist.slot_info(n).get("name", Persist.default_name(n)))
 	e.max_length = 24
 	e.custom_minimum_size = Vector2(320, 36)
 	e.add_theme_stylebox_override("normal", UI.sbox("setup/seed_field", Color.WHITE, Vector4(8, 0, 8, 0)))
 	e.add_theme_stylebox_override("focus", UI.sbox("setup/seed_field", Color(1.2, 1.15, 1.3), Vector4(8, 0, 8, 0)))
-	_modal("Rename the save", e, "Rename", func() -> void: Persist.rename_slot(n, e.text))
+	_modal("Rename the thread", e, "Rename", func() -> void: Persist.rename_slot(n, e.text))
 	e.grab_focus.call_deferred()
 
 func _confirm_delete(n: int) -> void:
-	var l := UI.label("\"%s\" and its run in progress will be gone for good." % Persist.slot_info(n).get("name", "Save %d" % n), 15)
-	_modal("Delete this save?", l, "Delete", func() -> void:
+	var l := UI.label("Atropos will cut \"%s\": the save and its run in progress will be gone for good." % Persist.slot_info(n).get("name", Persist.default_name(n)), 15)
+	_modal("Cut this thread?", l, "Cut", func() -> void:
 		Persist.delete_slot(n)
 		Sfx.play("tartarus"))

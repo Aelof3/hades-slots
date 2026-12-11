@@ -1261,6 +1261,13 @@ func _do_wager() -> void:
 	if won:
 		coin.modulate = Color(1.3, 1.2, 0.8)
 		coin.glow = 1.0
+		# A spray of small obols bursts out from behind the big coin.
+		var spray := CoinBurst.new()
+		spray.position = coin.position + coin.size * 0.5
+		stage.world.add_child(spray)
+		stage.world.move_child(spray, coin.get_index())
+		spray.burst(28 if bool(Persist.settings.get("reduced_motion", false)) else 48, 1.25 if score >= rs().target * 0.3 else 1.0)
+		Sfx.play("coin")
 		stage.slam(3 if score >= rs().target * 0.3 else 2, [])
 		stage.cast("beam", stage.machine_center(), UI.GOLD, -1, 0.8)
 		stage.cam_kick(0.09, -2.0)

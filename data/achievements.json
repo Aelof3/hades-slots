@@ -275,7 +275,7 @@
   "desc": "Unlock every handle.",
   "legacy": 10,
   "unlock": "",
-  "icon": "handles/scepter",
+  "icon": "extra/lever",
   "flavor": "Bone, oar, shears and sceptre: you have pulled them all."
  }
 ]

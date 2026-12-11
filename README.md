@@ -28,7 +28,7 @@ Eight special tiles bend the rules: Charon's Lantern, the Fury, the Mirror of Le
 
 ## The Tileset of Fates
 
-Build your loadout outside the run. A tileset is the 60 good tiles your wheels are dealt from, plus the machine base, the handle and the upgrade pool the Forge and boons may offer. Every tile costs points from a budget and has a maximum, so no tileset is pure Elysium. Tartarus, Void and hazards are added by the game. You can keep as many tilesets as you like, across up to five save slots.
+Build your loadout outside the run. A tileset is the 60 good tiles your wheels are dealt from, plus the machine base, the handle and the upgrade pool the Forge and boons may offer. Every tile costs points from a budget and has a maximum, so no tileset is pure Elysium. Tartarus, Void and hazards are added by the game. You can keep as many tilesets as you like, across up to five Threads of Fate (separate save files).
 
 ![Building a tileset](docs/screenshots/tilesets.png)
 

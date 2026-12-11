@@ -11,7 +11,7 @@ extends GrimoireScreen
 const CHAPTERS := [
 	["tilesets", "Your Tilesets", "extra/grimoire"],
 	["machine", "Machine", "@setup/judgment_engine"],
-	["handle", "Handle", "extra/scythe"],
+	["handle", "Handle", "extra/lever"],
 	["tiles", "Tiles", "tiles/elysium"],
 	["pool", "Upgrade Pool", "extra/scythe"],
 ]
@@ -32,7 +32,7 @@ const TOUR := [
 	{"do": "plus:obol", "at": "step:obol", "say": "The tileset is one short. Press [b]+[/b] on Obol to fill the gap: more Soul Points, a little less salvation."},
 	{"do": "next", "at": "summary", "say": "Keep it at 60 tiles and within the budget, or the run falls back to the Judgment preset. [color=#e0473f]Tartarus, Void and hazards[/color] are added by the game: you never pick them."},
 	{"do": "open:pool", "at": "idx:pool", "say": "Last, the [b]UPGRADE POOL[/b]."},
-	{"do": "next", "at": "grid", "say": "Turn upgrades [color=#8fe9a0]IN[/color] or [color=#ff8a7a]OUT[/color] of what the Forge and boon cards may offer. Narrow it to chase a build, but at least 40 must stay in."},
+	{"do": "next", "at": "grid", "say": "Every upgrade starts [color=#8fe9a0]in the pool[/color]. Once you have [b]taken one in a run[/b], its padlock lets you leave it [color=#ff8a7a]out[/color] of what the Forge and boon cards may offer. Narrow it to chase a build, but at least 40 must stay in."},
 	{"do": "next", "at": "", "say": "That is your loadout, my lord. Clear the chapters of the [b]Chronicle[/b] to unlock special tiles, machines, handles, upgrades and a bigger budget. Now go: the dead are waiting."},
 ]
 
@@ -418,7 +418,7 @@ func _page_pool() -> void:
 	var p := _profile()
 	var db := ContentDB.db()
 	var d := _tileset()
-	var opts: Array = [["", "All", LIGHT], ["in", "In", Color("#8fe9a0")], ["out", "Out", Color("#ff8a7a")]]
+	var opts: Array = [["", "All", LIGHT], ["in", "In", Color("#8fe9a0")], ["out", "Out", Color("#ff8a7a")], ["new", "Undiscovered", Color("#9d90bd")]]
 	_filter_buttons(opts)
 	for rar in ContentDB.RARITIES:
 		_section("%s upgrades" % rar.capitalize())
@@ -427,35 +427,53 @@ func _page_pool() -> void:
 			if u["rarity"] != rar or not Loadout.poolable(id):
 				continue
 			var open := Loadout.upgrade_open(p, id)
+			var known := Loadout.discovered(p, id)
 			var note := ""
 			if not open:
 				note = "Unlock: clear %s in the Chronicle." % db.chapter(Loadout.unlocked_by("upgrade", id))["title"]
 			var fam := String(u.get("family", ""))
 			var kind := "Reel edit" if Effects.is_edit(u) else "Relic"
 			var tags := "%s · %s%s" % [rar.capitalize(), kind, (" · " + fam.capitalize()) if fam != "" else ""]
+			var desc := String(u["desc"])
 			var act: Control = null
-			if open:
+			if open and known:
 				act = _pool_toggle(id)
-			var c := _card(UI.upgrade_tex(u), String(u["name"]), UI.rarity_color(rar), tags, String(u["desc"]), not open, note, false, act)
-			c.set_meta("filter", "out" if (d["banned"] as Array).has(id) or not open else "in")
+			elif open:
+				desc += "\n[color=#9d90bd][i]Undiscovered: always in the pool until you take it in a run.[/i][/color]"
+			var c := _card(UI.upgrade_tex(u), String(u["name"]), UI.rarity_color(rar), tags, desc, not open, note, false, act)
+			if open and not known:
+				c.modulate = Color(0.85, 0.82, 0.92)
+			c.set_meta("filter", "out" if Loadout.is_banned(p, d, id) or not open else ("in" if known else "new"))
 
+## The pool toggle: an open padlock while the upgrade is in the pool, a closed
+## one when this tileset leaves it out. Only discovered upgrades get one.
 func _pool_toggle(id: String) -> Button:
-	var b := _small("", func() -> void: pass, 96)
+	var b := Button.new()
+	b.flat = true
+	b.focus_mode = Control.FOCUS_ALL
+	b.custom_minimum_size = Vector2(52, 58)
+	b.expand_icon = true
+	b.icon_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	var paint := func() -> void:
 		var out: bool = (_tileset()["banned"] as Array).has(id)
-		b.text = "OUT" if out else "IN POOL"
-		b.add_theme_color_override("font_color", Color("#ff8a7a") if out else Color("#8fe9a0"))
+		b.icon = UI.tex("res://assets/icons/controls/%s.png" % ("pool_out" if out else "pool_in"))
+		b.tooltip_text = "Left out of this tileset's pool. Click to put it back in." if out else "In the pool. Click to leave it out."
+		b.modulate = Color(1, 1, 1) if not out else Color(1.0, 0.8, 0.8)
 	b.pressed.connect(func() -> void:
 		var p := _profile()
 		var d := _tileset()
 		var banned: Array = d["banned"]
 		if banned.has(id):
 			banned.erase(id)
+			Sfx.play("ui")
 		else:
 			if Loadout.pool_size(p, d) <= Loadout.min_pool(p):
 				main.show_toast("The pool must keep at least %d upgrades." % Loadout.min_pool(p))
 				return
 			banned.append(id)
+			Sfx.play("ui", 0.8)
 		paint.call()
 		_save())
 	paint.call()
