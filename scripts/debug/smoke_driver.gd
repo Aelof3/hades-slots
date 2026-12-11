@@ -414,9 +414,9 @@ func _tutorial_tour() -> void:
 		errors.append("tutorial completion not recorded")
 	await _wait(10)
 	await _snap("lesson_done")
-	# The lesson hands over to the Tileset of Fates tour: do what it asks.
+	# The lesson hands over to the Armory tour: do what it asks.
 	if main.current_name != "tileset":
-		errors.append("the tutorial did not open the Tileset of Fates (on %s)" % main.current_name)
+		errors.append("the tutorial did not open the Armory (on %s)" % main.current_name)
 	else:
 		var ds: Node = main.current
 		var tileset_before := var_to_str(Loadout.selected(Persist.profile))
@@ -438,7 +438,7 @@ func _tutorial_tour() -> void:
 				var box := ((ds.get("_counts") as Dictionary)[want.split(":")[1]] as Control).get_parent()
 				(box.get_child(0 if want.begins_with("minus") else box.get_child_count() - 1) as Button).pressed.emit()
 		if int(ds.get("_tour_i")) >= 0 or not bool(Persist.settings.get("tileset_tour_done", false)):
-			errors.append("the Tileset of Fates tour stalled at step %s" % ds.get("_tour_i"))
+			errors.append("the Armory tour stalled at step %s" % ds.get("_tour_i"))
 		var after := Loadout.selected(Persist.profile)
 		if Loadout.count(after["tiles"]) != Loadout.size():
 			errors.append("the tileset tour left the tileset at %d tiles" % Loadout.count(after["tiles"]))

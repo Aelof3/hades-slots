@@ -1560,7 +1560,7 @@ const LESSON := [
 	{"do": "next", "at": "verdict", "say": "Two lines at once! Every extra winning line raises the [color=#d9a8ff]MULT[/color]. Grow the machine and the scores explode."},
 	{"do": "next", "at": "bar", "say": "When you reach the target with spins to spare, you choose: [b]Close the Judgment[/b] (every spare spin pays Soul Points) or keep spinning in [color=#f4c95d]OVERTIME[/color], where souls past the target pay an Overkill bonus."},
 	{"do": "next", "at": "machine", "say": "Not every tile is a symbol. [color=#8fe9ff]Special tiles[/color] (a Lantern, a Fury, an Hourglass...) bend the rules, and [color=#e0473f]hazards[/color] (Soul Bombs, Plague, Chains...) arrive with harsher rounds. The Codex lists them all."},
-	{"do": "next", "at": "", "say": "That is the game, my lord. Rows, wheels, combos and families wait in the Forge. One last thing before you judge for real: [b]your loadout[/b]. Come, I will show you the Tileset of Fates."},
+	{"do": "next", "at": "", "say": "That is the game, my lord. Rows, wheels, combos and families wait in the Forge. One last thing before you judge for real: [b]your loadout[/b]. Come, I will show you the Armory."},
 ]
 
 func _coach_step() -> int:
@@ -1616,7 +1616,7 @@ func _coach_update() -> void:
 		_coach.next_pressed.connect(func() -> void:
 			_coach_did("next")
 			_refresh_buttons()
-			# The lesson ends in the Tileset of Fates, with its own guided tour.
+			# The lesson ends in the Armory, with its own guided tour.
 			if Game.run != null and run().is_tutorial() and _coach_step() >= LESSON.size():
 				main.show_screen("tileset", {"tour": true, "back": "menu"}))
 	var step: Dictionary = LESSON[_coach_step()]

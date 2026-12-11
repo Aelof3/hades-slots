@@ -289,7 +289,7 @@ func _refresh() -> void:
 	var db := ContentDB.db()
 	for c in _machine_box.get_children() + _diff_box.get_children() + _pact_box.get_children():
 		c.queue_free()
-	# Tilesets (built in the Tileset of Fates): the selected one shows its Engine
+	# Tilesets (built in the Armory): the selected one shows its Engine
 	# art and make-up; the others are one click away.
 	var tilesets := Loadout.tilesets(Persist.profile)
 	var sel_i := clampi(int(Persist.profile.get("tileset", 0)), 0, tilesets.size() - 1)
