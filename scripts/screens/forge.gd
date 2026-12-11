@@ -226,7 +226,9 @@ func _refresh() -> void:
 			col.add_child(hl)
 		_offers_row.add_child(col)
 	_update_guide(run, offers)
-	var rl := int(db.rules["reroll_limit"]) - int(run.shop.get("rerolls", 0))
+	var rl := RunFlow.reroll_limit(run) - int(run.shop.get("rerolls", 0))
+	# Rerolls come from the Loaded Dice unlock in the Underworld.
+	_reroll_btn.visible = RunFlow.reroll_limit(run) > 0
 	_reroll_btn.text = "Reroll %d SP (%d left)" % [RunFlow.reroll_cost(run), rl]
 	_reroll_btn.disabled = not RunFlow.can_reroll(run)
 	for c in _wheels_box.get_children():

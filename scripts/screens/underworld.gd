@@ -17,7 +17,7 @@ const CATEGORY := {
 	"Tile families": "arcana", "Relic pools": "arcana", "Combos and patterns": "arcana", "Cosmetics": "cosmetics",
 }
 const ICONS := {
-	"dom_capacity": "extra/chain", "dom_grace": "tiles/obol", "dom_forge": "extra/chalice", "dom_fields": "tiles/elysium",
+	"dom_capacity": "extra/chain", "dom_grace": "tiles/obol", "dom_forge": "extra/chalice", "dom_reroll": "extra/hourglass", "dom_fields": "tiles/elysium",
 	"machine_ferryman": "@setup/ferryman", "machine_mourning": "@setup/mourning", "machine_infernal": "@setup/infernal",
 	"pact_thread": "@setup/sealed_pact", "pact_mourning": "@setup/sealed_pact", "pact_burden": "@setup/sealed_pact",
 	"difficulty_judge": "@setup/crown", "difficulty_fated": "@setup/eclipse", "tile_keys": "extra/key",

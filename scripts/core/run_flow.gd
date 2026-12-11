@@ -633,8 +633,13 @@ static func reroll_cost(run: RunState) -> int:
 	var r: Dictionary = ContentDB.db().rules
 	return int(r["reroll_base_cost"]) + int(r["reroll_cost_step"]) * int(run.shop.get("rerolls", 0))
 
+## Rerolls per Forge visit: none until the Loaded Dice Dominion unlock, then
+## one per rank (rules.reroll_limit caps it).
+static func reroll_limit(run: RunState) -> int:
+	return mini(Dominion.rank(run.unlocked, "dom_reroll"), int(ContentDB.db().rules["reroll_limit"]))
+
 static func can_reroll(run: RunState) -> bool:
-	return int(run.shop.get("rerolls", 0)) < int(ContentDB.db().rules["reroll_limit"]) and run.grace >= reroll_cost(run)
+	return int(run.shop.get("rerolls", 0)) < reroll_limit(run) and run.grace >= reroll_cost(run)
 
 static func reroll_shop(run: RunState) -> bool:
 	if run.phase != P.SHOP or not can_reroll(run):

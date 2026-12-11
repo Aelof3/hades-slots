@@ -611,10 +611,13 @@ func test_shop_structure_and_purchase() -> void:
 	check(RunFlow.purchase(run, 0, {"wheels": [1]}) == "" and run.grace == g - 5, "valid edit purchase")
 	run.shop["rerolls"] = 0
 	run.grace = 999
+	check(not RunFlow.reroll_shop(run), "no rerolls without the Loaded Dice unlock")
+	run.unlocked.append("dom_reroll")
+	run.unlocked.append("dom_reroll")
 	var rerolls := 0
 	while RunFlow.reroll_shop(run):
 		rerolls += 1
-	check(rerolls == int(db.rules["reroll_limit"]), "reroll limited")
+	check(rerolls == 2, "one reroll per Loaded Dice rank")
 	RunFlow.leave_shop(run)
 	check(run.phase == P.BRIEFING and run.round.index == 1 and run.round.wheels.size() == 4 and run.round.stops.size() == 4, "next round uses the new wheel")
 

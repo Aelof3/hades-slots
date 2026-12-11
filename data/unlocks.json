@@ -35,6 +35,18 @@
   "desc": "Forge prices fall 10% per rank."
  },
  {
+  "id": "dom_reroll",
+  "name": "Loaded Dice",
+  "category": "Dominion (ranked)",
+  "cost": 12,
+  "ranks": [
+   12,
+   25,
+   45
+  ],
+  "desc": "The Forge's offers can be rerolled: +1 reroll per Forge visit, per rank."
+ },
+ {
   "id": "dom_fields",
   "name": "Elysian Fields",
   "category": "Dominion (ranked)",
