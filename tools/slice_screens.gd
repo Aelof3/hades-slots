@@ -63,6 +63,21 @@ const END_CAP := {"elysium_nameplate": 0.27, "asphodel_nameplate": 0.27, "tartar
 
 var margins := {}
 
+## Symmetric pieces whose right end runs off the sheet cell: the right half is
+## rebuilt as a mirror of the left.
+const MIRROR := ["title_banner"]
+
+func _mirror_left(img: Image) -> Image:
+	var r := img.get_used_rect()
+	var left := r.position.x
+	var full := img.get_width() - left
+	var h := img.get_height()
+	var out := Image.create(full, h, false, Image.FORMAT_RGBA8)
+	for y in h:
+		for x in full:
+			out.set_pixel(x, y, img.get_pixel(left + (x if x < full / 2 else full - 1 - x), y))
+	return out
+
 func _init() -> void:
 	var src := ProjectSettings.globalize_path("res://assets/source/screens/")
 	var out := ProjectSettings.globalize_path("res://assets/ui/screens/")
@@ -81,6 +96,8 @@ func _init() -> void:
 			var piece := _extract(cell)
 			var nm := String(names[i])
 			piece = _scaled(piece, float(SCALE.get(nm, spec["scale"])))
+			if MIRROR.has(nm):
+				piece = _mirror_left(piece)
 			piece.save_png(out + key + "/" + nm + ".png")
 			if TILES.has(nm):
 				var w := piece.get_width()

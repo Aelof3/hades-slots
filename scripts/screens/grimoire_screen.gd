@@ -49,7 +49,7 @@ func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_sea
 	_canvas.add_child(banner)
 	var sub := UI.label(subtitle, 17, Color("#d8cdee"))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.position = Vector2(200, 64)
+	sub.position = Vector2(200, 66)
 	sub.size = Vector2(880, 26)
 	_canvas.add_child(sub)
 	var back := UI.button("BACK", go_back)
