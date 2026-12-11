@@ -168,6 +168,27 @@ func delete_slot(n: int) -> bool:
 			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
 	return true
 
+## Severs a thread: deletes slot n, even the one in use. Severing the thread
+## in use follows the first remaining thread, or (none left) a fresh Thread I.
+func sever_slot(n: int) -> void:
+	if n != current_slot():
+		delete_slot(n)
+		return
+	for path in [profile_path(n), run_path(n)]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	Game.run = null
+	var next := 1
+	for k in range(1, SLOTS + 1):
+		if slot_exists(k):
+			next = k
+			break
+	settings["slot"] = next
+	save_settings()
+	_use_slot(next)
+	if not slot_exists(next):
+		save_profile()
+
 func first_empty_slot() -> int:
 	for n in range(1, SLOTS + 1):
 		if not slot_exists(n):

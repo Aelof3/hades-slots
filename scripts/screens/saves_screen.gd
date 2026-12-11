@@ -129,9 +129,12 @@ func _thread_card(n: int, cur: int) -> Button:
 					Sfx.play("commit")
 					main.show_toast("Copied into %s." % Persist.default_name(to))
 				_open("slots"), bw))
-		if n != cur:
-			acts.add_child(_small("Cut", func() -> void: _confirm_delete(slot), bw))
 	col.add_child(acts)
+	if not empty:
+		# Sever: clears this save (the one in use too; see Persist.sever_slot).
+		var sev := _small("Sever thread", func() -> void: _confirm_delete(slot), int(CARD_W))
+		sev.add_theme_color_override("font_color", Color("#ff8a7a"))
+		col.add_child(sev)
 	_grid.add_child(col)
 	return first
 
@@ -182,7 +185,16 @@ func _rename(n: int) -> void:
 	e.grab_focus.call_deferred()
 
 func _confirm_delete(n: int) -> void:
-	var l := UI.label("Atropos will cut \"%s\": the save and its run in progress will be gone for good." % Persist.slot_info(n).get("name", Persist.default_name(n)), 15)
-	_modal("Cut this thread?", l, "Cut", func() -> void:
-		Persist.delete_slot(n)
-		Sfx.play("tartarus"))
+	var name := String(Persist.slot_info(n).get("name", Persist.default_name(n)))
+	var more := ""
+	if n == Persist.current_slot():
+		more = "\nYou are following this thread: you will follow the next one left, or a fresh Thread I."
+	var l := UI.label("Atropos will sever \"%s\": its progress, Legacy, tilesets and run in progress will be gone for good.%s" % [name, more], 15)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size = Vector2(460, 0)
+	_modal("Sever this thread?", l, "Sever", func() -> void:
+		var was_current := n == Persist.current_slot()
+		Persist.sever_slot(n)
+		Sfx.play("tartarus")
+		if was_current:
+			main.show_toast("Thread severed. Now following: %s" % Persist.profile.get("name", Persist.default_name(Persist.current_slot()))))

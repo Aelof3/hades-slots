@@ -334,6 +334,14 @@ func _slots_tour() -> void:
 		errors.append("switching back did not restore the first slot")
 	if not Persist.delete_slot(3) or not Persist.delete_slot(2) or Persist.slot_exists(2):
 		errors.append("deleting save slots failed")
+	# Severing the thread in use follows another one, or a fresh Thread I.
+	Persist.switch_slot(4)
+	Persist.profile["legacy"] = 7
+	Persist.save_profile()
+	Persist.sever_slot(4)
+	if Persist.slot_exists(4) or Persist.current_slot() == 4:
+		errors.append("severing the thread in use did not move to another thread")
+	Persist.switch_slot(home)
 	if Persist.delete_slot(home):
 		errors.append("the slot in use was deleted")
 
