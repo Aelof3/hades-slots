@@ -784,7 +784,7 @@ func _show_briefing() -> void:
 	if run().pending_boons > 0:
 		v.add_child(UI.label("A deferred boon awaits you at the start of this round.", 14, UI.CYAN))
 	if round.index == 0 and not story:
-		v.add_child(UI.rich("[color=#9d90bd]Lines of 3+ matching symbols from the left pay. Click a wheel to [color=#7fe6ff]hold[/color] it; after a spin, [color=#7fe6ff]nudge[/color] a wheel with its arrows, [color=#f4c95d]wager[/color] the result against the Fates, or collect it.[/color]", 13))
+		v.add_child(UI.rich("[color=#9d90bd]Lines of 3+ matching symbols in a row pay, anywhere along a payline. Click a wheel to [color=#7fe6ff]hold[/color] it; after a spin, [color=#7fe6ff]nudge[/color] a wheel with its arrows, [color=#f4c95d]wager[/color] the result against the Fates, or collect it.[/color]", 13))
 	var h := UI.hbox(10)
 	var go := UI.button("Enter the wave" if story else "Enter the round", func() -> void:
 		_clear_overlay()
@@ -1554,7 +1554,7 @@ const LESSON := [
 	{"do": "next", "at": "asphodel", "say": "[color=#b79cf2]ASPHODEL[/color] is the grey meadow: neither reward nor punishment. Asphodel lines are common but save only a few souls."},
 	{"do": "next", "at": "tartarus", "say": "[color=#e0473f]TARTARUS[/color] is the pit. Its lines save no one: they [b]take souls back[/b] out of your bar. Avoid them... until the Abyss makes them pay."},
 	{"do": "spin", "at": "spin", "say": "Pull your lever, my lord: press [b]SPIN[/b]."},
-	{"do": "next", "at": "machine", "say": "Three [color=#f4c95d]Elysium[/color] in a row, starting from the LEFT wheel: a winning line!"},
+	{"do": "next", "at": "machine", "say": "Three [color=#f4c95d]Elysium[/color] in a row on a payline: a winning line! Runs pay wherever they sit, and one line can hold several."},
 	{"do": "collect", "at": "collect", "say": "Those souls are not saved yet. Press [b]COLLECT[/b] to bank them."},
 	{"do": "boon", "at": "", "say": "You passed 20% of the bar: a [color=#f4c95d]boon card[/color]! Pick one. It powers you up for this round."},
 	{"do": "spin", "at": "spin", "say": "Spin again."},

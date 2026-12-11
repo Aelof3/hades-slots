@@ -13,7 +13,7 @@
 ![A winning line slams home](docs/screenshots/big-win.png)
 
 - **Spin, hold, nudge, wager.** Hold a wheel in place, nudge one a tile up or down after the spin, or wager the result double-or-nothing on a coin toss.
-- **Paylines and Mult.** Matching symbols from the left pay. Every visible row is a payline, and extra line patterns (serpent, crown, chalice...) can be bought. Each extra winning line raises the Mult.
+- **Paylines and Mult.** Three or more matching symbols in a row pay, anywhere along a payline. Every visible row is a payline, and extra line patterns (serpent, crown, chalice...) can be bought. Each extra winning line raises the Mult.
 - **Boons and the Forge.** Every 20% of a round's target earns a boon card for that round. Between rounds, the Forge of Judgment sells relics, wheel edits and new structure for the rest of the run.
 - **Families and combos.** Upgrades belong to five families (Laurel, Mercy, Ferry, Fate, Abyss). Collect enough of one family to awaken its tiers. Grid shapes such as pillars and blocks pay as combos.
 - **Overtime and the Abyss.** Reach the target with spins to spare and choose: close the round and bank the spare spins, or keep spinning for an Overkill bonus. Win a run, then descend into the endless Abyss.

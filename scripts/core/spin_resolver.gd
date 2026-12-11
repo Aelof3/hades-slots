@@ -584,8 +584,8 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 		var lc: Array = []
 		for cell: Vector2i in cells:
 			lc.append((cats[cell.x] as Array)[cell.y])
-		# Every run on the line: the one from the left, plus runs that a Wild
-		# shares where the previous run broke (Grid.read_runs).
+		# Every run on the line, anywhere along it; Wilds where a run breaks
+		# are shared with the next run (Grid.read_runs).
 		for rd: Dictionary in Grid.read_runs(lc):
 			var sym := String(rd["symbol"])
 			var n := int(rd["length"])

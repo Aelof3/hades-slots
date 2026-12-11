@@ -115,30 +115,30 @@ static func read_line(cats: Array) -> Dictionary:
 		sym = "elysium"
 	return {"symbol": sym, "length": n}
 
-## Every run a line pays for: the run from the left (read_line), then, while
-## a run ends on Wilds that the next symbol can also use, another run starting
-## at those Wilds: in ASP ASP WILD ELY ELY the Wild completes both the
-## Asphodel line and the Elysium line. [{symbol, length, start}]
+## Every run on a line, anywhere along it (a run of 3+ pays wherever it sits):
+## ELY OBL ELY ELY ELY pays the three Elysium. Runs are maximal; Wilds where a
+## run breaks are shared with the next run, so in ASP ASP WILD ELY ELY the
+## Wild completes both the Asphodel and the Elysium line. Tiles that are not
+## line symbols just separate runs. [{symbol, length, start}]
 static func read_runs(cats: Array) -> Array:
 	var out: Array = []
 	var start := 0
 	while start < cats.size():
 		var rd := read_line(cats.slice(start))
+		var n := int(rd["length"])
+		if n == 0:
+			start += 1
+			continue
 		rd["start"] = start
 		out.append(rd)
-		var stop := start + int(rd["length"])
-		if int(rd["length"]) == 0 or stop >= cats.size():
+		var stop := start + n
+		if stop >= cats.size():
 			break
 		# The trailing Wilds of this run (never all of it) open the next run.
 		var j := stop
 		while j > start and String(cats[j - 1]) == "wild":
 			j -= 1
-		if j == stop or j == start:
-			break
-		var nxt := read_line(cats.slice(j))
-		if j + int(nxt["length"]) <= stop:
-			break
-		start = j
+		start = stop if (j == stop or j == start) else j
 	return out
 
 # ---------------------------------------------------------------- combos ---

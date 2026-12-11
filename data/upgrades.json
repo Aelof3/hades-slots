@@ -9,7 +9,7 @@
   "kind": "add_wheel",
   "params": {},
   "scope": "shop",
-  "desc": "Add a fresh wheel to the right of the machine (up to 10). Lines read left to right, so every wheel makes longer, far richer lines possible. Offered once you own enough upgrades."
+  "desc": "Add a fresh wheel to the right of the machine (up to 10). Every wheel makes longer, far richer lines possible. Offered once you own enough upgrades."
  },
  {
   "id": "wider_window",

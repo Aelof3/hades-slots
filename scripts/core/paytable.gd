@@ -10,7 +10,7 @@ static func rows() -> Array:
 	for n in range(3, f.size()):
 		fl.append("%d: x%s" % [n, str(f[n]) if float(f[n]) != floor(float(f[n])) else str(int(f[n]))])
 	return [
-		["Lines", "Every visible row is a payline; Payline upgrades add diagonal, V and zig-zag lines. A line wins with %d or more matching symbols in a row, starting from the LEFT wheel." % int(db.rules["min_line"])],
+		["Lines", "Every visible row is a payline; Payline upgrades add diagonal, V and zig-zag lines. A line wins with %d or more matching symbols in a row, anywhere along it (a line can hold several wins; Wilds join the runs on both sides)." % int(db.rules["min_line"])],
 		["Elysium line", "Saves %d souls x the length factor and pays %d Soul Point." % [int(db.tile("elysium")["line_souls"]), int(db.tile("elysium")["line_points"])]],
 		["Asphodel line", "Saves %d souls x the length factor." % int(db.tile("asphodel")["line_souls"])],
 		["Obol line", "Saves %d souls and pays %d Soul Points, both x the length factor." % [int(db.tile("obol")["line_souls"]), int(db.tile("obol")["line_points"])]],

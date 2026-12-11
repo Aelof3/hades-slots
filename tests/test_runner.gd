@@ -550,8 +550,15 @@ func test_wild_shared_by_two_lines() -> void:
 	check(runs.size() == 2, "a Wild where a run breaks opens a second run")
 	check(runs[0]["symbol"] == "asphodel" and int(runs[0]["length"]) == 3 and int(runs[0]["start"]) == 0, "Asphodel x3 through the Wild")
 	check(runs[1]["symbol"] == "elysium" and int(runs[1]["length"]) == 4 and int(runs[1]["start"]) == 2, "Elysium x4 from the Wild")
-	check(Grid.read_runs(["elysium", "elysium", "elysium", "asphodel"]).size() == 1, "no Wild, no second run")
-	check(Grid.read_runs(["elysium", "wild", "elysium", "asphodel"]).size() == 1, "a Wild inside a run that breaks on a symbol does not reopen it")
+	var plain := Grid.read_runs(["elysium", "elysium", "elysium", "asphodel"])
+	check(plain.size() == 2 and int(plain[0]["length"]) == 3 and int(plain[1]["length"]) == 1, "runs are maximal; a lone tile is its own (unpaid) run")
+	var mid := Grid.read_runs(["elysium", "wild", "elysium", "asphodel"])
+	check(int(mid[0]["length"]) == 3 and int(mid[1]["start"]) == 3, "a Wild inside a run that breaks on a symbol is not shared")
+	# Runs pay anywhere on the line, not only from the left.
+	var anywhere := Grid.read_runs(["elysium", "obol", "elysium", "elysium", "elysium"])
+	check(anywhere.size() == 3 and anywhere[2]["symbol"] == "elysium" and int(anywhere[2]["length"]) == 3 and int(anywhere[2]["start"]) == 2, "three Elysium after an Obol are a run")
+	var gap := Grid.read_runs(["void", "asphodel", "asphodel", "asphodel", "void"])
+	check(gap.size() == 1 and int(gap[0]["start"]) == 1 and int(gap[0]["length"]) == 3, "a run between Voids")
 	var two := Grid.read_runs(["asphodel", "wild", "wild", "elysium", "elysium"])
 	check(two.size() == 2 and int(two[1]["start"]) == 1 and int(two[1]["length"]) == 4, "several Wilds are shared")
 	check(Grid.read_runs(["wild", "wild", "asphodel"]).size() == 1, "an all-Wild start is one run")
@@ -563,6 +570,13 @@ func test_wild_shared_by_two_lines() -> void:
 	for lw: Dictionary in ev["lines"]:
 		syms.append(String(lw["symbol"]))
 	check(syms.has("asphodel") and syms.has("elysium") and int(ev["wins"]) == 2, "both lines through the Wild pay")
+	set_round_wheels(run, ["elysium", "obol", "elysium", "elysium", "elysium"])
+	var ev2 := score_at(run, zeros(5))
+	var ely_paid := false
+	for lw: Dictionary in ev2["lines"]:
+		if String(lw["symbol"]) == "elysium" and int(lw["length"]) == 3:
+			ely_paid = true
+	check(ely_paid, "a run of 3 Elysium pays away from the left edge")
 
 func test_stacked_descriptions() -> void:
 	var db := ContentDB.db()
