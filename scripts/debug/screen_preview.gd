@@ -85,6 +85,10 @@ func _run() -> void:
 	main.show_screen("saves")
 	await wait(0.6)
 	await snap("threads")
+	for sc in ["settings", "credits", "chronicle"]:
+		main.show_screen(sc, {"back": "menu"})
+		await wait(0.6)
+		await snap("screen_" + sc)
 	if OS.get_cmdline_user_args().has("--pacts"):
 		# Pact cards with real text (the smoke profile has none unlocked).
 		var un: Array = Persist.profile.get("unlocked", [])

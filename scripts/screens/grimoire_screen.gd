@@ -25,38 +25,7 @@ var card_w := 446.0
 func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_search: bool = true) -> void:
 	chapters = p_chapters
 	_screen_title = title
-	var bgr := TextureRect.new()
-	bgr.texture = UI.tex("res://assets/source/background.png")
-	bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	bgr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	bgr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bgr.modulate = Color(0.5, 0.45, 0.66)
-	add_child(bgr)
-	var holder := CenterContainer.new()
-	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	add_child(holder)
-	_canvas = Control.new()
-	_canvas.custom_minimum_size = Vector2(1280, 720)
-	_canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	holder.add_child(_canvas)
-	# Title banner, subtitle and back.
-	var banner := PanelContainer.new()
-	banner.add_theme_stylebox_override("panel", UI.sbox("setup/title_banner", Color.WHITE, Vector4(30, -2, 30, 0)))
-	banner.add_child(UI.heading(title, 32))
-	banner.position = Vector2(400, 8)
-	banner.size = Vector2(480, 54)
-	_canvas.add_child(banner)
-	var sub := UI.label(subtitle, 17, Color("#d8cdee"))
-	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.position = Vector2(200, 72)
-	sub.size = Vector2(880, 26)
-	_canvas.add_child(sub)
-	var back := UI.button("BACK", go_back)
-	_plate_button(back, "setup/back_button", 17)
-	back.position = Vector2(30, 16)
-	back.size = Vector2(150, 38)
-	_canvas.add_child(back)
+	_canvas = chrome(title, subtitle)
 	var page_x := 30.0
 	if not chapters.is_empty():
 		var index := PanelContainer.new()
@@ -115,18 +84,7 @@ func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_sea
 # ------------------------------------------------------------- chrome ---
 
 func _plate_button(b: Button, piece: String, size: int) -> void:
-	b.add_theme_stylebox_override("normal", UI.sbox(piece))
-	b.add_theme_stylebox_override("hover", UI.sbox(piece, UI.HOVER_MOD))
-	b.add_theme_stylebox_override("pressed", UI.sbox(piece, UI.PRESS_MOD))
-	b.add_theme_stylebox_override("hover_pressed", UI.sbox(piece, UI.PRESS_MOD))
-	b.add_theme_stylebox_override("focus", UI.sbox(piece, UI.HOVER_MOD))
-	b.add_theme_font_override("font", UI.title_font())
-	b.add_theme_font_size_override("font_size", UI.fs(size))
-	b.add_theme_color_override("font_color", LIGHT)
-	b.add_theme_color_override("font_hover_color", Color.WHITE)
-	b.add_theme_color_override("font_focus_color", Color.WHITE)
-	b.add_theme_constant_override("outline_size", 5)
-	b.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
+	plate_button(b, piece, size)
 
 func _heading_plate(text: String) -> PanelContainer:
 	var p := PanelContainer.new()

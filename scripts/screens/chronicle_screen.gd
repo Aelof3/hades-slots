@@ -8,11 +8,8 @@ var _detail: VBoxContainer
 var _selected := ""
 
 func setup(args: Dictionary) -> void:
-	build("THE CHRONICLE OF THE DEAD", 1180)
+	build("The Chronicle of the Dead", 1180, "Flood, war, famine and plague: judge history's dead, age by age. Each catastrophe is larger than the last.")
 	var db := ContentDB.db()
-	var intro := UI.label("Through flood, war, famine and plague, the dead have always come down to the Underworld. Judge them, age by age. Each catastrophe is larger and harder than the last.", 14, UI.DIM)
-	intro.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	body.add_child(intro)
 	var cols := UI.hbox(14)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_list = UI.vbox(4)

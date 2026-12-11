@@ -7,7 +7,7 @@ var _bind_buttons: Dictionary = {}
 
 func setup(args: Dictionary) -> void:
 	back_target = String(args.get("back", "menu"))
-	build("SETTINGS", 900)
+	build("Settings", 900, "Sound, display, controls and accessibility, shared by every Thread of Fate.")
 	_h("Audio")
 	_slider("Master volume", "master", 0.0, 1.0, 0.05, "btn_sound", "btn_mute")
 	_slider("Music volume", "music", 0.0, 1.0, 0.05, "btn_music", "btn_music_off")

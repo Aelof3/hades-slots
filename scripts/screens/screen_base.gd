@@ -6,36 +6,85 @@ var main: Node
 var back_target := "menu"
 var body: VBoxContainer
 
-func build(title: String, width: int = 1000) -> void:
+## The fixed 1280x720 design canvas (centred, over a covering background)
+## with the shared chrome every menu window uses: the title banner centred at
+## the top, an optional subtitle under it and the BACK plate at top left.
+func chrome(title: String, subtitle: String = "") -> Control:
 	var bgr := TextureRect.new()
 	bgr.texture = UI.tex("res://assets/source/background.png")
 	bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bgr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bgr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
-	bgr.modulate = Color(0.5, 0.45, 0.65)
+	bgr.modulate = Color(0.5, 0.45, 0.66)
 	add_child(bgr)
-	var v := UI.vbox(8)
-	v.custom_minimum_size = Vector2(width, 640)
-	var head := UI.hbox(16)
-	head.add_child(UI.banner(title, 26))
-	var sp := Control.new()
-	sp.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	head.add_child(sp)
-	var back := UI.button("Back [%s]" % Prefs.key_label("pause"), go_back, 150)
-	back.icon = UI.ui_tex("btn_left")
-	head.add_child(back)
-	v.add_child(head)
-	v.add_child(UI.divider())
+	var holder := CenterContainer.new()
+	holder.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(holder)
+	var canvas := Control.new()
+	canvas.custom_minimum_size = Vector2(1280, 720)
+	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	holder.add_child(canvas)
+	# Title banner, centred (long titles widen it both ways).
+	var top := CenterContainer.new()
+	top.position = Vector2(0, 8)
+	top.size = Vector2(1280, 54)
+	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var banner := PanelContainer.new()
+	banner.add_theme_stylebox_override("panel", UI.sbox("setup/title_banner", Color.WHITE, Vector4(30, -2, 30, 0)))
+	banner.custom_minimum_size = Vector2(480, 54)
+	banner.add_child(UI.heading(title, 32))
+	top.add_child(banner)
+	canvas.add_child(top)
+	if subtitle != "":
+		var sub := UI.label(subtitle, 17, Color("#d8cdee"))
+		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		sub.position = Vector2(200, 72)
+		sub.size = Vector2(880, 26)
+		canvas.add_child(sub)
+	var back := UI.button("BACK", go_back)
+	plate_button(back, "setup/back_button", 17)
+	back.position = Vector2(30, 16)
+	back.size = Vector2(150, 38)
+	canvas.add_child(back)
+	back.set_meta("back", true)
+	_back_btn = back
+	return canvas
+
+var _back_btn: Button
+
+## Skins a button with one of the screen-sheet plates.
+func plate_button(b: Button, piece: String, size: int) -> void:
+	b.add_theme_stylebox_override("normal", UI.sbox(piece))
+	b.add_theme_stylebox_override("hover", UI.sbox(piece, UI.HOVER_MOD))
+	b.add_theme_stylebox_override("pressed", UI.sbox(piece, UI.PRESS_MOD))
+	b.add_theme_stylebox_override("hover_pressed", UI.sbox(piece, UI.PRESS_MOD))
+	b.add_theme_stylebox_override("focus", UI.sbox(piece, UI.HOVER_MOD))
+	b.add_theme_font_override("font", UI.title_font())
+	b.add_theme_font_size_override("font_size", UI.fs(size))
+	b.add_theme_color_override("font_color", Color("#e8dcff"))
+	b.add_theme_color_override("font_hover_color", Color.WHITE)
+	b.add_theme_color_override("font_focus_color", Color.WHITE)
+	b.add_theme_constant_override("outline_size", 5)
+	b.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
+
+## A menu window: the shared chrome plus one scrolling panel (`body`) of the
+## given width filling the rest of the canvas.
+func build(title: String, width: int = 1000, subtitle: String = "") -> void:
+	var canvas := chrome(title, subtitle)
+	var page := PanelContainer.new()
+	page.add_theme_stylebox_override("panel", UI.sbox("setup/briefing_panel", Color.WHITE, Vector4(16, 22, 12, 12)))
+	page.position = Vector2((1280 - width) * 0.5, 112)
+	page.size = Vector2(width, 584)
 	var scroll := ScrollContainer.new()
-	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	body = UI.vbox(8)
 	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.add_child(body)
-	v.add_child(UI.panel(scroll, Color(UI.PANEL, 0.92)))
-	(v.get_child(2) as Control).size_flags_vertical = Control.SIZE_EXPAND_FILL
-	UI.center_in(self, v)
-	back.grab_focus.call_deferred()
+	page.add_child(scroll)
+	canvas.add_child(page)
+	_back_btn.grab_focus.call_deferred()
 
 func go_back() -> void:
 	if back_target == "menu" or Game.run == null:

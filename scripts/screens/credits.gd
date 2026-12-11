@@ -1,7 +1,7 @@
 extends ScreenBase
 
 func setup(_args: Dictionary) -> void:
-	build("CREDITS", 800)
+	build("Credits", 800, "Those who built the Underworld's newest game of chance.")
 	for line in [
 		[UI.GAME_NAME, "A roguelike where you, Hades, gamble with the souls of the dead. Not a gambling game: no real money, nothing to buy."],
 		["Design", "Built from the project's design documents (flow.md, upgrades.md, claude_prompt.md)."],
