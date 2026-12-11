@@ -29,6 +29,20 @@ func _run() -> void:
 	main.show_screen("menu")
 	await wait(1.5)
 	await snap("menu")
+	if OS.get_cmdline_user_args().has("--dive"):
+		# The Dive button (needs a standard win), with and without a run to continue.
+		var wins := int(Persist.profile.get("wins", 0))
+		Persist.profile["wins"] = maxi(1, wins)
+		main.show_screen("menu")
+		await wait(1.0)
+		await snap("menu_dive")
+		Game.new_dive()
+		main.go_to_run()
+		await wait(1.6)
+		await snap("dive_briefing")
+		Persist.profile["wins"] = wins
+		get_tree().quit()
+		return
 	# Cursor manager: hover a menu button, then empty scene.
 	var cm: Node = null
 	for c in main.get_children():

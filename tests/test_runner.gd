@@ -12,7 +12,7 @@ var _current := ""
 func _init() -> void:
 	var tests: Array[String] = [
 		"test_content_loads", "test_grid_lines", "test_read_line", "test_scoring_basic", "test_long_lines_and_chorus",
-		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_wild_shared_by_two_lines", "test_stacked_descriptions", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
+		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_dive_into_the_abyss", "test_wild_shared_by_two_lines", "test_stacked_descriptions", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
@@ -436,6 +436,18 @@ func test_combos() -> void:
 	check((score_at(r3, zeros(3))["combos"] as Array).size() == 1, "an Elysium pillar still counts beside a Tartarus one")
 	set_round_wheels(r3, ["tartarus", "void", "void"])
 	check((score_at(r3, zeros(3))["combos"] as Array).is_empty(), "a Tartarus pillar does not pay while Tartarus claims")
+
+func test_dive_into_the_abyss() -> void:
+	check(not RunFlow.dive_unlocked({}) and RunFlow.dive_unlocked({"wins": 1}), "the Dive opens after a standard win")
+	var run := RunFlow.new_dive_run(55, "judgment", [] as Array[String])
+	check(run.is_dive() and run.endless and run.round_title(0) == "The Abyss, depth 1", "a Dive starts in the Abyss")
+	check(Scenery.backdrop_for(run).contains("abyss"), "the Abyss backdrop from the first depth")
+	var table := ContentDB.db().round_count()
+	run.plan.append(RunFlow.endless_round(run, table))
+	check(String(run.plan[table]["name"]) == "The Abyss, depth %d" % (table + 1), "depths keep counting past the table")
+	check(int(run.plan[table]["target"]) > int(run.plan[table - 1]["target"]), "and keep climbing")
+	var back := RunState.from_dict(str_to_var(var_to_str(run.to_dict())))
+	check(back.is_dive(), "a Dive survives a save")
 
 func test_wild_shared_by_two_lines() -> void:
 	var runs := Grid.read_runs(["asphodel", "asphodel", "wild", "elysium", "elysium", "elysium"])

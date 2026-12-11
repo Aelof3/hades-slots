@@ -43,6 +43,20 @@ func new_run(machine: String, difficulty: String, pact: String, seed_value: int 
 	_save()
 	state_changed.emit()
 
+## Dive into the Abyss with the selected tileset (see RunFlow.new_dive_run).
+func new_dive() -> void:
+	var r := RandomNumberGenerator.new()
+	r.randomize()
+	var ld := loadout("judgment")
+	run = RunFlow.new_dive_run(r.randi() % 1000000000, String(ld["machine"]), Persist.unlocked(), ld["tiles"], ld["pool"], String(ld["handle"]))
+	presenting = false
+	last_result = {}
+	run_end_info = {}
+	Persist.profile["runs"] = int(Persist.profile.get("runs", 0)) + 1
+	Persist.save_profile()
+	_save()
+	state_changed.emit()
+
 func continue_run() -> bool:
 	var loaded := Persist.load_run()
 	if loaded == null:
@@ -230,6 +244,8 @@ func _record_run_end(status: String) -> void:
 			if not mw.has(run.machine):
 				mw.append(run.machine)
 			prof["machines_won"] = mw
+		if run.is_dive():
+			prof["abyss_best"] = maxi(int(prof.get("abyss_best", 0)), _rounds_cleared())
 		var hist: Array = prof.get("history", [])
 		hist.push_front({
 			"status": status, "mode": run.mode, "chapter": run.chapter, "machine": run.machine, "difficulty": run.difficulty, "seed": run.seed_value,

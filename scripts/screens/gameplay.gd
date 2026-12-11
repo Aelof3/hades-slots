@@ -464,7 +464,12 @@ func _refresh() -> void:
 	stage.set_backdrop(Scenery.backdrop_for(r))
 	var title := "WAVE" if r.is_story() else "ROUND"
 	_round_lbl.text = "%s %s / %s" % [title, str(round.index + 1), str(r.round_total())]
-	if r.endless and round.index >= ContentDB.db().round_count():
+	if r.is_dive():
+		var best := int(Persist.profile.get("abyss_best", 0))
+		_round_lbl.text = "DEPTH %d%s" % [round.index + 1, ("  ·  BEST %d" % best) if best > 0 else ""]
+	if r.is_dive():
+		pass
+	elif r.endless and round.index >= ContentDB.db().round_count():
 		_round_lbl.text = "THE ABYSS \u00b7 DEPTH %d" % (round.index - ContentDB.db().round_count() + 1)
 	elif r.endless:
 		_round_lbl.text += "  \u00b7 ENDLESS"
@@ -765,7 +770,7 @@ func _show_briefing() -> void:
 		wt.custom_minimum_size.x = 620
 		v.add_child(wt)
 	else:
-		v.add_child(UI.banner("ROUND %s - %s" % [str(round.index + 1), run().round_title(round.index).to_upper()], 22))
+		v.add_child(UI.banner(("THE ABYSS - DEPTH %d" % (round.index + 1)) if run().is_dive() else "ROUND %s - %s" % [str(round.index + 1), run().round_title(round.index).to_upper()], 22))
 	v.add_child(UI.divider())
 	v.add_child(UI.rich("Souls to save: [color=#f4c95d][b]%s[/b][/color]      Spins: [color=#7fe6ff][b]%d[/b][/color]\n[color=#9d90bd]Every 20%% of the target earns a boon card for this round.[/color]" % [UI.big(round.target), SpinResolver.spins_total(run())], 18))
 	for cid in round.conditions:
@@ -853,7 +858,7 @@ func _show_round_victory() -> void:
 		var names: PackedStringArray = []
 		for cid: Variant in nxt["conditions"]:
 			names.append(String(ContentDB.db().conditions[cid]["name"]))
-		v.add_child(UI.rich("[color=#7fe6ff]Next: %s %s, %s - %s souls in %d spins. Condition: %s[/color]" % ["Wave" if run().is_story() else "Round", str(next_idx + 1), run().round_title(next_idx), UI.big(int(nxt["target"])), int(nxt["spins"]), ", ".join(names)], 14))
+		v.add_child(UI.rich("[color=#7fe6ff]Next: %s %s, %s - %s souls in %d spins. Condition: %s[/color]" % ["Wave" if run().is_story() else ("Depth" if run().is_dive() else "Round"), str(next_idx + 1), run().round_title(next_idx), UI.big(int(nxt["target"])), int(nxt["spins"]), ", ".join(names)], 14))
 	var go := UI.button("Enter the Forge of Judgment", func() -> void:
 		Game.enter_forge()
 		main.show_screen("shop"), 320)

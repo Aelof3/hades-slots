@@ -51,6 +51,9 @@ var meta_rng := RandomNumberGenerator.new()
 func is_tutorial() -> bool:
 	return mode == "tutorial"
 
+func is_dive() -> bool:
+	return mode == "dive"
+
 func is_story() -> bool:
 	return mode == "story"
 

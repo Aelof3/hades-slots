@@ -60,11 +60,32 @@ func setup(_args: Dictionary) -> void:
 	var begin := _primary("Begin Run", _begin) if first == null else _secondary("Begin New Run", "", _begin)
 	begin.position = Vector2(26, y)
 	if first != null:
-		begin.size = Vector2(468, 46)
+		begin.custom_minimum_size = Vector2(468, 46)
+		begin.size = begin.custom_minimum_size
 	col.add_child(begin)
 	if first == null:
 		first = begin
 	y += begin.size.y + 22
+	# Dive into the Abyss: endless from the first round, once a standard run
+	# has been won. Beside Begin New Run when a run can be continued.
+	var dive: Button = null
+	if RunFlow.dive_unlocked(Persist.profile):
+		dive = _secondary("Dive into the Abyss", "", _dive)
+		var best := int(Persist.profile.get("abyss_best", 0))
+		dive.tooltip_text = "An endless run from the first round: how deep can you go?%s" % ("  Best depth: %d." % best if best > 0 else "")
+		dive.add_theme_color_override("font_color", Color("#c9a8ff"))
+		col.add_child(dive)
+		if cont != null:
+			begin.custom_minimum_size = Vector2(230, 46)
+			begin.size = begin.custom_minimum_size
+			dive.custom_minimum_size = Vector2(230, 46)
+			dive.size = dive.custom_minimum_size
+			dive.position = Vector2(26 + 238, begin.position.y)
+		else:
+			dive.custom_minimum_size = Vector2(468, 46)
+			dive.size = dive.custom_minimum_size
+			dive.position = Vector2(26, y - 14)
+			y += 46 + 8
 	var grid := [
 		["The Chronicle", "menu/chronicle", func() -> void: main.show_screen("chronicle"), "Story mode: judge the dead of history's great catastrophes, age by age."],
 		["Play the Odds", "@res://assets/icons/tiles/elysium.png", func() -> void: main.show_screen("tileset"), "Try out builds: machine, handle, tiles and the upgrades the Fates may offer."],
@@ -95,7 +116,7 @@ func setup(_args: Dictionary) -> void:
 		Persist.save_profile()
 		get_tree().quit())
 	foot.add_child(quit)
-	_wire_nav.call_deferred(cont, begin, grid_btns, credits, quit)
+	_wire_nav.call_deferred(cont, begin, grid_btns, credits, quit, dive)
 	col.add_child(foot)
 	first.grab_focus.call_deferred()
 
@@ -144,11 +165,16 @@ func setup(_args: Dictionary) -> void:
 ## Arrow keys move through the layout as it looks: up/down between rows,
 ## left/right between the two grid columns (and Credits / Quit), wrapping
 ## from the bottom back to the top.
-func _wire_nav(cont: Button, begin: Button, grid: Array[Button], credits: Button, quit: Button) -> void:
+func _wire_nav(cont: Button, begin: Button, grid: Array[Button], credits: Button, quit: Button, dive: Button = null) -> void:
 	var rows: Array = []
 	if cont != null:
 		rows.append([cont])
-	rows.append([begin])
+	if dive != null and cont != null:
+		rows.append([begin, dive])
+	else:
+		rows.append([begin])
+		if dive != null:
+			rows.append([dive])
 	for i in range(0, grid.size(), 2):
 		rows.append(grid.slice(i, i + 2))
 	rows.append([credits, quit])
@@ -214,15 +240,21 @@ func _secondary(text: String, icon: String, cb: Callable) -> Button:
 	b.clip_text = true
 	b.size = Vector2(250, 48)
 	b.custom_minimum_size = b.size
-	b.ready.connect(func() -> void:
-		var w := b.size.x
+	var fit := func() -> void:
+		if not b.is_inside_tree() or b.custom_minimum_size.x == float(b.get_meta("fit_w", -1.0)):
+			return
+		var w := b.custom_minimum_size.x
+		b.set_meta("fit_w", w)
 		b.clip_text = false
-		var fs := b.get_theme_font_size("font_size")
+		var fs := UI.fs(17)
+		b.add_theme_font_size_override("font_size", fs)
 		while fs > 11 and b.get_combined_minimum_size().x > w:
 			fs -= 1
 			b.add_theme_font_size_override("font_size", fs)
 		b.clip_text = true
-		b.size.x = w)
+		b.size.x = w
+	b.ready.connect(fit)
+	b.resized.connect(fit.call_deferred)
 	return b
 
 func _footer(text: String, cb: Callable) -> Button:
@@ -252,6 +284,13 @@ func _continue() -> void:
 	else:
 		main.show_toast("The saved run could not be restored.")
 		main.show_screen("menu")
+
+func _dive() -> void:
+	if Game.has_continue():
+		_ask_abandon(true)
+		return
+	Game.new_dive()
+	main.go_to_run()
 
 func _begin() -> void:
 	if Game.has_continue():
@@ -284,7 +323,7 @@ func _ask_tutorial() -> void:
 	UI.center_in(_confirm, UI.skinned(v, "modal_frame"))
 	yes.grab_focus.call_deferred()
 
-func _ask_abandon() -> void:
+func _ask_abandon(dive: bool = false) -> void:
 	_confirm = Control.new()
 	_confirm.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_confirm)
@@ -298,7 +337,11 @@ func _ask_abandon() -> void:
 	h.add_child(UI.button("Abandon and begin", func() -> void:
 		Game.continue_run()
 		Game.abandon_run()
-		main.show_screen("setup"), 220))
+		if dive:
+			Game.new_dive()
+			main.go_to_run()
+		else:
+			main.show_screen("setup"), 220))
 	v.add_child(h)
 	UI.center_in(_confirm, UI.skinned(v, "modal_frame"))
 	keep.grab_focus.call_deferred()

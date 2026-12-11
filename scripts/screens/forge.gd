@@ -195,7 +195,7 @@ func _refresh() -> void:
 	var gate := RunFlow.wheel_gate(run.wheels.size())
 	var wheel_note := "" if run.wheels.size() >= Grid.MAX_WHEELS else ("   [color=#f4c95d]A new wheel can be forged now.[/color]" if RunFlow.upgrades_owned(run) >= gate else "   [color=#9d90bd]Wheel %d unlocks at %d upgrades owned (you have %d).[/color]" % [run.wheels.size() + 1, gate, RunFlow.upgrades_owned(run)])
 	_next_lbl.text = "[color=#7fe6ff]Next: %s %s - %s[/color]   Save %s souls in %d spins.%s\n%s" % [
-		"Wave" if run.is_story() else "Round", str(run.round_index + 1), run.round_title(run.round_index), UI.big(int(nxt["target"])), int(nxt["spins"]), wheel_note, "\n".join(cnames)]
+		"Wave" if run.is_story() else ("Depth" if run.is_dive() else "Round"), str(run.round_index + 1), run.round_title(run.round_index), UI.big(int(nxt["target"])), int(nxt["spins"]), wheel_note, "\n".join(cnames)]
 	for c in _offers_row.get_children():
 		c.queue_free()
 	_cards.clear()

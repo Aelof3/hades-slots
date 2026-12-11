@@ -18,6 +18,8 @@ static func backdrop_for(run: RunState) -> String:
 		return String(ContentDB.db().chapter(run.chapter).get("background", DEFAULT))
 	var i := run.round_index if run.round == null else run.round.index
 	var table := ContentDB.db().round_count()
+	if run.is_dive():
+		return DIR % ("abyss_01" if i < table else "abyss_02")
 	if i >= table:
 		return DIR % ("abyss_01" if i - table < ABYSS_SHALLOW else "abyss_02")
 	var name: String = HALL[mini(i, HALL.size() - 1)]

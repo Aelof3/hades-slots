@@ -45,6 +45,22 @@ static func new_run(seed_value: int, machine: String, difficulty: String, pact: 
 	start_round(run, 0)
 	return run
 
+## Dive into the Abyss (unlocked by a standard run win): an endless run from
+## the first round. Depths 1-10 use the round table, named as Abyss depths,
+## then keep generating (endless_round); it ends only in defeat. The score is
+## the depth reached (profile.abyss_best).
+static func new_dive_run(seed_value: int, machine: String, unlocked: Array[String], tileset: Dictionary = {}, pool: Array = [], handle: String = "") -> RunState:
+	var run := new_run(seed_value, machine, "mortal", "none", unlocked, false, tileset, pool, handle)
+	run.mode = "dive"
+	run.endless = true
+	for i in run.plan.size():
+		(run.plan[i] as Dictionary)["name"] = "The Abyss, depth %d" % (i + 1)
+	return run
+
+## A Dive is open once a standard run has been won.
+static func dive_unlocked(profile: Dictionary) -> bool:
+	return int(profile.get("wins", 0)) > 0
+
 ## Story mode: a Chronicle chapter. Its waves (target, spins, conditions,
 ## narration) come from data/chronicle.json; the chapter's kit grants Soul
 ## Points, upgrades and wheel edits up front so later catastrophes are playable.
@@ -313,7 +329,7 @@ static func endless_round(run: RunState, idx: int) -> Dictionary:
 	var db := ContentDB.db()
 	var r: Dictionary = db.rules
 	var last: Dictionary = run.plan[run.plan.size() - 1]
-	var depth := idx - db.round_count() + 1
+	var depth := idx + 1 if run.mode == "dive" else idx - db.round_count() + 1
 	var target := int(ceil(float(last["target"]) * float(r.get("endless_growth", 1.45))))
 	var count := mini(3, 2 + depth / 4)
 	var used: Dictionary = {}
