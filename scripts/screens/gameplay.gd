@@ -1551,7 +1551,9 @@ const LESSON := [
 	{"do": "forge", "at": "", "say": ""},
 	{"do": "spin", "at": "spin", "say": "Your Wider Window shows [b]two rows[/b] now: two paylines. Spin!"},
 	{"do": "next", "at": "verdict", "say": "Two lines at once! Every extra winning line raises the [color=#d9a8ff]MULT[/color]. Grow the machine and the scores explode."},
-	{"do": "next", "at": "", "say": "That is the game, my lord. Rows, wheels, combos and families wait in the Forge, and the Codex holds every rule. [b]The Underworld is yours.[/b]"},
+	{"do": "next", "at": "bar", "say": "When you reach the target with spins to spare, you choose: [b]Close the Judgment[/b] (every spare spin pays Soul Points) or keep spinning in [color=#f4c95d]OVERTIME[/color], where souls past the target pay an Overkill bonus."},
+	{"do": "next", "at": "machine", "say": "Not every tile is a symbol. [color=#8fe9ff]Special tiles[/color] (a Lantern, a Fury, an Hourglass...) bend the rules, and [color=#e0473f]hazards[/color] (Soul Bombs, Plague, Chains...) arrive with harsher rounds. The Codex lists them all."},
+	{"do": "next", "at": "", "say": "That is the game, my lord. Rows, wheels, combos and families wait in the Forge. One last thing before you judge for real: [b]your loadout[/b]. Come, I will show you the Deck of Fates."},
 ]
 
 func _coach_step() -> int:
@@ -1606,7 +1608,10 @@ func _coach_update() -> void:
 		add_child(_coach)
 		_coach.next_pressed.connect(func() -> void:
 			_coach_did("next")
-			_refresh_buttons())
+			_refresh_buttons()
+			# The lesson ends in the Deck of Fates, with its own guided tour.
+			if Game.run != null and run().is_tutorial() and _coach_step() >= LESSON.size():
+				main.show_screen("deck", {"tour": true, "back": "menu"}))
 	var step: Dictionary = LESSON[_coach_step()]
 	var want := String(step["do"])
 	var ready := not _busy and not _pause_open()

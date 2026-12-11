@@ -17,6 +17,27 @@ const CHAPTERS := [
 ]
 const ENGINE_ART := {"judgment": "setup/judgment_engine", "ferryman": "setup/ferryman", "mourning": "setup/mourning", "infernal": "setup/infernal"}
 
+## The guided tour (after the tutorial, the first visit, or "Guided tour"):
+## do = next (Continue), open:<page> (open that chapter), minus:/plus:<tile>.
+const TOUR := [
+	{"do": "next", "at": "summary", "say": "This is the [b]Deck of Fates[/b], my lord. Every run is built from the deck selected here: its [color=#f4c95d]machine[/color], its [color=#f4c95d]handle[/color], its [color=#f4c95d]tiles[/color] and its [color=#f4c95d]upgrade pool[/color]. This panel shows the deck in use and whether it is ready."},
+	{"do": "open:decks", "at": "idx:decks", "say": "Open [b]YOUR DECKS[/b]."},
+	{"do": "next", "at": "grid", "say": "Keep as many decks as you like. [b]Copy[/b] one to experiment, rename it at the top, and [b]Select[/b] the one to play. Starter decks below come from the original Engines."},
+	{"do": "open:machine", "at": "idx:machine", "say": "Now the [b]MACHINE[/b]."},
+	{"do": "next", "at": "grid", "say": "The machine base gives its own power, and decides the bad tiles every wheel carries: Tartarus, sometimes a Void. Clearing chapters of the Chronicle unlocks new machines."},
+	{"do": "open:handle", "at": "idx:handle", "say": "Then the [b]HANDLE[/b]."},
+	{"do": "next", "at": "grid", "say": "Your lever works each time you pull it: every few pulls, on the first or the last, after a dead spin... Choose one that suits your machine."},
+	{"do": "open:tiles", "at": "idx:tiles", "say": "Now the heart of it: the [b]TILES[/b]."},
+	{"do": "minus:asphodel", "at": "step:asphodel", "say": "Your wheels are dealt from exactly [b]60 good tiles[/b]. Each tile costs points from your budget and has a maximum, so no deck is all Elysium. Press [b]−[/b] on Asphodel."},
+	{"do": "plus:obol", "at": "step:obol", "say": "The deck is one short. Press [b]+[/b] on Obol to fill the gap: more Soul Points, a little less salvation."},
+	{"do": "next", "at": "summary", "say": "Keep it at 60 tiles and within the budget, or the run falls back to the Judgment preset. [color=#e0473f]Tartarus, Void and hazards[/color] are added by the game: you never pick them."},
+	{"do": "open:pool", "at": "idx:pool", "say": "Last, the [b]UPGRADE POOL[/b]."},
+	{"do": "next", "at": "grid", "say": "Turn upgrades [color=#8fe9a0]IN[/color] or [color=#ff8a7a]OUT[/color] of what the Forge and boon cards may offer. Narrow it to chase a build, but at least 40 must stay in."},
+	{"do": "next", "at": "", "say": "That is your loadout, my lord. Clear the chapters of the [b]Chronicle[/b] to unlock special tiles, machines, handles, upgrades and a bigger budget. Now go: the dead are waiting."},
+]
+
+var _coach: Coach = null
+var _tour_i := -1
 var _summary: RichTextLabel
 var _counts := {}       # tile type -> Label
 var _pool_btns := {}    # upgrade id -> Button
@@ -28,8 +49,69 @@ func setup(args: Dictionary) -> void:
 	_summary.fit_content = true
 	_index_box.add_child(UI.divider())
 	_index_box.add_child(_summary)
-	_open(String(args.get("page", "decks")))
+	var spacer := Control.new()
+	spacer.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	_index_box.add_child(spacer)
+	var guide := UI.button("GUIDED TOUR", func() -> void: _start_tour())
+	_plate_button(guide, "setup/back_button", 15)
+	guide.custom_minimum_size = Vector2(0, 38)
+	guide.tooltip_text = "Charon walks you through building a deck."
+	_index_box.add_child(guide)
+	var tour := bool(args.get("tour", false)) or not bool(Persist.settings.get("deck_tour_done", false))
+	_open("decks" if tour else String(args.get("page", "decks")))
 	(_index_btns[_chapter] as Button).grab_focus.call_deferred()
+	if tour:
+		_start_tour.call_deferred()
+
+# ----------------------------------------------------------------- tour ---
+
+func _start_tour() -> void:
+	if _coach == null:
+		_coach = Coach.new()
+		add_child(_coach)
+		_coach.next_pressed.connect(func() -> void: _tour_did("next"))
+	_tour_i = 0
+	_tour_show()
+
+func _tour_show() -> void:
+	if _coach == null or _tour_i < 0 or _tour_i >= TOUR.size():
+		return
+	var st: Dictionary = TOUR[_tour_i]
+	_coach.show_task(String(st["say"]), _tour_target(String(st["at"])), String(st["do"]) == "next")
+	move_child(_coach, get_child_count() - 1)
+
+func _tour_did(action: String) -> void:
+	if _tour_i < 0 or _tour_i >= TOUR.size() or String(TOUR[_tour_i]["do"]) != action:
+		return
+	_tour_i += 1
+	if _tour_i >= TOUR.size():
+		_tour_i = -1
+		_coach.hide_task()
+		Persist.settings["deck_tour_done"] = true
+		Persist.save_settings()
+		return
+	# Skip an "open" step for the page already showing.
+	var nxt := String(TOUR[_tour_i]["do"])
+	if nxt == "open:" + _chapter:
+		_tour_did(nxt)
+		return
+	_tour_show.call_deferred()
+
+func _tour_target(at: String) -> Callable:
+	if at == "summary":
+		return func() -> Rect2: return _summary.get_global_rect()
+	if at == "grid":
+		return func() -> Rect2: return _scroll.get_global_rect()
+	if at.begins_with("idx:"):
+		var id := at.substr(4)
+		return func() -> Rect2: return (_index_btns[id] as Control).get_global_rect() if _index_btns.has(id) else Rect2()
+	if at.begins_with("step:"):
+		var t := at.substr(5)
+		return func() -> Rect2:
+			if not _counts.has(t) or not is_instance_valid(_counts[t]):
+				return Rect2()
+			return ((_counts[t] as Control).get_parent() as Control).get_global_rect()
+	return Callable()
 
 func go_back() -> void:
 	if back_target == "setup":
@@ -52,6 +134,7 @@ func _save() -> void:
 func _fill_page(id: String) -> void:
 	_counts.clear()
 	_pool_btns.clear()
+	_tour_did.call_deferred("open:" + id)
 	match id:
 		"decks": _page_decks()
 		"machine": _page_machines()
@@ -310,9 +393,11 @@ func _stepper(t: String) -> Control:
 		if nxt == cur:
 			if dir > 0:
 				main.show_toast("The deck is full (%d tiles) or this tile is at its maximum." % Loadout.size())
+			_tour_did("%s:%s" % ["plus" if dir > 0 else "minus", t])   # the lesson still moves on
 			return
 		tiles[t] = nxt
 		_save()
+		_tour_did("%s:%s" % ["plus" if dir > 0 else "minus", t])
 	h.add_child(_small("−", func() -> void: step.call(-1), 36))
 	var l := UI.number("%d" % int(tiles.get(t, 0)), 20, UI.GOLD, 5)
 	l.custom_minimum_size = Vector2(36, 0)
