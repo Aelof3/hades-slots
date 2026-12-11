@@ -5,7 +5,6 @@
  "tile_gift_from": 1,
  "tiles": ["obsidian", "abyss_eye", "void_crystal"],
  "shards": {"per_depth": 1, "per_checkpoint": 5},
- "checkpoint_kit": {"grace": 30, "wheels": 1, "rows": 1, "relics": 2, "abyss_relics": 1},
  "vows": [
   {"id": "vow_haste", "name": "Vow of Haste", "icon": "upgrades/borrowed_hour", "shards_pct": 25,
    "desc": "Two fewer spins at every depth.", "effects": [{"kind": "spins_add", "params": {"n": -2}}]},

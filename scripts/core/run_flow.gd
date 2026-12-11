@@ -49,22 +49,18 @@ static func new_run(seed_value: int, machine: String, difficulty: String, pact: 
 ## the first round. Depths 1-10 use the round table, named as Abyss depths,
 ## then keep generating (endless_round); it ends only in defeat. The score is
 ## the depth reached (profile.abyss_best).
-## `start` (a checkpoint: 1, 11, 21, ...) skips ahead with Abyss.apply_checkpoint_kit;
-## `vows` are Descent vows (Abyss).
+## `vows` are Descent vows (Abyss). Checkpoint starts resume a saved run
+## instead (Abyss.resume).
 static func new_dive_run(seed_value: int, machine: String, unlocked: Array[String], tileset: Dictionary = {}, pool: Array = [], handle: String = "",
-		start: int = 1, vows: Array = []) -> RunState:
+		vows: Array = []) -> RunState:
 	var run := new_run(seed_value, machine, "mortal", "none", unlocked, false, tileset, pool, handle)
 	run.mode = "dive"
 	run.endless = true
 	run.vows = vows.duplicate()
-	start = maxi(1, start)
-	run.charges["start_depth"] = start
-	while run.plan.size() < start:
-		run.plan.append(endless_round(run, run.plan.size()))
+	run.charges["start_depth"] = 1
 	for i in run.plan.size():
 		(run.plan[i] as Dictionary)["name"] = "The Abyss, depth %d" % (i + 1)
-	Abyss.apply_checkpoint_kit(run, start)
-	start_round(run, start - 1)
+	start_round(run, 0)
 	return run
 
 ## A Dive is open once a standard run has been won.

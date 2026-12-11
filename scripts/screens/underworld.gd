@@ -10,6 +10,7 @@ const CHAPTERS := [
 	["engines", "Engines & Pacts", "@setup/judgment_engine"],
 	["arcana", "Arcana", "extra/grimoire"],
 	["cosmetics", "Cosmetics", "extra/rose"],
+	["abyss", "Abyss Treasury", "extra/eclipse"],
 	["history", "Past Judgments", "extra/tombstone"],
 ]
 const CATEGORY := {
@@ -17,7 +18,7 @@ const CATEGORY := {
 	"Tile families": "arcana", "Relic pools": "arcana", "Combos and patterns": "arcana", "Cosmetics": "cosmetics",
 }
 const ICONS := {
-	"dom_capacity": "extra/chain", "dom_grace": "tiles/obol", "dom_forge": "extra/chalice", "dom_reroll": "extra/hourglass", "dom_fields": "tiles/elysium",
+	"dom_capacity": "extra/chain", "dom_grace": "tiles/obol", "dom_forge": "extra/chalice", "dom_reroll": "conditions/loaded_dice", "dom_fields": "tiles/elysium",
 	"machine_ferryman": "@setup/ferryman", "machine_mourning": "@setup/mourning", "machine_infernal": "@setup/infernal",
 	"pact_thread": "@setup/sealed_pact", "pact_mourning": "@setup/sealed_pact", "pact_burden": "@setup/sealed_pact",
 	"difficulty_judge": "@setup/crown", "difficulty_fated": "@setup/eclipse", "tile_keys": "extra/key",
@@ -59,6 +60,9 @@ func _fill_page(id: String) -> void:
 	if id == "history":
 		_page_history()
 		return
+	if id == "abyss":
+		_page_abyss()
+		return
 	var db := ContentDB.db()
 	for uid in db.unlock_order:
 		var u: Dictionary = db.unlocks[uid]
@@ -69,6 +73,55 @@ func _fill_page(id: String) -> void:
 		var fated := Persist.is_unlocked("difficulty_fated")
 		_card(_icon_tex(ICONS["difficulty_fated"]), "Fated Difficulty", UI.GOLD if fated else Color("#b9b3c9"),
 			"Earned through achievements", "Salvation targets +20%. Paired conditions from round 4.", not fated, "Win a run to unlock.")
+
+## Abyss Shards (earned by depth in Dives) buy glows, hand fire colours and
+## crowns; owned ones are equipped per slot (one per slot, or none).
+const SLOT_NAMES := {"machine_glow": "Machine glows", "handle_glow": "Handle glows", "hades_glow": "Hades' aura",
+	"hand_glow": "Hand fire", "crown": "Crowns"}
+
+func _page_abyss() -> void:
+	for c in _filters.get_children():
+		c.queue_free()
+	var h := UI.hbox(6)
+	h.add_child(UI.icon_rect(UI.tex("res://assets/icons/extra/eclipse.png"), 26))
+	h.add_child(UI.number("%d SHARDS" % int(Persist.profile.get("shards", 0)), 20, Color("#c9a8ff"), 6))
+	_filters.add_child(h)
+	if not RunFlow.dive_unlocked(Persist.profile):
+		_section("Win a standard run to open the Abyss")
+	var prof := Persist.profile
+	for slot: String in SLOT_NAMES:
+		_section(String(SLOT_NAMES[slot]))
+		for c: Dictionary in Abyss.data()["cosmetics"]:
+			if String(c["slot"]) != slot:
+				continue
+			var cid := String(c["id"])
+			var owned := (prof.get("cosmetics", []) as Array).has(cid)
+			var on := String((prof.get("cosmetics_on", {}) as Dictionary).get(slot, "")) == cid
+			var swatch := ColorRect.new()
+			swatch.color = Color(String(c["color"]))
+			swatch.custom_minimum_size = Vector2(44, 44)
+			var act: Button
+			if not owned:
+				act = _small_btn("%d SHARDS" % int(c["cost"]), func() -> void:
+					if Abyss.buy_cosmetic(Persist.profile, cid):
+						Persist.save_profile()
+						Sfx.play("commit")
+						_open("abyss"))
+				act.disabled = int(prof.get("shards", 0)) < int(c["cost"])
+			else:
+				act = _small_btn("TAKE OFF" if on else "EQUIP", func() -> void:
+					Abyss.equip(Persist.profile, "" if on else cid, slot)
+					Persist.save_profile()
+					Sfx.play("ui")
+					_open("abyss"))
+			_card(swatch, String(c["name"]), UI.GOLD if on else LIGHT, "Equipped" if on else ("Owned" if owned else "Abyss cosmetic"), String(c["desc"]), false, "", false, act)
+
+func _small_btn(text: String, cb: Callable) -> Button:
+	var b := UI.button(text, cb)
+	_plate_button(b, "setup/back_button", 13)
+	b.add_theme_color_override("font_color", UI.GOLD)
+	b.custom_minimum_size = Vector2(124, 44)
+	return b
 
 func _unlock_card(uid: String, u: Dictionary) -> void:
 	var rank := Persist.rank(uid)

@@ -18,6 +18,8 @@ var _rng := RandomNumberGenerator.new()
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if rig != null:
+		_color = [rig.rest_hand(), rig.rest_hand()]
 	_rng.randomize()
 
 ## hand: -1 both, 0 left, 1 right.
@@ -43,7 +45,7 @@ func _process(delta: float) -> void:
 	for i in 2:
 		_power[i] = maxf(IDLE, float(_power[i]) - delta * 0.7)
 		if float(_power[i]) <= IDLE + 0.01:
-			_color[i] = (_color[i] as Color).lerp(rig.aura_color, delta * 2.0)
+			_color[i] = (_color[i] as Color).lerp(rig.rest_hand(), delta * 2.0)
 		# Embers rise off the flame tips; more when blazing.
 		var rate := float(_power[i]) * 24.0 * delta
 		while rate > 0.0 and _embers.size() < 160:

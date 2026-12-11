@@ -48,6 +48,8 @@ var _lever_hit: Control
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if silhouette:
+		return
 	var cabinet_path := SRC
 	var lever_path := LEVER_DIR
 	if Game.run != null:
@@ -73,6 +75,7 @@ func _ready() -> void:
 		if ev is InputEventMouseButton and ev.pressed and ev.button_index == MOUSE_BUTTON_LEFT:
 			lever_clicked.emit())
 	add_child(_lever_hit)
+	_sync_glow.call_deferred()
 
 ## The lever is pulled: down fast, a beat, then it springs back up.
 func pull() -> void:
@@ -109,6 +112,8 @@ func configure(n: int, r: int, area: Rect2, max_scale: float = 0.40) -> void:
 	size = Vector2(src_width(n), src_height(r)) * s
 	position = Vector2(area.position.x + (area.size.x - size.x) * 0.5, area.end.y - size.y).floor()
 	queue_redraw()
+	if is_inside_tree():
+		_sync_glow.call_deferred()
 
 ## Window rect of wheel i in design coordinates (parent space).
 func window_rect(i: int) -> Rect2:
@@ -138,6 +143,63 @@ func _row(y_src: float, h_src: float, y_dst: float, h_dst: float) -> void:
 	x += LAST_W
 	_piece(Rect2(RIGHT_X, y_src, RIGHT_W, h_src), Rect2(x, y_dst, RIGHT_W, h_dst))
 
+## Abyss cosmetics: a pulsing glow behind the cabinet and around the handle.
+var _glow_t := 0.0
+
+## silhouette: a bare copy (cabinet pieces only) rendered off-screen as the
+## shape the machine glow cosmetic blurs (shaders/machine_glow.gdshader).
+var silhouette := false
+var _glow_vp: SubViewport = null
+var _glow_copy: MachineFrame = null
+var _glow_rect: TextureRect = null
+const GLOW_MARGIN := 48.0
+
+func _process(delta: float) -> void:
+	if silhouette:
+		return
+	if Abyss.slot_on(Persist.profile, "handle_glow"):
+		_glow_t += delta
+		queue_redraw()
+
+## The machine glow: a copy of the cabinet in a SubViewport, shown behind the
+## real one through the glow shader, so the light hugs the machine's outline.
+func _sync_glow() -> void:
+	var on := not silhouette and Abyss.slot_on(Persist.profile, "machine_glow")
+	if not on:
+		if _glow_vp != null:
+			_glow_vp.queue_free()
+			_glow_rect.queue_free()
+			_glow_vp = null
+		return
+	if _glow_vp == null:
+		_glow_vp = SubViewport.new()
+		_glow_vp.transparent_bg = true
+		_glow_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+		_glow_copy = MachineFrame.new()
+		_glow_copy.silhouette = true
+		_glow_vp.add_child(_glow_copy)
+		add_child(_glow_vp)
+		_glow_rect = TextureRect.new()
+		_glow_rect.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_glow_rect.show_behind_parent = true
+		_glow_rect.texture = _glow_vp.get_texture()
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://shaders/machine_glow.gdshader")
+		_glow_rect.material = m
+		add_child(_glow_rect)
+	(_glow_rect.material as ShaderMaterial).set_shader_parameter("glow_color", Abyss.slot_color(Persist.profile, "machine_glow", Color.WHITE))
+	_glow_copy.wheels = wheels
+	_glow_copy.rows = rows
+	_glow_copy.s = s
+	_glow_copy.tex = tex
+	_glow_copy.size = size
+	_glow_copy.position = Vector2(GLOW_MARGIN, GLOW_MARGIN)
+	_glow_copy.queue_redraw()
+	_glow_vp.size = Vector2i((size + Vector2.ONE * GLOW_MARGIN * 2.0).ceil())
+	_glow_vp.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_glow_rect.position = -Vector2.ONE * GLOW_MARGIN
+	_glow_rect.size = Vector2(_glow_vp.size)
+
 func _draw() -> void:
 	if tex == null:
 		return
@@ -155,9 +217,20 @@ func _draw() -> void:
 	# Window band stretched to the number of rows, then the base.
 	_row(BAND_Y, BAND_H, TOP_H, wh)
 	_row(BOT_Y, BOT_H, TOP_H + wh, BOT_H)
+	if silhouette:
+		# Solid windows: the glow only rises off the outer silhouette.
+		draw_rect(Rect2(Vector2(LEFT_W - 28, TOP_H - 28) * s, Vector2(UNIT_W * (wheels - 1) + WIN_W + 56, wh + 56) * s), Color.WHITE)
+		return
 	# The lever, fixed in size on the tower's side.
-	if not _lever.is_empty() and _lever_box.size != Vector2.ZERO:
+	if not silhouette and not _lever.is_empty() and _lever_box.size != Vector2.ZERO:
 		var fr: Texture2D = _lever[clampi(int(round(lever_t)), 0, 5)]
+		if Abyss.slot_on(Persist.profile, "handle_glow"):
+			var hc := Abyss.slot_color(Persist.profile, "handle_glow", Color.WHITE)
+			var kp := (knob_point() - position)
+			var hp := 0.75 + 0.25 * sin(_glow_t * 3.1)
+			var lb := Rect2(_lever_box.position * s, _lever_box.size * s)
+			SoulArt.glow(self, lb.get_center(), lb.size.y * 0.55, Color(hc, 0.22 * hp))
+			SoulArt.glow(self, kp, 34.0 * s / 0.4, Color(hc, 0.55 * hp))
 		if fr != null:
 			draw_texture_rect(fr, Rect2(_lever_box.position * s, _lever_box.size * s), false)
 		_lever_hit.position = Vector2(_lever_box.position.x + _lever_box.size.x * 0.25, _lever_box.position.y) * s

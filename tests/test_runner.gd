@@ -467,22 +467,28 @@ func test_abyss_rewards() -> void:
 	check(count >= 1, "the Deep gifts an Abyss tile each depth")
 	# Vows: fewer spins, no wagers, bigger targets, dearer Forge.
 	var plain := RunFlow.new_dive_run(78, "judgment", [] as Array[String])
-	var vowed := RunFlow.new_dive_run(78, "judgment", [] as Array[String], {}, [], "", 1, ["vow_haste", "vow_silence", "vow_hunger", "vow_poverty"])
+	var vowed := RunFlow.new_dive_run(78, "judgment", [] as Array[String], {}, [], "", ["vow_haste", "vow_silence", "vow_hunger", "vow_poverty"])
 	check(SpinResolver.spins_left(vowed) == SpinResolver.spins_left(plain) - 2, "Vow of Haste: 2 fewer spins")
 	check(SpinResolver.wager_odds(vowed) == 0, "Vow of Silence: no wagers")
 	check(vowed.round.target > plain.round.target, "Vow of Hunger: bigger targets")
 	check(RunFlow.price(vowed, "golden_laurels") > RunFlow.price(plain, "golden_laurels"), "Vow of Poverty: dearer Forge")
 	check(Abyss.shards_mult(vowed.vows) > 1.0, "vows raise shards")
-	# Checkpoints: depth 11 after clearing 10, with a kit.
+	# Checkpoints: a Dive entering depth 11 is saved; later Dives may resume it.
 	var prof := {}
 	check(Abyss.checkpoints(prof) == [1], "only a fresh start at first")
-	Abyss.record_checkpoint(prof, 9)
-	check(Abyss.checkpoints(prof) == [1], "no checkpoint before depth 10")
-	Abyss.record_checkpoint(prof, 23)
-	check(Abyss.checkpoints(prof) == [1, 11, 21], "checkpoints every 10 depths")
-	var deep := RunFlow.new_dive_run(79, "judgment", [] as Array[String], {}, [], "", 11)
-	check(deep.round.index == 10 and deep.round_title(10) == "The Abyss, depth 11", "a checkpoint starts at its depth")
-	check(deep.wheels.size() > plain.wheels.size() and deep.grace > plain.grace, "with a kit")
+	var dv := RunFlow.new_dive_run(79, "judgment", [] as Array[String])
+	check(not Abyss.store_checkpoint(prof, dv), "depth 1 is not a checkpoint")
+	while dv.plan.size() < 11:
+		dv.plan.append(RunFlow.endless_round(dv, dv.plan.size()))
+	RunFlow.start_round(dv, 10)
+	dv.grace = 321
+	dv.history = [{"outcome": "victory"}]
+	check(Abyss.store_checkpoint(prof, dv) and Abyss.checkpoints(prof) == [1, 11], "depth 11 is saved")
+	var back2 := Abyss.resume(prof, 11, ["vow_ruin"], 4242)
+	check(back2 != null and back2.round.index == 10 and back2.round_title(10) == "The Abyss, depth 11", "a checkpoint resumes at its depth")
+	check(back2.grace == 321 and back2.wheels.size() == dv.wheels.size(), "with the saved machine")
+	check(back2.history.is_empty() and back2.vows == ["vow_ruin"] and int(back2.charges["start_depth"]) == 11, "a clean record and this Dive's vows")
+	check(Abyss.resume(prof, 21, [], 1) == null, "no checkpoint that was never reached")
 	# Shards: per depth, capped by what cosmetics are left to buy.
 	var p2 := {}
 	check(Abyss.shards_for(run, 4, p2) == 4, "a shard per depth")

@@ -41,7 +41,7 @@ var body_scale := 1.0
 var tint := Color(0.92, 0.88, 1.0)
 var eye_color := PALE
 var eye_power := 0.5
-var aura_color := VIOLET
+var aura_color := VIOLET     # set to the resting aura (rest_aura) in _ready
 var aura_power := 0.15
 var crown_glint := 0.0
 var palm_color := GOLD
@@ -96,6 +96,9 @@ void fragment() {
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	size = Vector2(1536, 1024)
+	aura_color = rest_aura()
+	if Abyss.slot_on(Persist.profile, "hades_glow"):
+		aura_power = 0.55
 	_rng.seed = 99
 	_aura = Control.new()
 	_aura.size = size
@@ -379,10 +382,18 @@ func _draw_fx() -> void:
 		SoulArt.glow(_fx, e, 9.0 + 4.0 * p, Color(ec.lightened(0.3), clampf(0.55 * p, 0.0, 1.0)))
 		if p > 0.05:
 			_fx.draw_rect(Rect2(e - Vector2(7, 2.5), Vector2(14, 5)), Color(ec.lightened(0.5), clampf(0.4 + 0.4 * p, 0, 1)))
-	if crown_glint > 0.0 or gold:
+	var crown_on := Abyss.slot_on(Persist.profile, "crown")
+	if crown_glint > 0.0 or gold or crown_on:
 		var cp: Vector2 = _head.get_transform() * (CROWN - HEAD_RECT.position)
 		var g := crown_glint + (0.2 if gold else 0.0)
-		SoulArt.glow(_fx, cp, 60 + 60 * crown_glint, Color(GOLD if gold else Color("#c58cff"), 0.35 * g))
+		var cc := GOLD if gold else Color("#c58cff")
+		if crown_on:
+			# Abyss crown variant: its colour burns steadily around the crown
+			# (a placeholder until the variant crown art lands; ASSETS_TODO).
+			cc = Abyss.slot_color(Persist.profile, "crown", cc)
+			g += 0.55 + 0.12 * sin(_t * 2.1)
+			SoulArt.glow(_fx, cp + Vector2(0, -6), 34, Color(cc.lightened(0.25), 0.45))
+		SoulArt.glow(_fx, cp, 60 + 60 * crown_glint, Color(cc, 0.35 * g))
 	if palm_power > 0.01:
 		for left in [true, false]:
 			var pp := _palm(left)
@@ -443,7 +454,15 @@ func _to(tw: Tween, props: Dictionary, dur: float, parallel_first: bool = false)
 func _rest_props() -> Dictionary:
 	return {"lift": 0.0, "spread": 0.0, "hand_drop": 0.0, "head_off": Vector2.ZERO, "head_rot": 0.0,
 		"body_off": Vector2.ZERO, "body_scale": 1.0, "tint": Color(0.92, 0.88, 1.0), "eye_color": PALE,
-		"eye_power": base_eye, "aura_color": VIOLET, "aura_power": 0.15, "palm_power": 0.0}
+		"eye_power": base_eye, "aura_color": rest_aura(), "aura_power": 0.15 if not Abyss.slot_on(Persist.profile, "hades_glow") else 0.55, "palm_power": 0.0}
+
+## Resting aura: violet, or the Abyss cosmetic equipped for Hades' aura.
+func rest_aura() -> Color:
+	return Abyss.slot_color(Persist.profile, "hades_glow", VIOLET)
+
+## Resting hand fire: the aura, or the Abyss hand fire cosmetic.
+func rest_hand() -> Color:
+	return Abyss.slot_color(Persist.profile, "hand_glow", aura_color)
 
 ## Return to idle (called at the start of each round and after reactions).
 func rest(dur: float = 1.2) -> void:
@@ -523,7 +542,7 @@ func react(result: Dictionary) -> void:
 		# Asphodel drift: an indifferent shrug; hands lower and open.
 		mood = "drift"
 		_to(tw, {"lift": -0.09, "spread": 14.0, "hand_drop": 8.0, "head_rot": -0.035, "head_off": Vector2(-3, 4),
-			"eye_color": VIOLET, "eye_power": 0.75, "aura_color": VIOLET, "aura_power": 0.35}, T.call(0.55))
+			"eye_color": VIOLET, "eye_power": 0.75, "aura_color": rest_aura(), "aura_power": 0.35}, T.call(0.55))
 		tw.tween_callback(func() -> void: _emit(_palm(true), 6, VIOLET, Vector2(-10, 30), 30, 1.6))
 		_settle(tw, 0.7, 1.2)
 	# Overlays on top of the main gesture.

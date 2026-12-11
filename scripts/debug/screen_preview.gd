@@ -29,6 +29,43 @@ func _run() -> void:
 	main.show_screen("menu")
 	await wait(1.5)
 	await snap("menu")
+	if OS.get_cmdline_user_args().has("--abyss"):
+		# Abyss cosmetics equipped, the Treasury, the Descent, a relic offer.
+		var prof := Persist.profile
+		var keep := prof.duplicate(true)
+		prof["wins"] = maxi(1, int(prof.get("wins", 0)))
+		prof["shards"] = 60
+		prof["cosmetics"] = ["glow_machine_spectral", "glow_handle_ember", "glow_hades_crimson", "hand_soulfire", "crown_flame"]
+		prof["cosmetics_on"] = {}
+		for cid: String in prof["cosmetics"]:
+			Abyss.equip(prof, cid)
+		main.show_screen("menu")
+		await wait(1.6)
+		await snap("abyss_menu")
+		main.current.call("_descent")
+		await wait(0.6)
+		await snap("abyss_descent")
+		main.show_screen("underworld")
+		await wait(0.4)
+		main.current.call("_open", "abyss")
+		await wait(0.6)
+		await snap("abyss_treasury")
+		Game.new_dive(1, ["vow_haste"])
+		main.go_to_run()
+		await wait(1.4)
+		Game.begin_round()
+		main.current.call("_sync_phase")
+		await wait(1.4)
+		await snap("abyss_game")
+		Abyss.maybe_offer(Game.run, 15)
+		RunFlow.open_shop(Game.run)
+		main.show_screen("shop")
+		await wait(1.0)
+		await snap("abyss_relics")
+		Persist.profile.clear()
+		Persist.profile.merge(keep)
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--dive"):
 		# The Dive button (needs a standard win), with and without a run to continue.
 		var wins := int(Persist.profile.get("wins", 0))

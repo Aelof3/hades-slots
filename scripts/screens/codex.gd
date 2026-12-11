@@ -59,11 +59,11 @@ func _page_tiles() -> void:
 	var db := ContentDB.db()
 	var counters := {"bomb": "Demolition Rites", "plague": "Pestilence Choir", "chains": "Unbound", "shade": "Lamentations",
 		"cursed_coin": "Warded Purse", "rot": "Salted Earth"}
-	for group: Array in [["Symbols", "base"], ["Special tiles", "special"], ["Hazards", "hazard"]]:
+	for group: Array in [["Symbols", "base"], ["Special tiles", "special"], ["Hazards", "hazard"], ["Abyss tiles", "abyss"]]:
 		_section(String(group[0]))
 		for id in db.tile_order:
 			var t: Dictionary = db.tiles[id]
-			var kind := "special" if db.is_special(id) else ("hazard" if db.is_hazard(id) else "base")
+			var kind := "abyss" if bool(t.get("abyss", false)) else ("special" if db.is_special(id) else ("hazard" if db.is_hazard(id) else "base"))
 			if kind != String(group[1]):
 				continue
 			var locked := String(t.get("unlock", "")) != "" and not Persist.is_unlocked(String(t["unlock"]))
@@ -73,7 +73,9 @@ func _page_tiles() -> void:
 				locked = true
 				lnote = "Unlock: clear %s in the Chronicle." % db.chapter(ch)["title"]
 			var tags: PackedStringArray = []
-			if kind == "special":
+			if kind == "abyss":
+				tags.append("Abyss only: the Deep gifts one each depth; relics add more")
+			elif kind == "special":
 				tags.append("Special: counts toward your load-out")
 			elif kind == "hazard":
 				tags.append("Hazard: forced on you; ignores limits")

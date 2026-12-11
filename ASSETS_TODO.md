@@ -223,3 +223,57 @@ Chosen per tileset in the Tileset of Fates (Machine and Handle pages). They curr
 | [x] | Scepter of Hades | `scepter` | Every 4th pull: Elysium lines are worth x1.5. | Hades' bident sceptre, dark gold with a gem knob | Chronicle: The Influenza of 1918 |
 
 Generated and connected 2026-12-11: 17 portraits and cabinet skins, 10 handle icons, and 9 registered pull animations (Bone retains the default). See `output/imagegen/machines-and-handles/README.md`.
+
+## 11. The Abyss: relics, tiles, vows, cosmetics (should have)
+
+Everything below works today with placeholder art: relics borrow existing upgrade icons, Abyss tiles borrow other icons, crowns are a coloured glow, and Treasury cards show a colour swatch. Replacing the art needs no code changes unless noted.
+
+### Abyss relics (10)
+
+- **Icon:** about 256 px square, transparent, in the style of `assets/icons/upgrades/`, with a darker deep-blue and violet palette and a small crack or curse mark so they read as "Abyss". Save as `assets/icons/upgrades/<id>.png`, then set the relic's `icon` in `data/upgrades.json` to `upgrades/<id>`.
+
+| Done | Relic | Id | Effect / curse | Art idea |
+|---|---|---|---|---|
+| [ ] | Crown of the Abyss | `abyss_crown` | x2 every spin / 2 Soul Bombs | a black crown floating over a bottomless pit |
+| [ ] | The Inverted Pit | `abyss_inversion` | Tartarus pays / +3 Tartarus | Tartarus' gate upside down, lava falling upward |
+| [ ] | Obsidian Heart | `abyss_heart` | +5 Mult / a Plague tile | a glassy black heart with a violet ember inside |
+| [ ] | Undertow of Styx | `abyss_undertow` | +2 spins / 2 Chains | a whirlpool of black water with chains in it |
+| [ ] | Maw of the Deep | `abyss_maw` | hazards add +1.5 Mult / 2 Shades | a toothed maw opening in the dark |
+| [ ] | Echo of the Deep | `abyss_echo` | every line pays twice / 2 Cursed Coins | concentric ripples echoing out of a void |
+| [ ] | Hunger of Kronos | `abyss_hunger` | +4 souls per line tile / a Soul Bomb | Kronos' gaping jaw or sickle, devouring light |
+| [ ] | Gaze of Nyx | `abyss_gaze` | +2 Mult per visible Void / +3 Voids | a starry night eye looking out of a void |
+| [ ] | Shards of Obsidian | `abyss_obsidian` | an Obsidian Wild on every wheel / Rot | a cluster of black volcanic glass shards |
+| [ ] | Void Crystals | `abyss_crystals` | Voids become Void Crystals / a Plague tile | violet crystals growing out of a dark void |
+
+### Abyss tiles (3)
+
+- **Reel icon:** same size, framing and style as `assets/icons/tiles/*.png` (the reel symbols). Save as `assets/icons/tiles/<id>.png`, then point the tile's `icon` in `data/tiles.json` at it.
+
+| Done | Tile | Id | Rules | Art idea | Placeholder now |
+|---|---|---|---|---|---|
+| [ ] | Obsidian Wild | `obsidian` | a Wild; its lines add +1 Mult per 5 depths | the Wild crown carved from black volcanic glass, violet edge light | `tiles/wild.png` (looks identical to Wild) |
+| [ ] | Eye of the Abyss | `abyss_eye` | +0.5 Mult per visible Tartarus, per Eye | a single deep-blue slit eye in a black ring | `extra/eclipse.png` |
+| [ ] | Void Crystal | `void_crystal` | +1 Mult per visible Void or Crystal, per Crystal | a violet crystal cluster set in a void swirl | `extra/soulgem.png` |
+
+### Descent vows (6)
+
+- **Icon (optional):** about 128 px square, a broken seal or wax oath in the vow's theme. Save as `assets/icons/vows/<id>.png`. **Hooking it up needs a small code change:** vow icons aren't drawn yet; the Descent modal is text only. The `icon` field in `data/abyss.json` is ready.
+
+| Done | Vow | Id | Art idea |
+|---|---|---|---|
+| [ ] | Vow of Haste | `vow_haste` | an hourglass with sand pouring out too fast |
+| [ ] | Vow of Silence | `vow_silence` | a coin with a sealed mouth across it |
+| [ ] | Vow of Stillness | `vow_stillness` | a chained hand |
+| [ ] | Vow of Hunger | `vow_hunger` | an empty bowl with a cracked rim |
+| [ ] | Vow of Ruin | `vow_ruin` | a lit soul bomb on a wax seal |
+| [ ] | Vow of Poverty | `vow_poverty` | an empty, upturned purse |
+
+### Cosmetics (15)
+
+- **Treasury card art (optional):** about 128 px square preview icons (the glow on a mini cabinet, handle, Hades silhouette, a hand, a crown). Save as `assets/icons/cosmetics/<id>.png`. **Needs a small code change:** the cards show a colour swatch today.
+- **Crown variants (must have for crowns):** three crown overlays drawn over Hades' crown: the Obsidian Crown (`crown_obsidian`), the Bone Crown (`crown_bone`) and the Crown of Flame (`crown_flame`). Paint them to match `assets/scene/hades_head.png` at the same scale and placement, as transparent PNGs in `assets/scene/crowns/<id>.png`. **Needs a small code change:** today an equipped crown only adds a coloured glow around the existing crown (in `HadesRig._draw_fx`).
+- Machine glows, handle glows, Hades' aura and hand fire colours need no art: they are shaders and effects tinted by the colour in `data/abyss.json`.
+
+### Abyss presentation (later)
+
+- A small Abyss Shard icon (about 64 px), for the Treasury header, the run end and the Descent. Today `extra/eclipse.png` stands in.

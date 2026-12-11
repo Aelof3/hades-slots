@@ -48,7 +48,10 @@ func new_dive(start: int = 1, vows: Array = []) -> void:
 	var r := RandomNumberGenerator.new()
 	r.randomize()
 	var ld := loadout("judgment")
-	run = RunFlow.new_dive_run(r.randi() % 1000000000, String(ld["machine"]), Persist.unlocked(), ld["tiles"], ld["pool"], String(ld["handle"]), start, vows)
+	var sd := r.randi() % 1000000000
+	run = Abyss.resume(Persist.profile, start, vows, sd) if start > 1 else null
+	if run == null:
+		run = RunFlow.new_dive_run(sd, String(ld["machine"]), Persist.unlocked(), ld["tiles"], ld["pool"], String(ld["handle"]), vows)
 	presenting = false
 	last_result = {}
 	run_end_info = {}
@@ -250,7 +253,6 @@ func _record_run_end(status: String) -> void:
 			var cleared := _rounds_cleared()
 			var reached := int(run.charges.get("start_depth", 1)) - 1 + cleared
 			prof["abyss_best"] = maxi(int(prof.get("abyss_best", 0)), reached)
-			Abyss.record_checkpoint(prof, reached)
 			var shards := Abyss.shards_for(run, cleared, prof)
 			prof["shards"] = int(prof.get("shards", 0)) + shards
 			run.charges["shards_awarded"] = shards
@@ -334,6 +336,9 @@ func leave_forge() -> void:
 	if phase() != P.SHOP:
 		return
 	RunFlow.leave_shop(run)
+	if Abyss.store_checkpoint(Persist.profile, run):
+		Persist.save_profile()
+		toast.emit("Checkpoint saved: later Dives may resume from depth %d." % Abyss.depth(run))
 	_save()
 	state_changed.emit()
 

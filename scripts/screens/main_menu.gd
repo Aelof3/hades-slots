@@ -286,11 +286,81 @@ func _continue() -> void:
 		main.show_screen("menu")
 
 func _dive() -> void:
+	_descent()
+
+## The Descent: choose where to start (a fresh dive, or a checkpoint every 10
+## depths) and which Descent vows to take (each raises the Abyss Shards).
+func _descent() -> void:
+	_confirm = Control.new()
+	_confirm.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_confirm)
+	_confirm.add_child(UI.dim_overlay())
+	var v := UI.vbox(10)
+	v.custom_minimum_size = Vector2(720, 0)
+	v.add_child(UI.banner("THE DESCENT", 22))
+	var best := int(Persist.profile.get("abyss_best", 0))
+	v.add_child(UI.label("Best depth %d   ·   Abyss Shards %d" % [best, int(Persist.profile.get("shards", 0))], 15, Color("#c9a8ff"), true))
+	v.add_child(UI.label("START AT", 15, UI.GOLD, true))
+	var starts := UI.hbox(8)
+	var start := [1]
+	var group := ButtonGroup.new()
+	var first: Button = null
+	for d: int in Abyss.checkpoints(Persist.profile):
+		var b := UI.button("Fresh start" if d == 1 else "Depth %d" % d, func() -> void: start[0] = d, 150)
+		b.toggle_mode = true
+		b.button_group = group
+		b.button_pressed = d == 1
+		b.tooltip_text = "Begin at depth 1 with your tileset." if d == 1 else "Begin at depth %d with a checkpoint kit: Soul Points, wheels, rows and relics." % d
+		starts.add_child(b)
+		if first == null:
+			first = b
+	v.add_child(starts)
+	if Abyss.checkpoints(Persist.profile).size() == 1:
+		v.add_child(UI.label("Clear depth 10 to open a checkpoint at depth 11.", 13, UI.DIM))
+	v.add_child(UI.label("DESCENT VOWS", 15, UI.GOLD, true))
+	var vows: Array = []
+	var bonus := UI.label("", 14, Color("#8fe9ff"))
+	var paint := func() -> void:
+		bonus.text = "Abyss Shards x%.2f" % Abyss.shards_mult(vows)
+	var grid := GridContainer.new()
+	grid.columns = 2
+	grid.add_theme_constant_override("h_separation", 14)
+	for vw: Dictionary in Abyss.data()["vows"]:
+		var cb := CheckBox.new()
+		cb.text = "%s  (+%d%% shards)" % [vw["name"], int(vw["shards_pct"])]
+		cb.tooltip_text = String(vw["desc"])
+		cb.add_theme_font_size_override("font_size", UI.fs(14))
+		var vid := String(vw["id"])
+		cb.toggled.connect(func(on: bool) -> void:
+			if on:
+				vows.append(vid)
+			else:
+				vows.erase(vid)
+			paint.call())
+		var cell := UI.vbox(0)
+		cell.add_child(cb)
+		var d2 := UI.label(String(vw["desc"]), 12, UI.DIM)
+		d2.custom_minimum_size = Vector2(340, 0)
+		d2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		cell.add_child(d2)
+		grid.add_child(cell)
+	v.add_child(grid)
+	paint.call()
+	v.add_child(bonus)
+	var h := UI.hbox(10)
+	h.add_child(UI.button("Not yet", func() -> void: _confirm.queue_free(), 180))
 	if Game.has_continue():
-		_ask_abandon(true)
-		return
-	Game.new_dive()
-	main.go_to_run()
+		v.add_child(UI.label("A run is in progress: descending abandons it without Legacy.", 13, Color("#ff8a7a")))
+	var go := UI.button("Descend", func() -> void:
+		if Game.has_continue():
+			Game.continue_run()
+			Game.abandon_run()
+		Game.new_dive(int(start[0]), vows)
+		main.go_to_run(), 200)
+	h.add_child(go)
+	v.add_child(h)
+	UI.center_in(_confirm, UI.skinned(v, "modal_frame"))
+	go.grab_focus.call_deferred()
 
 func _begin() -> void:
 	if Game.has_continue():
@@ -323,7 +393,7 @@ func _ask_tutorial() -> void:
 	UI.center_in(_confirm, UI.skinned(v, "modal_frame"))
 	yes.grab_focus.call_deferred()
 
-func _ask_abandon(dive: bool = false) -> void:
+func _ask_abandon() -> void:
 	_confirm = Control.new()
 	_confirm.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_confirm)
@@ -337,11 +407,7 @@ func _ask_abandon(dive: bool = false) -> void:
 	h.add_child(UI.button("Abandon and begin", func() -> void:
 		Game.continue_run()
 		Game.abandon_run()
-		if dive:
-			Game.new_dive()
-			main.go_to_run()
-		else:
-			main.show_screen("setup"), 220))
+		main.show_screen("setup"), 220))
 	v.add_child(h)
 	UI.center_in(_confirm, UI.skinned(v, "modal_frame"))
 	keep.grab_focus.call_deferred()

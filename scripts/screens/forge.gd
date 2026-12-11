@@ -86,6 +86,7 @@ func setup(_args: Dictionary) -> void:
 	cont.grab_focus.call_deferred()
 	Game.state_changed.connect(_refresh)
 	_forge_tutorial.call_deferred()
+	_abyss_relic_offer.call_deferred()
 
 # The hands-on tutorial's Forge lessons (the two "forge" steps of gameplay LESSON).
 var _coach: Coach = null
@@ -312,6 +313,59 @@ func _finish_buy(i: int, targets: Dictionary) -> void:
 		if _tut_step() == tut_buy_step():
 			Game.run.charges["tut_step"] = tut_buy_step() + 1
 			_coach_show.call_deferred()
+	_refresh()
+
+## Abyss relics (every 5 Abyss depths): pick one of the cursed relics, or
+## refuse them all, before shopping. Abyss.choose via Game.choose_abyss_relic.
+var _relic_layer: Control = null
+
+func _abyss_relic_offer() -> void:
+	var run := Game.run
+	if run == null or Abyss.offer(run).is_empty():
+		return
+	_relic_layer = Control.new()
+	_relic_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(_relic_layer)
+	_relic_layer.add_child(UI.dim_overlay())
+	var v := UI.vbox(12)
+	var title := UI.heading("THE ABYSS OFFERS A RELIC", 30, Color("#c9a8ff"))
+	title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(title)
+	var sub := UI.label("Depth %d is behind you. Take one cursed relic for the rest of the run, or refuse them all." % Abyss.depth(run, run.round_index - 1), 16, Color("#d8cdee"))
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(sub)
+	var row := UI.hbox(16)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	var first: Button = null
+	var o := Abyss.offer(run)
+	for i in o.size():
+		var def := ContentDB.db().upgrade(String(o[i]))
+		var card := BoonModal.make_card(def, "[ %d ]" % (i + 1), "shop", 280)
+		var idx := i
+		card.pressed.connect(func() -> void: _take_relic(idx))
+		row.add_child(card)
+		if first == null:
+			first = card
+	v.add_child(row)
+	var refuse := UI.button("Refuse them all", func() -> void: _take_relic(-1), 240)
+	var h := UI.hbox(0)
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	h.add_child(refuse)
+	v.add_child(h)
+	UI.center_in(_relic_layer, v)
+	if first != null:
+		first.grab_focus.call_deferred()
+
+func _take_relic(i: int) -> void:
+	var err := Game.choose_abyss_relic(i)
+	if err != "":
+		main.show_toast(err)
+	elif i >= 0:
+		Sfx.play("jackpot", 0.8)
+		main.show_toast("The Abyss marks you. Its curse lands on your wheels.")
+	if _relic_layer != null:
+		_relic_layer.queue_free()
+		_relic_layer = null
 	_refresh()
 
 func _unhandled_input(event: InputEvent) -> void:

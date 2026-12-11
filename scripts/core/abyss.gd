@@ -6,8 +6,8 @@ extends RefCounted
 ##    `relic_every` depths cleared (run.charges.abyss_offer, chosen in the Forge).
 ##  - Abyss tiles (tiles with "abyss": true): a random one joins a wheel at the
 ##    start of every Abyss depth; relics add more.
-##  - Checkpoints: clearing depth 10, 20, ... lets later Dives start at 11, 21,
-##    ... with a kit (profile.abyss_checkpoint = deepest start depth).
+##  - Checkpoints: a Dive entering depth 11, 21, ... saves a snapshot of the run
+##    (profile.abyss_saves[depth]); later Dives may resume from it, or start fresh.
 ##  - Descent vows: optional handicaps picked before a Dive (run.vows), each
 ##    raising the Abyss Shards it earns.
 ##  - Abyss Shards (profile.shards): earned per depth cleared in a Dive, spent
@@ -140,56 +140,52 @@ static func grant(run: RunState, id: String, source: String) -> String:
 
 # ----------------------------------------------------------- checkpoints ---
 
-## Start depths open to the profile: 1, then 11, 21, ... up to the deepest.
+## Start depths open to the profile: 1 (a fresh start), then every checkpoint
+## a Dive has reached (11, 21, ...), each a saved snapshot of that run.
 static func checkpoints(profile: Dictionary) -> Array:
 	var out: Array = [1]
-	var every := int(data()["checkpoint_every"])
-	var top := int(profile.get("abyss_checkpoint", 1))
-	var d := 1 + every
-	while d <= top:
-		out.append(d)
-		d += every
+	var keys: Array = []
+	for k: Variant in (profile.get("abyss_saves", {}) as Dictionary):
+		keys.append(int(k))
+	keys.sort()
+	out.append_array(keys)
 	return out
 
-## Records a Dive's result: the checkpoint past every `checkpoint_every` depths.
-static func record_checkpoint(profile: Dictionary, cleared: int) -> void:
+## A depth where a checkpoint is kept (11, 21, ... with checkpoint_every 10).
+static func is_checkpoint(d: int) -> bool:
 	var every := int(data()["checkpoint_every"])
-	var cp := 1 + (cleared / every) * every
-	profile["abyss_checkpoint"] = maxi(int(profile.get("abyss_checkpoint", 1)), cp)
+	return d > 1 and (d - 1) % every == 0
 
-## Kit for starting at `start` depth: per checkpoint passed, Soul Points, a
-## wheel, a row, random relics and an Abyss relic.
-static func apply_checkpoint_kit(run: RunState, start: int) -> void:
-	var k := (start - 1) / int(data()["checkpoint_every"])
-	if k <= 0:
-		return
-	var kit: Dictionary = data()["checkpoint_kit"]
-	var db := ContentDB.db()
-	run.grace += int(kit["grace"]) * k
-	for n in int(kit["wheels"]) * k:
-		if run.wheels.size() < Grid.MAX_WHEELS:
-			var def := db.upgrade("new_wheel")
-			var tg := Effects.auto_targets(def, run.wheels, run.meta_rng)
-			if Effects.apply_edit(def, tg, run.wheels, run.uid_source(), RunFlow.next_wheel(run, def, run.wheels)) != "":
-				run.upgrades.append({"id": "new_wheel", "targets": tg, "source": "checkpoint"})
-	for n in int(kit["rows"]) * k:
-		if SpinResolver.rows(run) < Grid.MAX_ROWS:
-			run.upgrades.append({"id": "wider_window", "targets": {}, "source": "checkpoint"})
-	var relics: Array = []
-	for id: String in db.upgrade_order:
-		var u := db.upgrade(id)
-		if String(u.get("slot", "")) == "relic" and String(u.get("scope", "both")) != "abyss" and String(u.get("rarity", "")) in ["rare", "epic"] \
-				and not u.has("curse") and not Effects.needs_targets(u) and RunFlow.eligible_upgrade(run, u, run.wheels, false):
-			relics.append(id)
-	for n in int(kit["relics"]) * k:
-		if relics.is_empty():
-			break
-		run.upgrades.append({"id": String(relics.pop_at(run.meta_rng.randi_range(0, relics.size() - 1))), "targets": {}, "source": "checkpoint"})
-	var ab := relic_ids()
-	for n in int(kit["abyss_relics"]) * k:
-		if ab.is_empty():
-			break
-		grant(run, String(ab.pop_at(run.meta_rng.randi_range(0, ab.size() - 1))), "checkpoint")
+## Saves the run as the checkpoint for the depth it is about to play
+## (called as a Dive leaves the Forge into depth 11, 21, ...).
+static func store_checkpoint(profile: Dictionary, run: RunState) -> bool:
+	if not run.is_dive() or run.round == null:
+		return false
+	var d := depth(run)
+	if not is_checkpoint(d):
+		return false
+	var saves: Dictionary = profile.get("abyss_saves", {})
+	saves[str(d)] = run.to_dict().duplicate(true)
+	profile["abyss_saves"] = saves
+	return true
+
+## Resumes a Dive from the checkpoint at depth `d`: the saved machine, a new
+## seed, this Dive's vows, a clean record (shards count from here).
+static func resume(profile: Dictionary, d: int, vows: Array, seed_value: int) -> RunState:
+	var snap: Dictionary = (profile.get("abyss_saves", {}) as Dictionary).get(str(d), {})
+	if snap.is_empty():
+		return null
+	var run := RunState.from_dict(snap.duplicate(true))
+	run.seed_value = seed_value
+	run.reel_rng.seed = seed_value
+	run.meta_rng.seed = hash(seed_value * 7919 + 104729)
+	run.vows = vows.duplicate()
+	run.history = []
+	run.score = 0
+	run.charges["start_depth"] = d
+	run.charges.erase("abyss_offer")
+	RunFlow.start_round(run, d - 1)
+	return run
 
 # ---------------------------------------------------------------- shards ---
 
