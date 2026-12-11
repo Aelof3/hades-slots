@@ -90,11 +90,27 @@ func _unlock_card(uid: String, u: Dictionary) -> void:
 		done.custom_minimum_size = Vector2(118, 40)
 		action = done
 	else:
-		var b := UI.button(("RANK %d\n%d" % [rank + 1, next]) if ranked else ("UNLOCK\n%d" % next), func() -> void: _buy(uid, u))
+		var b := UI.button("", func() -> void: _buy(uid, u))
 		_plate_button(b, "setup/back_button", 14)
-		b.add_theme_color_override("font_color", UI.GOLD)
-		b.custom_minimum_size = Vector2(118, 50)
+		b.custom_minimum_size = Vector2(124, 58)
 		b.disabled = _legacy() < next
+		# Two tight lines (a Button cannot tighten its own line spacing),
+		# inset from the plate's border.
+		var lines := VBoxContainer.new()
+		lines.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		lines.offset_left = 14
+		lines.offset_right = -14
+		lines.offset_top = 9
+		lines.offset_bottom = -9
+		lines.alignment = BoxContainer.ALIGNMENT_CENTER
+		lines.add_theme_constant_override("separation", -3)
+		lines.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		for t: String in [("RANK %d" % (rank + 1)) if ranked else "UNLOCK", "%d Legacy" % next]:
+			var l := UI.heading(t, 14 if t.begins_with("RANK") or t == "UNLOCK" else 13, UI.GOLD if not b.disabled else Color("#9d90bd"))
+			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			lines.add_child(l)
+		b.add_child(lines)
 		b.tooltip_text = "%d Legacy" % next
 		action = b
 	_card(_icon_tex(String(ICONS.get(uid, "extra/grimoire"))), String(u["name"]), UI.GOLD if owned else LIGHT, tags, String(u["desc"]), false, "", false, action)
