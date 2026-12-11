@@ -217,6 +217,7 @@ func test_hazards() -> void:
 	# Chains: the wheel cannot be held while they show, nor nudged.
 	run.round.finished = false
 	set_round_wheels(run, ["chains", "elysium", "elysium"])
+	run.round.counters["pulls"] = 1
 	check(not SpinResolver.new(run).spin([0])["ok"], "a chained wheel cannot be held")
 	# Weeping Shade steals Mult (never below 1); Lamentations flips it.
 	set_round_wheels(run, [["elysium"], ["elysium"], ["elysium"], ["shade"], ["pomegranate"]])
@@ -441,6 +442,8 @@ func test_hold_and_nudge() -> void:
 	set_round_wheels(run, [["elysium", "asphodel", "tartarus", "void"], ["elysium", "asphodel", "tartarus", "void"], ["elysium", "asphodel", "tartarus", "void"]])
 	run.round.stops = [1, 2, 3]
 	check(SpinResolver.holds_left(run) == 1 and SpinResolver.nudges_left(run) == 1, "base 1 hold, 1 nudge")
+	check(not SpinResolver.new(run).spin([1])["ok"] and run.round.pending.is_empty(), "nothing can be held before the first spin")
+	run.round.counters["pulls"] = 1
 	check(not SpinResolver.new(run).spin([0, 1])["ok"], "cannot hold more than you have")
 	var s := SpinResolver.new(run).spin([1])
 	check(bool(s["ok"]) and int(run.round.stops[1]) == 2, "held wheel keeps its stop")

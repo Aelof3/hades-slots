@@ -168,6 +168,11 @@ func _sample(held: Array) -> Array:
 		out[c] = pick
 	return out
 
+## Holds (and sealed tiles) keep a wheel from the previous spin, so nothing
+## can be held before the round's first pull.
+static func can_hold_yet(p_run: RunState) -> bool:
+	return p_run.round != null and int(p_run.round.counters.get("pulls", 0)) > 0
+
 func spin(held: Array) -> Dictionary:
 	if rs == null or rs.finished:
 		return {"ok": false, "error": "The round is over."}
@@ -176,6 +181,8 @@ func spin(held: Array) -> Dictionary:
 	if spins_left(run) <= 0:
 		return {"ok": false, "error": "No spins remain."}
 	_ensure_stops()
+	if not held.is_empty() and not can_hold_yet(run):
+		return {"ok": false, "error": "Spin first: a hold keeps a wheel from your last spin."}
 	var hold: Array = []
 	for h: Variant in held:
 		var hi := int(h)
@@ -189,7 +196,7 @@ func spin(held: Array) -> Dictionary:
 	# Sealed tiles keep their wheel in place for free (once per round each).
 	var free_holds: Array = []
 	var used: Array = rs.counters.get("sealed_used", [])
-	if rs.stops.size() >= rs.wheels.size():
+	if rs.stops.size() >= rs.wheels.size() and can_hold_yet(run):
 		var win0 := Grid.window(rs.wheels, rs.stops, rows(run, effects))
 		for c0 in win0.size():
 			if hold.has(c0):

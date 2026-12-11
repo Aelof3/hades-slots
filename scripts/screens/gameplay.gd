@@ -310,7 +310,7 @@ func _build_score_panel() -> void:
 	_total_lbl = UI.number("-", 30, UI.GOLD, 8)
 	_total_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(_total_plate(_total_lbl))
-	_breakdown = UI.rich("[color=#9d90bd]Click a wheel to hold it, then spin.[/color]", 14)
+	_breakdown = UI.rich("[color=#9d90bd]Spin the wheels. After a spin, click a wheel to hold it.[/color]", 14)
 	_breakdown.fit_content = false
 	_breakdown.scroll_active = true
 	_breakdown.scroll_following = true
@@ -428,6 +428,10 @@ func _toggle_hold(i: int) -> void:
 	if held.has(i):
 		held.erase(i)
 		Sfx.play("commit", 0.8)
+	elif not SpinResolver.can_hold_yet(run()):
+		main.show_toast("Spin first: a hold keeps a wheel from your last spin.")
+		Sfx.play("ui", 0.6)
+		return
 	elif SpinResolver.chained_wheels(run()).has(i):
 		main.show_toast("Chains of Tartarus bind that wheel: it cannot be held.")
 		Sfx.play("ui", 0.6)
@@ -571,7 +575,7 @@ func _refresh_buttons() -> void:
 		(_chips["holds"] as Label).text = "%d" % (holds - held.size())
 		(_chips["nudges"] as Label).text = "%d" % SpinResolver.nudges_left(r)
 		(_chips["wager"] as Label).text = "%d%%" % odds
-	_agency.text = "[color=#9d90bd]%s[/color]" % ("Nudge, wager, or collect." if pending else ("Click a wheel to hold it." if holds > 0 else "Spin the wheels."))
+	_agency.text = "[color=#9d90bd]%s[/color]" % ("Nudge, wager, or collect." if pending else ("Click a wheel to hold it." if holds > 0 and SpinResolver.can_hold_yet(run()) else "Spin the wheels."))
 
 ## True when banking the pending result stops play: the round's target is
 ## reached, or a boon card is earned (mirrors SpinResolver.collect).

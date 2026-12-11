@@ -107,7 +107,7 @@ func _good(t: String) -> bool:
 ## Holds the leftmost wheel when it shows a majority of Elysium/Wild.
 func _choose_holds(run: RunState) -> Array:
 	var rs := run.round
-	if SpinResolver.holds_left(run) <= 0 or SpinResolver.spins_left(run) <= 1 or rs.stops.size() < rs.wheels.size():
+	if not SpinResolver.can_hold_yet(run) or SpinResolver.holds_left(run) <= 0 or SpinResolver.spins_left(run) <= 1 or rs.stops.size() < rs.wheels.size():
 		return []
 	var rows := SpinResolver.rows(run)
 	var held: Array = []
