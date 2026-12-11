@@ -572,118 +572,121 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 		var lc: Array = []
 		for cell: Vector2i in cells:
 			lc.append((cats[cell.x] as Array)[cell.y])
-		var rd := Grid.read_line(lc)
-		var sym := String(rd["symbol"])
-		var n := int(rd["length"])
-		if sym == "":
-			continue
-		var need := min_len
-		var short_name := ""
-		if short.has(sym) or short.has("any"):
-			need = mini(need, 2)
-			short_name = String(short.get(sym, short.get("any", "")))
-		if n < need:
-			continue
-		if n < min_len and short_name != "":
-			trig[short_name] = true
-		var f := float(factor[mini(n, factor.size() - 1)])
-		var entry := {"line": L["id"], "name": L["name"], "cells": cells.slice(0, n), "symbol": sym, "length": n,
-			"souls": 0, "claim": 0, "mult": 0.0, "paid_as": sym}
-		var pay_sym := sym
-		var line_tiles: Array = []
-		for cell2: Vector2i in cells.slice(0, n):
-			line_tiles.append((win[cell2.x] as Array)[cell2.y])
-		var fury_line := false
-		for lt: Dictionary in line_tiles:
-			if String(lt["type"]) == "fury":
-				fury_line = true
-		if sym == "tartarus":
-			if tart_mode == "claim" and not fury_line:
-				var cl := float(db.tile("tartarus").get("claim", 6)) * f * claim_pct / 100.0 * (100.0 - reduce) / 100.0
-				entry["claim"] = int(round(cl))
-				claims += float(entry["claim"])
-				if reduce > 0.0:
-					for e: Dictionary in effects:
-						if e["kind"] == "claim_reduce":
-							trig[e["name"]] = true
-				breakdown.append(["Tartarus x%d - %s" % [n, L["name"]], "claim", -int(entry["claim"])])
-				line_wins.append(entry)
+		# Every run on the line: the one from the left, plus runs that a Wild
+		# shares where the previous run broke (Grid.read_runs).
+		for rd: Dictionary in Grid.read_runs(lc):
+			var sym := String(rd["symbol"])
+			var n := int(rd["length"])
+			var st := int(rd["start"])
+			if sym == "":
 				continue
-			elif tart_mode == "elysium":
-				pay_sym = "elysium"
-				entry["paid_as"] = "elysium"
-				for e: Dictionary in Effects.of_kind(effects, "tartarus_as_elysium"):
-					trig[e["name"]] = true
-			else:
-				for e: Dictionary in Effects.of_kind(effects, "tartarus_pays"):
-					trig[e["name"]] = true
-		longest = maxi(longest, n)
-		var tdef := db.tile(pay_sym)
-		var base := float(tdef.get("redeemed_souls", 8)) if sym == "tartarus" and (tart_mode == "pays" or fury_line) else float(tdef.get("line_souls", 0))
-		if fury_line and tart_mode == "claim":
-			trig["Fury"] = true
-		for e: Dictionary in effects:
-			if e["kind"] == "symbol_pay" and String(e["params"]["symbol"]) == pay_sym:
-				base *= float(e["params"]["pct"]) / 100.0
-				trig[e["name"]] = true
-		var s := base * f
-		var m := 0.0
-		for e: Dictionary in effects:
-			var p: Dictionary = e["params"]
-			match String(e["kind"]):
-				"line_bonus":
-					if _sym_ok(p, pay_sym):
-						s += float(p["souls"])
+			var need := min_len
+			var short_name := ""
+			if short.has(sym) or short.has("any"):
+				need = mini(need, 2)
+				short_name = String(short.get(sym, short.get("any", "")))
+			if n < need:
+				continue
+			if n < min_len and short_name != "":
+				trig[short_name] = true
+			var f := float(factor[mini(n, factor.size() - 1)])
+			var entry := {"line": L["id"], "name": L["name"], "cells": cells.slice(st, st + n), "symbol": sym, "length": n,
+				"souls": 0, "claim": 0, "mult": 0.0, "paid_as": sym}
+			var pay_sym := sym
+			var line_tiles: Array = []
+			for cell2: Vector2i in cells.slice(st, st + n):
+				line_tiles.append((win[cell2.x] as Array)[cell2.y])
+			var fury_line := false
+			for lt: Dictionary in line_tiles:
+				if String(lt["type"]) == "fury":
+					fury_line = true
+			if sym == "tartarus":
+				if tart_mode == "claim" and not fury_line:
+					var cl := float(db.tile("tartarus").get("claim", 6)) * f * claim_pct / 100.0 * (100.0 - reduce) / 100.0
+					entry["claim"] = int(round(cl))
+					claims += float(entry["claim"])
+					if reduce > 0.0:
+						for e: Dictionary in effects:
+							if e["kind"] == "claim_reduce":
+								trig[e["name"]] = true
+					breakdown.append(["Tartarus x%d - %s" % [n, L["name"]], "claim", -int(entry["claim"])])
+					line_wins.append(entry)
+					continue
+				elif tart_mode == "elysium":
+					pay_sym = "elysium"
+					entry["paid_as"] = "elysium"
+					for e: Dictionary in Effects.of_kind(effects, "tartarus_as_elysium"):
 						trig[e["name"]] = true
-				"cell_souls":
-					s += float(p["souls"]) * n
+				else:
+					for e: Dictionary in Effects.of_kind(effects, "tartarus_pays"):
+						trig[e["name"]] = true
+			longest = maxi(longest, n)
+			var tdef := db.tile(pay_sym)
+			var base := float(tdef.get("redeemed_souls", 8)) if sym == "tartarus" and (tart_mode == "pays" or fury_line) else float(tdef.get("line_souls", 0))
+			if fury_line and tart_mode == "claim":
+				trig["Fury"] = true
+			for e: Dictionary in effects:
+				if e["kind"] == "symbol_pay" and String(e["params"]["symbol"]) == pay_sym:
+					base *= float(e["params"]["pct"]) / 100.0
 					trig[e["name"]] = true
-				"line_mult":
-					if _sym_ok(p, pay_sym):
-						m += float(p["mult"])
+			var s := base * f
+			var m := 0.0
+			for e: Dictionary in effects:
+				var p: Dictionary = e["params"]
+				match String(e["kind"]):
+					"line_bonus":
+						if _sym_ok(p, pay_sym):
+							s += float(p["souls"])
+							trig[e["name"]] = true
+					"cell_souls":
+						s += float(p["souls"]) * n
 						trig[e["name"]] = true
-				"length_bonus":
-					if n >= int(p["min"]):
-						m += float(p["mult"])
-						trig[e["name"]] = true
-		# Tiles on the line: Gilded adds souls, a Lantern or a Cracked tile
-		# doubles the line (Cracked tiles wear out, see collect()).
-		var dbl := 1.0
-		for lt2: Dictionary in line_tiles:
-			match String(lt2.get("ench", "")):
-				"gilded":
-					s += float(rules.get("gilded_souls", 5))
-					trig["Gilded"] = true
-				"cracked":
+					"line_mult":
+						if _sym_ok(p, pay_sym):
+							m += float(p["mult"])
+							trig[e["name"]] = true
+					"length_bonus":
+						if n >= int(p["min"]):
+							m += float(p["mult"])
+							trig[e["name"]] = true
+			# Tiles on the line: Gilded adds souls, a Lantern or a Cracked tile
+			# doubles the line (Cracked tiles wear out, see collect()).
+			var dbl := 1.0
+			for lt2: Dictionary in line_tiles:
+				match String(lt2.get("ench", "")):
+					"gilded":
+						s += float(rules.get("gilded_souls", 5))
+						trig["Gilded"] = true
+					"cracked":
+						dbl = 2.0
+						cracked.append(int(lt2["uid"]))
+						trig["Cracked"] = true
+				if String(lt2["type"]) == "lantern":
 					dbl = 2.0
-					cracked.append(int(lt2["uid"]))
-					trig["Cracked"] = true
-			if String(lt2["type"]) == "lantern":
-				dbl = 2.0
-				trig["Charon's Lantern"] = true
-		s *= dbl
-		var times := 1
-		for e: Dictionary in effects:
-			if e["kind"] == "retrigger" and n >= int(e["params"]["min_len"]):
-				times = 2
-				trig[e["name"]] = true
-		entry["souls"] = int(round(s * times))
-		entry["mult"] = m * times
-		souls += float(entry["souls"])
-		mult += float(entry["mult"])
-		var lp := int(tdef.get("line_points", 0))
-		if pay_sym == "obol":
-			lp = int(round(lp * f))
-		for e: Dictionary in effects:
-			if e["kind"] == "line_points":
-				lp += int(e["params"]["points"])
-				trig[e["name"]] = true
-		points += lp
-		var label := "%s x%d - %s%s" % [String(db.tile(sym).get("name", sym)), n, L["name"], "  (twice)" if times > 1 else ""]
-		breakdown.append([label, "souls", int(entry["souls"])])
-		if float(entry["mult"]) > 0.0:
-			breakdown.append(["  line bonuses", "mult", float(entry["mult"])])
-		line_wins.append(entry)
+					trig["Charon's Lantern"] = true
+			s *= dbl
+			var times := 1
+			for e: Dictionary in effects:
+				if e["kind"] == "retrigger" and n >= int(e["params"]["min_len"]):
+					times = 2
+					trig[e["name"]] = true
+			entry["souls"] = int(round(s * times))
+			entry["mult"] = m * times
+			souls += float(entry["souls"])
+			mult += float(entry["mult"])
+			var lp := int(tdef.get("line_points", 0))
+			if pay_sym == "obol":
+				lp = int(round(lp * f))
+			for e: Dictionary in effects:
+				if e["kind"] == "line_points":
+					lp += int(e["params"]["points"])
+					trig[e["name"]] = true
+			points += lp
+			var label := "%s x%d - %s%s" % [String(db.tile(sym).get("name", sym)), n, L["name"], "  (twice)" if times > 1 else ""]
+			breakdown.append([label, "souls", int(entry["souls"])])
+			if float(entry["mult"]) > 0.0:
+				breakdown.append(["  line bonuses", "mult", float(entry["mult"])])
+			line_wins.append(entry)
 	var wins := 0
 	for lw: Dictionary in line_wins:
 		if int(lw["claim"]) == 0:

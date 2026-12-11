@@ -12,7 +12,7 @@ var _current := ""
 func _init() -> void:
 	var tests: Array[String] = [
 		"test_content_loads", "test_grid_lines", "test_read_line", "test_scoring_basic", "test_long_lines_and_chorus",
-		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_stacked_descriptions", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
+		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_wild_shared_by_two_lines", "test_stacked_descriptions", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
@@ -436,6 +436,25 @@ func test_combos() -> void:
 	check((score_at(r3, zeros(3))["combos"] as Array).size() == 1, "an Elysium pillar still counts beside a Tartarus one")
 	set_round_wheels(r3, ["tartarus", "void", "void"])
 	check((score_at(r3, zeros(3))["combos"] as Array).is_empty(), "a Tartarus pillar does not pay while Tartarus claims")
+
+func test_wild_shared_by_two_lines() -> void:
+	var runs := Grid.read_runs(["asphodel", "asphodel", "wild", "elysium", "elysium", "elysium"])
+	check(runs.size() == 2, "a Wild where a run breaks opens a second run")
+	check(runs[0]["symbol"] == "asphodel" and int(runs[0]["length"]) == 3 and int(runs[0]["start"]) == 0, "Asphodel x3 through the Wild")
+	check(runs[1]["symbol"] == "elysium" and int(runs[1]["length"]) == 4 and int(runs[1]["start"]) == 2, "Elysium x4 from the Wild")
+	check(Grid.read_runs(["elysium", "elysium", "elysium", "asphodel"]).size() == 1, "no Wild, no second run")
+	check(Grid.read_runs(["elysium", "wild", "elysium", "asphodel"]).size() == 1, "a Wild inside a run that breaks on a symbol does not reopen it")
+	var two := Grid.read_runs(["asphodel", "wild", "wild", "elysium", "elysium"])
+	check(two.size() == 2 and int(two[1]["start"]) == 1 and int(two[1]["length"]) == 4, "several Wilds are shared")
+	check(Grid.read_runs(["wild", "wild", "asphodel"]).size() == 1, "an all-Wild start is one run")
+	# Scored: both runs pay on the one payline.
+	var run := make_run(41)
+	set_round_wheels(run, ["asphodel", "asphodel", "wild", "elysium", "elysium", "elysium"])
+	var ev := score_at(run, zeros(6))
+	var syms: Array = []
+	for lw: Dictionary in ev["lines"]:
+		syms.append(String(lw["symbol"]))
+	check(syms.has("asphodel") and syms.has("elysium") and int(ev["wins"]) == 2, "both lines through the Wild pay")
 
 func test_stacked_descriptions() -> void:
 	var db := ContentDB.db()

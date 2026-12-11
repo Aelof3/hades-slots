@@ -115,6 +115,32 @@ static func read_line(cats: Array) -> Dictionary:
 		sym = "elysium"
 	return {"symbol": sym, "length": n}
 
+## Every run a line pays for: the run from the left (read_line), then, while
+## a run ends on Wilds that the next symbol can also use, another run starting
+## at those Wilds: in ASP ASP WILD ELY ELY the Wild completes both the
+## Asphodel line and the Elysium line. [{symbol, length, start}]
+static func read_runs(cats: Array) -> Array:
+	var out: Array = []
+	var start := 0
+	while start < cats.size():
+		var rd := read_line(cats.slice(start))
+		rd["start"] = start
+		out.append(rd)
+		var stop := start + int(rd["length"])
+		if int(rd["length"]) == 0 or stop >= cats.size():
+			break
+		# The trailing Wilds of this run (never all of it) open the next run.
+		var j := stop
+		while j > start and String(cats[j - 1]) == "wild":
+			j -= 1
+		if j == stop or j == start:
+			break
+		var nxt := read_line(cats.slice(j))
+		if j + int(nxt["length"]) <= stop:
+			break
+		start = j
+	return out
+
 # ---------------------------------------------------------------- combos ---
 
 ## Symbol shared by `cells` (Wilds match anything), or "" when they differ.
