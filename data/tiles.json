@@ -242,7 +242,7 @@
  {
   "id": "obsidian",
   "name": "Obsidian Wild",
-  "icon": "res://assets/icons/tiles/wild.png",
+  "icon": "res://assets/icons/tiles/obsidian.png",
   "weight": 1.0,
   "dest": "",
   "color": "#6a5acd",
@@ -254,7 +254,7 @@
  {
   "id": "abyss_eye",
   "name": "Eye of the Abyss",
-  "icon": "res://assets/icons/extra/eclipse.png",
+  "icon": "res://assets/icons/tiles/abyss_eye.png",
   "weight": 1.0,
   "dest": "",
   "color": "#3a7bff",
@@ -265,7 +265,7 @@
  {
   "id": "void_crystal",
   "name": "Void Crystal",
-  "icon": "res://assets/icons/extra/soulgem.png",
+  "icon": "res://assets/icons/tiles/void_crystal.png",
   "weight": 1.0,
   "dest": "",
   "color": "#9d7bff",

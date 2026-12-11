@@ -132,6 +132,16 @@ func _ready() -> void:
 		_hand_fire.append(fire)
 	_build_hair_smoke()
 	_head = _part("res://assets/scene/hades_head.png", HEAD_RECT)
+	var crown_id := String((Persist.profile.get("cosmetics_on", {}) as Dictionary).get("crown", ""))
+	var crown_path := "res://assets/scene/crowns/%s.png" % crown_id
+	if crown_id != "" and ResourceLoader.exists(crown_path):
+		var crown := TextureRect.new()
+		crown.texture = UI.tex(crown_path)
+		crown.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		crown.size = HEAD_RECT.size
+		crown.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_head.add_child(crown)
+
 	# Full-body ghost-fire (hidden until engulf): fuelled by the body and head silhouettes.
 	for spec: Array in [[_body, Vector2(160, 260), 0.16, 2.2], [_head, Vector2(120, 220), 0.32, 1.4]]:
 		var part: TextureRect = spec[0]
@@ -388,8 +398,7 @@ func _draw_fx() -> void:
 		var g := crown_glint + (0.2 if gold else 0.0)
 		var cc := GOLD if gold else Color("#c58cff")
 		if crown_on:
-			# Abyss crown variant: its colour burns steadily around the crown
-			# (a placeholder until the variant crown art lands; ASSETS_TODO).
+			# Ambient light complements the equipped crown overlay.
 			cc = Abyss.slot_color(Persist.profile, "crown", cc)
 			g += 0.55 + 0.12 * sin(_t * 2.1)
 			SoulArt.glow(_fx, cp + Vector2(0, -6), 34, Color(cc.lightened(0.25), 0.45))

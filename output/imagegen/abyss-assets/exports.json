@@ -1,0 +1,230 @@
+[
+  {
+    "height": 256,
+    "id": "abyss_inversion",
+    "path": "res://assets/icons/upgrades/abyss_inversion.png",
+    "width": 256
+  },
+  {
+    "height": 256,
+    "id": "abyss_heart",
+    "path": "res://assets/icons/upgrades/abyss_heart.png",
+    "width": 256
+  },
+  {
+    "height": 256,
+    "id": "abyss_crown",
+    "path": "res://assets/icons/upgrades/abyss_crown.png",
+    "width": 256
+  },
+  {
+    "height": 256,
+    "id": "abyss_undertow",
+    "path": "res://assets/icons/upgrades/abyss_undertow.png",
+    "width": 256
+  },
+  {
+    "height": 256,
+    "id": "abyss_maw",
+    "path": "res://assets/icons/upgrades/abyss_maw.png",
+    "width": 256
+  },
+  {
+    "height": 256,
+    "id": "abyss_echo",
+    "path": "res://assets/icons/upgrades/abyss_echo.png",
+    "width": 256
+  },
+  {
+    "height": 256,
+    "id": "abyss_hunger",
+    "path": "res://assets/icons/upgrades/abyss_hunger.png",
+    "width": 256
+  },
+  {
+    "height": 256,
+    "id": "abyss_gaze",
+    "path": "res://assets/icons/upgrades/abyss_gaze.png",
+    "width": 256
+  },
+  {
+    "height": 256,
+    "id": "abyss_obsidian",
+    "path": "res://assets/icons/upgrades/abyss_obsidian.png",
+    "width": 256
+  },
+  {
+    "height": 256,
+    "id": "abyss_crystals",
+    "path": "res://assets/icons/upgrades/abyss_crystals.png",
+    "width": 256
+  },
+  {
+    "height": 384,
+    "id": "obsidian",
+    "path": "res://assets/icons/tiles/obsidian.png",
+    "width": 384
+  },
+  {
+    "height": 384,
+    "id": "abyss_eye",
+    "path": "res://assets/icons/tiles/abyss_eye.png",
+    "width": 384
+  },
+  {
+    "height": 384,
+    "id": "void_crystal",
+    "path": "res://assets/icons/tiles/void_crystal.png",
+    "width": 384
+  },
+  {
+    "height": 128,
+    "id": "vow_haste",
+    "path": "res://assets/icons/vows/vow_haste.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "vow_silence",
+    "path": "res://assets/icons/vows/vow_silence.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "vow_stillness",
+    "path": "res://assets/icons/vows/vow_stillness.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "vow_hunger",
+    "path": "res://assets/icons/vows/vow_hunger.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "vow_ruin",
+    "path": "res://assets/icons/vows/vow_ruin.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "vow_poverty",
+    "path": "res://assets/icons/vows/vow_poverty.png",
+    "width": 128
+  },
+  {
+    "height": 64,
+    "id": "abyss_shard",
+    "path": "res://assets/icons/currency/abyss_shard.png",
+    "width": 64
+  },
+  {
+    "height": 128,
+    "id": "glow_machine_ember",
+    "path": "res://assets/icons/cosmetics/glow_machine_ember.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "glow_machine_spectral",
+    "path": "res://assets/icons/cosmetics/glow_machine_spectral.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "glow_machine_gold",
+    "path": "res://assets/icons/cosmetics/glow_machine_gold.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "glow_handle_ember",
+    "path": "res://assets/icons/cosmetics/glow_handle_ember.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "glow_handle_spectral",
+    "path": "res://assets/icons/cosmetics/glow_handle_spectral.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "glow_handle_venom",
+    "path": "res://assets/icons/cosmetics/glow_handle_venom.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "glow_hades_crimson",
+    "path": "res://assets/icons/cosmetics/glow_hades_crimson.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "glow_hades_abyss",
+    "path": "res://assets/icons/cosmetics/glow_hades_abyss.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "glow_hades_gold",
+    "path": "res://assets/icons/cosmetics/glow_hades_gold.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "hand_hellfire",
+    "path": "res://assets/icons/cosmetics/hand_hellfire.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "hand_soulfire",
+    "path": "res://assets/icons/cosmetics/hand_soulfire.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "hand_venom",
+    "path": "res://assets/icons/cosmetics/hand_venom.png",
+    "width": 128
+  },
+  {
+    "height": 128,
+    "id": "crown_obsidian",
+    "path": "res://assets/icons/cosmetics/crown_obsidian.png",
+    "width": 128
+  },
+  {
+    "height": 280,
+    "id": "crown_obsidian",
+    "path": "res://assets/scene/crowns/crown_obsidian.png",
+    "width": 280
+  },
+  {
+    "height": 128,
+    "id": "crown_bone",
+    "path": "res://assets/icons/cosmetics/crown_bone.png",
+    "width": 128
+  },
+  {
+    "height": 280,
+    "id": "crown_bone",
+    "path": "res://assets/scene/crowns/crown_bone.png",
+    "width": 280
+  },
+  {
+    "height": 128,
+    "id": "crown_flame",
+    "path": "res://assets/icons/cosmetics/crown_flame.png",
+    "width": 128
+  },
+  {
+    "height": 280,
+    "id": "crown_flame",
+    "path": "res://assets/scene/crowns/crown_flame.png",
+    "width": 280
+  }
+]

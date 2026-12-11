@@ -299,7 +299,11 @@ func _descent() -> void:
 	v.custom_minimum_size = Vector2(720, 0)
 	v.add_child(UI.banner("THE DESCENT", 22))
 	var best := int(Persist.profile.get("abyss_best", 0))
-	v.add_child(UI.label("Best depth %d   ·   Abyss Shards %d" % [best, int(Persist.profile.get("shards", 0))], 15, Color("#c9a8ff"), true))
+	var shard_row := UI.hbox(6)
+	shard_row.alignment = BoxContainer.ALIGNMENT_CENTER
+	shard_row.add_child(UI.icon_rect(UI.tex("res://assets/icons/currency/abyss_shard.png"), 24))
+	shard_row.add_child(UI.label("Best depth %d   ·   Abyss Shards %d" % [best, int(Persist.profile.get("shards", 0))], 15, Color("#c9a8ff"), true))
+	v.add_child(shard_row)
 	v.add_child(UI.label("START AT", 15, UI.GOLD, true))
 	var starts := UI.hbox(8)
 	var start := [1]
@@ -338,7 +342,10 @@ func _descent() -> void:
 				vows.erase(vid)
 			paint.call())
 		var cell := UI.vbox(0)
-		cell.add_child(cb)
+		var vow_row := UI.hbox(6)
+		vow_row.add_child(UI.icon_rect(UI.tex(ContentDB.db().icon_path(String(vw["icon"]))), 28))
+		vow_row.add_child(cb)
+		cell.add_child(vow_row)
 		var d2 := UI.label(String(vw["desc"]), 12, UI.DIM)
 		d2.custom_minimum_size = Vector2(340, 0)
 		d2.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART

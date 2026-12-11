@@ -49,7 +49,7 @@ func setup(_args: Dictionary) -> void:
 			var reached := int(run.charges.get("start_depth", 1)) - 1 + cleared
 			lines.append("Deepest depth cleared: [color=#c9a8ff][b]%d[/b][/color]      Best: %d%s" % [reached, best, "  [color=#8fe9a0]New best![/color]" if reached >= best and reached > 0 else ""])
 			var sh := int(run.charges.get("shards_awarded", 0))
-			lines.append("Abyss Shards earned: [color=#c9a8ff][b]%d[/b][/color]%s      Spend them in the Underworld's Abyss Treasury." % [sh, ("  (vows x%.2f)" % Abyss.shards_mult(run.vows)) if not run.vows.is_empty() else ""])
+			lines.append("[img=24x24]res://assets/icons/currency/abyss_shard.png[/img] Abyss Shards earned: [color=#c9a8ff][b]%d[/b][/color]%s      Spend them in the Underworld's Abyss Treasury." % [sh, ("  (vows x%.2f)" % Abyss.shards_mult(run.vows)) if not run.vows.is_empty() else ""])
 		lines.append("Total run salvation: [color=#f4c95d]%s[/color] souls" % UI.big(run.score))
 		lines.append("Final round: %d lines won, %s claimed by Tartarus, wagers won %d / lost %d" % [int(last.get("lines", 0)), UI.big(int(last.get("claimed", 0))), int(last.get("wagers_won", 0)), int(last.get("wagers_lost", 0))])
 	lines.append("%s cleared: %d      Biggest spin: %s souls" % ["Waves" if story else "Rounds", cleared, UI.big(run.best_spin)])

@@ -83,7 +83,7 @@ func _page_abyss() -> void:
 	for c in _filters.get_children():
 		c.queue_free()
 	var h := UI.hbox(6)
-	h.add_child(UI.icon_rect(UI.tex("res://assets/icons/extra/eclipse.png"), 26))
+	h.add_child(UI.icon_rect(UI.tex("res://assets/icons/currency/abyss_shard.png"), 26))
 	h.add_child(UI.number("%d SHARDS" % int(Persist.profile.get("shards", 0)), 20, Color("#c9a8ff"), 6))
 	_filters.add_child(h)
 	if not RunFlow.dive_unlocked(Persist.profile):
@@ -97,9 +97,7 @@ func _page_abyss() -> void:
 			var cid := String(c["id"])
 			var owned := (prof.get("cosmetics", []) as Array).has(cid)
 			var on := String((prof.get("cosmetics_on", {}) as Dictionary).get(slot, "")) == cid
-			var swatch := ColorRect.new()
-			swatch.color = Color(String(c["color"]))
-			swatch.custom_minimum_size = Vector2(44, 44)
+			var preview := UI.icon_rect(UI.tex(ContentDB.db().icon_path(String(c["icon"]))), 44)
 			var act: Button
 			if not owned:
 				act = _small_btn("%d SHARDS" % int(c["cost"]), func() -> void:
@@ -114,7 +112,7 @@ func _page_abyss() -> void:
 					Persist.save_profile()
 					Sfx.play("ui")
 					_open("abyss"))
-			_card(swatch, String(c["name"]), UI.GOLD if on else LIGHT, "Equipped" if on else ("Owned" if owned else "Abyss cosmetic"), String(c["desc"]), false, "", false, act)
+			_card(preview, String(c["name"]), UI.GOLD if on else LIGHT, "Equipped" if on else ("Owned" if owned else "Abyss cosmetic"), String(c["desc"]), false, "", false, act)
 
 func _small_btn(text: String, cb: Callable) -> Button:
 	var b := UI.button(text, cb)

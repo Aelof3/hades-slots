@@ -234,16 +234,16 @@ Everything below works today with placeholder art: relics borrow existing upgrad
 
 | Done | Relic | Id | Effect / curse | Art idea |
 |---|---|---|---|---|
-| [ ] | Crown of the Abyss | `abyss_crown` | x2 every spin / 2 Soul Bombs | a black crown floating over a bottomless pit |
-| [ ] | The Inverted Pit | `abyss_inversion` | Tartarus pays / +3 Tartarus | Tartarus' gate upside down, lava falling upward |
-| [ ] | Obsidian Heart | `abyss_heart` | +5 Mult / a Plague tile | a glassy black heart with a violet ember inside |
-| [ ] | Undertow of Styx | `abyss_undertow` | +2 spins / 2 Chains | a whirlpool of black water with chains in it |
-| [ ] | Maw of the Deep | `abyss_maw` | hazards add +1.5 Mult / 2 Shades | a toothed maw opening in the dark |
-| [ ] | Echo of the Deep | `abyss_echo` | every line pays twice / 2 Cursed Coins | concentric ripples echoing out of a void |
-| [ ] | Hunger of Kronos | `abyss_hunger` | +4 souls per line tile / a Soul Bomb | Kronos' gaping jaw or sickle, devouring light |
-| [ ] | Gaze of Nyx | `abyss_gaze` | +2 Mult per visible Void / +3 Voids | a starry night eye looking out of a void |
-| [ ] | Shards of Obsidian | `abyss_obsidian` | an Obsidian Wild on every wheel / Rot | a cluster of black volcanic glass shards |
-| [ ] | Void Crystals | `abyss_crystals` | Voids become Void Crystals / a Plague tile | violet crystals growing out of a dark void |
+| [x] | Crown of the Abyss | `abyss_crown` | x2 every spin / 2 Soul Bombs | a black crown floating over a bottomless pit |
+| [x] | The Inverted Pit | `abyss_inversion` | Tartarus pays / +3 Tartarus | Tartarus' gate upside down, lava falling upward |
+| [x] | Obsidian Heart | `abyss_heart` | +5 Mult / a Plague tile | a glassy black heart with a violet ember inside |
+| [x] | Undertow of Styx | `abyss_undertow` | +2 spins / 2 Chains | a whirlpool of black water with chains in it |
+| [x] | Maw of the Deep | `abyss_maw` | hazards add +1.5 Mult / 2 Shades | a toothed maw opening in the dark |
+| [x] | Echo of the Deep | `abyss_echo` | every line pays twice / 2 Cursed Coins | concentric ripples echoing out of a void |
+| [x] | Hunger of Kronos | `abyss_hunger` | +4 souls per line tile / a Soul Bomb | Kronos' gaping jaw or sickle, devouring light |
+| [x] | Gaze of Nyx | `abyss_gaze` | +2 Mult per visible Void / +3 Voids | a starry night eye looking out of a void |
+| [x] | Shards of Obsidian | `abyss_obsidian` | an Obsidian Wild on every wheel / Rot | a cluster of black volcanic glass shards |
+| [x] | Void Crystals | `abyss_crystals` | Voids become Void Crystals / a Plague tile | violet crystals growing out of a dark void |
 
 ### Abyss tiles (3)
 
@@ -251,9 +251,9 @@ Everything below works today with placeholder art: relics borrow existing upgrad
 
 | Done | Tile | Id | Rules | Art idea | Placeholder now |
 |---|---|---|---|---|---|
-| [ ] | Obsidian Wild | `obsidian` | a Wild; its lines add +1 Mult per 5 depths | the Wild crown carved from black volcanic glass, violet edge light | `tiles/wild.png` (looks identical to Wild) |
-| [ ] | Eye of the Abyss | `abyss_eye` | +0.5 Mult per visible Tartarus, per Eye | a single deep-blue slit eye in a black ring | `extra/eclipse.png` |
-| [ ] | Void Crystal | `void_crystal` | +1 Mult per visible Void or Crystal, per Crystal | a violet crystal cluster set in a void swirl | `extra/soulgem.png` |
+| [x] | Obsidian Wild | `obsidian` | a Wild; its lines add +1 Mult per 5 depths | the Wild crown carved from black volcanic glass, violet edge light | `tiles/wild.png` (looks identical to Wild) |
+| [x] | Eye of the Abyss | `abyss_eye` | +0.5 Mult per visible Tartarus, per Eye | a single deep-blue slit eye in a black ring | `extra/eclipse.png` |
+| [x] | Void Crystal | `void_crystal` | +1 Mult per visible Void or Crystal, per Crystal | a violet crystal cluster set in a void swirl | `extra/soulgem.png` |
 
 ### Descent vows (6)
 
@@ -261,12 +261,12 @@ Everything below works today with placeholder art: relics borrow existing upgrad
 
 | Done | Vow | Id | Art idea |
 |---|---|---|---|
-| [ ] | Vow of Haste | `vow_haste` | an hourglass with sand pouring out too fast |
-| [ ] | Vow of Silence | `vow_silence` | a coin with a sealed mouth across it |
-| [ ] | Vow of Stillness | `vow_stillness` | a chained hand |
-| [ ] | Vow of Hunger | `vow_hunger` | an empty bowl with a cracked rim |
-| [ ] | Vow of Ruin | `vow_ruin` | a lit soul bomb on a wax seal |
-| [ ] | Vow of Poverty | `vow_poverty` | an empty, upturned purse |
+| [x] | Vow of Haste | `vow_haste` | an hourglass with sand pouring out too fast |
+| [x] | Vow of Silence | `vow_silence` | a coin with a sealed mouth across it |
+| [x] | Vow of Stillness | `vow_stillness` | a chained hand |
+| [x] | Vow of Hunger | `vow_hunger` | an empty bowl with a cracked rim |
+| [x] | Vow of Ruin | `vow_ruin` | a lit soul bomb on a wax seal |
+| [x] | Vow of Poverty | `vow_poverty` | an empty, upturned purse |
 
 ### Cosmetics (15)
 
@@ -277,3 +277,12 @@ Everything below works today with placeholder art: relics borrow existing upgrad
 ### Abyss presentation (later)
 
 - A small Abyss Shard icon (about 64 px), for the Treasury header, the run end and the Descent. Today `extra/eclipse.png` stands in.
+
+
+Generated and connected: [Abyss asset gallery](output/imagegen/abyss-assets/index.html) · [Files and rebuild instructions](output/imagegen/abyss-assets/README.md).
+
+- [x] All 15 Treasury cosmetic previews.
+- [x] Obsidian, Bone, and Flame crown overlays attached to the animated Hades head.
+- [x] Abyss Shard icon for Treasury, Descent, and run end.
+
+The placeholder descriptions above record the original request; the new images are now wired into the game. Audio and music in sections 7–8 remain open.

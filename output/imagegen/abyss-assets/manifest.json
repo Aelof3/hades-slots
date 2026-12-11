@@ -1,0 +1,295 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "kind": "upgrades",
+      "id": "abyss_inversion",
+      "subject": "upside-down gothic Tartarus gate, crimson lava falling UPWARD into it",
+      "prompt": "Production game inventory icon, isolated upside-down gothic Tartarus gate, crimson lava falling UPWARD into it. Gothic pixel art for a spooky heavy-metal Greek underworld slot game. Deep indigo, near-black and violet palette with restrained gold or pale highlights; a small curse crack integrated into the object. Crisp chunky pixel clusters, simple readable silhouette at 64px, rich but restrained shading, NO photorealism. One centered object or tightly grouped emblem filling 75% of square canvas, even generous padding. True transparent background, no square backing, no text, letters, borders, ground or diffuse glow haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-42aacac8-a213-4347-b32c-574ebf2c6c4b.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_inversion.png",
+      "initial_source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-7d6aa2cf-ad51-4608-bdfe-abec24a289b0.png",
+      "correction_prompt": "Edit this pixel-art Inverted Pit icon only to fix cropping: zoom the entire emblem out enough that ALL upward lava streams terminate naturally within the image, with at least 15% transparent margin above the highest tip. No streams cut off by canvas. Preserve upside-down gothic gate, lava rising upward, colors and pixel art. Center the entire complete object with generous transparent padding on every side. True transparent background. No added frame, text or scenery."
+    },
+    {
+      "kind": "upgrades",
+      "id": "abyss_heart",
+      "subject": "glassy black anatomical heart with a violet ember glowing inside its crack",
+      "prompt": "Production game inventory icon, isolated glassy black anatomical heart with a violet ember glowing inside its crack. Gothic pixel art for a spooky heavy-metal Greek underworld slot game. Deep indigo, near-black and violet palette with restrained gold or pale highlights; a small curse crack integrated into the object. Crisp chunky pixel clusters, simple readable silhouette at 64px, rich but restrained shading, NO photorealism. One centered object or tightly grouped emblem filling 75% of square canvas, even generous padding. True transparent background, no square backing, no text, letters, borders, ground or diffuse glow haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a6584132-38e6-47af-804e-04cc9d302c22.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_heart.png"
+    },
+    {
+      "kind": "upgrades",
+      "id": "abyss_crown",
+      "subject": "black jagged crown floating over a small bottomless pit, violet rim light",
+      "prompt": "Production game inventory icon, isolated black jagged crown floating over a small bottomless pit, violet rim light. Gothic pixel art for a spooky heavy-metal Greek underworld slot game. Deep indigo, near-black and violet palette with restrained gold or pale highlights; a small curse crack integrated into the object. Crisp chunky pixel clusters, simple readable silhouette at 64px, rich but restrained shading, NO photorealism. One centered object or tightly grouped emblem filling 75% of square canvas, even generous padding. True transparent background, no square backing, no text, letters, borders, ground or diffuse glow haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-ee363916-2375-4083-81d6-4a095f7ca79a.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_crown.png"
+    },
+    {
+      "kind": "upgrades",
+      "id": "abyss_undertow",
+      "subject": "whirlpool of black Styx water with heavy silver chains spiralling into it",
+      "prompt": "Production game inventory icon, isolated whirlpool of black Styx water with heavy silver chains spiralling into it. Gothic pixel art for a spooky heavy-metal Greek underworld slot game. Deep indigo, near-black and violet palette with restrained gold or pale highlights; a small curse crack integrated into the object. Crisp chunky pixel clusters, simple readable silhouette at 64px, rich but restrained shading, NO photorealism. One centered object or tightly grouped emblem filling 75% of square canvas, even generous padding. True transparent background, no square backing, no text, letters, borders, ground or diffuse glow haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-ded3de83-46e8-4014-b5c4-0caa0616413e.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_undertow.png"
+    },
+    {
+      "kind": "upgrades",
+      "id": "abyss_maw",
+      "subject": "monstrous toothed maw opening in dark void, ivory fangs, indigo lips",
+      "prompt": "Production game inventory icon, isolated monstrous toothed maw opening in dark void, ivory fangs, indigo lips. Gothic pixel art for a spooky heavy-metal Greek underworld slot game. Deep indigo, near-black and violet palette with restrained gold or pale highlights; a small curse crack integrated into the object. Crisp chunky pixel clusters, simple readable silhouette at 64px, rich but restrained shading, NO photorealism. One centered object or tightly grouped emblem filling 75% of square canvas, even generous padding. True transparent background, no square backing, no text, letters, borders, ground or diffuse glow haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0871daed-6e36-45cd-8fc5-f7fc7ef461e0.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_maw.png"
+    },
+    {
+      "kind": "upgrades",
+      "id": "abyss_echo",
+      "subject": "three concentric luminous blue-violet ripples echoing out of a small central black void",
+      "prompt": "Gothic pixel-art game inventory icon: three concentric luminous blue-violet ripples echoing out of a small central black void. Deep indigo black and vivid violet with pale blue edge highlights. Bold simple silhouette, chunky crisp pixels, restrained detail, readable at 64px. Centered emblem occupies 70% square canvas with 15% clear padding on ALL sides. True transparent background, no text or border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-3b99a7ee-c8c7-4b88-a604-117e1a24e5a0.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_echo.png"
+    },
+    {
+      "kind": "upgrades",
+      "id": "abyss_hunger",
+      "subject": "Kronos's sinister curved sickle devouring a small pale star of light",
+      "prompt": "Production gothic pixel-art game icon: Kronos's sinister curved sickle devouring a small pale star of light. Greek underworld, spooky metal aesthetic. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-670a08d0-ac75-48f8-81bd-2443e646822b.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_hunger.png"
+    },
+    {
+      "kind": "upgrades",
+      "id": "abyss_gaze",
+      "subject": "starry night eye peering out of an oval black void, violet iris and tiny stars",
+      "prompt": "Production gothic pixel-art game icon: starry night eye peering out of an oval black void, violet iris and tiny stars. Greek underworld, spooky metal aesthetic. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-3f534121-17a8-4626-b7c7-856f4262d84a.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_gaze.png"
+    },
+    {
+      "kind": "upgrades",
+      "id": "abyss_obsidian",
+      "subject": "cluster of jagged black volcanic glass shards with violet fractured edges",
+      "prompt": "Production gothic pixel-art game icon: cluster of jagged black volcanic glass shards with violet fractured edges. Greek underworld, spooky metal aesthetic. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-da15f939-fc0e-4956-bf83-381a98519e1d.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_obsidian.png"
+    },
+    {
+      "kind": "upgrades",
+      "id": "abyss_crystals",
+      "subject": "violet crystals growing upward out of a round swirling dark void",
+      "prompt": "Production gothic pixel-art game icon: violet crystals growing upward out of a round swirling dark void. Greek underworld, spooky metal aesthetic. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-bc4faf71-0265-40ef-bd8a-2b5f3e41a3f4.png",
+      "original": "output/imagegen/abyss-assets/originals/upgrades-abyss_crystals.png"
+    },
+    {
+      "kind": "tiles",
+      "id": "obsidian",
+      "subject": "Wild royal crown carved from black volcanic glass, violet edge light, bright central violet four pointed star",
+      "prompt": "Production gothic pixel-art game icon: Wild royal crown carved from black volcanic glass, violet edge light, bright central violet four pointed star. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-accf74a9-a704-4276-9694-d1658dd3a2f1.png",
+      "original": "output/imagegen/abyss-assets/originals/tiles-obsidian.png"
+    },
+    {
+      "kind": "tiles",
+      "id": "abyss_eye",
+      "subject": "single deep-blue vertical slit eye within a thick black circular ring",
+      "prompt": "Production gothic pixel-art game icon: single deep-blue vertical slit eye within a thick black circular ring. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-27f29d6d-29d1-4b95-af57-2d73d5ceef23.png",
+      "original": "output/imagegen/abyss-assets/originals/tiles-abyss_eye.png"
+    },
+    {
+      "kind": "tiles",
+      "id": "void_crystal",
+      "subject": "bright violet crystal cluster set within a black-and-indigo void swirl",
+      "prompt": "Production gothic pixel-art game icon: bright violet crystal cluster set within a black-and-indigo void swirl. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-92d5aaf5-18bb-4c64-bb38-cbdbe805149e.png",
+      "original": "output/imagegen/abyss-assets/originals/tiles-void_crystal.png"
+    },
+    {
+      "kind": "vows",
+      "id": "vow_haste",
+      "subject": "broken violet wax oath seal bearing a small hourglass with sand pouring out rapidly",
+      "prompt": "Production gothic pixel-art game icon: broken violet wax oath seal bearing a small hourglass with sand pouring out rapidly. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-032edf67-1969-47c4-b2f6-1fa3d0599139.png",
+      "original": "output/imagegen/abyss-assets/originals/vows-vow_haste.png"
+    },
+    {
+      "kind": "vows",
+      "id": "vow_silence",
+      "subject": "broken violet wax oath seal bearing a gold coin embossed with a sealed mouth",
+      "prompt": "Production gothic pixel-art game icon: broken violet wax oath seal bearing a gold coin embossed with a sealed mouth. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-e5001341-6ba1-43f6-9891-566bcab60ace.png",
+      "original": "output/imagegen/abyss-assets/originals/vows-vow_silence.png"
+    },
+    {
+      "kind": "vows",
+      "id": "vow_stillness",
+      "subject": "broken violet wax oath seal bearing an ivory hand wrapped in dark chains",
+      "prompt": "Production gothic pixel-art game icon: broken violet wax oath seal bearing an ivory hand wrapped in dark chains. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-4c9912f1-5083-4e7d-81d9-d7f318fb0dd5.png",
+      "original": "output/imagegen/abyss-assets/originals/vows-vow_stillness.png"
+    },
+    {
+      "kind": "vows",
+      "id": "vow_hunger",
+      "subject": "broken violet wax oath seal bearing an empty bowl with a cracked rim",
+      "prompt": "Production gothic pixel-art game icon: broken violet wax oath seal bearing an empty bowl with a cracked rim. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-b3a0e051-c0af-4466-9f39-ff0ea724d5e2.png",
+      "original": "output/imagegen/abyss-assets/originals/vows-vow_hunger.png"
+    },
+    {
+      "kind": "vows",
+      "id": "vow_ruin",
+      "subject": "broken violet wax oath seal bearing a skull urn soul bomb with a lit short fuse",
+      "prompt": "Production gothic pixel-art game icon: broken violet wax oath seal bearing a skull urn soul bomb with a lit short fuse. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-b88cdff5-18c6-48cd-a043-8b596ce08640.png",
+      "original": "output/imagegen/abyss-assets/originals/vows-vow_ruin.png"
+    },
+    {
+      "kind": "vows",
+      "id": "vow_poverty",
+      "subject": "broken violet wax oath seal bearing an empty upturned purse with open mouth",
+      "prompt": "Production gothic pixel-art game icon: broken violet wax oath seal bearing an empty upturned purse with open mouth. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-94a37257-bf3b-4bc7-ab3d-bec39f10c8ce.png",
+      "original": "output/imagegen/abyss-assets/originals/vows-vow_poverty.png"
+    },
+    {
+      "kind": "currency",
+      "id": "abyss_shard",
+      "subject": "ONE jagged violet-blue crystal shard, small luminous inner fracture, dark obsidian edges",
+      "prompt": "Production gothic pixel-art game icon: ONE jagged violet-blue crystal shard, small luminous inner fracture, dark obsidian edges. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a813b142-dbfc-4fcd-8ee2-8f64336cc7ca.png",
+      "original": "output/imagegen/abyss-assets/originals/currency-abyss_shard.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "glow_machine_ember",
+      "subject": "miniature gothic three-reel slot cabinet, accented by #ff7a3c Ember Cabinet light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: miniature gothic three-reel slot cabinet, accented by #ff7a3c Ember Cabinet light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a90d15d9-8d0e-4d96-91fe-65c6e49e2dbc.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-glow_machine_ember.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "glow_machine_spectral",
+      "subject": "miniature gothic three-reel slot cabinet, accented by #7fe6ff Spectral Cabinet light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: miniature gothic three-reel slot cabinet, accented by #7fe6ff Spectral Cabinet light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze. Use the attached previous variant as the exact shape and composition reference; preserve its geometry, change the colored illumination to the new specified color.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-b0d0287e-8d5b-4b37-9ab5-f49bec63c606.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-glow_machine_spectral.png",
+      "reference": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a90d15d9-8d0e-4d96-91fe-65c6e49e2dbc.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "glow_machine_gold",
+      "subject": "miniature gothic three-reel slot cabinet, accented by #f4c95d Gilded Cabinet light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: miniature gothic three-reel slot cabinet, accented by #f4c95d Gilded Cabinet light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze. Use the attached previous variant as the exact shape and composition reference; preserve its geometry, change the colored illumination to the new specified color.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-5607a7b1-3197-4e6f-8366-5d6347a94fcb.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-glow_machine_gold.png",
+      "reference": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a90d15d9-8d0e-4d96-91fe-65c6e49e2dbc.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "glow_handle_ember",
+      "subject": "slot machine pull lever with spherical grip, accented by #ff7a3c Ember Grip light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: slot machine pull lever with spherical grip, accented by #ff7a3c Ember Grip light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-31bcbbb9-0997-4b60-a514-8911253a6829.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-glow_handle_ember.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "glow_handle_spectral",
+      "subject": "slot machine pull lever with spherical grip, accented by #7fe6ff Spectral Grip light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: slot machine pull lever with spherical grip, accented by #7fe6ff Spectral Grip light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze. Use the attached previous variant as the exact shape and composition reference; preserve its geometry, change the colored illumination to the new specified color.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-f76658ed-92e5-45da-b30a-337f4b92e9da.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-glow_handle_spectral.png",
+      "reference": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-31bcbbb9-0997-4b60-a514-8911253a6829.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "glow_handle_venom",
+      "subject": "slot machine pull lever with spherical grip, accented by #8be38b Venom Grip light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: slot machine pull lever with spherical grip, accented by #8be38b Venom Grip light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze. Use the attached previous variant as the exact shape and composition reference; preserve its geometry, change the colored illumination to the new specified color.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-521fb2ee-1935-454d-a3c2-4f0d6910171b.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-glow_handle_venom.png",
+      "reference": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-31bcbbb9-0997-4b60-a514-8911253a6829.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "glow_hades_crimson",
+      "subject": "ominous crowned hooded Hades bust silhouette with glowing eyes, accented by #ff3b2f Wrath of Hades light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: ominous crowned hooded Hades bust silhouette with glowing eyes, accented by #ff3b2f Wrath of Hades light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-43e0d78c-4ecf-46b1-8c10-ac93782e8c6d.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-glow_hades_crimson.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "glow_hades_abyss",
+      "subject": "ominous crowned hooded Hades bust silhouette with glowing eyes, accented by #3a7bff Abyssal Aura light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: ominous crowned hooded Hades bust silhouette with glowing eyes, accented by #3a7bff Abyssal Aura light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze. Use the attached previous variant as the exact shape and composition reference; preserve its geometry, change the colored illumination to the new specified color.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-b318e570-747c-45f1-84d2-24a5b553208a.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-glow_hades_abyss.png",
+      "reference": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-43e0d78c-4ecf-46b1-8c10-ac93782e8c6d.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "glow_hades_gold",
+      "subject": "ominous crowned hooded Hades bust silhouette with glowing eyes, accented by #f4c95d Elysian Aura light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: ominous crowned hooded Hades bust silhouette with glowing eyes, accented by #f4c95d Elysian Aura light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze. Use the attached previous variant as the exact shape and composition reference; preserve its geometry, change the colored illumination to the new specified color.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-689f6841-82ea-47dc-b6bb-14433b809589.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-glow_hades_gold.png",
+      "reference": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-43e0d78c-4ecf-46b1-8c10-ac93782e8c6d.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "hand_hellfire",
+      "subject": "one upturned pale spectral hand holding ghost flame, accented by #ff5a3c Hellfire Hands light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: one upturned pale spectral hand holding ghost flame, accented by #ff5a3c Hellfire Hands light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-d399aed8-644e-4073-83a7-094539b18976.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-hand_hellfire.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "hand_soulfire",
+      "subject": "one upturned pale spectral hand holding ghost flame, accented by #7fe6ff Soulfire Hands light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: one upturned pale spectral hand holding ghost flame, accented by #7fe6ff Soulfire Hands light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze. Use the attached previous variant as the exact shape and composition reference; preserve its geometry, change the colored illumination to the new specified color.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-df56f246-3d7a-4c16-8219-cd7be486966a.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-hand_soulfire.png",
+      "reference": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-d399aed8-644e-4073-83a7-094539b18976.png"
+    },
+    {
+      "kind": "cosmetics",
+      "id": "hand_venom",
+      "subject": "one upturned pale spectral hand holding ghost flame, accented by #8be38b Venom Hands light, dark violet shadows",
+      "prompt": "Production gothic pixel-art game icon: one upturned pale spectral hand holding ghost flame, accented by #8be38b Venom Hands light, dark violet shadows. Greek underworld, spooky metal aesthetic. No decorative frame, no skull ornament, no extra objects; focus on the specified subject alone. Deep indigo black and violet shadows, restrained pale highlights; preserve specified accent colors. Crisp chunky pixel clusters, readable silhouette at 64px, restrained detail. One centered emblem fills 70% of square canvas. 15% transparent padding on ALL sides; entire object visible. True transparent background, no text, no panel, no border, no scenery, no diffuse haze. Use the attached previous variant as the exact shape and composition reference; preserve its geometry, change the colored illumination to the new specified color.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-18eb6b99-9d13-4ce0-b725-f6a72ae494bd.png",
+      "original": "output/imagegen/abyss-assets/originals/cosmetics-hand_venom.png",
+      "reference": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-d399aed8-644e-4073-83a7-094539b18976.png"
+    },
+    {
+      "kind": "crowns",
+      "id": "crown_obsidian",
+      "subject": "jagged royal crown made of black volcanic glass, accented by #6a5acd Obsidian Crown light, dark violet shadows",
+      "prompt": "Create a transparent CROWN OVERLAY sprite for the attached Hades head. Output ONLY the crown; remove the head, face, eyes, hair and background completely. Match the reference crown's front-facing silhouette and proportions: very tall narrow central spike, two intermediate spikes, two outward side spikes, thin curved lower band rising at center, not a bulky helmet. Preserve its pixel-art scale, use crisp large pixel clusters, very restrained detail. Material theme: jagged royal crown made of black volcanic glass, accented by #6a5acd Obsidian Crown light, dark violet shadows. Keep all five spikes visible. Isolated crown centered in canvas with transparent padding, no text, no skull, no head, no face, no diffuse haze. This will be fitted onto the reference head as a separate sprite.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-5b565fc8-97a3-46ed-ae07-60687d997eac.png",
+      "original": "output/imagegen/abyss-assets/originals/crowns-crown_obsidian.png"
+    },
+    {
+      "kind": "crowns",
+      "id": "crown_bone",
+      "subject": "gothic royal crown made of polished ivory bones, accented by #e8e0c8 Bone Crown light, dark violet shadows",
+      "prompt": "Create a transparent CROWN OVERLAY sprite for the attached Hades head. Output ONLY the crown; remove the head, face, eyes, hair and background completely. Match the reference crown's front-facing silhouette and proportions: very tall narrow central spike, two intermediate spikes, two outward side spikes, thin curved lower band rising at center, not a bulky helmet. Preserve its pixel-art scale, use crisp large pixel clusters, very restrained detail. Material theme: gothic royal crown made of polished ivory bones, accented by #e8e0c8 Bone Crown light, dark violet shadows. Keep all five spikes visible. Isolated crown centered in canvas with transparent padding, no text, no skull, no head, no face, no diffuse haze. This will be fitted onto the reference head as a separate sprite.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-b4ff40bf-bcab-41dc-8483-daebd6586392.png",
+      "original": "output/imagegen/abyss-assets/originals/crowns-crown_bone.png"
+    },
+    {
+      "kind": "crowns",
+      "id": "crown_flame",
+      "subject": "gothic royal crown of living orange flame, accented by #ff7a3c Crown of Flame light, dark violet shadows",
+      "prompt": "Create a transparent CROWN OVERLAY sprite for the attached Hades head. Output ONLY the crown; remove the head, face, eyes, hair and background completely. Match the reference crown's front-facing silhouette and proportions: very tall narrow central spike, two intermediate spikes, two outward side spikes, thin curved lower band rising at center, not a bulky helmet. Preserve its pixel-art scale, use crisp large pixel clusters, very restrained detail. Material theme: gothic royal crown of living orange flame, accented by #ff7a3c Crown of Flame light, dark violet shadows. Keep all five spikes visible. Isolated crown centered in canvas with transparent padding, no text, no skull, no head, no face, no diffuse haze. This will be fitted onto the reference head as a separate sprite.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-575a0868-e08d-45a4-b626-a04a81d90fc0.png",
+      "original": "output/imagegen/abyss-assets/originals/crowns-crown_flame.png"
+    }
+  ]
+}
