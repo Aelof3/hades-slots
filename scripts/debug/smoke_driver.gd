@@ -383,12 +383,12 @@ func _tutorial_tour() -> void:
 		errors.append("tutorial completion not recorded")
 	await _wait(10)
 	await _snap("lesson_done")
-	# The lesson hands over to the Deck of Fates tour: do what it asks.
-	if main.current_name != "deck":
-		errors.append("the tutorial did not open the Deck of Fates (on %s)" % main.current_name)
+	# The lesson hands over to the Tileset of Fates tour: do what it asks.
+	if main.current_name != "tileset":
+		errors.append("the tutorial did not open the Tileset of Fates (on %s)" % main.current_name)
 	else:
 		var ds: Node = main.current
-		var deck_before := var_to_str(Loadout.selected(Persist.profile))
+		var tileset_before := var_to_str(Loadout.selected(Persist.profile))
 		var tour: Array = ds.get("TOUR")
 		var g2 := 0
 		while int(ds.get("_tour_i")) >= 0 and g2 < 60:
@@ -397,7 +397,7 @@ func _tutorial_tour() -> void:
 			var i := int(ds.get("_tour_i"))
 			if i < 0:
 				break
-			await _snap("deck_tour_%02d" % i)
+			await _snap("tileset_tour_%02d" % i)
 			var want := String(tour[i]["do"])
 			if want == "next":
 				(ds.get("_coach") as Coach).next_pressed.emit()
@@ -406,13 +406,13 @@ func _tutorial_tour() -> void:
 			else:
 				var box := ((ds.get("_counts") as Dictionary)[want.split(":")[1]] as Control).get_parent()
 				(box.get_child(0 if want.begins_with("minus") else box.get_child_count() - 1) as Button).pressed.emit()
-		if int(ds.get("_tour_i")) >= 0 or not bool(Persist.settings.get("deck_tour_done", false)):
-			errors.append("the Deck of Fates tour stalled at step %s" % ds.get("_tour_i"))
+		if int(ds.get("_tour_i")) >= 0 or not bool(Persist.settings.get("tileset_tour_done", false)):
+			errors.append("the Tileset of Fates tour stalled at step %s" % ds.get("_tour_i"))
 		var after := Loadout.selected(Persist.profile)
 		if Loadout.count(after["tiles"]) != Loadout.size():
-			errors.append("the deck tour left the deck at %d tiles" % Loadout.count(after["tiles"]))
-		# Put the smoke profile's deck back as it was.
-		Loadout.decks(Persist.profile)[clampi(int(Persist.profile.get("deck", 0)), 0, Loadout.decks(Persist.profile).size() - 1)] = str_to_var(deck_before)
+			errors.append("the tileset tour left the tileset at %d tiles" % Loadout.count(after["tiles"]))
+		# Put the smoke profile's tileset back as it was.
+		Loadout.tilesets(Persist.profile)[clampi(int(Persist.profile.get("tileset", 0)), 0, Loadout.tilesets(Persist.profile).size() - 1)] = str_to_var(tileset_before)
 	Game.abandon_run()
 	Persist.settings["tutorial_done"] = true
 

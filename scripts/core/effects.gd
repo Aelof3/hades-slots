@@ -34,7 +34,7 @@ const PASSIVE_KINDS: Array[String] = [
 	"setup_add", "wandering_wild",
 	# combinations (see Resonance)
 	"family_scale",
-	# deck-building: load-out and hazard counters
+	# tileset-building: load-out and hazard counters
 	"special_slots", "bomb_pays", "plague_asphodel", "chains_mult", "shade_mult", "curse_ward", "rot_ward", "hazard_mult",
 	# handles: on-pull actions (SpinResolver.spin)
 	"pull_points", "pull_refund",
@@ -211,7 +211,7 @@ static func validate_targets(def: Dictionary, targets: Dictionary, wheels: Array
 	return true
 
 ## Applies an instant wheel edit. Returns a human-readable summary, or "" on failure.
-## new_wheel: the wheel add_wheel appends (dealt from the run's deck; empty =
+## new_wheel: the wheel add_wheel appends (dealt from the run's tileset; empty =
 ## built from rules.new_wheel).
 static func apply_edit(def: Dictionary, targets: Dictionary, wheels: Array, uid_source: Callable, new_wheel: Array = []) -> String:
 	var kind: String = def["kind"]

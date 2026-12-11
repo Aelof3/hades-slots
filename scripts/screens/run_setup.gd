@@ -56,7 +56,7 @@ func setup(_args: Dictionary) -> void:
 	banner.position = Vector2(340, 6)
 	banner.size = Vector2(600, 58)
 	canvas.add_child(banner)
-	var sub := UI.label("Choose your deck. Test your fate.", 19, Color("#d8cdee"))
+	var sub := UI.label("Choose your tileset. Test your fate.", 19, Color("#d8cdee"))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	sub.position = Vector2(340, 68)
 	sub.size = Vector2(600, 28)
@@ -71,7 +71,7 @@ func setup(_args: Dictionary) -> void:
 	_machine_box = UI.vbox(6)
 	_diff_box = UI.vbox(8)
 	_pact_box = UI.vbox(6)
-	_section(canvas, "Deck", _machine_box, Rect2(66, 118, 424, 348))
+	_section(canvas, "Tileset", _machine_box, Rect2(66, 118, 424, 348))
 	_section(canvas, "Difficulty", _diff_box, Rect2(504, 118, 356, 348))
 	_section(canvas, "Starting Pact", _pact_box, Rect2(874, 118, 342, 348))
 
@@ -289,14 +289,14 @@ func _refresh() -> void:
 	var db := ContentDB.db()
 	for c in _machine_box.get_children() + _diff_box.get_children() + _pact_box.get_children():
 		c.queue_free()
-	# Decks (built in the Deck of Fates): the selected one shows its Engine
+	# Tilesets (built in the Tileset of Fates): the selected one shows its Engine
 	# art and make-up; the others are one click away.
-	var decks := Loadout.decks(Persist.profile)
-	var sel_i := clampi(int(Persist.profile.get("deck", 0)), 0, decks.size() - 1)
-	machine = String(decks[sel_i]["engine"])
+	var tilesets := Loadout.tilesets(Persist.profile)
+	var sel_i := clampi(int(Persist.profile.get("tileset", 0)), 0, tilesets.size() - 1)
+	machine = String(tilesets[sel_i]["engine"])
 	var shown := 0
-	for i in decks.size():
-		var dk: Dictionary = decks[i]
+	for i in tilesets.size():
+		var dk: Dictionary = tilesets[i]
 		var sel: bool = i == sel_i
 		if not sel and shown >= 3:
 			continue
@@ -306,12 +306,12 @@ func _refresh() -> void:
 		var desc := "%s · %s\n%s" % [m["name"], hd.get("name", "-"), (String(m["desc"]) + "\n" + String(hd.get("desc", ""))) if probs.is_empty() else "Not playable: %s The Judgment preset is used." % probs[0]]
 		_choice(_machine_box, str(i), String(dk["name"]), desc, String(m.get("icon", "@setup/judgment_engine")) if sel else "", true, sel,
 			func(x: String) -> void:
-				Persist.profile["deck"] = int(x)
+				Persist.profile["tileset"] = int(x)
 				Persist.save_profile()
 				_refresh(), _unlock_name(String(m["unlock"])), 150.0 if sel else 42.0)
 		if not sel:
 			shown += 1
-	var edit := UI.button("Build decks…", func() -> void: main.show_screen("deck", {"back": "setup", "page": "tiles"}))
+	var edit := UI.button("Build tilesets…", func() -> void: main.show_screen("tileset", {"back": "setup", "page": "tiles"}))
 	edit.add_theme_stylebox_override("normal", UI.sbox("setup/back_button"))
 	edit.add_theme_stylebox_override("hover", UI.sbox("setup/back_button", UI.HOVER_MOD))
 	edit.add_theme_stylebox_override("focus", UI.sbox("setup/back_button", UI.HOVER_MOD))
@@ -359,8 +359,8 @@ func _refresh() -> void:
 	_brief_cond.text = "[b]%s[/b] [color=#c8bde6]— %s[/color]" % [cond["name"], cond["desc"]]
 	_brief_obj.text = "[i][color=#c8bde6]Optional objective: %s[/color][/i]" % rs.objective.get("desc", "-")
 
-## "Elysium 36, Asphodel 18, ..." for a deck's tiles.
-func _deck_line(tiles: Dictionary) -> String:
+## "Elysium 36, Asphodel 18, ..." for a tileset's tiles.
+func _tileset_line(tiles: Dictionary) -> String:
 	var bits: PackedStringArray = []
 	for t: String in tiles:
 		if int(tiles[t]) > 0:

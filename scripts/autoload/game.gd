@@ -318,13 +318,13 @@ func new_tutorial() -> void:
 	_save()
 	state_changed.emit()
 
-## What a new run is built from: the selected deck when it is playable
+## What a new run is built from: the selected tileset when it is playable
 ## (its machine, handle, tiles and pool); otherwise `fallback`'s preset tiles
 ## on that machine with the default handle and every open upgrade.
 func loadout(fallback: String) -> Dictionary:
-	var deck := Loadout.selected(Persist.profile)
-	if Loadout.problems(Persist.profile, deck, Persist.unlocked()).is_empty():
-		return {"machine": String(deck["engine"]), "handle": Loadout.handle_of(deck), "tiles": deck["tiles"], "pool": Loadout.pool(Persist.profile, deck)}
+	var tileset := Loadout.selected(Persist.profile)
+	if Loadout.problems(Persist.profile, tileset, Persist.unlocked()).is_empty():
+		return {"machine": String(tileset["engine"]), "handle": Loadout.handle_of(tileset), "tiles": tileset["tiles"], "pool": Loadout.pool(Persist.profile, tileset)}
 	var m := fallback if Loadout.machine_open(Persist.profile, fallback, Persist.unlocked()) else "judgment"
 	return {"machine": m, "handle": Loadout.DEFAULT_HANDLE, "tiles": {}, "pool": Loadout.pool(Persist.profile, {})}
 

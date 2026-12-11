@@ -175,7 +175,7 @@
  "overkill_per_100": 10,
  "overkill_cap": 25,
  "endless_growth": 1.45,
- "deck": {
+ "tileset": {
   "size": 60,
   "per_wheel": 6,
   "budget": 100,

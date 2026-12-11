@@ -78,10 +78,10 @@ func _run() -> void:
 	main.show_screen("setup")
 	await wait(1.0)
 	await snap("setup")
-	for pg in ["decks", "machine", "handle", "tiles", "pool"]:
-		main.show_screen("deck", {"page": pg})
+	for pg in ["tilesets", "machine", "handle", "tiles", "pool"]:
+		main.show_screen("tileset", {"page": pg})
 		await wait(0.6)
-		await snap("deck_" + pg)
+		await snap("tileset_" + pg)
 	if OS.get_cmdline_user_args().has("--pacts"):
 		# Pact cards with real text (the smoke profile has none unlocked).
 		var un: Array = Persist.profile.get("unlocked", [])
@@ -120,7 +120,7 @@ func _run() -> void:
 	await wait(2.0)
 	await snap("game")
 	var g: Node = main.current
-	# Deck-building showcase: special tiles, hazards and enchantments in view.
+	# Tileset-building showcase: special tiles, hazards and enchantments in view.
 	if OS.get_cmdline_user_args().has("--tiles"):
 		var rs: RoundState = Game.run.round
 		var show := [["lantern", "gilded"], ["bomb", "sealed"], ["elysium", "cracked"]]

@@ -1,13 +1,13 @@
 class_name Loadout
 extends RefCounted
-## The player's deck: the good tiles their wheels are dealt from, plus the
-## upgrade pool the Forge and boon cards draw on. Built outside a run (the Deck
+## The player's tileset: the good tiles their wheels are dealt from, plus the
+## upgrade pool the Forge and boon cards draw on. Built outside a run (the Tileset
 ## screen) and stored in the profile:
-##   profile.decks = [{"name", "engine" (machine base), "handle", "tiles": {type: count}, "banned": [upgrade ids]}]
-##   profile.deck  = index of the selected deck
-## Bad tiles (Tartarus, Void) and hazards are never in the deck: the engine's
+##   profile.tilesets = [{"name", "engine" (machine base), "handle", "tiles": {type: count}, "banned": [upgrade ids]}]
+##   profile.tileset  = index of the selected tileset
+## Bad tiles (Tartarus, Void) and hazards are never in the tileset: the engine's
 ## `bad` profile, the round and the round conditions add them.
-## Limits (rules.deck): exactly `size` tiles, a per-type `cap`, a point
+## Limits (rules.tileset): exactly `size` tiles, a per-type `cap`, a point
 ## `budget` (each tile type has a `cost`), at most `special_slots` special
 ## kinds. Clearing Chronicle chapters (`unlocks` in chronicle.json) adds
 ## special tiles, upgrades, budget and caps.
@@ -15,7 +15,7 @@ extends RefCounted
 const BASE_TILES: Array[String] = ["elysium", "asphodel", "obol", "wild"]
 
 static func rules() -> Dictionary:
-	return ContentDB.db().rules["deck"]
+	return ContentDB.db().rules["tileset"]
 
 static func size() -> int:
 	return int(rules()["size"])
@@ -82,7 +82,7 @@ static func lock_note(kind: String, id: String) -> String:
 		return "Unlock: clear %s in the Chronicle." % ContentDB.db().chapter(ch)["title"]
 	return "Unlock in the Underworld."
 
-## What clearing a chapter adds to the Deck of Fates, as one line.
+## What clearing a chapter adds to the Tileset of Fates, as one line.
 static func chapter_gifts(id: String) -> String:
 	var db := ContentDB.db()
 	var u: Dictionary = db.chapter(id).get("unlocks", {})
@@ -96,7 +96,7 @@ static func chapter_gifts(id: String) -> String:
 	for up: Variant in u.get("upgrades", []):
 		bits.append(String(db.upgrade(String(up))["name"]))
 	if int(u.get("budget", 0)) > 0:
-		bits.append("+%d deck points" % int(u["budget"]))
+		bits.append("+%d tileset points" % int(u["budget"]))
 	var caps: Dictionary = u.get("caps", {})
 	for t: String in caps:
 		bits.append("+%d max %s" % [int(caps[t]), db.tiles[t]["name"]])
@@ -121,32 +121,38 @@ static func cap(profile: Dictionary, type: String) -> int:
 	var base := int((rules()["tiles"] as Dictionary).get(type, {}).get("cap", 0))
 	return base + int((rewards(profile)["caps"] as Dictionary).get(type, 0))
 
-# -------------------------------------------------------------- decks ---
+# -------------------------------------------------------------- tilesets ---
 
 static func preset(engine: String) -> Dictionary:
 	var db := ContentDB.db()
 	var m: Dictionary = db.machines.get(engine, db.machines["judgment"])
-	var tiles: Dictionary = m.get("deck", db.machines["judgment"]["deck"])
-	return {"name": String(m["name"]).replace(" Engine", "") + " Deck", "engine": String(m["id"]), "handle": DEFAULT_HANDLE,
+	var tiles: Dictionary = m.get("tileset", db.machines["judgment"]["tileset"])
+	return {"name": String(m["name"]).replace(" Engine", "") + " Tileset", "engine": String(m["id"]), "handle": DEFAULT_HANDLE,
 		"tiles": tiles.duplicate(), "banned": []}
 
 const DEFAULT_HANDLE := "bone"
 
-static func handle_of(deck: Dictionary) -> String:
-	return String(deck.get("handle", DEFAULT_HANDLE))
+static func handle_of(tileset: Dictionary) -> String:
+	return String(tileset.get("handle", DEFAULT_HANDLE))
 
-## The profile's decks, seeded with the Judgment preset the first time.
-static func decks(profile: Dictionary) -> Array:
-	var d: Array = profile.get("decks", [])
+## The profile's tilesets, seeded with the Judgment preset the first time.
+static func tilesets(profile: Dictionary) -> Array:
+	# Profiles saved before the rename kept them under "decks" / "deck".
+	if profile.has("decks") and not profile.has("tilesets"):
+		profile["tilesets"] = profile["decks"]
+		profile["tileset"] = int(profile.get("deck", 0))
+		profile.erase("decks")
+		profile.erase("deck")
+	var d: Array = profile.get("tilesets", [])
 	if d.is_empty():
 		d.append(preset("judgment"))
-		profile["decks"] = d
-		profile["deck"] = 0
+		profile["tilesets"] = d
+		profile["tileset"] = 0
 	return d
 
 static func selected(profile: Dictionary) -> Dictionary:
-	var d := decks(profile)
-	var i := clampi(int(profile.get("deck", 0)), 0, d.size() - 1)
+	var d := tilesets(profile)
+	var i := clampi(int(profile.get("tileset", 0)), 0, d.size() - 1)
 	return d[i]
 
 static func count(tiles: Dictionary) -> int:
@@ -171,13 +177,13 @@ static func special_kinds(tiles: Dictionary) -> Array[String]:
 static func special_limit() -> int:
 	return int(ContentDB.db().rules.get("special_slots", 3))
 
-## Every reason the deck cannot be played (empty = valid).
-static func problems(profile: Dictionary, deck: Dictionary, unlocked: Array = []) -> Array[String]:
+## Every reason the tileset cannot be played (empty = valid).
+static func problems(profile: Dictionary, tileset: Dictionary, unlocked: Array = []) -> Array[String]:
 	var out: Array[String] = []
-	var tiles: Dictionary = deck.get("tiles", {})
+	var tiles: Dictionary = tileset.get("tiles", {})
 	var n := count(tiles)
 	if n != size():
-		out.append("The deck holds %d tiles; it needs exactly %d." % [n, size()])
+		out.append("The tileset holds %d tiles; it needs exactly %d." % [n, size()])
 	var c := cost(tiles)
 	if c > budget(profile):
 		out.append("It costs %d points; the budget is %d." % [c, budget(profile)])
@@ -191,11 +197,11 @@ static func problems(profile: Dictionary, deck: Dictionary, unlocked: Array = []
 			out.append("At most %d %s." % [cap(profile, t), nm])
 	if special_kinds(tiles).size() > special_limit():
 		out.append("At most %d kinds of special tile." % special_limit())
-	if pool_size(profile, deck) < min_pool(profile):
+	if pool_size(profile, tileset) < min_pool(profile):
 		out.append("The upgrade pool needs at least %d upgrades." % min_pool(profile))
-	if not machine_open(profile, String(deck.get("engine", "")), unlocked):
+	if not machine_open(profile, String(tileset.get("engine", "")), unlocked):
 		out.append("The machine is not unlocked.")
-	if not handle_open(profile, handle_of(deck)):
+	if not handle_open(profile, handle_of(tileset)):
 		out.append("The handle is not unlocked.")
 	return out
 
@@ -206,10 +212,10 @@ static func poolable(id: String) -> bool:
 	var def := ContentDB.db().upgrade(id)
 	return String(def.get("slot", "")) != "structure"
 
-## Ids the Forge and boons may offer in a run with this deck: open upgrades
+## Ids the Forge and boons may offer in a run with this tileset: open upgrades
 ## not banned (Structure always stays).
-static func pool(profile: Dictionary, deck: Dictionary) -> Array:
-	var banned: Array = deck.get("banned", [])
+static func pool(profile: Dictionary, tileset: Dictionary) -> Array:
+	var banned: Array = tileset.get("banned", [])
 	var out: Array = []
 	for id: String in ContentDB.db().upgrade_order:
 		if not upgrade_open(profile, id):
@@ -219,9 +225,9 @@ static func pool(profile: Dictionary, deck: Dictionary) -> Array:
 		out.append(id)
 	return out
 
-static func pool_size(profile: Dictionary, deck: Dictionary) -> int:
+static func pool_size(profile: Dictionary, tileset: Dictionary) -> int:
 	var n := 0
-	for id: String in pool(profile, deck):
+	for id: String in pool(profile, tileset):
 		if poolable(id):
 			n += 1
 	return n
@@ -236,9 +242,9 @@ static func min_pool(profile: Dictionary) -> int:
 
 # ------------------------------------------------------------ dealing ---
 
-## Deals the deck into Grid.MAX_WHEELS piles, one per wheel the machine may
+## Deals the tileset into Grid.MAX_WHEELS piles, one per wheel the machine may
 ## ever have: types in a seeded order, dealt round-robin from a seeded start,
-## so every wheel carries close to the deck's proportions.
+## so every wheel carries close to the tileset's proportions.
 static func deal(tiles: Dictionary, seed_value: int) -> Array:
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash(seed_value * 31 + 977)
@@ -264,7 +270,7 @@ static func deal(tiles: Dictionary, seed_value: int) -> Array:
 	return piles
 
 ## Bad tiles for wheel `wi`: the engine's Tartarus (+1 for wheels forged from
-## rules.deck.late_tartarus_round on) and a Void on every `void_every`-th wheel.
+## rules.tileset.late_tartarus_round on) and a Void on every `void_every`-th wheel.
 static func bad_for(engine: String, wi: int, round_index: int) -> Dictionary:
 	var m: Dictionary = ContentDB.db().machines.get(engine, {})
 	var bad: Dictionary = m.get("bad", {"tartarus": 1, "void_every": 3})
@@ -278,15 +284,15 @@ static func bad_for(engine: String, wi: int, round_index: int) -> Dictionary:
 
 ## The composition of wheel `wi` for this run: its pile plus bad tiles.
 static func wheel_comp(run: RunState, wi: int) -> Dictionary:
-	var piles := deal(run.deck, run.seed_value)
+	var piles := deal(run.tileset, run.seed_value)
 	var comp: Dictionary = (piles[clampi(wi, 0, piles.size() - 1)] as Dictionary).duplicate()
 	var bad := bad_for(run.machine, wi, run.round_index)
 	for t: String in bad:
 		comp[t] = int(comp.get(t, 0)) + int(bad[t])
 	return comp
 
-## A freshly built wheel `wi` (or [] when the run has no deck: old saves).
+## A freshly built wheel `wi` (or [] when the run has no tileset: old saves).
 static func build(run: RunState, wi: int) -> Array:
-	if run.deck.is_empty():
+	if run.tileset.is_empty():
 		return []
 	return RunFlow.build_wheel(wheel_comp(run, wi), run.uid_source())

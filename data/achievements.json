@@ -110,7 +110,7 @@
  {
   "id": "architect",
   "name": "Architect of Fate",
-  "desc": "Change a deck in the Deck of Fates.",
+  "desc": "Change a tileset in the Tileset of Fates.",
   "legacy": 3,
   "unlock": "",
   "icon": "extra/grimoire",

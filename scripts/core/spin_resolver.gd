@@ -886,7 +886,7 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 		"window": types, "cats": cats, "rows": R, "lines": line_wins, "combos": combo_hits, "wins": wins, "longest": longest,
 		"souls": int(round(souls)), "claims": int(round(claims)), "mult": mult, "xmult": xmult, "score": score,
 		"points": points, "breakdown": breakdown, "triggered": trig.keys(),
-		# Deck-building state the collect step applies (see _apply_tile_effects).
+		# Tileset-building state the collect step applies (see _apply_tile_effects).
 		"exploded": exploded, "cracked": cracked, "boughs": boughs, "plagues": plagues, "chained": chained,
 		"hourglass": int(visible.get("hourglass", 0)) > 0, "cursed": int(visible.get("cursed_coin", 0)),
 	}

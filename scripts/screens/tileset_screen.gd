@@ -1,6 +1,6 @@
 extends GrimoireScreen
-## The Deck of Fates: build the loadout a run starts from, outside gameplay.
-##   Decks: every saved deck (select, copy, delete, rename) and new decks
+## The Tileset of Fates: build the loadout a run starts from, outside gameplay.
+##   Tilesets: every saved tileset (select, copy, delete, rename) and new tilesets
 ##          from the unlocked Engines' presets.
 ##   Tiles: the good tiles the wheels are dealt from (exact size, per-type
 ##          caps, a point budget, a limit on special kinds). Tartarus, Void
@@ -9,7 +9,7 @@ extends GrimoireScreen
 ## Everything is stored in the profile (Loadout) and saved on each change.
 
 const CHAPTERS := [
-	["decks", "Your Decks", "extra/grimoire"],
+	["tilesets", "Your Tilesets", "extra/grimoire"],
 	["machine", "Machine", "@setup/judgment_engine"],
 	["handle", "Handle", "extra/scythe"],
 	["tiles", "Tiles", "tiles/elysium"],
@@ -20,16 +20,16 @@ const ENGINE_ART := {"judgment": "setup/judgment_engine", "ferryman": "setup/fer
 ## The guided tour (after the tutorial, the first visit, or "Guided tour"):
 ## do = next (Continue), open:<page> (open that chapter), minus:/plus:<tile>.
 const TOUR := [
-	{"do": "next", "at": "summary", "say": "This is the [b]Deck of Fates[/b], my lord. Every run is built from the deck selected here: its [color=#f4c95d]machine[/color], its [color=#f4c95d]handle[/color], its [color=#f4c95d]tiles[/color] and its [color=#f4c95d]upgrade pool[/color]. This panel shows the deck in use and whether it is ready."},
-	{"do": "open:decks", "at": "idx:decks", "say": "Open [b]YOUR DECKS[/b]."},
-	{"do": "next", "at": "grid", "say": "Keep as many decks as you like. [b]Copy[/b] one to experiment, rename it at the top, and [b]Select[/b] the one to play. Starter decks below come from the original Engines."},
+	{"do": "next", "at": "summary", "say": "This is the [b]Tileset of Fates[/b], my lord. Every run is built from the tileset selected here: its [color=#f4c95d]machine[/color], its [color=#f4c95d]handle[/color], its [color=#f4c95d]tiles[/color] and its [color=#f4c95d]upgrade pool[/color]. This panel shows the tileset in use and whether it is ready."},
+	{"do": "open:tilesets", "at": "idx:tilesets", "say": "Open [b]YOUR TILESETS[/b]."},
+	{"do": "next", "at": "grid", "say": "Keep as many tilesets as you like. [b]Copy[/b] one to experiment, rename it at the top, and [b]Select[/b] the one to play. Starter tilesets below come from the original Engines."},
 	{"do": "open:machine", "at": "idx:machine", "say": "Now the [b]MACHINE[/b]."},
 	{"do": "next", "at": "grid", "say": "The machine base gives its own power, and decides the bad tiles every wheel carries: Tartarus, sometimes a Void. Clearing chapters of the Chronicle unlocks new machines."},
 	{"do": "open:handle", "at": "idx:handle", "say": "Then the [b]HANDLE[/b]."},
 	{"do": "next", "at": "grid", "say": "Your lever works each time you pull it: every few pulls, on the first or the last, after a dead spin... Choose one that suits your machine."},
 	{"do": "open:tiles", "at": "idx:tiles", "say": "Now the heart of it: the [b]TILES[/b]."},
-	{"do": "minus:asphodel", "at": "step:asphodel", "say": "Your wheels are dealt from exactly [b]60 good tiles[/b]. Each tile costs points from your budget and has a maximum, so no deck is all Elysium. Press [b]−[/b] on Asphodel."},
-	{"do": "plus:obol", "at": "step:obol", "say": "The deck is one short. Press [b]+[/b] on Obol to fill the gap: more Soul Points, a little less salvation."},
+	{"do": "minus:asphodel", "at": "step:asphodel", "say": "Your wheels are dealt from exactly [b]60 good tiles[/b]. Each tile costs points from your budget and has a maximum, so no tileset is all Elysium. Press [b]−[/b] on Asphodel."},
+	{"do": "plus:obol", "at": "step:obol", "say": "The tileset is one short. Press [b]+[/b] on Obol to fill the gap: more Soul Points, a little less salvation."},
 	{"do": "next", "at": "summary", "say": "Keep it at 60 tiles and within the budget, or the run falls back to the Judgment preset. [color=#e0473f]Tartarus, Void and hazards[/color] are added by the game: you never pick them."},
 	{"do": "open:pool", "at": "idx:pool", "say": "Last, the [b]UPGRADE POOL[/b]."},
 	{"do": "next", "at": "grid", "say": "Turn upgrades [color=#8fe9a0]IN[/color] or [color=#ff8a7a]OUT[/color] of what the Forge and boon cards may offer. Narrow it to chase a build, but at least 40 must stay in."},
@@ -44,7 +44,7 @@ var _pool_btns := {}    # upgrade id -> Button
 
 func setup(args: Dictionary) -> void:
 	back_target = String(args.get("back", "menu"))
-	build_grimoire("The Deck of Fates", "Choose the tiles your wheels are dealt from and the upgrades the Fates may offer.", CHAPTERS)
+	build_grimoire("The Tileset of Fates", "Choose the tiles your wheels are dealt from and the upgrades the Fates may offer.", CHAPTERS)
 	_summary = UI.rich("", 14)
 	_summary.fit_content = true
 	_index_box.add_child(UI.divider())
@@ -55,10 +55,10 @@ func setup(args: Dictionary) -> void:
 	var guide := UI.button("GUIDED TOUR", func() -> void: _start_tour())
 	_plate_button(guide, "setup/back_button", 15)
 	guide.custom_minimum_size = Vector2(0, 38)
-	guide.tooltip_text = "Charon walks you through building a deck."
+	guide.tooltip_text = "Charon walks you through building a tileset."
 	_index_box.add_child(guide)
-	var tour := bool(args.get("tour", false)) or not bool(Persist.settings.get("deck_tour_done", false))
-	_open("decks" if tour else String(args.get("page", "decks")))
+	var tour := bool(args.get("tour", false)) or not (bool(Persist.settings.get("tileset_tour_done", false)) or bool(Persist.settings.get("deck_tour_done", false)))
+	_open("tilesets" if tour else String(args.get("page", "tilesets")))
 	(_index_btns[_chapter] as Button).grab_focus.call_deferred()
 	if tour:
 		_start_tour.call_deferred()
@@ -87,7 +87,7 @@ func _tour_did(action: String) -> void:
 	if _tour_i >= TOUR.size():
 		_tour_i = -1
 		_coach.hide_task()
-		Persist.settings["deck_tour_done"] = true
+		Persist.settings["tileset_tour_done"] = true
 		Persist.save_settings()
 		return
 	# Skip an "open" step for the page already showing.
@@ -124,7 +124,7 @@ func go_back() -> void:
 func _profile() -> Dictionary:
 	return Persist.profile
 
-func _deck() -> Dictionary:
+func _tileset() -> Dictionary:
 	return Loadout.selected(_profile())
 
 func _save() -> void:
@@ -140,7 +140,7 @@ func _fill_page(id: String) -> void:
 	_pool_btns.clear()
 	_tour_did.call_deferred("open:" + id)
 	match id:
-		"decks": _page_decks()
+		"tilesets": _page_tilesets()
 		"machine": _page_machines()
 		"handle": _page_handles()
 		"tiles": _page_tiles()
@@ -151,7 +151,7 @@ func _fill_page(id: String) -> void:
 
 func _update_summary() -> void:
 	var p := _profile()
-	var d := _deck()
+	var d := _tileset()
 	var tiles: Dictionary = d["tiles"]
 	var n := Loadout.count(tiles)
 	var c := Loadout.cost(tiles)
@@ -175,28 +175,28 @@ func _small(text: String, cb: Callable, w: int = 0) -> Button:
 	b.custom_minimum_size = Vector2(maxf(w, 36), 34)
 	return b
 
-# ---------------------------------------------------------------- decks ---
+# ---------------------------------------------------------------- tilesets ---
 
-func _page_decks() -> void:
+func _page_tilesets() -> void:
 	var p := _profile()
-	var decks := Loadout.decks(p)
-	var sel := clampi(int(p.get("deck", 0)), 0, decks.size() - 1)
-	# Rename the selected deck in the header.
+	var tilesets := Loadout.tilesets(p)
+	var sel := clampi(int(p.get("tileset", 0)), 0, tilesets.size() - 1)
+	# Rename the selected tileset in the header.
 	var name_edit := LineEdit.new()
-	name_edit.text = String(decks[sel]["name"])
+	name_edit.text = String(tilesets[sel]["name"])
 	name_edit.max_length = 28
 	name_edit.custom_minimum_size = Vector2(240, 34)
 	name_edit.add_theme_stylebox_override("normal", UI.sbox("setup/seed_field", Color.WHITE, Vector4(8, 0, 8, 0)))
 	name_edit.add_theme_stylebox_override("focus", UI.sbox("setup/seed_field", Color(1.2, 1.15, 1.3), Vector4(8, 0, 8, 0)))
-	name_edit.tooltip_text = "Rename the selected deck."
+	name_edit.tooltip_text = "Rename the selected tileset."
 	name_edit.text_changed.connect(func(t: String) -> void:
 		if t.strip_edges() != "":
-			decks[sel]["name"] = t.strip_edges()
+			tilesets[sel]["name"] = t.strip_edges()
 			_save())
 	_filters.add_child(name_edit)
-	_section("Saved decks")
-	for i in decks.size():
-		var d: Dictionary = decks[i]
+	_section("Saved tilesets")
+	for i in tilesets.size():
+		var d: Dictionary = tilesets[i]
 		var tiles: Dictionary = d["tiles"]
 		var bits: PackedStringArray = []
 		for t: String in tiles:
@@ -213,25 +213,25 @@ func _page_decks() -> void:
 		else:
 			acts.add_child(_small("Select", func() -> void:
 				Sfx.play("commit")
-				p["deck"] = idx
+				p["tileset"] = idx
 				_save()
-				_open("decks"), 96))
+				_open("tilesets"), 96))
 		acts.add_child(_small("Copy", func() -> void:
-			var cp: Dictionary = decks[idx].duplicate(true)
+			var cp: Dictionary = tilesets[idx].duplicate(true)
 			cp["name"] = "%s (copy)" % cp["name"]
-			decks.append(cp)
-			p["deck"] = decks.size() - 1
+			tilesets.append(cp)
+			p["tileset"] = tilesets.size() - 1
 			_save()
-			_open("decks"), 96))
-		if decks.size() > 1:
+			_open("tilesets"), 96))
+		if tilesets.size() > 1:
 			acts.add_child(_small("Delete", func() -> void: _confirm_delete(idx), 96))
 		var hname := String(ContentDB.db().handles.get(Loadout.handle_of(d), {}).get("name", "-"))
 		var c := _card(_icon_tex(_machine_icon(String(d["engine"]))), String(d["name"]), UI.GOLD if i == sel else LIGHT, tags.replace(" · %d pts" % Loadout.cost(tiles), " · %s · %d pts" % [hname, Loadout.cost(tiles)]), ", ".join(bits), false, "", false, acts)
 		c.custom_minimum_size.y = 96
-	_section("Starter decks")
+	_section("Starter tilesets")
 	for eid: String in ContentDB.db().machine_order:
 		var m: Dictionary = ContentDB.db().machines[eid]
-		if not m.has("deck"):
+		if not m.has("tileset"):
 			continue
 		var open := Loadout.machine_open(p, eid, Persist.unlocked())
 		var bad: Dictionary = m.get("bad", {})
@@ -243,13 +243,13 @@ func _page_decks() -> void:
 		var act: Control = null
 		if open:
 			var e := eid
-			act = _small("New deck", func() -> void:
+			act = _small("New tileset", func() -> void:
 				Sfx.play("commit")
-				decks.append(Loadout.preset(e))
-				p["deck"] = decks.size() - 1
+				tilesets.append(Loadout.preset(e))
+				p["tileset"] = tilesets.size() - 1
 				_save()
 				_open("tiles"), 120)
-		_card(_icon_tex(_machine_icon(eid)), String(m["name"]).replace("Engine", "Deck"), LIGHT, "Starter deck on the %s" % m["name"], desc, not open, Loadout.lock_note("machine", eid), false, act)
+		_card(_icon_tex(_machine_icon(eid)), String(m["name"]).replace("Engine", "Tileset"), LIGHT, "Starter tileset on the %s" % m["name"], desc, not open, Loadout.lock_note("machine", eid), false, act)
 
 func _machine_icon(id: String) -> String:
 	return String(ContentDB.db().machines.get(id, {}).get("icon", "@setup/judgment_engine"))
@@ -280,11 +280,11 @@ func _page_machines() -> void:
 		var desc := "%s\n[color=#9d90bd]%s.%s[/color]" % [m["desc"], _bad_text(m), (" Starts with " + ", ".join(relics) + ".") if not relics.is_empty() else ""]
 		var act: Control = null
 		if open:
-			act = _use_button(_deck()["engine"] == eid, func() -> void:
-				_deck()["engine"] = eid
+			act = _use_button(_tileset()["engine"] == eid, func() -> void:
+				_tileset()["engine"] = eid
 				_save()
 				_open("machine"))
-		var c := _card(_icon_tex(_machine_icon(eid)), String(m["name"]), UI.GOLD if _deck()["engine"] == eid else LIGHT, "Machine base", desc, not open, Loadout.lock_note("machine", eid), false, act)
+		var c := _card(_icon_tex(_machine_icon(eid)), String(m["name"]), UI.GOLD if _tileset()["engine"] == eid else LIGHT, "Machine base", desc, not open, Loadout.lock_note("machine", eid), false, act)
 		c.set_meta("search", ("%s %s" % [m["name"], m["desc"]]).to_lower())
 
 # --------------------------------------------------------------- handle ---
@@ -297,11 +297,11 @@ func _page_handles() -> void:
 		var open := Loadout.handle_open(p, hid)
 		var act: Control = null
 		if open:
-			act = _use_button(Loadout.handle_of(_deck()) == hid, func() -> void:
-				_deck()["handle"] = hid
+			act = _use_button(Loadout.handle_of(_tileset()) == hid, func() -> void:
+				_tileset()["handle"] = hid
 				_save()
 				_open("handle"))
-		_card(_icon_tex(String(h.get("icon", "extra/scythe"))), String(h["name"]), UI.GOLD if Loadout.handle_of(_deck()) == hid else LIGHT, "Handle: works when pulled", String(h["desc"]), not open, Loadout.lock_note("handle", hid), false, act)
+		_card(_icon_tex(String(h.get("icon", "extra/scythe"))), String(h["name"]), UI.GOLD if Loadout.handle_of(_tileset()) == hid else LIGHT, "Handle: works when pulled", String(h["desc"]), not open, Loadout.lock_note("handle", hid), false, act)
 
 func _use_button(in_use: bool, cb: Callable) -> Control:
 	if in_use:
@@ -319,25 +319,25 @@ func _nth(n: int) -> String:
 
 func _confirm_delete(idx: int) -> void:
 	var p := _profile()
-	var decks := Loadout.decks(p)
+	var tilesets := Loadout.tilesets(p)
 	var o := Control.new()
 	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(o)
 	o.add_child(UI.dim_overlay())
 	var v := UI.vbox(10)
-	v.add_child(UI.banner("Delete this deck?", 20))
-	v.add_child(UI.label("\"%s\" will be gone for good." % decks[idx]["name"], 15))
+	v.add_child(UI.banner("Delete this tileset?", 20))
+	v.add_child(UI.label("\"%s\" will be gone for good." % tilesets[idx]["name"], 15))
 	var h := UI.hbox(10)
 	var keep := UI.button("Keep it", func() -> void: o.queue_free(), 180)
 	h.add_child(keep)
 	h.add_child(UI.button("Delete", func() -> void:
-		decks.remove_at(idx)
-		var s := int(p.get("deck", 0))
+		tilesets.remove_at(idx)
+		var s := int(p.get("tileset", 0))
 		if s >= idx and s > 0:
-			p["deck"] = s - 1
+			p["tileset"] = s - 1
 		_save()
 		o.queue_free()
-		_open("decks"), 180))
+		_open("tilesets"), 180))
 	v.add_child(h)
 	UI.center_in(o, UI.skinned(v, "modal_frame"))
 	keep.grab_focus.call_deferred()
@@ -347,7 +347,7 @@ func _confirm_delete(idx: int) -> void:
 func _page_tiles() -> void:
 	var p := _profile()
 	var db := ContentDB.db()
-	var d := _deck()
+	var d := _tileset()
 	var tiles: Dictionary = d["tiles"]
 	_filters.add_child(_small("Fill with Asphodel", func() -> void:
 		var gap := Loadout.size() - Loadout.count(tiles)
@@ -383,7 +383,7 @@ func _page_tiles() -> void:
 ## − count + for one tile type (shift-click moves 5).
 func _stepper(t: String) -> Control:
 	var h := UI.hbox(4)
-	var tiles: Dictionary = _deck()["tiles"]
+	var tiles: Dictionary = _tileset()["tiles"]
 	var step := func(dir: int) -> void:
 		var p := _profile()
 		var n := 5 if Input.is_key_pressed(KEY_SHIFT) else 1
@@ -392,11 +392,11 @@ func _stepper(t: String) -> Control:
 		if dir > 0:
 			nxt = mini(nxt, cur + maxi(0, Loadout.size() - Loadout.count(tiles)))
 			if cur == 0 and ContentDB.db().is_special(t) and Loadout.special_kinds(tiles).size() >= Loadout.special_limit():
-				main.show_toast("At most %d kinds of special tile in a deck." % Loadout.special_limit())
+				main.show_toast("At most %d kinds of special tile in a tileset." % Loadout.special_limit())
 				return
 		if nxt == cur:
 			if dir > 0:
-				main.show_toast("The deck is full (%d tiles) or this tile is at its maximum." % Loadout.size())
+				main.show_toast("The tileset is full (%d tiles) or this tile is at its maximum." % Loadout.size())
 			_tour_did("%s:%s" % ["plus" if dir > 0 else "minus", t])   # the lesson still moves on
 			return
 		tiles[t] = nxt
@@ -417,7 +417,7 @@ func _stepper(t: String) -> Control:
 func _page_pool() -> void:
 	var p := _profile()
 	var db := ContentDB.db()
-	var d := _deck()
+	var d := _tileset()
 	var opts: Array = [["", "All", LIGHT], ["in", "In", Color("#8fe9a0")], ["out", "Out", Color("#ff8a7a")]]
 	_filter_buttons(opts)
 	for rar in ContentDB.RARITIES:
@@ -442,12 +442,12 @@ func _page_pool() -> void:
 func _pool_toggle(id: String) -> Button:
 	var b := _small("", func() -> void: pass, 96)
 	var paint := func() -> void:
-		var out: bool = (_deck()["banned"] as Array).has(id)
+		var out: bool = (_tileset()["banned"] as Array).has(id)
 		b.text = "OUT" if out else "IN POOL"
 		b.add_theme_color_override("font_color", Color("#ff8a7a") if out else Color("#8fe9a0"))
 	b.pressed.connect(func() -> void:
 		var p := _profile()
-		var d := _deck()
+		var d := _tileset()
 		var banned: Array = d["banned"]
 		if banned.has(id):
 			banned.erase(id)

@@ -173,11 +173,11 @@ Music lives in `assets/audio/music/`. Playlists are matched by file-name prefix.
 
 ## 10. Machine bases (21) and handles (10) (must have)
 
-Chosen per deck in the Deck of Fates (Machine and Handle pages). They currently borrow upgrade icons.
+Chosen per tileset in the Tileset of Fates (Machine and Handle pages). They currently borrow upgrade icons.
 
 ### Machine bases
 
-- **Card art:** one portrait per machine, matching the four existing Engine cards in `assets/ui/screens/setup/` (`judgment_engine.png` etc., about 194x203, transparent background). It is shown in the Deck of Fates, on the setup screen and in the Codex. Hooking it up: the machine's `icon` in `data/machines.json` (`@setup/<id>` for setup-sheet art).
+- **Card art:** one portrait per machine, matching the four existing Engine cards in `assets/ui/screens/setup/` (`judgment_engine.png` etc., about 194x203, transparent background). It is shown in the Tileset of Fates, on the setup screen and in the Codex. Hooking it up: the machine's `icon` in `data/machines.json` (`@setup/<id>` for setup-sheet art).
 - **Cabinet skin (optional, later):** a full cabinet in the layout of `assets/source/slot-machine.png` (1254x1254: towers, window+pillar unit, crest, beam, arched base), so the machine on screen changes with the base. Without it every machine uses the current cabinet.
 
 | Done | Machine | Id | Effect | Art idea | Unlock |

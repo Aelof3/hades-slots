@@ -25,7 +25,7 @@
    }
   ],
   "upgrades": [],
-  "deck": {
+  "tileset": {
    "elysium": 36,
    "asphodel": 18,
    "obol": 3,
@@ -76,7 +76,7 @@
   "upgrades": [
    "spare_change"
   ],
-  "deck": {
+  "tileset": {
    "elysium": 28,
    "asphodel": 20,
    "obol": 10,
@@ -116,7 +116,7 @@
   "upgrades": [
    "consolation"
   ],
-  "deck": {
+  "tileset": {
    "elysium": 36,
    "asphodel": 21,
    "wild": 3
@@ -156,7 +156,7 @@
    "hellfire_harvest",
    "cerberus_watch"
   ],
-  "deck": {
+  "tileset": {
    "elysium": 32,
    "asphodel": 25,
    "wild": 3
