@@ -120,6 +120,21 @@ func _run() -> void:
 	await wait(2.0)
 	await snap("game")
 	var g: Node = main.current
+	if OS.get_cmdline_user_args().has("--showcase"):
+		# A picked card in the spotlight: rays centred on it, running off-screen.
+		RunFlow.make_boon_offer(Game.run)
+		var m := BoonModal.new()
+		g.call("_set_overlay", m)
+		m.open(Game.run)
+		await wait(0.8)
+		var cards: Array = m.get("_cards")
+		UI.showcase_card(cards[cards.size() - 1], m, UI.rarity_color("rare"), cards)
+		await wait(0.55)
+		await snap("showcase_mid")
+		await wait(0.4)
+		await snap("showcase_hold")
+		get_tree().quit()
+		return
 	# Tileset-building showcase: special tiles, hazards and enchantments in view.
 	if OS.get_cmdline_user_args().has("--tiles"):
 		var rs: RoundState = Game.run.round

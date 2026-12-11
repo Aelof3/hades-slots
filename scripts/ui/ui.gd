@@ -503,9 +503,15 @@ static func showcase_card(card: Control, host: Control, color: Color, others: Ar
 		(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
 	host.add_child(ghost)
 	ghost.z_index = 80
-	ghost.global_position = g.position
-	ghost.size = g.size
-	ghost.pivot_offset = g.size * 0.5
+	# The copy may need more room than the original had (its minimum size):
+	# size it first, then pivot on its true middle, so it scales in place
+	# and lands exactly in the centre of the screen.
+	ghost.modulate = Color.WHITE
+	ghost.size = Vector2(maxf(g.size.x, ghost.get_combined_minimum_size().x), maxf(g.size.y, ghost.get_combined_minimum_size().y))
+	# `position` (not global_position, which is the scaled origin) so the
+	# pivot keeps the card centred while it grows; top_level = screen space.
+	ghost.position = g.get_center() - ghost.size * 0.5
+	ghost.pivot_offset = ghost.size * 0.5
 	card.modulate.a = 0.0
 	# A rarity-coloured halo drawn behind the card.
 	var halo := Control.new()
@@ -515,14 +521,31 @@ static func showcase_card(card: Control, host: Control, color: Color, others: Ar
 	halo.size = host.get_viewport_rect().size
 	var power := [0.0]
 	halo.draw.connect(func() -> void:
-		var c := ghost.global_position + ghost.size * 0.5
+		if not is_instance_valid(ghost):
+			return
+		# The card's true centre (its transform includes the pivot and the
+		# showcase scale), in the halo's own coordinates.
+		var c := halo.get_global_transform().affine_inverse() * (ghost.get_global_transform() * (ghost.size * 0.5))
 		var p: float = power[0]
-		halo.draw_rect(Rect2(Vector2.ZERO, halo.size), Color(0.02, 0.0, 0.06, 0.45 * p))
+		var vr := halo.get_viewport_rect()
+		halo.draw_rect(Rect2(halo.get_global_transform().affine_inverse() * vr.position, vr.size).grow(200), Color(0.02, 0.0, 0.06, 0.45 * p))
+		# God-rays: soft wedges that run far past every screen edge and fade
+		# along their length, so they never end in a visible ring.
+		var spin := 0.0 if calm else Time.get_ticks_msec() / 6000.0
+		var length := 2600.0
+		for k in 14:
+			var a := spin + TAU * k / 14.0
+			var w := 0.05 + 0.03 * sin(k * 1.7)
+			var a0 := 0.16 * p * (0.8 + 0.2 * sin(k * 2.3))
+			var mid := 0.3
+			var p1 := c + Vector2.from_angle(a - w) * length * mid
+			var p2 := c + Vector2.from_angle(a + w) * length * mid
+			var p3 := c + Vector2.from_angle(a + w) * length
+			var p4 := c + Vector2.from_angle(a - w) * length
+			halo.draw_polygon(PackedVector2Array([c, p2, p1]), PackedColorArray([Color(color, a0), Color(color, a0 * 0.5), Color(color, a0 * 0.5)]))
+			halo.draw_polygon(PackedVector2Array([p1, p2, p3, p4]), PackedColorArray([Color(color, a0 * 0.5), Color(color, a0 * 0.5), Color(color, 0.0), Color(color, 0.0)]))
 		SoulArt.glow(halo, c, 260.0 * p + 40.0, Color(color, 0.5 * p))
-		SoulArt.glow(halo, c, 120.0 * p + 20.0, Color(color.lightened(0.5), 0.6 * p))
-		for k in 12:
-			var a := TAU * k / 12.0 + Time.get_ticks_msec() / 900.0
-			halo.draw_line(c + Vector2(cos(a), sin(a)) * 90.0 * p, c + Vector2(cos(a), sin(a)) * 330.0 * p, Color(color, 0.25 * p), 6.0, true))
+		SoulArt.glow(halo, c, 120.0 * p + 20.0, Color(color.lightened(0.5), 0.6 * p)))
 	host.add_child(halo)
 	host.move_child(halo, ghost.get_index())
 	var redraw := func() -> void:
@@ -534,13 +557,13 @@ static func showcase_card(card: Control, host: Control, color: Color, others: Ar
 		if tree.process_frame.is_connected(redraw):
 			tree.process_frame.disconnect(redraw))
 	Sfx.play("upgrade")
-	var center := host.get_viewport_rect().size * 0.5 - g.size * 0.5
+	var center := host.get_viewport_rect().size * 0.5 - ghost.size * 0.5
 	var tw := host.create_tween().set_parallel(true)
 	for o: Variant in others:
 		if o is Control and is_instance_valid(o) and o != card:
 			tw.tween_property(o, "modulate:a", 0.0, 0.25)
 	var t_move := 0.12 if calm else 0.38
-	tw.tween_property(ghost, "global_position", center, t_move).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
+	tw.tween_property(ghost, "position", center, t_move).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_property(ghost, "scale", Vector2.ONE * (1.0 if calm else 1.45), t_move).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.tween_method(func(v: float) -> void: power[0] = v, 0.0, 1.0, t_move)
 	await tw.finished
