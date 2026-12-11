@@ -253,7 +253,8 @@ func _choice(box: VBoxContainer, id: String, title: String, desc: String, art: S
 	h.offset_bottom = -pad
 	h.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	if art != "":
-		var ic := UI.icon_rect(UI.stex(art), int(minf(tall - 12, 150 if tall > 100 else 64)))
+		var t: Texture2D = UI.stex(art.substr(1)) if art.begins_with("@") else (UI.tile_tex(art.substr(6)) if art.begins_with("tiles/") else (UI.tex("res://assets/icons/%s.png" % art) if art.contains("/") and not art.begins_with("setup/") else UI.stex(art)))
+		var ic := UI.icon_rect(t, int(minf(tall - 12, 150 if tall > 100 else 64)))
 		ic.modulate = Color.WHITE if unlocked else Color(0.6, 0.55, 0.7)
 		h.add_child(ic)
 		if tall <= 100 and tall > 50:
@@ -301,8 +302,9 @@ func _refresh() -> void:
 			continue
 		var probs := Loadout.problems(Persist.profile, dk, Persist.unlocked())
 		var m: Dictionary = db.machines[dk["engine"]]
-		var desc := "%s · %d tiles · %d pts\n%s" % [m["name"], Loadout.count(dk["tiles"]), Loadout.cost(dk["tiles"]), _deck_line(dk["tiles"]) if probs.is_empty() else "Not playable: %s The Engine's preset is used." % probs[0]]
-		_choice(_machine_box, str(i), String(dk["name"]), desc, String(MACHINE_ART.get(String(dk["engine"]), "")) if sel else "", Persist.is_unlocked(String(m["unlock"])), sel,
+		var hd: Dictionary = db.handles.get(Loadout.handle_of(dk), {})
+		var desc := "%s · %s\n%s" % [m["name"], hd.get("name", "-"), (String(m["desc"]) + "\n" + String(hd.get("desc", ""))) if probs.is_empty() else "Not playable: %s The Judgment preset is used." % probs[0]]
+		_choice(_machine_box, str(i), String(dk["name"]), desc, String(m.get("icon", "@setup/judgment_engine")) if sel else "", true, sel,
 			func(x: String) -> void:
 				Persist.profile["deck"] = int(x)
 				Persist.save_profile()

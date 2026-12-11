@@ -16,7 +16,7 @@ func _init() -> void:
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
-		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits", "test_overtime_and_abyss", "test_backdrops", "test_deck_building",
+		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits", "test_overtime_and_abyss", "test_backdrops", "test_deck_building", "test_machines_and_handles",
 	]
 	for t in tests:
 		_current = t
@@ -40,6 +40,7 @@ func check(cond: bool, msg: String) -> void:
 
 func make_run(seed_value: int = 1234, unlocked: Array[String] = []) -> RunState:
 	var run := RunFlow.new_run(seed_value, "judgment", "mortal", "none", unlocked)
+	run.machine = "bare"   # no machine effects: exact-score tests stay about the rule under test
 	RunFlow.begin_play(run)
 	return run
 
@@ -719,8 +720,10 @@ func test_deck_building() -> void:
 	var all := {"story": {"cleared": db.chapter_order.duplicate(), "best": {}}}
 	# Every Engine preset is a legal deck for a brand-new player.
 	for eid in db.machine_order:
+		if not db.machines[eid].has("deck"):
+			continue
 		var d := Loadout.preset(eid)
-		check(Loadout.problems(fresh, d).is_empty(), "%s preset is a valid starting deck: %s" % [eid, Loadout.problems(fresh, d)])
+		check(Loadout.problems(fresh, d, db.unlock_order).is_empty(), "%s preset is a valid starting deck: %s" % [eid, Loadout.problems(fresh, d, db.unlock_order)])
 	# Limits: size, caps, budget, locked tiles, special kinds, the pool.
 	var d2 := Loadout.preset("judgment")
 	d2["tiles"]["elysium"] = 30
@@ -781,6 +784,72 @@ func test_deck_building() -> void:
 	var narrow := RunFlow.new_run(78, "judgment", "mortal", "none", empty, false, {}, ["new_wheel", "golden_laurels"])
 	check(not RunFlow.eligible_upgrade(narrow, db.upgrade("fervour"), narrow.wheels, true), "upgrades outside the pool are never offered")
 	check(RunFlow.eligible_upgrade(narrow, db.upgrade("golden_laurels"), narrow.wheels, true), "pool upgrades are offered")
+
+func test_machines_and_handles() -> void:
+	var db := ContentDB.db()
+	var fresh := {}
+	var all := {"story": {"cleared": db.chapter_order.duplicate(), "best": {}}}
+	check(db.machine_order.size() >= 20 and db.handle_order.size() >= 10, "at least 20 machines and 10 handles")
+	var sigs := {}
+	for id in db.machine_order:
+		var m: Dictionary = db.machines[id]
+		var sig := var_to_str([m.get("effects", []), m.get("upgrades", []), m.get("bad", {}), m.get("start_wheels", 3)])
+		check(not sigs.has(sig), "machine %s is unlike every other" % id)
+		sigs[sig] = true
+		check(Loadout.machine_open(all, id, db.unlock_order), "machine %s can be unlocked" % id)
+		for e: Dictionary in m.get("effects", []):
+			check(Effects.KNOWN_KINDS.has(String(e["kind"])), "machine %s uses a known kind" % id)
+		var run := RunFlow.new_run(id.hash(), id, "mortal", "none", [] as Array[String], false, {}, [], "bone")
+		check(run.wheels.size() == int(m.get("start_wheels", 3)), "machine %s starts with its wheels" % id)
+		var from_machine := 0
+		for e: Dictionary in Effects.active_effects(run):
+			if e["source"] == "machine":
+				from_machine += 1
+		check(from_machine == (m.get("effects", []) as Array).size(), "machine %s effects are active" % id)
+		var sim := SpinResolver.new(run)
+		check(bool(sim.spin([])["ok"]), "machine %s spins" % id)
+	check(Loadout.machine_open(fresh, "judgment") and not Loadout.machine_open(fresh, "oracle"), "new machines come from the Chronicle")
+	check(Loadout.handle_open(fresh, "bone") and not Loadout.handle_open(fresh, "oar"), "new handles come from the Chronicle")
+	var hs := {}
+	for id in db.handle_order:
+		var h: Dictionary = db.handles[id]
+		check(not hs.has(var_to_str(h["effects"])), "handle %s is unique" % id)
+		hs[var_to_str(h["effects"])] = true
+		check(Loadout.handle_open(all, id), "handle %s can be unlocked" % id)
+	# Bone Lever fires on every 5th pull only.
+	var r := RunFlow.new_run(5, "judgment", "mortal", "none", [] as Array[String], false, {}, [], "bone")
+	r.round.spins_total = 20
+	for k in 6:
+		var n := Effects.pull_no(r)
+		var fired := false
+		for e: Dictionary in Effects.active_effects(r):
+			fired = fired or e["source"] == "handle"
+		check(fired == (n % 5 == 0), "Bone Lever on pull %d" % n)
+		SpinResolver.new(r).spin([])
+		SpinResolver.new(r).collect()
+		if r.round.finished:
+			break
+	# Charon's Oar pays per pull; the Hourglass Crank's 6th pull is free.
+	var o := RunFlow.new_run(6, "judgment", "mortal", "none", [] as Array[String], false, {}, [], "oar")
+	var g0 := o.grace
+	SpinResolver.new(o).spin([])
+	check(o.grace == g0 + 1, "Charon's Oar pays a Soul Point per pull")
+	var c := RunFlow.new_run(7, "judgment", "mortal", "none", [] as Array[String], false, {}, [], "crank")
+	c.round.spins_total = 30
+	c.round.target = 999999
+	for k in 6:
+		SpinResolver.new(c).spin([])
+		SpinResolver.new(c).collect()
+	check(c.round.spins_used == 5 and int(c.round.counters["pulls"]) == 6, "the 6th pull is free, once")
+	SpinResolver.new(c).spin([])
+	check(c.round.spins_used == 6, "the next pull costs a spin again")
+	var tut := RunFlow.new_tutorial_run(3)
+	var tsrc := false
+	for e: Dictionary in Effects.active_effects(tut):
+		tsrc = tsrc or e["source"] in ["machine", "handle"]
+	check(not tsrc, "the tutorial ignores machine and handle")
+	var back := RunState.from_dict(c.to_dict().duplicate(true))
+	check(back.handle == "crank", "the handle survives a save")
 
 func test_every_upgrade_applies() -> void:
 	var db := ContentDB.db()

@@ -3,7 +3,7 @@
   "id": "judgment",
   "name": "Judgment Engine",
   "unlock": "",
-  "desc": "Balanced wheels: plenty of Elysium, a little of everything else.",
+  "desc": "Balanced and reliable. Every winning Elysium line saves +2 souls.",
   "wheels": [
    {
     "elysium": 4,
@@ -34,13 +34,24 @@
   "bad": {
    "tartarus": 1,
    "void_every": 3
-  }
+  },
+  "effects": [
+   {
+    "kind": "line_bonus",
+    "params": {
+     "symbol": "elysium",
+     "souls": 2
+    }
+   }
+  ],
+  "icon": "@setup/judgment_engine",
+  "start_wheels": 3
  },
  {
   "id": "ferryman",
   "name": "Ferryman's Engine",
   "unlock": "machine_ferryman",
-  "desc": "Obol-heavy wheels and Spare Change: rich in Soul Points, thinner in salvation.",
+  "desc": "Spare Change: every visible Obol pays Soul Points. No Void.",
   "wheels": [
    {
     "elysium": 3,
@@ -74,13 +85,16 @@
   "bad": {
    "tartarus": 1,
    "void_every": 0
-  }
+  },
+  "icon": "@setup/ferryman",
+  "effects": [],
+  "start_wheels": 3
  },
  {
   "id": "mourning",
   "name": "Mourning Engine",
   "unlock": "machine_mourning",
-  "desc": "More Tartarus on the wheels, but every dead spin feeds Consolation.",
+  "desc": "Two Tartarus per wheel, but every dead spin feeds Consolation.",
   "wheels": [
    {
     "elysium": 4,
@@ -110,13 +124,16 @@
   "bad": {
    "tartarus": 2,
    "void_every": 0
-  }
+  },
+  "icon": "@setup/mourning",
+  "effects": [],
+  "start_wheels": 3
  },
  {
   "id": "infernal",
   "name": "Infernal Engine",
   "unlock": "machine_infernal",
-  "desc": "Tartarus-heavy wheels with Hellfire Harvest and Cerberus' Watch: the damned become fuel.",
+  "desc": "Three Tartarus per wheel, with Hellfire Harvest and Cerberus' Watch: the damned become fuel.",
   "wheels": [
    {
     "elysium": 3,
@@ -147,6 +164,769 @@
   "bad": {
    "tartarus": 3,
    "void_every": 0
-  }
+  },
+  "icon": "@setup/infernal",
+  "effects": [],
+  "start_wheels": 3
+ },
+ {
+  "id": "oracle",
+  "name": "Oracle of Delphi",
+  "unlock": "",
+  "desc": "Foresight: +1 hold and +1 nudge every round, but one spin fewer.",
+  "icon": "upgrades/lachesis_measure",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "holds_add",
+    "params": {
+     "n": 1
+    }
+   },
+   {
+    "kind": "nudges_add",
+    "params": {
+     "n": 1
+    }
+   },
+   {
+    "kind": "spins_add",
+    "params": {
+     "n": -1
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "loom",
+  "name": "Loom of the Moirai",
+  "unlock": "",
+  "desc": "A dead spin has a 35% chance to turn again, but a Void sits on every second wheel.",
+  "icon": "upgrades/second_chance",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "reroll_dead",
+    "params": {
+     "chance": 35
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 2
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "fleece",
+  "name": "Golden Fleece",
+  "unlock": "",
+  "desc": "Every visible Elysium glimmers for +2 souls, but the Fates dislike gold: wager odds -10%.",
+  "icon": "upgrades/radiant_glimmer",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "glimmer",
+    "params": {
+     "symbol": "elysium",
+     "souls": 2
+    }
+   },
+   {
+    "kind": "wager_odds",
+    "params": {
+     "pct": -10
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "helios",
+  "name": "Chariot of Helios",
+  "unlock": "",
+  "desc": "Starts with a second row, but every wheel carries two Tartarus.",
+  "icon": "upgrades/wider_window",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "rows_add",
+    "params": {
+     "n": 1
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 2,
+   "void_every": 0
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "orpheus",
+  "name": "Lyre of Orpheus",
+  "unlock": "",
+  "desc": "Asphodel sings: its lines save +4 souls and add +1 Mult.",
+  "icon": "upgrades/meadow_song",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "line_bonus",
+    "params": {
+     "symbol": "asphodel",
+     "souls": 4
+    }
+   },
+   {
+    "kind": "line_mult",
+    "params": {
+     "symbol": "asphodel",
+     "mult": 1
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "hephaestus",
+  "name": "Forge of Hephaestus",
+  "unlock": "",
+  "desc": "The Forge offers one more upgrade, and everything costs 10% less.",
+  "icon": "upgrades/hephaestus_anvil",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "forge_slots",
+    "params": {
+     "n": 1
+    }
+   },
+   {
+    "kind": "forge_discount",
+    "params": {
+     "pct": 10
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "aegis",
+  "name": "Aegis of Athena",
+  "unlock": "",
+  "desc": "Tartarus claims are halved, but wager odds -15%.",
+  "icon": "upgrades/brimstone_shield",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "claim_reduce",
+    "params": {
+     "pct": 50
+    }
+   },
+   {
+    "kind": "wager_odds",
+    "params": {
+     "pct": -15
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "poseidon",
+  "name": "Trident of Poseidon",
+  "unlock": "",
+  "desc": "Starts with four wheels, but two spins fewer each round.",
+  "icon": "upgrades/new_wheel",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "spins_add",
+    "params": {
+     "n": -2
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 4
+ },
+ {
+  "id": "elysian_gates",
+  "name": "Gates of Elysium",
+  "unlock": "",
+  "desc": "Elysium lines of 5 or more are worth x2.",
+  "icon": "upgrades/paradise_found",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "xmult_symbol",
+    "params": {
+     "symbol": "elysium",
+     "min_len": 5,
+     "x": 2
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "midas",
+  "name": "Engine of Midas",
+  "unlock": "",
+  "desc": "Every winning line pays 1 Soul Point, but a Void sits on every second wheel.",
+  "icon": "upgrades/toll_road",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "line_points",
+    "params": {
+     "points": 1
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 2
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "hermes",
+  "name": "Sandals of Hermes",
+  "unlock": "",
+  "desc": "+2 nudges every round, and a nudged result gains +1 Mult.",
+  "icon": "upgrades/atropos_touch",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "nudges_add",
+    "params": {
+     "n": 2
+    }
+   },
+   {
+    "kind": "nudge_mult",
+    "params": {
+     "mult": 1
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "tyche",
+  "name": "Wheel of Tyche",
+  "unlock": "",
+  "desc": "Wager odds +10%, and each Forge has a 25% chance of an extra offer.",
+  "icon": "upgrades/loaded_coin",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "wager_odds",
+    "params": {
+     "pct": 10
+    }
+   },
+   {
+    "kind": "fortune",
+    "params": {
+     "pct": 25
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "pandora",
+  "name": "Pandora's Box",
+  "unlock": "",
+  "desc": "Every score is worth x1.5, but every wheel carries a Void.",
+  "icon": "upgrades/favour_of_hades",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "xmult_flat",
+    "params": {
+     "x": 1.5
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 1
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "nyx",
+  "name": "Engine of Nyx",
+  "unlock": "",
+  "desc": "Momentum of the night: each winning spin in a row adds +1 Mult.",
+  "icon": "upgrades/momentum",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "streak_mult",
+    "params": {
+     "mult": 1
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "lethe",
+  "name": "Engine of Lethe",
+  "unlock": "",
+  "desc": "Forget your losses: the first lost wager each round is forgiven, and wager odds +5%.",
+  "icon": "upgrades/hedged_bet",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "wager_safety",
+    "params": {}
+   },
+   {
+    "kind": "wager_odds",
+    "params": {
+     "pct": 5
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "asphodel_mill",
+  "name": "Asphodel Mill",
+  "unlock": "",
+  "desc": "Every visible tile saves +1 soul on a winning spin, but two Tartarus per wheel.",
+  "icon": "upgrades/thousand_lamps",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "cell_souls",
+    "params": {
+     "souls": 1
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 2,
+   "void_every": 0
+  },
+  "start_wheels": 3
+ },
+ {
+  "id": "titan",
+  "name": "Titan's Engine",
+  "unlock": "",
+  "desc": "Two extra spins each round, but one hold fewer.",
+  "icon": "upgrades/the_longer_night",
+  "wheels": [
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "obol": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "wild": 1
+   },
+   {
+    "elysium": 4,
+    "asphodel": 2,
+    "tartarus": 1,
+    "void": 1
+   }
+  ],
+  "upgrades": [],
+  "effects": [
+   {
+    "kind": "spins_add",
+    "params": {
+     "n": 2
+    }
+   },
+   {
+    "kind": "holds_add",
+    "params": {
+     "n": -1
+    }
+   }
+  ],
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  },
+  "start_wheels": 3
  }
 ]

@@ -9,7 +9,9 @@ extends GrimoireScreen
 ## Everything is stored in the profile (Loadout) and saved on each change.
 
 const CHAPTERS := [
-	["decks", "Your Decks", "@setup/judgment_engine"],
+	["decks", "Your Decks", "extra/grimoire"],
+	["machine", "Machine", "@setup/judgment_engine"],
+	["handle", "Handle", "extra/scythe"],
 	["tiles", "Tiles", "tiles/elysium"],
 	["pool", "Upgrade Pool", "extra/scythe"],
 ]
@@ -52,6 +54,8 @@ func _fill_page(id: String) -> void:
 	_pool_btns.clear()
 	match id:
 		"decks": _page_decks()
+		"machine": _page_machines()
+		"handle": _page_handles()
 		"tiles": _page_tiles()
 		"pool": _page_pool()
 	_update_summary()
@@ -68,8 +72,8 @@ func _update_summary() -> void:
 	var sk := Loadout.special_kinds(tiles).size()
 	var ok := Loadout.problems(p, d, Persist.unlocked()).is_empty()
 	var col := func(good: bool) -> String: return "#8fe9a0" if good else "#ff8a7a"
-	_summary.text = "[b]%s[/b]\n[color=#9d90bd]%s[/color]\nTiles [color=%s]%d / %d[/color]\nPoints [color=%s]%d / %d[/color]\nSpecial kinds [color=%s]%d / %d[/color]\nUpgrade pool [color=%s]%d[/color] (min %d)\n%s" % [
-		d["name"], ContentDB.db().machines[d["engine"]]["name"],
+	_summary.text = "[b]%s[/b]\n[color=#9d90bd]%s · %s[/color]\nTiles [color=%s]%d / %d[/color]\nPoints [color=%s]%d / %d[/color]\nSpecial kinds [color=%s]%d / %d[/color]\nUpgrade pool [color=%s]%d[/color] (min %d)\n%s" % [
+		d["name"], ContentDB.db().machines[d["engine"]]["name"], ContentDB.db().handles.get(Loadout.handle_of(d), {}).get("name", "-"),
 		col.call(n == Loadout.size()), n, Loadout.size(),
 		col.call(c <= b), c, b,
 		col.call(sk <= Loadout.special_limit()), sk, Loadout.special_limit(),
@@ -134,12 +138,15 @@ func _page_decks() -> void:
 			_open("decks"), 96))
 		if decks.size() > 1:
 			acts.add_child(_small("Delete", func() -> void: _confirm_delete(idx), 96))
-		var c := _card(UI.stex(String(ENGINE_ART.get(d["engine"], "setup/judgment_engine"))), String(d["name"]), UI.GOLD if i == sel else LIGHT, tags, ", ".join(bits), false, "", false, acts)
+		var hname := String(ContentDB.db().handles.get(Loadout.handle_of(d), {}).get("name", "-"))
+		var c := _card(_icon_tex(_machine_icon(String(d["engine"]))), String(d["name"]), UI.GOLD if i == sel else LIGHT, tags.replace(" · %d pts" % Loadout.cost(tiles), " · %s · %d pts" % [hname, Loadout.cost(tiles)]), ", ".join(bits), false, "", false, acts)
 		c.custom_minimum_size.y = 96
-	_section("New deck from an Engine")
+	_section("Starter decks")
 	for eid: String in ContentDB.db().machine_order:
 		var m: Dictionary = ContentDB.db().machines[eid]
-		var open := Persist.is_unlocked(String(m["unlock"]))
+		if not m.has("deck"):
+			continue
+		var open := Loadout.machine_open(p, eid, Persist.unlocked())
 		var bad: Dictionary = m.get("bad", {})
 		var badtxt := "%d Tartarus per wheel%s" % [int(bad.get("tartarus", 1)), ", a Void on every %s wheel" % _nth(int(bad.get("void_every", 0))) if int(bad.get("void_every", 0)) > 0 else ""]
 		var relics: PackedStringArray = []
@@ -155,7 +162,70 @@ func _page_decks() -> void:
 				p["deck"] = decks.size() - 1
 				_save()
 				_open("tiles"), 120)
-		_card(UI.stex(String(ENGINE_ART.get(eid, "setup/judgment_engine"))), String(m["name"]), LIGHT, "Engine preset", desc, not open, "Unlock the Engine in the Underworld.", false, act)
+		_card(_icon_tex(_machine_icon(eid)), String(m["name"]).replace("Engine", "Deck"), LIGHT, "Starter deck on the %s" % m["name"], desc, not open, Loadout.lock_note("machine", eid), false, act)
+
+func _machine_icon(id: String) -> String:
+	return String(ContentDB.db().machines.get(id, {}).get("icon", "@setup/judgment_engine"))
+
+## "1 Tartarus per wheel, a Void on every third wheel, 4 starting wheels".
+func _bad_text(m: Dictionary) -> String:
+	var bad: Dictionary = m.get("bad", {})
+	var t := "%d Tartarus per wheel" % int(bad.get("tartarus", 1))
+	if int(bad.get("void_every", 0)) == 1:
+		t += ", a Void on every wheel"
+	elif int(bad.get("void_every", 0)) > 1:
+		t += ", a Void on every %s wheel" % _nth(int(bad["void_every"]))
+	if int(m.get("start_wheels", 3)) != 3:
+		t += ", %d starting wheels" % int(m["start_wheels"])
+	return t
+
+# -------------------------------------------------------------- machine ---
+
+func _page_machines() -> void:
+	var p := _profile()
+	var db := ContentDB.db()
+	for eid: String in db.machine_order:
+		var m: Dictionary = db.machines[eid]
+		var open := Loadout.machine_open(p, eid, Persist.unlocked())
+		var relics: PackedStringArray = []
+		for uid: Variant in m.get("upgrades", []):
+			relics.append(String(db.upgrade(String(uid))["name"]))
+		var desc := "%s\n[color=#9d90bd]%s.%s[/color]" % [m["desc"], _bad_text(m), (" Starts with " + ", ".join(relics) + ".") if not relics.is_empty() else ""]
+		var act: Control = null
+		if open:
+			act = _use_button(_deck()["engine"] == eid, func() -> void:
+				_deck()["engine"] = eid
+				_save()
+				_open("machine"))
+		var c := _card(_icon_tex(_machine_icon(eid)), String(m["name"]), UI.GOLD if _deck()["engine"] == eid else LIGHT, "Machine base", desc, not open, Loadout.lock_note("machine", eid), false, act)
+		c.set_meta("search", ("%s %s" % [m["name"], m["desc"]]).to_lower())
+
+# --------------------------------------------------------------- handle ---
+
+func _page_handles() -> void:
+	var p := _profile()
+	var db := ContentDB.db()
+	for hid: String in db.handle_order:
+		var h: Dictionary = db.handles[hid]
+		var open := Loadout.handle_open(p, hid)
+		var act: Control = null
+		if open:
+			act = _use_button(Loadout.handle_of(_deck()) == hid, func() -> void:
+				_deck()["handle"] = hid
+				_save()
+				_open("handle"))
+		_card(_icon_tex(String(h.get("icon", "extra/scythe"))), String(h["name"]), UI.GOLD if Loadout.handle_of(_deck()) == hid else LIGHT, "Handle: works when pulled", String(h["desc"]), not open, Loadout.lock_note("handle", hid), false, act)
+
+func _use_button(in_use: bool, cb: Callable) -> Control:
+	if in_use:
+		var l := UI.label("IN USE", 14, UI.GOLD, true)
+		l.custom_minimum_size = Vector2(96, 34)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		return l
+	return _small("Use", func() -> void:
+		Sfx.play("commit")
+		cb.call(), 96)
 
 func _nth(n: int) -> String:
 	return {2: "second", 3: "third", 4: "fourth"}.get(n, "%dth" % n)

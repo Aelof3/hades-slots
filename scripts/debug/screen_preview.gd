@@ -78,7 +78,7 @@ func _run() -> void:
 	main.show_screen("setup")
 	await wait(1.0)
 	await snap("setup")
-	for pg in ["decks", "tiles", "pool"]:
+	for pg in ["decks", "machine", "handle", "tiles", "pool"]:
 		main.show_screen("deck", {"page": pg})
 		await wait(0.6)
 		await snap("deck_" + pg)

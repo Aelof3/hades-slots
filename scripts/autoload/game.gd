@@ -32,12 +32,8 @@ func new_run(machine: String, difficulty: String, pact: String, seed_value: int 
 		var r := RandomNumberGenerator.new()
 		r.randomize()
 		seed_value = r.randi() % 1000000000
-	var deck := Loadout.selected(Persist.profile)
-	if String(deck.get("engine", "")) == machine and Loadout.problems(Persist.profile, deck, Persist.unlocked()).is_empty():
-		run = RunFlow.new_run(seed_value, machine, difficulty, pact, Persist.unlocked(), practice, deck["tiles"], Loadout.pool(Persist.profile, deck))
-	else:
-		# No playable deck for this engine: its preset, with the open pool.
-		run = RunFlow.new_run(seed_value, machine, difficulty, pact, Persist.unlocked(), practice, {}, Loadout.pool(Persist.profile, {}))
+	var ld := loadout(machine)
+	run = RunFlow.new_run(seed_value, String(ld["machine"]), difficulty, pact, Persist.unlocked(), practice, ld["tiles"], ld["pool"], String(ld["handle"]))
 	run.endless = endless
 	presenting = false
 	last_result = {}
@@ -318,17 +314,24 @@ func new_tutorial() -> void:
 	_save()
 	state_changed.emit()
 
+## What a new run is built from: the selected deck when it is playable
+## (its machine, handle, tiles and pool); otherwise `fallback`'s preset tiles
+## on that machine with the default handle and every open upgrade.
+func loadout(fallback: String) -> Dictionary:
+	var deck := Loadout.selected(Persist.profile)
+	if Loadout.problems(Persist.profile, deck, Persist.unlocked()).is_empty():
+		return {"machine": String(deck["engine"]), "handle": Loadout.handle_of(deck), "tiles": deck["tiles"], "pool": Loadout.pool(Persist.profile, deck)}
+	var m := fallback if Loadout.machine_open(Persist.profile, fallback, Persist.unlocked()) else "judgment"
+	return {"machine": m, "handle": Loadout.DEFAULT_HANDLE, "tiles": {}, "pool": Loadout.pool(Persist.profile, {})}
+
 ## Starts a Chronicle chapter (story mode).
 func new_story(chapter_id: String, seed_value: int = -1, practice: bool = false) -> void:
 	if seed_value < 0:
 		var r := RandomNumberGenerator.new()
 		r.randomize()
 		seed_value = r.randi() % 1000000000
-	var deck := Loadout.selected(Persist.profile)
-	if Loadout.problems(Persist.profile, deck, Persist.unlocked()).is_empty():
-		run = RunFlow.new_story_run(seed_value, chapter_id, Persist.unlocked(), practice, deck["tiles"], Loadout.pool(Persist.profile, deck))
-	else:
-		run = RunFlow.new_story_run(seed_value, chapter_id, Persist.unlocked(), practice, {}, Loadout.pool(Persist.profile, {}))
+	var ld := loadout("judgment")
+	run = RunFlow.new_story_run(seed_value, chapter_id, Persist.unlocked(), practice, ld["tiles"], ld["pool"], String(ld["machine"]), String(ld["handle"]))
 	presenting = false
 	last_result = {}
 	run_end_info = {}

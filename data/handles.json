@@ -1,1 +1,177 @@
-[]
+[
+ {
+  "id": "bone",
+  "name": "Bone Lever",
+  "desc": "Every 5th pull of a round: +2 Mult.",
+  "icon": "extra/scythe",
+  "effects": [
+   {
+    "on": {
+     "every": 5
+    },
+    "kind": "flat_mult",
+    "params": {
+     "mult": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "oar",
+  "name": "Charon's Oar",
+  "desc": "Every pull pays 1 Soul Point.",
+  "icon": "tiles/obol",
+  "effects": [
+   {
+    "kind": "pull_points",
+    "params": {
+     "points": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "clotho",
+  "name": "Spindle of Clotho",
+  "desc": "The first pull of each round is worth x2.",
+  "icon": "upgrades/clothos_thread",
+  "effects": [
+   {
+    "kind": "spin_xmult",
+    "params": {
+     "which": "first",
+     "x": 2
+    }
+   }
+  ]
+ },
+ {
+  "id": "atropos",
+  "name": "Shears of Atropos",
+  "desc": "The last pull of each round is worth x2.5.",
+  "icon": "upgrades/last_light",
+  "effects": [
+   {
+    "kind": "spin_xmult",
+    "params": {
+     "which": "last",
+     "x": 2.5
+    }
+   }
+  ]
+ },
+ {
+  "id": "cerberus_chain",
+  "name": "Cerberus' Leash",
+  "desc": "Every 3rd pull: Tartarus claims are halved.",
+  "icon": "upgrades/cerberus_watch",
+  "effects": [
+   {
+    "on": {
+     "every": 3
+    },
+    "kind": "claim_reduce",
+    "params": {
+     "pct": 50
+    }
+   }
+  ]
+ },
+ {
+  "id": "serpent",
+  "name": "Serpent Coil",
+  "desc": "Even pulls: every visible tile saves +1 soul on a win. Odd pulls: +1 Mult.",
+  "icon": "upgrades/line_serpent",
+  "effects": [
+   {
+    "on": {
+     "even": true
+    },
+    "kind": "cell_souls",
+    "params": {
+     "souls": 1
+    }
+   },
+   {
+    "on": {
+     "odd": true
+    },
+    "kind": "flat_mult",
+    "params": {
+     "mult": 1
+    }
+   }
+  ]
+ },
+ {
+  "id": "crank",
+  "name": "Hourglass Crank",
+  "desc": "Every 6th pull of a round turns the hourglass: that spin is free.",
+  "icon": "tiles/hourglass",
+  "effects": [
+   {
+    "on": {
+     "every": 6
+    },
+    "kind": "pull_refund",
+    "params": {}
+   }
+  ]
+ },
+ {
+  "id": "grip",
+  "name": "Gambler's Grip",
+  "desc": "Wager odds +10% on every pull, but one hold fewer.",
+  "icon": "upgrades/loaded_coin",
+  "effects": [
+   {
+    "kind": "wager_odds",
+    "params": {
+     "pct": 10
+    }
+   },
+   {
+    "kind": "holds_add",
+    "params": {
+     "n": -1
+    }
+   }
+  ]
+ },
+ {
+  "id": "weeping",
+  "name": "Weeping Lever",
+  "desc": "A pull after a dead spin: +3 Mult.",
+  "icon": "upgrades/consolation",
+  "effects": [
+   {
+    "on": {
+     "after_dead": true
+    },
+    "kind": "flat_mult",
+    "params": {
+     "mult": 3
+    }
+   }
+  ]
+ },
+ {
+  "id": "scepter",
+  "name": "Scepter of Hades",
+  "desc": "Every 4th pull: Elysium lines are worth x1.5.",
+  "icon": "upgrades/paradise_echo",
+  "effects": [
+   {
+    "on": {
+     "every": 4
+    },
+    "kind": "xmult_symbol",
+    "params": {
+     "symbol": "elysium",
+     "min_len": 3,
+     "x": 1.5
+    }
+   }
+  ]
+ }
+]

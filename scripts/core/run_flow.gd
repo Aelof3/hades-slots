@@ -10,7 +10,7 @@ const P := RunState.Phase
 ## deck: tile counts to deal the wheels from (empty = the engine's preset
 ## deck); pool: upgrade ids the Forge and boons may offer (empty = all).
 static func new_run(seed_value: int, machine: String, difficulty: String, pact: String,
-		unlocked: Array[String], practice: bool = false, deck: Dictionary = {}, pool: Array = []) -> RunState:
+		unlocked: Array[String], practice: bool = false, deck: Dictionary = {}, pool: Array = [], handle: String = "") -> RunState:
 	var db := ContentDB.db()
 	var run := RunState.new()
 	run.seed_value = seed_value
@@ -22,13 +22,14 @@ static func new_run(seed_value: int, machine: String, difficulty: String, pact: 
 	run.reel_rng.seed = seed_value
 	run.meta_rng.seed = hash(seed_value * 7919 + 104729)
 	var mdef: Dictionary = db.machines[run.machine]
-	run.deck = (deck if not deck.is_empty() else mdef.get("deck", {}) as Dictionary).duplicate()
+	run.deck = (deck if not deck.is_empty() else mdef.get("deck", db.machines["judgment"].get("deck", {})) as Dictionary).duplicate()
 	run.pool = pool.duplicate()
+	run.handle = handle if db.handles.has(handle) else ""
 	if run.deck.is_empty():
 		for comp: Dictionary in mdef["wheels"]:
 			run.wheels.append(build_wheel(comp, run.uid_source()))
 	else:
-		for wi in int(db.rules.get("start_wheels", 3)):
+		for wi in int(mdef.get("start_wheels", 3)):
 			run.wheels.append(Loadout.build(run, wi))
 	for uid: Variant in mdef.get("upgrades", []):
 		run.upgrades.append({"id": String(uid), "targets": {}, "source": "machine"})
@@ -47,9 +48,9 @@ static func new_run(seed_value: int, machine: String, difficulty: String, pact: 
 ## Story mode: a Chronicle chapter. Its waves (target, spins, conditions,
 ## narration) come from data/chronicle.json; the chapter's kit grants Soul
 ## Points, upgrades and wheel edits up front so later catastrophes are playable.
-static func new_story_run(seed_value: int, chapter_id: String, unlocked: Array[String], practice: bool = false, deck: Dictionary = {}, pool: Array = []) -> RunState:
+static func new_story_run(seed_value: int, chapter_id: String, unlocked: Array[String], practice: bool = false, deck: Dictionary = {}, pool: Array = [], machine: String = "judgment", handle: String = "") -> RunState:
 	var db := ContentDB.db()
-	var run := new_run(seed_value, "judgment", "mortal", "none", unlocked, practice, deck, pool)
+	var run := new_run(seed_value, machine, "mortal", "none", unlocked, practice, deck, pool, handle)
 	run.mode = "story"
 	run.chapter = chapter_id
 	var c := db.chapter(chapter_id)

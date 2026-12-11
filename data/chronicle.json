@@ -50,7 +50,13 @@
     "ench_gild",
     "exile"
    ],
-   "budget": 6
+   "budget": 6,
+   "machines": [
+    "oracle"
+   ],
+   "handles": [
+    "oar"
+   ]
   }
  },
  {
@@ -106,7 +112,14 @@
     "ench_crack",
     "demolition_rites"
    ],
-   "budget": 6
+   "budget": 6,
+   "machines": [
+    "poseidon",
+    "aegis"
+   ],
+   "handles": [
+    "clotho"
+   ]
   }
  },
  {
@@ -162,7 +175,11 @@
     "purify",
     "salted_earth"
    ],
-   "budget": 6
+   "budget": 6,
+   "machines": [
+    "helios"
+   ],
+   "handles": []
   }
  },
  {
@@ -218,7 +235,13 @@
     "pestilence_choir",
     "plague_doctors_gift"
    ],
-   "budget": 6
+   "budget": 6,
+   "machines": [
+    "orpheus"
+   ],
+   "handles": [
+    "cerberus_chain"
+   ]
   }
  },
  {
@@ -277,7 +300,14 @@
     "transmute",
     "connoisseur_of_ruin"
    ],
-   "budget": 6
+   "budget": 6,
+   "machines": [
+    "hephaestus",
+    "pandora"
+   ],
+   "handles": [
+    "serpent"
+   ]
   }
  },
  {
@@ -346,7 +376,13 @@
     "warded_purse",
     "rotten_riches"
    ],
-   "budget": 6
+   "budget": 6,
+   "machines": [
+    "fleece"
+   ],
+   "handles": [
+    "grip"
+   ]
   }
  },
  {
@@ -416,7 +452,11 @@
     "unbound",
     "chained_fortune"
    ],
-   "budget": 6
+   "budget": 6,
+   "machines": [
+    "titan"
+   ],
+   "handles": []
   }
  },
  {
@@ -488,7 +528,14 @@
     "ench_haunt",
     "lamentations"
    ],
-   "budget": 6
+   "budget": 6,
+   "machines": [
+    "loom",
+    "asphodel_mill"
+   ],
+   "handles": [
+    "weeping"
+   ]
   }
  },
  {
@@ -560,7 +607,11 @@
    "upgrades": [
     "infernal_bargain"
    ],
-   "budget": 6
+   "budget": 6,
+   "machines": [
+    "tyche"
+   ],
+   "handles": []
   }
  },
  {
@@ -630,7 +681,13 @@
     "arsenal",
     "mourners_veil"
    ],
-   "budget": 8
+   "budget": 8,
+   "machines": [
+    "hermes"
+   ],
+   "handles": [
+    "crank"
+   ]
   }
  },
  {
@@ -703,7 +760,11 @@
    "caps": {
     "wild": 1,
     "elysium": 2
-   }
+   },
+   "machines": [
+    "midas"
+   ],
+   "handles": []
   }
  },
  {
@@ -776,7 +837,13 @@
    "budget": 10,
    "caps": {
     "wild": 1
-   }
+   },
+   "machines": [
+    "elysian_gates"
+   ],
+   "handles": [
+    "atropos"
+   ]
   }
  },
  {
@@ -851,7 +918,11 @@
    "budget": 10,
    "caps": {
     "elysium": 2
-   }
+   },
+   "machines": [
+    "nyx"
+   ],
+   "handles": []
   }
  },
  {
@@ -927,7 +998,13 @@
    "budget": 15,
    "caps": {
     "wild": 1
-   }
+   },
+   "machines": [
+    "lethe"
+   ],
+   "handles": [
+    "scepter"
+   ]
   }
  }
 ]

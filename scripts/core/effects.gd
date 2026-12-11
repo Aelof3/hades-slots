@@ -36,6 +36,8 @@ const PASSIVE_KINDS: Array[String] = [
 	"family_scale",
 	# deck-building: load-out and hazard counters
 	"special_slots", "bomb_pays", "plague_asphodel", "chains_mult", "shade_mult", "curse_ward", "rot_ward", "hazard_mult",
+	# handles: on-pull actions (SpinResolver.spin)
+	"pull_points", "pull_refund",
 ]
 
 ## Machine load-out limits for the current run (WheelOps.limits). The bonus
@@ -368,6 +370,19 @@ static func active_effects(run: RunState) -> Array:
 				ei += 1
 	if run.pact == "pact_burden":
 		out.append(make_entry("pact", 0, "pact_burden", "Heavy Tithe", "flat_mult", {"mult": 1}, {}))
+	# The machine base and the handle (not in the tutorial's scripted run).
+	if not run.is_tutorial():
+		var m: Dictionary = db.machines.get(run.machine, {})
+		var mi := 0
+		for e: Dictionary in m.get("effects", []):
+			out.append(make_entry("machine", mi, run.machine, String(m["name"]), String(e["kind"]), e["params"], {}))
+			mi += 1
+		var h: Dictionary = db.handles.get(run.handle, {})
+		var hi := 0
+		for e: Dictionary in h.get("effects", []):
+			if rs != null and handle_fires(run, e.get("on", {})):
+				out.append(make_entry("handle", hi, run.handle, String(h["name"]), String(e["kind"]), e["params"], {}))
+			hi += 1
 	for i in run.upgrades.size():
 		var owned: Dictionary = run.upgrades[i]
 		var def := db.upgrade(String(owned["id"]))
@@ -384,6 +399,26 @@ static func active_effects(run: RunState) -> Array:
 	out.append_array(Resonance.effects(run, cnt))
 	_slot_bonus = int(sum_param(out, "special_slots", "n")) + Dominion.rank(run.unlocked, "dom_arsenal")
 	return out
+
+## The pull a handle effect applies to: the next one while no result is
+## pending, the current one while it is (nudges re-evaluate it).
+static func pull_no(run: RunState) -> int:
+	var rs := run.round
+	return int(rs.counters.get("pulls", 0)) + (0 if not rs.pending.is_empty() else 1)
+
+## Whether a handle effect's `on` condition holds for that pull:
+## {} always, {"every": n}, {"odd"}, {"even"}, {"after_dead"}.
+static func handle_fires(run: RunState, on: Dictionary) -> bool:
+	var n := pull_no(run)
+	if on.has("every"):
+		return n % maxi(1, int(on["every"])) == 0
+	if on.has("odd"):
+		return n % 2 == 1
+	if on.has("even"):
+		return n % 2 == 0
+	if on.has("after_dead"):
+		return int(run.round.counters.get("dead", 0)) > 0 and n > 1
+	return true
 
 static func _push(out: Array, entry: Dictionary, cnt: Dictionary) -> void:
 	if entry["kind"] == Resonance.SCALE_KIND:

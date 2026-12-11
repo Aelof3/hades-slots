@@ -3,7 +3,7 @@ extends RefCounted
 ## The player's deck: the good tiles their wheels are dealt from, plus the
 ## upgrade pool the Forge and boon cards draw on. Built outside a run (the Deck
 ## screen) and stored in the profile:
-##   profile.decks = [{"name", "engine", "tiles": {type: count}, "banned": [upgrade ids]}]
+##   profile.decks = [{"name", "engine" (machine base), "handle", "tiles": {type: count}, "banned": [upgrade ids]}]
 ##   profile.deck  = index of the selected deck
 ## Bad tiles (Tartarus, Void) and hazards are never in the deck: the engine's
 ## `bad` profile, the round and the round conditions add them.
@@ -51,11 +51,36 @@ static func unlocked_by(kind: String, id: String) -> String:
 		if String(def.get("kind", "")) == "add_tiles" and db.is_special(String(def["params"].get("type", ""))):
 			kind = "tile"
 			look = String(def["params"]["type"])
+	var key := String({"tile": "tiles", "upgrade": "upgrades", "machine": "machines", "handle": "handles"}[kind])
 	for ch: String in db.chapter_order:
 		var u: Dictionary = db.chapter(ch).get("unlocks", {})
-		if (u.get("tiles" if kind == "tile" else "upgrades", []) as Array).has(look):
+		if (u.get(key, []) as Array).has(look):
 			return ch
 	return ""
+
+## Machine bases open by default, through the Underworld (`unlock`) or a chapter.
+static func machine_open(profile: Dictionary, id: String, unlocked: Array = []) -> bool:
+	var m: Dictionary = ContentDB.db().machines.get(id, {})
+	if m.is_empty():
+		return false
+	var u := String(m.get("unlock", ""))
+	if u != "" and not unlocked.has(u):
+		return false
+	var ch := unlocked_by("machine", id)
+	return ch == "" or Chronicle.is_cleared(profile, ch)
+
+static func handle_open(profile: Dictionary, id: String) -> bool:
+	if not ContentDB.db().handles.has(id):
+		return false
+	var ch := unlocked_by("handle", id)
+	return ch == "" or Chronicle.is_cleared(profile, ch)
+
+## Where a locked machine or handle comes from, for tooltips.
+static func lock_note(kind: String, id: String) -> String:
+	var ch := unlocked_by(kind, id)
+	if ch != "":
+		return "Unlock: clear %s in the Chronicle." % ContentDB.db().chapter(ch)["title"]
+	return "Unlock in the Underworld."
 
 ## What clearing a chapter adds to the Deck of Fates, as one line.
 static func chapter_gifts(id: String) -> String:
@@ -99,9 +124,16 @@ static func cap(profile: Dictionary, type: String) -> int:
 # -------------------------------------------------------------- decks ---
 
 static func preset(engine: String) -> Dictionary:
-	var m: Dictionary = ContentDB.db().machines.get(engine, ContentDB.db().machines["judgment"])
-	return {"name": String(m["name"]).replace(" Engine", "") + " Deck", "engine": String(m["id"]),
-		"tiles": (m.get("deck", {}) as Dictionary).duplicate(), "banned": []}
+	var db := ContentDB.db()
+	var m: Dictionary = db.machines.get(engine, db.machines["judgment"])
+	var tiles: Dictionary = m.get("deck", db.machines["judgment"]["deck"])
+	return {"name": String(m["name"]).replace(" Engine", "") + " Deck", "engine": String(m["id"]), "handle": DEFAULT_HANDLE,
+		"tiles": tiles.duplicate(), "banned": []}
+
+const DEFAULT_HANDLE := "bone"
+
+static func handle_of(deck: Dictionary) -> String:
+	return String(deck.get("handle", DEFAULT_HANDLE))
 
 ## The profile's decks, seeded with the Judgment preset the first time.
 static func decks(profile: Dictionary) -> Array:
@@ -161,8 +193,10 @@ static func problems(profile: Dictionary, deck: Dictionary, unlocked: Array = []
 		out.append("At most %d kinds of special tile." % special_limit())
 	if pool_size(profile, deck) < min_pool(profile):
 		out.append("The upgrade pool needs at least %d upgrades." % min_pool(profile))
-	if not ContentDB.db().machines.has(String(deck.get("engine", ""))):
-		out.append("Unknown engine.")
+	if not machine_open(profile, String(deck.get("engine", "")), unlocked):
+		out.append("The machine is not unlocked.")
+	if not handle_open(profile, handle_of(deck)):
+		out.append("The handle is not unlocked.")
 	return out
 
 # --------------------------------------------------------------- pool ---
