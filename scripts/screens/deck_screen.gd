@@ -128,7 +128,11 @@ func _deck() -> Dictionary:
 	return Loadout.selected(_profile())
 
 func _save() -> void:
+	var got: Array[String] = []
+	Achievements._try(Persist.profile, got, "architect", true)
 	Persist.save_profile()
+	if not got.is_empty():
+		Game.achievements_unlocked.emit(got)
 	_update_summary()
 
 func _fill_page(id: String) -> void:

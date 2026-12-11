@@ -132,7 +132,7 @@ func collect() -> Dictionary:
 	if not bool(result.get("ok", false)):
 		return {}
 	result["pending"] = pending
-	var got := Achievements.on_collect(Persist.profile, run, pending)
+	var got := Achievements.on_collect(Persist.profile, run, pending, result.get("tiles", {}))
 	if run.round.finished:
 		_complete_round()
 	elif run.pending_boons > 0:
@@ -163,7 +163,11 @@ func descend() -> bool:
 	run.status = "active"
 	run.plan.append(RunFlow.endless_round(run, run.round_index))
 	run.phase = P.ROUND_COMPLETE
+	var got := Achievements.on_descend(Persist.profile, run)
 	_save()
+	if not got.is_empty():
+		Persist.save_profile()
+		achievements_unlocked.emit(got)
 	state_changed.emit()
 	return true
 

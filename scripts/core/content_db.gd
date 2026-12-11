@@ -168,4 +168,6 @@ func price_for(rarity: String, round_index: int) -> int:
 	return int(round(base * (1.0 + float(rules["price_growth_per_round"]) * round_index)))
 
 func icon_path(short_path: String) -> String:
+	if short_path.begins_with("@"):
+		return "res://assets/ui/screens/%s.png" % short_path.substr(1)   # setup-sheet art
 	return "res://assets/icons/%s.png" % short_path

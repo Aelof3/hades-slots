@@ -135,7 +135,10 @@ func buy_unlock(id: String) -> bool:
 		return false
 	profile["legacy"] = int(profile["legacy"]) - cost
 	(profile["unlocked"] as Array).append(id)
+	var got := Achievements.on_collection(profile)
 	save_profile()
+	if not got.is_empty():
+		Game.achievements_unlocked.emit(got)
 	return true
 
 ## Legacy that resetting would refund (everything bought in the Underworld).

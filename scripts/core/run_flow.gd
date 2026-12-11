@@ -231,6 +231,7 @@ static func _weighted_index(rng: RandomNumberGenerator, weights: Array) -> int:
 # --------------------------------------------------------------- round ---
 
 static func start_round(run: RunState, idx: int) -> void:
+	run.charges["max_wheels"] = maxi(int(run.charges.get("max_wheels", 0)), run.wheels.size())
 	var cfg: Dictionary = run.plan[idx]
 	var rs := RoundState.new()
 	rs.index = idx

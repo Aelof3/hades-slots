@@ -219,7 +219,7 @@ func spin(held: Array) -> Dictionary:
 		events.append({"type": "effect", "text": "%s: +%d Soul Point%s" % [e["name"], pts, "" if pts == 1 else "s"]})
 	if Effects.has_kind(effects, "pull_refund"):
 		rs.spins_used -= 1
-		events.append({"type": "effect", "text": "%s: this spin is free" % Effects.of_kind(effects, "pull_refund")[0]["name"]})
+		events.append({"type": "effect", "free": true, "text": "%s: this spin is free" % Effects.of_kind(effects, "pull_refund")[0]["name"]})
 	var ctx := {"held": hold.size(), "nudged": false, "spin_no": rs.spins_used, "last": spins_left(run) == 0}
 	var stops := _sample(hold)
 	var scripted: Variant = RunFlow.script_take(run, "stops")

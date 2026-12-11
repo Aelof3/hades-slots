@@ -16,7 +16,7 @@ func _init() -> void:
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
-		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits", "test_overtime_and_abyss", "test_backdrops", "test_deck_building", "test_machines_and_handles",
+		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits", "test_overtime_and_abyss", "test_backdrops", "test_deck_building", "test_machines_and_handles", "test_new_achievements",
 	]
 	for t in tests:
 		_current = t
@@ -850,6 +850,44 @@ func test_machines_and_handles() -> void:
 	check(not tsrc, "the tutorial ignores machine and handle")
 	var back := RunState.from_dict(c.to_dict().duplicate(true))
 	check(back.handle == "crank", "the handle survives a save")
+
+func test_new_achievements() -> void:
+	var db := ContentDB.db()
+	var prof := {}
+	var run := make_run(31)
+	var pend := {"ev": {"wins": 0, "triggered": []}, "score": 0, "wager_log": [], "events": [{"type": "effect", "free": true, "text": ""}]}
+	var got := Achievements.on_collect(prof, run, pend, {"exploded": [1], "infected": [2], "shattered": [3], "hourglass": false})
+	for id in ["controlled_demolition", "patient_zero", "glass_heart", "time_thief"]:
+		check(got.has(id), "%s on collect" % id)
+	var w: Array = run.round.wheels[0]
+	for i in 5:
+		w[i]["ench"] = "gilded"
+	for k in ["lantern", "fury", "mirror", "bough", "hourglass"]:
+		WheelOps.add_tiles(run.round.wheels[1], k, 1, run.uid_source())
+	got = Achievements.check_wheels(prof, run)
+	for id in ["gilded_age", "curator", "hall_of_relics"]:
+		check(got.has(id), "%s from the machine" % id)
+	for k in ["bomb", "plague", "rot", "chains"]:
+		WheelOps.add_tiles(run.round.wheels[2], k, 1, run.uid_source())
+	run.status = "victory"
+	run.machine = "oracle"
+	run.pool = ["golden_laurels"]
+	var summary := {"outcome": "victory", "holds": 1, "nudges": 0, "wagers_won": 6, "wagers_lost": 0, "rewards": [["Overkill +300%", 25]]}
+	got = Achievements.on_round(prof, run, summary)
+	for id in ["overkill", "walking_disaster", "high_roller", "minimalist", "off_the_path", "narrow_path"]:
+		check(got.has(id), "%s on a round" % id)
+	check(not got.has("machinist"), "one machine is not five")
+	for m in ["judgment", "ferryman", "loom", "titan"]:
+		run.machine = m
+		got = Achievements.on_round(prof, run, summary)
+	check(got.has("machinist"), "five machines cleared")
+	check(Achievements.on_descend(prof, run).has("into_the_abyss"), "descending into the Abyss")
+	var all := {"story": {"cleared": db.chapter_order.duplicate(), "best": {}}, "unlocked": db.unlock_order.duplicate()}
+	got = Achievements.on_collection(all)
+	check(got.has("master_of_engines") and got.has("every_lever"), "every machine and handle unlocked")
+	check(Achievements.on_collection({}).is_empty(), "a new profile has not collected them")
+	for a: String in db.achievement_order:
+		check(ResourceLoader.exists(db.icon_path(String(db.achievements[a].get("icon", "")))), "achievement %s icon" % a)
 
 func test_every_upgrade_applies() -> void:
 	var db := ContentDB.db()

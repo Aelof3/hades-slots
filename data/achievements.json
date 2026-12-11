@@ -106,5 +106,176 @@
   "unlock": "difficulty_fated",
   "icon": "extra/skull",
   "flavor": "Final Judgment passed. The house always wins, and you are the house."
+ },
+ {
+  "id": "architect",
+  "name": "Architect of Fate",
+  "desc": "Change a deck in the Deck of Fates.",
+  "legacy": 3,
+  "unlock": "",
+  "icon": "extra/grimoire",
+  "flavor": "Sixty tiles, arranged just so. Even the Fates take notes."
+ },
+ {
+  "id": "overkill",
+  "name": "Overkill",
+  "desc": "Earn the full Overkill bonus by judging far past a round's target in Overtime.",
+  "legacy": 6,
+  "unlock": "",
+  "icon": "upgrades/favour_of_hades",
+  "flavor": "The target was a suggestion. You took it personally."
+ },
+ {
+  "id": "into_the_abyss",
+  "name": "Into the Abyss",
+  "desc": "Descend into the Abyss after winning a run.",
+  "legacy": 8,
+  "unlock": "",
+  "icon": "extra/eclipse",
+  "flavor": "The run was won. You kept going down anyway."
+ },
+ {
+  "id": "bottomless",
+  "name": "Bottomless",
+  "desc": "Clear five depths of the Abyss in one run.",
+  "legacy": 15,
+  "unlock": "",
+  "icon": "extra/skull",
+  "flavor": "Five fathoms below rock bottom, and still gambling."
+ },
+ {
+  "id": "controlled_demolition",
+  "name": "Controlled Demolition",
+  "desc": "Have a Soul Bomb explode on your wheels.",
+  "legacy": 3,
+  "unlock": "",
+  "icon": "tiles/bomb",
+  "flavor": "Boom. The dead applauded, the ones with hands."
+ },
+ {
+  "id": "patient_zero",
+  "name": "Patient Zero",
+  "desc": "Watch the Plague spread to another tile.",
+  "legacy": 3,
+  "unlock": "",
+  "icon": "tiles/plague",
+  "flavor": "It started with one sneeze in the third reel."
+ },
+ {
+  "id": "glass_heart",
+  "name": "Glass Heart",
+  "desc": "Win with a Cracked tile until it shatters.",
+  "legacy": 4,
+  "unlock": "",
+  "icon": "upgrades/ench_crack",
+  "flavor": "It gave everything it had. Then it gave out."
+ },
+ {
+  "id": "gilded_age",
+  "name": "Gilded Age",
+  "desc": "Have 5 enchanted tiles on your machine at once.",
+  "legacy": 5,
+  "unlock": "",
+  "icon": "upgrades/ench_gild",
+  "flavor": "Gold leaf on everything. Tasteful? No. Effective? Yes."
+ },
+ {
+  "id": "curator",
+  "name": "Curator",
+  "desc": "Carry 3 different kinds of special tile at once.",
+  "legacy": 4,
+  "unlock": "",
+  "icon": "tiles/lantern",
+  "flavor": "A lantern, a fury and a mirror walk into a slot machine."
+ },
+ {
+  "id": "hall_of_relics",
+  "name": "Hall of Relics",
+  "desc": "Carry 5 different kinds of special tile at once.",
+  "legacy": 10,
+  "unlock": "",
+  "icon": "upgrades/arsenal",
+  "flavor": "Every shelf full, every relic humming."
+ },
+ {
+  "id": "time_thief",
+  "name": "Time Thief",
+  "desc": "Get a spin back from an Hourglass or the Hourglass Crank.",
+  "legacy": 3,
+  "unlock": "",
+  "icon": "tiles/hourglass",
+  "flavor": "Clotho will want that thread back."
+ },
+ {
+  "id": "walking_disaster",
+  "name": "Walking Disaster",
+  "desc": "Clear a round with 4 or more hazard tiles on your machine.",
+  "legacy": 6,
+  "unlock": "",
+  "icon": "upgrades/connoisseur_of_ruin",
+  "flavor": "Bombs, chains, rot and plague. Still on target."
+ },
+ {
+  "id": "minimalist",
+  "name": "Minimalist",
+  "desc": "Win a run without ever adding a fourth wheel.",
+  "legacy": 12,
+  "unlock": "",
+  "icon": "upgrades/short_path",
+  "flavor": "Three wheels. That is all a god needs."
+ },
+ {
+  "id": "machinist",
+  "name": "Machinist",
+  "desc": "Clear a round on 5 different machine bases.",
+  "legacy": 6,
+  "unlock": "",
+  "icon": "@setup/hephaestus_engine",
+  "flavor": "You tinker the way other gods smite."
+ },
+ {
+  "id": "off_the_path",
+  "name": "Off the Beaten Path",
+  "desc": "Win a standard run on a machine other than the Judgment Engine.",
+  "legacy": 8,
+  "unlock": "",
+  "icon": "@setup/oracle_engine",
+  "flavor": "The old engine gathers dust. It will cope."
+ },
+ {
+  "id": "narrow_path",
+  "name": "The Narrow Path",
+  "desc": "Win a run with 45 or fewer upgrades in your pool.",
+  "legacy": 10,
+  "unlock": "",
+  "icon": "upgrades/exile",
+  "flavor": "Fewer choices, sharper fate."
+ },
+ {
+  "id": "high_roller",
+  "name": "High Roller",
+  "desc": "Win 6 wagers in a single round.",
+  "legacy": 6,
+  "unlock": "",
+  "icon": "upgrades/loaded_coin",
+  "flavor": "The Fates asked for a rematch. Then another."
+ },
+ {
+  "id": "master_of_engines",
+  "name": "Master of Engines",
+  "desc": "Unlock every machine base.",
+  "legacy": 15,
+  "unlock": "",
+  "icon": "@setup/judgment_engine",
+  "flavor": "Twenty-one cabinets, and every one of them yours."
+ },
+ {
+  "id": "every_lever",
+  "name": "Every Lever Pulled",
+  "desc": "Unlock every handle.",
+  "legacy": 10,
+  "unlock": "",
+  "icon": "handles/scepter",
+  "flavor": "Bone, oar, shears and sceptre: you have pulled them all."
  }
 ]
