@@ -238,5 +238,39 @@
   "short": "ROT",
   "hazard": true,
   "desc": "Hazard. Breaks lines, and at the start of each round it may spread into a neighbouring tile for good."
+ },
+ {
+  "id": "obsidian",
+  "name": "Obsidian Wild",
+  "icon": "res://assets/icons/tiles/wild.png",
+  "weight": 1.0,
+  "dest": "",
+  "color": "#6a5acd",
+  "short": "OBS",
+  "cat": "wild",
+  "abyss": true,
+  "desc": "Abyss tile. Stands in for any symbol in a line, and a winning line through it adds +1 Mult for every 5 Abyss depths (at least +1)."
+ },
+ {
+  "id": "abyss_eye",
+  "name": "Eye of the Abyss",
+  "icon": "res://assets/icons/extra/eclipse.png",
+  "weight": 1.0,
+  "dest": "",
+  "color": "#3a7bff",
+  "short": "EYE",
+  "abyss": true,
+  "desc": "Abyss tile. Each visible Eye adds +0.5 Mult for every visible Tartarus. Breaks lines."
+ },
+ {
+  "id": "void_crystal",
+  "name": "Void Crystal",
+  "icon": "res://assets/icons/extra/soulgem.png",
+  "weight": 1.0,
+  "dest": "",
+  "color": "#9d7bff",
+  "short": "VCR",
+  "abyss": true,
+  "desc": "Abyss tile. Each visible Void Crystal adds +1 Mult for every visible Void or Void Crystal. Breaks lines."
  }
 ]

@@ -1,0 +1,40 @@
+{
+ "relic_every": 5,
+ "relic_choices": 3,
+ "checkpoint_every": 10,
+ "tile_gift_from": 1,
+ "tiles": ["obsidian", "abyss_eye", "void_crystal"],
+ "shards": {"per_depth": 1, "per_checkpoint": 5},
+ "checkpoint_kit": {"grace": 30, "wheels": 1, "rows": 1, "relics": 2, "abyss_relics": 1},
+ "vows": [
+  {"id": "vow_haste", "name": "Vow of Haste", "icon": "upgrades/borrowed_hour", "shards_pct": 25,
+   "desc": "Two fewer spins at every depth.", "effects": [{"kind": "spins_add", "params": {"n": -2}}]},
+  {"id": "vow_silence", "name": "Vow of Silence", "icon": "upgrades/loaded_coin", "shards_pct": 15,
+   "desc": "No wagers: the Fates will not hear you.", "effects": [{"kind": "no_wager", "params": {}}]},
+  {"id": "vow_stillness", "name": "Vow of Stillness", "icon": "upgrades/steady_hand", "shards_pct": 25,
+   "desc": "No holds and no nudges.", "effects": [{"kind": "holds_add", "params": {"n": -99}}, {"kind": "nudges_add", "params": {"n": -99}}]},
+  {"id": "vow_hunger", "name": "Vow of Hunger", "icon": "upgrades/fervour", "shards_pct": 30,
+   "desc": "Every depth asks 30% more souls.", "target_pct": 30, "effects": []},
+  {"id": "vow_ruin", "name": "Vow of Ruin", "icon": "conditions/planted_charges", "shards_pct": 20,
+   "desc": "A Soul Bomb is wired into a wheel at every depth.", "ruin": "bomb", "effects": []},
+  {"id": "vow_poverty", "name": "Vow of Poverty", "icon": "upgrades/hephaestus_anvil", "shards_pct": 20,
+   "desc": "Forge prices rise by 50%.", "price_pct": 50, "effects": []}
+ ],
+ "cosmetics": [
+  {"id": "glow_machine_ember", "slot": "machine_glow", "name": "Ember Cabinet", "color": "#ff7a3c", "cost": 15, "desc": "The machine smoulders with the Abyss' embers."},
+  {"id": "glow_machine_spectral", "slot": "machine_glow", "name": "Spectral Cabinet", "color": "#7fe6ff", "cost": 20, "desc": "A cold ghost-light wraps the machine."},
+  {"id": "glow_machine_gold", "slot": "machine_glow", "name": "Gilded Cabinet", "color": "#f4c95d", "cost": 30, "desc": "The machine burns with Elysian gold."},
+  {"id": "glow_handle_ember", "slot": "handle_glow", "name": "Ember Grip", "color": "#ff7a3c", "cost": 10, "desc": "The handle glows like a coal."},
+  {"id": "glow_handle_spectral", "slot": "handle_glow", "name": "Spectral Grip", "color": "#7fe6ff", "cost": 12, "desc": "Ghost-light runs down the handle."},
+  {"id": "glow_handle_venom", "slot": "handle_glow", "name": "Venom Grip", "color": "#8be38b", "cost": 18, "desc": "A sickly green glow on every pull."},
+  {"id": "glow_hades_crimson", "slot": "hades_glow", "name": "Wrath of Hades", "color": "#ff3b2f", "cost": 20, "desc": "Hades' aura burns crimson."},
+  {"id": "glow_hades_abyss", "slot": "hades_glow", "name": "Abyssal Aura", "color": "#3a7bff", "cost": 25, "desc": "Hades' aura takes the deep blue of the Abyss."},
+  {"id": "glow_hades_gold", "slot": "hades_glow", "name": "Elysian Aura", "color": "#f4c95d", "cost": 35, "desc": "Hades' aura shines Elysian gold."},
+  {"id": "hand_hellfire", "slot": "hand_glow", "name": "Hellfire Hands", "color": "#ff5a3c", "cost": 12, "desc": "His hands smoulder with hellfire."},
+  {"id": "hand_soulfire", "slot": "hand_glow", "name": "Soulfire Hands", "color": "#7fe6ff", "cost": 15, "desc": "His hands burn with pale soulfire."},
+  {"id": "hand_venom", "slot": "hand_glow", "name": "Venom Hands", "color": "#8be38b", "cost": 20, "desc": "His hands drip green ghost-fire."},
+  {"id": "crown_obsidian", "slot": "crown", "name": "Obsidian Crown", "color": "#6a5acd", "cost": 25, "desc": "A crown of black glass that drinks the light."},
+  {"id": "crown_bone", "slot": "crown", "name": "Bone Crown", "color": "#e8e0c8", "cost": 25, "desc": "A crown of polished bone."},
+  {"id": "crown_flame", "slot": "crown", "name": "Crown of Flame", "color": "#ff7a3c", "cost": 40, "desc": "A crown of living fire."}
+ ]
+}

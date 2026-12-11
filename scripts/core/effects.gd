@@ -35,7 +35,7 @@ const PASSIVE_KINDS: Array[String] = [
 	# combinations (see Resonance)
 	"family_scale",
 	# tileset-building: load-out and hazard counters
-	"special_slots", "bomb_pays", "plague_asphodel", "chains_mult", "shade_mult", "curse_ward", "rot_ward", "hazard_mult",
+	"special_slots", "bomb_pays", "plague_asphodel", "chains_mult", "shade_mult", "curse_ward", "rot_ward", "hazard_mult", "no_wager",
 	# handles: on-pull actions (SpinResolver.spin)
 	"pull_points", "pull_refund",
 ]
@@ -396,6 +396,7 @@ static func active_effects(run: RunState) -> Array:
 			if def.is_empty() or is_edit(def):
 				continue
 			_push(out, make_entry("boon", i, String(def["id"]), String(def["name"]), String(def["kind"]), def["params"], b.get("targets", {})), cnt)
+	out.append_array(Abyss.vow_effects(run))
 	out.append_array(Resonance.effects(run, cnt))
 	_slot_bonus = int(sum_param(out, "special_slots", "n")) + Dominion.rank(run.unlocked, "dom_arsenal")
 	return out

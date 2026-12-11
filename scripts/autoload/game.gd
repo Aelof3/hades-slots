@@ -44,11 +44,11 @@ func new_run(machine: String, difficulty: String, pact: String, seed_value: int 
 	state_changed.emit()
 
 ## Dive into the Abyss with the selected tileset (see RunFlow.new_dive_run).
-func new_dive() -> void:
+func new_dive(start: int = 1, vows: Array = []) -> void:
 	var r := RandomNumberGenerator.new()
 	r.randomize()
 	var ld := loadout("judgment")
-	run = RunFlow.new_dive_run(r.randi() % 1000000000, String(ld["machine"]), Persist.unlocked(), ld["tiles"], ld["pool"], String(ld["handle"]))
+	run = RunFlow.new_dive_run(r.randi() % 1000000000, String(ld["machine"]), Persist.unlocked(), ld["tiles"], ld["pool"], String(ld["handle"]), start, vows)
 	presenting = false
 	last_result = {}
 	run_end_info = {}
@@ -231,6 +231,8 @@ func _complete_round() -> void:
 
 func _record_run_end(status: String) -> void:
 	var legacy := RunFlow.legacy_for(run) if status != "abandoned" else 0
+	# Legacy nothing is left to buy with is not earned (Dominion.legacy_room).
+	legacy = mini(legacy, Dominion.legacy_room(Persist.profile))
 	var prof := Persist.profile
 	var before_unlocks: Array = (prof.get("unlocked", []) as Array).duplicate()
 	if not run.practice:
@@ -245,7 +247,13 @@ func _record_run_end(status: String) -> void:
 				mw.append(run.machine)
 			prof["machines_won"] = mw
 		if run.is_dive():
-			prof["abyss_best"] = maxi(int(prof.get("abyss_best", 0)), _rounds_cleared())
+			var cleared := _rounds_cleared()
+			var reached := int(run.charges.get("start_depth", 1)) - 1 + cleared
+			prof["abyss_best"] = maxi(int(prof.get("abyss_best", 0)), reached)
+			Abyss.record_checkpoint(prof, reached)
+			var shards := Abyss.shards_for(run, cleared, prof)
+			prof["shards"] = int(prof.get("shards", 0)) + shards
+			run.charges["shards_awarded"] = shards
 		var hist: Array = prof.get("history", [])
 		hist.push_front({
 			"status": status, "mode": run.mode, "chapter": run.chapter, "machine": run.machine, "difficulty": run.difficulty, "seed": run.seed_value,
@@ -297,6 +305,18 @@ func purchase(idx: int, targets: Dictionary) -> String:
 		if not got.is_empty():
 			Persist.save_profile()
 			achievements_unlocked.emit(got)
+		_save()
+		state_changed.emit()
+	return err
+
+## Takes Abyss relic `i` of the offer in the Forge (-1 declines it).
+func choose_abyss_relic(i: int) -> String:
+	if run == null:
+		return "No run."
+	var before := _resonance_names()
+	var err := Abyss.choose(run, i)
+	if err == "":
+		_announce_resonance(before)
 		_save()
 		state_changed.emit()
 	return err

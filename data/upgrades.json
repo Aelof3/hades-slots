@@ -1749,5 +1749,199 @@
    "count": 2
   },
   "desc": "x2 when 2 or more lines win. Curse: 2 Weeping Shades haunt your wheels."
+ },
+ {
+  "id": "abyss_crown",
+  "family": "abyss",
+  "name": "Crown of the Abyss",
+  "rarity": "legendary",
+  "icon": "upgrades/favour_of_hades",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "xmult_flat",
+  "params": {
+   "x": 2.0
+  },
+  "scope": "abyss",
+  "curse": {
+   "type": "bomb",
+   "count": 2
+  },
+  "desc": "Abyss relic. x2 on every spin. Curse: 2 Soul Bombs are wired into your wheels."
+ },
+ {
+  "id": "abyss_inversion",
+  "family": "abyss",
+  "name": "The Inverted Pit",
+  "rarity": "legendary",
+  "icon": "upgrades/infernal_pact",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "tartarus_pays",
+  "params": {},
+  "scope": "abyss",
+  "curse": {
+   "type": "tartarus",
+   "count": 3
+  },
+  "desc": "Abyss relic. Tartarus lines no longer claim: they save souls and count as winning lines. Curse: 3 more Tartarus join your wheels."
+ },
+ {
+  "id": "abyss_heart",
+  "family": "abyss",
+  "name": "Obsidian Heart",
+  "rarity": "legendary",
+  "icon": "upgrades/fervour",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "flat_mult",
+  "params": {
+   "mult": 5
+  },
+  "scope": "abyss",
+  "curse": {
+   "type": "plague",
+   "count": 1
+  },
+  "desc": "Abyss relic. +5 Mult on every spin. Curse: a Plague tile joins a wheel."
+ },
+ {
+  "id": "abyss_undertow",
+  "family": "abyss",
+  "name": "Undertow of Styx",
+  "rarity": "legendary",
+  "icon": "upgrades/borrowed_hour",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "spins_add",
+  "params": {
+   "n": 2
+  },
+  "scope": "abyss",
+  "curse": {
+   "type": "chains",
+   "count": 2
+  },
+  "desc": "Abyss relic. +2 spins every round. Curse: 2 Chains of Tartarus bind your wheels."
+ },
+ {
+  "id": "abyss_maw",
+  "family": "abyss",
+  "name": "Maw of the Deep",
+  "rarity": "legendary",
+  "icon": "upgrades/connoisseur_of_ruin",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "hazard_mult",
+  "params": {
+   "mult": 1.5
+  },
+  "scope": "abyss",
+  "curse": {
+   "type": "shade",
+   "count": 2
+  },
+  "desc": "Abyss relic. Every visible hazard tile adds +1.5 Mult. Curse: 2 Weeping Shades haunt your wheels."
+ },
+ {
+  "id": "abyss_echo",
+  "family": "abyss",
+  "name": "Echo of the Deep",
+  "rarity": "legendary",
+  "icon": "upgrades/paradise_echo",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "retrigger",
+  "params": {
+   "min_len": 3
+  },
+  "scope": "abyss",
+  "curse": {
+   "type": "cursed_coin",
+   "count": 2
+  },
+  "desc": "Abyss relic. Every winning line pays twice. Curse: 2 Cursed Coins join your wheels."
+ },
+ {
+  "id": "abyss_hunger",
+  "family": "abyss",
+  "name": "Hunger of Kronos",
+  "rarity": "legendary",
+  "icon": "upgrades/thousand_lamps",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "cell_souls",
+  "params": {
+   "souls": 4
+  },
+  "scope": "abyss",
+  "curse": {
+   "type": "bomb",
+   "count": 1
+  },
+  "desc": "Abyss relic. +4 souls for every tile in a winning line. Curse: a Soul Bomb is wired into a wheel."
+ },
+ {
+  "id": "abyss_gaze",
+  "family": "abyss",
+  "name": "Gaze of Nyx",
+  "rarity": "legendary",
+  "icon": "upgrades/gilded_oars",
+  "slot": "relic",
+  "stack": "unique",
+  "kind": "mult_per_visible",
+  "params": {
+   "symbol": "void",
+   "mult": 2
+  },
+  "scope": "abyss",
+  "curse": {
+   "type": "void",
+   "count": 3
+  },
+  "desc": "Abyss relic. +2 Mult for every visible Void. Curse: 3 more Voids join your wheels."
+ },
+ {
+  "id": "abyss_obsidian",
+  "family": "abyss",
+  "name": "Shards of Obsidian",
+  "rarity": "legendary",
+  "icon": "upgrades/wild_bloom",
+  "slot": "edit",
+  "stack": "unique",
+  "kind": "add_tiles",
+  "params": {
+   "type": "obsidian",
+   "count": 1,
+   "wheels": "all"
+  },
+  "scope": "abyss",
+  "curse": {
+   "type": "rot",
+   "count": 1
+  },
+  "desc": "Abyss relic. An Obsidian Wild joins every wheel. Curse: Rot takes root on a wheel."
+ },
+ {
+  "id": "abyss_crystals",
+  "family": "abyss",
+  "name": "Void Crystals",
+  "rarity": "legendary",
+  "icon": "upgrades/elysian_bloom",
+  "slot": "edit",
+  "stack": "unique",
+  "kind": "replace_tiles",
+  "params": {
+   "from": "void",
+   "to": "void_crystal",
+   "count": 2,
+   "wheels": "all"
+  },
+  "scope": "abyss",
+  "curse": {
+   "type": "plague",
+   "count": 1
+  },
+  "desc": "Abyss relic. Up to 2 Voids on every wheel turn into Void Crystals. Curse: a Plague tile joins a wheel."
  }
 ]

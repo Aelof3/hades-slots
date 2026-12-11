@@ -26,6 +26,22 @@ static func next_cost(unlocked: Array, id: String) -> int:
 	var ranks: Array = def["ranks"]
 	return -1 if r >= ranks.size() else int(ranks[r])
 
+## Legacy still worth earning: what every unbought unlock and rank costs,
+## minus the Legacy already held. Once nothing is left to buy, no more Legacy
+## is earned (runs, chapters and achievements are all capped by this).
+static func legacy_room(profile: Dictionary) -> int:
+	var owned: Array = profile.get("unlocked", [])
+	var left := 0
+	for id: String in ContentDB.db().unlocks:
+		var def: Dictionary = ContentDB.db().unlocks[id]
+		if def.has("ranks"):
+			var ranks: Array = def["ranks"]
+			for r in range(rank(owned, id), ranks.size()):
+				left += int(ranks[r])
+		elif not owned.has(id) and def.has("cost"):
+			left += int(def["cost"])
+	return maxi(0, left - int(profile.get("legacy", 0)))
+
 ## Undoing every Underworld purchase: {"keep": unlocks not bought with
 ## Legacy (achievement rewards), "refund": Legacy each rank cost}.
 static func refund_plan(unlocked: Array) -> Dictionary:

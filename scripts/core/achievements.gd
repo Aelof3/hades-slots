@@ -13,7 +13,7 @@ static func grant(profile: Dictionary, id: String) -> bool:
 		return false
 	got[id] = Time.get_unix_time_from_system()
 	profile["achievements"] = got
-	profile["legacy"] = int(profile.get("legacy", 0)) + int(def.get("legacy", 0))
+	profile["legacy"] = int(profile.get("legacy", 0)) + mini(int(def.get("legacy", 0)), Dominion.legacy_room(profile))
 	var unlock := String(def.get("unlock", ""))
 	if unlock != "":
 		var ul: Array = profile.get("unlocked", [])

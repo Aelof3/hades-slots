@@ -49,12 +49,22 @@ static func new_run(seed_value: int, machine: String, difficulty: String, pact: 
 ## the first round. Depths 1-10 use the round table, named as Abyss depths,
 ## then keep generating (endless_round); it ends only in defeat. The score is
 ## the depth reached (profile.abyss_best).
-static func new_dive_run(seed_value: int, machine: String, unlocked: Array[String], tileset: Dictionary = {}, pool: Array = [], handle: String = "") -> RunState:
+## `start` (a checkpoint: 1, 11, 21, ...) skips ahead with Abyss.apply_checkpoint_kit;
+## `vows` are Descent vows (Abyss).
+static func new_dive_run(seed_value: int, machine: String, unlocked: Array[String], tileset: Dictionary = {}, pool: Array = [], handle: String = "",
+		start: int = 1, vows: Array = []) -> RunState:
 	var run := new_run(seed_value, machine, "mortal", "none", unlocked, false, tileset, pool, handle)
 	run.mode = "dive"
 	run.endless = true
+	run.vows = vows.duplicate()
+	start = maxi(1, start)
+	run.charges["start_depth"] = start
+	while run.plan.size() < start:
+		run.plan.append(endless_round(run, run.plan.size()))
 	for i in run.plan.size():
 		(run.plan[i] as Dictionary)["name"] = "The Abyss, depth %d" % (i + 1)
+	Abyss.apply_checkpoint_kit(run, start)
+	start_round(run, start - 1)
 	return run
 
 ## A Dive is open once a standard run has been won.
@@ -251,7 +261,7 @@ static func start_round(run: RunState, idx: int) -> void:
 	var cfg: Dictionary = run.plan[idx]
 	var rs := RoundState.new()
 	rs.index = idx
-	rs.target = int(cfg["target"])
+	rs.target = int(ceil(float(cfg["target"]) * Abyss.target_mult(run)))
 	rs.spins_total = int(cfg["spins"])
 	rs.conditions.assign(cfg["conditions"])
 	rs.cond_params = (cfg["cond_params"] as Dictionary).duplicate(true)
@@ -274,6 +284,7 @@ static func start_round(run: RunState, idx: int) -> void:
 					wheel.insert(wheel.size() / 2, t)
 					rs.cond_params["star_uid"] = uid
 					rs.cond_params["star_wheel"] = marked
+	Abyss.on_round_start(run, rs.wheels, idx)
 	var prev: Array = run.charges.get("stops", [])
 	for i in rs.wheels.size():
 		rs.stops.append(int(prev[i]) % (rs.wheels[i] as Array).size() if i < prev.size() else (i * 3) % (rs.wheels[i] as Array).size())
@@ -396,6 +407,7 @@ static func complete_round(run: RunState) -> Dictionary:
 	run.history.append(summary)
 	run.charges["stops"] = rs.stops.duplicate()
 	if rs.outcome == "victory":
+		Abyss.maybe_offer(run, Abyss.depth(run, rs.index))
 		run.round_index = rs.index + 1
 		if run.endless and run.round_index >= run.round_total():
 			run.plan.append(endless_round(run, run.round_index))
@@ -430,7 +442,7 @@ static func eligible_upgrade(run: RunState, def: Dictionary, wheels: Array, for_
 	if not run.pool.is_empty() and not run.pool.has(String(def["id"])):
 		return false
 	var scope := String(def.get("scope", "both"))
-	if (scope == "boon" and not for_boon) or (scope == "shop" and for_boon):
+	if scope == "abyss" or (scope == "boon" and not for_boon) or (scope == "shop" and for_boon):
 		return false
 	# min_round: earliest round (1-based) the upgrade may be offered for.
 	if run.round_index + 1 < int(def.get("min_round", 1)):
@@ -643,6 +655,7 @@ static func price(run: RunState, id: String) -> int:
 	if run.pact == "pact_thread" and bool(run.shop.get("first", false)):
 		cost = ceil(cost * 1.5)
 	cost *= 1.0 - Dominion.forge_discount(run) / 100.0
+	cost *= Abyss.price_mult(run)
 	return maxi(1, int(round(cost)))
 
 static func reroll_cost(run: RunState) -> int:

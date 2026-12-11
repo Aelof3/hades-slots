@@ -214,7 +214,7 @@ static func problems(profile: Dictionary, tileset: Dictionary, unlocked: Array =
 ## Upgrades the player may leave out: everything but Structure.
 static func poolable(id: String) -> bool:
 	var def := ContentDB.db().upgrade(id)
-	return String(def.get("slot", "")) != "structure"
+	return String(def.get("slot", "")) != "structure" and String(def.get("scope", "")) != "abyss"
 
 ## Upgrades are discovered "in the wild": picked as a boon or bought in the
 ## Forge (profile.discovered). Only a discovered upgrade may be left out of a

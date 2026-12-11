@@ -87,6 +87,8 @@ static func nudges_left(p_run: RunState) -> int:
 ## `rules.wager_loss_penalty` points (5), down to 0%: the Fates tire of you.
 static func wager_odds(p_run: RunState) -> int:
 	var effs := Effects.active_effects(p_run)
+	if Effects.has_kind(effs, "no_wager"):
+		return 0
 	var o := clampi(int(ContentDB.db().rules["base_wager_odds"]) + int(Effects.sum_param(effs, "wager_odds", "pct")), 5, 90)
 	# Cursed Coins in the pending result weigh against you (unless warded).
 	if p_run.round != null and not p_run.round.pending.is_empty() and not Effects.has_kind(effs, "curse_ward"):
@@ -664,6 +666,10 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 				if String(lt2["type"]) == "lantern":
 					dbl = 2.0
 					trig["Charon's Lantern"] = true
+				elif String(lt2["type"]) == "obsidian":
+					# Abyss tile: +1 Mult per 5 Abyss depths (at least +1).
+					m += maxf(1.0, float(Abyss.depth(run) / 5))
+					trig["Obsidian Wild"] = true
 			s *= dbl
 			var times := 1
 			for e: Dictionary in effects:
@@ -759,6 +765,17 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 			mult += hadd
 			trig[e["name"]] = true
 			breakdown.append([String(e["name"]), "mult", hadd])
+	# Abyss tiles: Eyes feed on visible Tartarus, Void Crystals on Voids.
+	var eyes := int(visible.get("abyss_eye", 0))
+	if eyes > 0 and int(visible.get("tartarus", 0)) > 0:
+		var em := 0.5 * eyes * int(visible.get("tartarus", 0))
+		mult += em
+		breakdown.append(["Eyes of the Abyss x%d" % eyes, "mult", em])
+	var crystals := int(visible.get("void_crystal", 0))
+	if crystals > 0:
+		var cm2 := 1.0 * crystals * (int(visible.get("void", 0)) + crystals)
+		mult += cm2
+		breakdown.append(["Void Crystals x%d" % crystals, "mult", cm2])
 	var shades := int(visible.get("shade", 0))
 	if shades > 0:
 		var sm := float(rules.get("shade_mult", 1.0)) * shades

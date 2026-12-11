@@ -16,6 +16,7 @@ var pact: String = "none"
 var practice: bool = false
 var mode: String = "standard"            # standard | story
 var chapter: String = ""                 # Chronicle chapter id in story mode
+var vows: Array = []                    # Descent vows taken for a Dive (Abyss)
 var endless := false                     # the Abyss: rounds keep generating past the table
 var unlocked: Array[String] = []        # snapshot of profile unlocks at run start
 var tileset: Dictionary = {}               # good tile counts the wheels are dealt from (Loadout)
@@ -89,7 +90,7 @@ func owns(id: String) -> bool:
 func to_dict() -> Dictionary:
 	return {
 		"version": VERSION, "seed": seed_value, "machine": machine, "difficulty": difficulty, "pact": pact,
-		"practice": practice, "mode": mode, "chapter": chapter, "endless": endless, "unlocked": Array(unlocked), "tileset": tileset, "pool": pool, "handle": handle, "round_index": round_index, "plan": plan,
+		"practice": practice, "mode": mode, "chapter": chapter, "endless": endless, "vows": vows, "unlocked": Array(unlocked), "tileset": tileset, "pool": pool, "handle": handle, "round_index": round_index, "plan": plan,
 		"wheels": wheels, "upgrades": upgrades, "next_uid": next_uid, "grace": grace,
 		"grace_earned": grace_earned, "grace_spent": grace_spent, "score": score,
 		"pending_boons": pending_boons, "boon_offer": boon_offer,
@@ -114,6 +115,7 @@ static func from_dict(d: Dictionary) -> RunState:
 	r.mode = String(d.get("mode", "standard"))
 	r.chapter = String(d.get("chapter", ""))
 	r.endless = bool(d.get("endless", false))
+	r.vows = (d.get("vows", []) as Array).duplicate()
 	r.unlocked.assign(d.get("unlocked", []))
 	r.tileset = d.get("tileset", d.get("deck", {}))   # "deck" in saves from before the rename
 	r.handle = String(d.get("handle", ""))

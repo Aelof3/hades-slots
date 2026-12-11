@@ -12,7 +12,7 @@ var _current := ""
 func _init() -> void:
 	var tests: Array[String] = [
 		"test_content_loads", "test_grid_lines", "test_read_line", "test_scoring_basic", "test_long_lines_and_chorus",
-		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_dive_into_the_abyss", "test_wild_shared_by_two_lines", "test_stacked_descriptions", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
+		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_abyss_rewards", "test_dive_into_the_abyss", "test_wild_shared_by_two_lines", "test_stacked_descriptions", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
@@ -436,6 +436,73 @@ func test_combos() -> void:
 	check((score_at(r3, zeros(3))["combos"] as Array).size() == 1, "an Elysium pillar still counts beside a Tartarus one")
 	set_round_wheels(r3, ["tartarus", "void", "void"])
 	check((score_at(r3, zeros(3))["combos"] as Array).is_empty(), "a Tartarus pillar does not pay while Tartarus claims")
+
+func test_abyss_rewards() -> void:
+	var db := ContentDB.db()
+	# Relics: never in the Forge or boons, offered every 5 depths, cursed.
+	var run := RunFlow.new_dive_run(77, "judgment", [] as Array[String])
+	check(not Abyss.relic_ids().is_empty(), "Abyss relics exist")
+	for id: String in Abyss.relic_ids():
+		check(not RunFlow.eligible_upgrade(run, db.upgrade(id), run.wheels, false) and not RunFlow.eligible_upgrade(run, db.upgrade(id), run.wheels, true), "%s stays out of the Forge and boons" % id)
+		check(not Loadout.poolable(id), "%s is not in tileset pools" % id)
+	Abyss.maybe_offer(run, 4)
+	check(Abyss.offer(run).is_empty(), "no relic before depth 5")
+	Abyss.maybe_offer(run, 5)
+	check(Abyss.offer(run).size() == 3, "three relics at depth 5")
+	var pick := String(Abyss.offer(run)[0])
+	var tiles_before := 0
+	for w: Array in run.wheels:
+		tiles_before += w.size()
+	check(Abyss.choose(run, 0) == "" and run.owns(pick) and Abyss.offer(run).is_empty(), "a relic is taken")
+	var tiles_after := 0
+	for w: Array in run.wheels:
+		tiles_after += w.size()
+	check(tiles_after > tiles_before, "its curse (or its tiles) lands on the wheels")
+	# Abyss tiles: one joins this depth's wheels.
+	var count := 0
+	for w: Array in run.round.wheels:
+		for t: Dictionary in w:
+			if db.tile(String(t["type"])).get("abyss", false):
+				count += 1
+	check(count >= 1, "the Deep gifts an Abyss tile each depth")
+	# Vows: fewer spins, no wagers, bigger targets, dearer Forge.
+	var plain := RunFlow.new_dive_run(78, "judgment", [] as Array[String])
+	var vowed := RunFlow.new_dive_run(78, "judgment", [] as Array[String], {}, [], "", 1, ["vow_haste", "vow_silence", "vow_hunger", "vow_poverty"])
+	check(SpinResolver.spins_left(vowed) == SpinResolver.spins_left(plain) - 2, "Vow of Haste: 2 fewer spins")
+	check(SpinResolver.wager_odds(vowed) == 0, "Vow of Silence: no wagers")
+	check(vowed.round.target > plain.round.target, "Vow of Hunger: bigger targets")
+	check(RunFlow.price(vowed, "golden_laurels") > RunFlow.price(plain, "golden_laurels"), "Vow of Poverty: dearer Forge")
+	check(Abyss.shards_mult(vowed.vows) > 1.0, "vows raise shards")
+	# Checkpoints: depth 11 after clearing 10, with a kit.
+	var prof := {}
+	check(Abyss.checkpoints(prof) == [1], "only a fresh start at first")
+	Abyss.record_checkpoint(prof, 9)
+	check(Abyss.checkpoints(prof) == [1], "no checkpoint before depth 10")
+	Abyss.record_checkpoint(prof, 23)
+	check(Abyss.checkpoints(prof) == [1, 11, 21], "checkpoints every 10 depths")
+	var deep := RunFlow.new_dive_run(79, "judgment", [] as Array[String], {}, [], "", 11)
+	check(deep.round.index == 10 and deep.round_title(10) == "The Abyss, depth 11", "a checkpoint starts at its depth")
+	check(deep.wheels.size() > plain.wheels.size() and deep.grace > plain.grace, "with a kit")
+	# Shards: per depth, capped by what cosmetics are left to buy.
+	var p2 := {}
+	check(Abyss.shards_for(run, 4, p2) == 4, "a shard per depth")
+	p2["shards"] = 100000
+	check(Abyss.shards_for(run, 4, p2) == 0, "no shards once nothing is left to buy")
+	check(not Abyss.buy_cosmetic({"shards": 0}, "crown_bone"), "cosmetics cost shards")
+	var p3 := {"shards": 100}
+	check(Abyss.buy_cosmetic(p3, "crown_bone") and Abyss.slot_on(p3, "crown") and int(p3["shards"]) == 75, "a bought cosmetic is equipped")
+	Abyss.equip(p3, "", "crown")
+	check(not Abyss.slot_on(p3, "crown"), "and can be taken off")
+	# Legacy: none once every unlock is bought.
+	var all: Array = []
+	for id: String in db.unlocks:
+		var def: Dictionary = db.unlocks[id]
+		for k in (def["ranks"] as Array).size() if def.has("ranks") else 1:
+			all.append(id)
+	check(Dominion.legacy_room({"unlocked": all}) == 0, "no Legacy room with everything owned")
+	check(Dominion.legacy_room({"unlocked": [], "legacy": 0}) > 0, "room while there is something to buy")
+	var back := RunState.from_dict(str_to_var(var_to_str(vowed.to_dict())))
+	check(back.vows == vowed.vows, "vows survive a save")
 
 func test_dive_into_the_abyss() -> void:
 	check(not RunFlow.dive_unlocked({}) and RunFlow.dive_unlocked({"wins": 1}), "the Dive opens after a standard win")
