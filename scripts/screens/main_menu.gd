@@ -208,8 +208,21 @@ func _secondary(text: String, icon: String, cb: Callable) -> Button:
 		ir.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		b.add_child(ir)
 	b.add_theme_constant_override("h_separation", 12)
+	# Every button is the same width: the text never widens the plate, and a
+	# label too long for it (THE UNDERWORLD at large text sizes) gets a smaller
+	# font once the button is in the tree (text scale applies there).
+	b.clip_text = true
 	b.size = Vector2(250, 48)
 	b.custom_minimum_size = b.size
+	b.ready.connect(func() -> void:
+		var w := b.size.x
+		b.clip_text = false
+		var fs := b.get_theme_font_size("font_size")
+		while fs > 11 and b.get_combined_minimum_size().x > w:
+			fs -= 1
+			b.add_theme_font_size_override("font_size", fs)
+		b.clip_text = true
+		b.size.x = w)
 	return b
 
 func _footer(text: String, cb: Callable) -> Button:

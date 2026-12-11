@@ -5,7 +5,7 @@ extends GrimoireScreen
 ##   Tiles: the good tiles the wheels are dealt from (exact size, per-type
 ##          caps, a point budget, a limit on special kinds). Tartarus, Void
 ##          and hazards are added by the game and are shown for reference.
-##   Upgrade Pool: which unlocked upgrades the Forge and boon cards may offer.
+##   Upgrades: which unlocked upgrades the Forge and boon cards may offer.
 ## Everything is stored in the profile (Loadout) and saved on each change.
 
 const CHAPTERS := [
@@ -13,7 +13,7 @@ const CHAPTERS := [
 	["machine", "Machine", "@setup/judgment_engine"],
 	["handle", "Handle", "extra/lever"],
 	["tiles", "Tiles", "tiles/elysium"],
-	["pool", "Upgrade Pool", "extra/scythe"],
+	["pool", "Upgrades", "extra/scythe"],
 ]
 const ENGINE_ART := {"judgment": "setup/judgment_engine", "ferryman": "setup/ferryman", "mourning": "setup/mourning", "infernal": "setup/infernal"}
 
@@ -31,7 +31,7 @@ const TOUR := [
 	{"do": "minus:asphodel", "at": "step:asphodel", "say": "Your wheels are dealt from exactly [b]60 good tiles[/b]. Each tile costs points from your budget and has a maximum, so no tileset is all Elysium. Press [b]−[/b] on Asphodel."},
 	{"do": "plus:obol", "at": "step:obol", "say": "The tileset is one short. Press [b]+[/b] on Obol to fill the gap: more Soul Points, a little less salvation."},
 	{"do": "next", "at": "summary", "say": "Keep it at 60 tiles and within the budget, or the run falls back to the Judgment preset. [color=#e0473f]Tartarus, Void and hazards[/color] are added by the game: you never pick them."},
-	{"do": "open:pool", "at": "idx:pool", "say": "Last, the [b]UPGRADE POOL[/b]."},
+	{"do": "open:pool", "at": "idx:pool", "say": "Last, the [b]UPGRADES[/b]."},
 	{"do": "next", "at": "grid", "say": "Every upgrade starts [color=#8fe9a0]in the pool[/color]. Once you have [b]taken one in a run[/b], its padlock lets you leave it [color=#ff8a7a]out[/color] of what the Forge and boon cards may offer. Narrow it to chase a build, but at least 40 must stay in."},
 	{"do": "next", "at": "", "say": "That is your loadout, my lord. Clear the chapters of the [b]Chronicle[/b] to unlock special tiles, machines, handles, upgrades and a bigger budget. Now go: the dead are waiting."},
 ]
