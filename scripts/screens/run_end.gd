@@ -40,7 +40,7 @@ func setup(_args: Dictionary) -> void:
 	if won:
 		lines.append("Total souls saved: [color=#f4c95d][b]%s[/b][/color]" % UI.big(run.score))
 	else:
-		lines.append("Saved: [b]%s[/b] / %s required      %s reached: %s" % [UI.big(int(last.get("souls", 0))), UI.big(int(last.get("target", 0))), "Wave" if story else "Round", UI.roman(int(last.get("round", 0)) + 1)])
+		lines.append("Saved: [b]%s[/b] / %s required      %s reached: %s" % [UI.big(int(last.get("souls", 0))), UI.big(int(last.get("target", 0))), "Wave" if story else "Round", str(int(last.get("round", 0)) + 1)])
 		lines.append("Total run salvation: [color=#f4c95d]%s[/color] souls" % UI.big(run.score))
 		lines.append("Final round: %d lines won, %s claimed by Tartarus, wagers won %d / lost %d" % [int(last.get("lines", 0)), UI.big(int(last.get("claimed", 0))), int(last.get("wagers_won", 0)), int(last.get("wagers_lost", 0))])
 	lines.append("%s cleared: %d      Biggest spin: %s souls" % ["Waves" if story else "Rounds", cleared, UI.big(run.best_spin)])

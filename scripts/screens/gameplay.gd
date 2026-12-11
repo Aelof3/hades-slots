@@ -459,7 +459,7 @@ func _refresh() -> void:
 	var db := ContentDB.db()
 	stage.set_backdrop(Scenery.backdrop_for(r))
 	var title := "WAVE" if r.is_story() else "ROUND"
-	_round_lbl.text = "%s %s / %s" % [title, UI.roman(round.index + 1), UI.roman(r.round_total())]
+	_round_lbl.text = "%s %s / %s" % [title, str(round.index + 1), str(r.round_total())]
 	if r.endless and round.index >= ContentDB.db().round_count():
 		_round_lbl.text = "THE ABYSS \u00b7 DEPTH %d" % (round.index - ContentDB.db().round_count() + 1)
 	elif r.endless:
@@ -756,12 +756,12 @@ func _show_briefing() -> void:
 			var intro := UI.rich("[i]%s[/i]" % ch["summary"], 15)
 			intro.custom_minimum_size.x = 620
 			v.add_child(intro)
-		v.add_child(UI.banner("WAVE %s - %s" % [UI.roman(round.index + 1), run().round_title(round.index).to_upper()], 22))
+		v.add_child(UI.banner("WAVE %s - %s" % [str(round.index + 1), run().round_title(round.index).to_upper()], 22))
 		var wt := UI.rich("[color=#c8bde6]%s[/color]" % String((run().plan[round.index] as Dictionary).get("text", "")), 15)
 		wt.custom_minimum_size.x = 620
 		v.add_child(wt)
 	else:
-		v.add_child(UI.banner("ROUND %s - %s" % [UI.roman(round.index + 1), run().round_title(round.index).to_upper()], 22))
+		v.add_child(UI.banner("ROUND %s - %s" % [str(round.index + 1), run().round_title(round.index).to_upper()], 22))
 	v.add_child(UI.divider())
 	v.add_child(UI.rich("Souls to save: [color=#f4c95d][b]%s[/b][/color]      Spins: [color=#7fe6ff][b]%d[/b][/color]\n[color=#9d90bd]Every 20%% of the target earns a boon card for this round.[/color]" % [UI.big(round.target), SpinResolver.spins_total(run())], 18))
 	for cid in round.conditions:
@@ -849,7 +849,7 @@ func _show_round_victory() -> void:
 		var names: PackedStringArray = []
 		for cid: Variant in nxt["conditions"]:
 			names.append(String(ContentDB.db().conditions[cid]["name"]))
-		v.add_child(UI.rich("[color=#7fe6ff]Next: %s %s, %s - %s souls in %d spins. Condition: %s[/color]" % ["Wave" if run().is_story() else "Round", UI.roman(next_idx + 1), run().round_title(next_idx), UI.big(int(nxt["target"])), int(nxt["spins"]), ", ".join(names)], 14))
+		v.add_child(UI.rich("[color=#7fe6ff]Next: %s %s, %s - %s souls in %d spins. Condition: %s[/color]" % ["Wave" if run().is_story() else "Round", str(next_idx + 1), run().round_title(next_idx), UI.big(int(nxt["target"])), int(nxt["spins"]), ", ".join(names)], 14))
 	var go := UI.button("Enter the Forge of Judgment", func() -> void:
 		Game.enter_forge()
 		main.show_screen("shop"), 320)

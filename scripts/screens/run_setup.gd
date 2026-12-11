@@ -179,7 +179,7 @@ func setup(_args: Dictionary) -> void:
 	back.position = Vector2(818, 612)
 	back.size = Vector2(392, 40)
 	canvas.add_child(back)
-	_endless = _switch("Endless: keep descending after round %s" % UI.roman(ContentDB.db().round_count()))
+	_endless = _switch("Endless: keep descending after round %d" % ContentDB.db().round_count())
 	_endless.tooltip_text = "The Abyss: when the last round is won the run carries on, round after round, with ever higher targets and harsher conditions."
 	_endless.position = Vector2(822, 664)
 	canvas.add_child(_endless)

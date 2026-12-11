@@ -93,7 +93,7 @@ func _show_detail() -> void:
 		for cid: Variant in w["conditions"]:
 			names.append(String(db.conditions[cid]["name"]))
 		var r := UI.rich("[b]Wave %s - %s[/b]: [color=#f4c95d]%s souls[/color] in [color=#7fe6ff]%d spins[/color]  [color=#9d90bd](%s)[/color]" % [
-			UI.roman(i + 1), w["name"], UI.big(int(w["target"])), int(w["spins"]), ", ".join(names)], 14)
+			str(i + 1), w["name"], UI.big(int(w["target"])), int(w["spins"]), ", ".join(names)], 14)
 		r.custom_minimum_size.x = 680
 		_detail.add_child(r)
 	_detail.add_child(UI.label("Total souls to save: %s    Legacy on first clear: +%d" % [UI.big(total), int(c.get("legacy", 0))], 14, UI.TEXT))
