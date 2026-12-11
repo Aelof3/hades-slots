@@ -1310,7 +1310,8 @@ func _do_collect() -> bool:
 		for k: String in stage.portals:
 			(stage.portals[k] as Portal).release()
 		return false
-	if not was_overtime and rs() != null and bool(rs().counters.get("overtime", false)):
+	var entered_overtime := not was_overtime and rs() != null and bool(rs().counters.get("overtime", false))
+	if entered_overtime:
 		_announce_overtime.call_deferred()
 	_busy = true
 	_refresh_buttons()
@@ -1355,14 +1356,46 @@ func _do_collect() -> bool:
 	if Game.phase() != P.READY or rs().finished:
 		_sync_phase()
 		return false
+	if entered_overtime:
+		_ask_overtime()
+		return false   # the player chooses before anything else spins
 	return true
 
 ## The target is met with spins to spare: the round is won, and the player
 ## may keep judging for an Overkill bonus or close it.
 func _announce_overtime() -> void:
 	stage.slam(2, [])
-	stage.impact.caption("TARGET REACHED: OVERTIME", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
-	main.show_toast("The round is won. Keep spinning for Overkill Soul Points, or Close the Judgment.")
+	stage.impact.caption("TARGET REACHED", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
+
+## Asks whether to close the won round now or keep spinning in Overtime.
+func _ask_overtime() -> void:
+	var rules: Dictionary = ContentDB.db().rules
+	var left := SpinResolver.spins_left(run())
+	var o := Control.new()
+	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	o.add_child(UI.dim_overlay())
+	var v := UI.vbox(10)
+	v.custom_minimum_size = Vector2(560, 0)
+	v.add_child(UI.banner("THE TARGET IS MET", 24))
+	v.add_child(UI.divider())
+	var t := UI.rich("The round is won with [color=#7fe6ff][b]%d spin%s[/b][/color] to spare.\n[color=#c8bde6][b]Close the Judgment[/b] now and every spare spin pays Soul Points.\n[b]Keep spinning[/b] in Overtime: souls past the target pay an Overkill bonus (+%d Soul Points per 100%% over, up to %d), but each spin used no longer pays as spare. You can close at any time.[/color]" % [left, "" if left == 1 else "s", int(rules.get("overkill_per_100", 10)), int(rules.get("overkill_cap", 25))], 16)
+	t.custom_minimum_size.x = 540
+	v.add_child(t)
+	var h := UI.hbox(10)
+	var close := UI.button("Close the Judgment", func() -> void:
+		_clear_overlay()
+		if Game.close_round():
+			Sfx.play("commit")
+		_sync_phase(), 250)
+	h.add_child(close)
+	h.add_child(UI.button("Keep spinning", func() -> void:
+		_clear_overlay()
+		stage.impact.caption("OVERTIME", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
+		_spin_btn.grab_focus.call_deferred(), 250))
+	v.add_child(h)
+	UI.center_in(o, UI.skinned(v, "modal_frame"))
+	_set_overlay(o)
+	close.grab_focus.call_deferred()
 
 ## Shows what the banked result's tiles did: Soul Bombs exploding, Plague
 ## spreading, Cracked tiles shattering, the Hourglass giving a spin back.

@@ -455,6 +455,14 @@ func _story_tour() -> void:
 				if Game.presenting or g.get("_busy"):
 					await _wait(3)
 					continue
+				if g.get("_overlay") != null and bool(Game.run.round.counters.get("overtime", false)):
+					# Target reached with spins to spare: the keep-or-close choice.
+					await _snap("story_overtime_choice")
+					g.call("_clear_overlay")
+					Game.close_round()
+					g.call("_sync_phase")
+					await _wait(4)
+					continue
 				var drama := not _drama_done and Game.run.round.pending.is_empty()
 				if drama:
 					# Capture the staggered stop, the teased third reel and the slam at real speed.
