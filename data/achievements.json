@@ -110,7 +110,7 @@
  {
   "id": "architect",
   "name": "Architect of Fate",
-  "desc": "Change a tileset in the Armory.",
+  "desc": "Change a tileset in Play the Odds.",
   "legacy": 3,
   "unlock": "",
   "icon": "extra/grimoire",

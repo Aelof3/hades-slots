@@ -82,7 +82,7 @@ static func lock_note(kind: String, id: String) -> String:
 		return "Unlock: clear %s in the Chronicle." % ContentDB.db().chapter(ch)["title"]
 	return "Unlock in the Underworld."
 
-## What clearing a chapter adds to the Armory, as one line.
+## What clearing a chapter adds to Play the Odds, as one line.
 static func chapter_gifts(id: String) -> String:
 	var db := ContentDB.db()
 	var u: Dictionary = db.chapter(id).get("unlocks", {})

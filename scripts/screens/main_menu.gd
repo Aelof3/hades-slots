@@ -67,7 +67,7 @@ func setup(_args: Dictionary) -> void:
 	y += begin.size.y + 22
 	var grid := [
 		["The Chronicle", "menu/chronicle", func() -> void: main.show_screen("chronicle"), "Story mode: judge the dead of history's great catastrophes, age by age."],
-		["The Armory", "@res://assets/icons/tiles/elysium.png", func() -> void: main.show_screen("tileset"), "Build your tilesets: machine, handle, tiles and the upgrades the Fates may offer."],
+		["Play the Odds", "@res://assets/icons/tiles/elysium.png", func() -> void: main.show_screen("tileset"), "Try out builds: machine, handle, tiles and the upgrades the Fates may offer."],
 		["How to Play", "menu/how_to_play", _how_to_play, "A guided practice run that explains everything as it happens."],
 		["The Underworld", "menu/underworld", func() -> void: main.show_screen("underworld"), "Spend Legacy on permanent unlocks and Dominion ranks."],
 		["Codex", "@res://assets/icons/extra/grimoire.png", func() -> void: main.show_screen("codex", {"back": "menu"}), "Every tile, upgrade, condition and rule."],

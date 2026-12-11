@@ -1,5 +1,5 @@
 extends GrimoireScreen
-## The Armory: build the loadout a run starts from, outside gameplay.
+## Play the Odds: build the loadout a run starts from, outside gameplay.
 ##   Tilesets: every saved tileset (select, copy, delete, rename) and new tilesets
 ##          from the unlocked Engines' presets.
 ##   Tiles: the good tiles the wheels are dealt from (exact size, per-type
@@ -20,7 +20,7 @@ const ENGINE_ART := {"judgment": "setup/judgment_engine", "ferryman": "setup/fer
 ## The guided tour (after the tutorial, the first visit, or "Guided tour"):
 ## do = next (Continue), open:<page> (open that chapter), minus:/plus:<tile>.
 const TOUR := [
-	{"do": "next", "at": "summary", "say": "This is [b]the Armory[/b], my lord. Every run is built from the tileset selected here: its [color=#f4c95d]machine[/color], its [color=#f4c95d]handle[/color], its [color=#f4c95d]tiles[/color] and its [color=#f4c95d]upgrade pool[/color]. This panel shows the tileset in use and whether it is ready."},
+	{"do": "next", "at": "summary", "say": "Here you [b]Play the Odds[/b], my lord. Every run is built from the tileset selected here: its [color=#f4c95d]machine[/color], its [color=#f4c95d]handle[/color], its [color=#f4c95d]tiles[/color] and its [color=#f4c95d]upgrade pool[/color]. This panel shows the tileset in use and whether it is ready."},
 	{"do": "open:tilesets", "at": "idx:tilesets", "say": "Open [b]YOUR TILESETS[/b]."},
 	{"do": "next", "at": "grid", "say": "Keep as many tilesets as you like. [b]Copy[/b] one to experiment, rename it at the top, and [b]Select[/b] the one to play. Starter tilesets below come from the original Engines."},
 	{"do": "open:machine", "at": "idx:machine", "say": "Now the [b]MACHINE[/b]."},
@@ -44,7 +44,7 @@ var _pool_btns := {}    # upgrade id -> Button
 
 func setup(args: Dictionary) -> void:
 	back_target = String(args.get("back", "menu"))
-	build_grimoire("The Armory", "Arm your runs: the machine, the handle, the tiles your wheels are dealt from and the upgrades the Fates may offer.", CHAPTERS)
+	build_grimoire("Play the Odds", "Try out builds: the machine, the handle, the tiles your wheels are dealt from and the upgrades the Fates may offer.", CHAPTERS)
 	_summary = UI.rich("", 14)
 	_summary.fit_content = true
 	_index_box.add_child(UI.divider())
