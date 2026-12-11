@@ -47,6 +47,8 @@ Built outside runs on the Deck screen (`screens/deck_screen.gd`, GrimoireScreen 
 
 Machines (`data/machines.json`, 21) carry `effects` (ordinary passive kinds, source `machine`), optional relic `upgrades`, `bad`, `start_wheels`, `icon`, and a preset `deck` for the four original Engines. Handles (`data/handles.json`, 10) carry effects with an optional `on` condition (`every` n, `odd`, `even`, `after_dead`) checked by `Effects.handle_fires` against `Effects.pull_no` (round counter `pulls`, the pending pull or the next one); `pull_points` and `pull_refund` are handle-only actions in `SpinResolver.spin`. Neither applies to the tutorial. Test `make_run` uses machine `bare` so exact-score tests see no machine effect.
 
+Art: `MachineFrame` draws `assets/source/machines/<machine>.png` (same 1254x1254 layout and alpha as `slot-machine-nolever.png`, so the slice constants still hold) and the lever frames in `assets/scene/lever/<handle>/` when they exist, else the default cabinet/lever. Portraits are `assets/ui/screens/setup/<id>_engine.png` (`icon: @setup/<id>_engine`), handle icons `assets/icons/handles/<id>.png`. `tools/align_generated_skins.gd` rebuilds skins and levers from `output/imagegen/machines-and-handles/`. Preview them with `godot --path . -- --smoke --screens --machines --shots=DIR`.
+
 ## Combinations and meta progression
 
 Progression is meant to more than counter the difficulty curve: in-run combinations plus permanent ranks.
