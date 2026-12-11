@@ -1,8 +1,9 @@
 extends Node
 ## Versioned persistence in user://.
-##  settings.save  - player settings
-##  profile.save   - Legacy, unlocks, achievements, run history
-##  run.save       - the active run, written at stable decision boundaries
+##  settings.save  - player settings (shared by every save slot; "slot" = current)
+##  profile.save   - slot 1: Legacy, unlocks, achievements, Chronicle, tilesets, history
+##  run.save       - slot 1: the active run, written at stable decision boundaries
+##  profile_N.save / run_N.save - save slots 2..SLOTS
 ## Files are written to a temp file and renamed, so a crash mid-write never
 ## destroys the previous save. Unreadable saves are moved aside (*.invalid)
 ## rather than silently overwritten.
@@ -13,6 +14,7 @@ var _prefix := "smoke_" if OS.get_cmdline_user_args().has("--smoke") else ""
 var SETTINGS_PATH := "user://%ssettings.save" % _prefix
 var PROFILE_PATH := "user://%sprofile.save" % _prefix
 var RUN_PATH := "user://%srun.save" % _prefix
+const SLOTS := 5
 
 var settings: Dictionary = {}
 var profile: Dictionary = {}
@@ -34,7 +36,105 @@ const DEFAULT_PROFILE := {
 
 func _ready() -> void:
 	settings = _load_dict(SETTINGS_PATH, DEFAULT_SETTINGS)
+	_use_slot(clampi(int(settings.get("slot", 1)), 1, SLOTS))
+
+# ------------------------------------------------------------ save slots ---
+
+## Slot 1 keeps the original file names, so saves from before slots existed
+## become slot 1.
+func profile_path(n: int) -> String:
+	return "user://%sprofile%s.save" % [_prefix, "" if n == 1 else "_%d" % n]
+
+func run_path(n: int) -> String:
+	return "user://%srun%s.save" % [_prefix, "" if n == 1 else "_%d" % n]
+
+func current_slot() -> int:
+	return clampi(int(settings.get("slot", 1)), 1, SLOTS)
+
+func _use_slot(n: int) -> void:
+	PROFILE_PATH = profile_path(n)
+	RUN_PATH = run_path(n)
 	profile = _load_dict(PROFILE_PATH, DEFAULT_PROFILE)
+	if not profile.has("name"):
+		profile["name"] = "Save %d" % n
+
+func slot_exists(n: int) -> bool:
+	return FileAccess.file_exists(profile_path(n))
+
+## A slot's summary without switching to it ({} when empty).
+func slot_info(n: int) -> Dictionary:
+	if n == current_slot():
+		return _info(profile, has_run())
+	if not slot_exists(n):
+		return {}
+	var data: Variant = _read(profile_path(n))
+	if not (data is Dictionary):
+		return {"name": "Save %d" % n, "damaged": true}
+	return _info((data as Dictionary).get("data", {}), FileAccess.file_exists(run_path(n)))
+
+func _info(p: Dictionary, run: bool) -> Dictionary:
+	var story: Dictionary = p.get("story", {})
+	return {"name": String(p.get("name", "Save")), "legacy": int(p.get("legacy", 0)), "runs": int(p.get("runs", 0)),
+		"wins": int(p.get("wins", 0)), "chapters": (story.get("cleared", []) as Array).size(),
+		"achievements": (p.get("achievements", {}) as Dictionary).size(), "played": int(p.get("played", 0)), "run": run,
+		"tilesets": maxi(1, (p.get("tilesets", p.get("decks", [])) as Array).size())}
+
+## Switches to slot n (creating it when empty). The open run is dropped from
+## memory; it stays saved in its own slot.
+func switch_slot(n: int) -> void:
+	n = clampi(n, 1, SLOTS)
+	save_profile()
+	settings["slot"] = n
+	save_settings()
+	_use_slot(n)
+	if not slot_exists(n):
+		save_profile()
+	Game.run = null
+
+func rename_slot(n: int, name: String) -> void:
+	name = name.strip_edges().left(24)
+	if name == "":
+		return
+	if n == current_slot():
+		profile["name"] = name
+		save_profile()
+		return
+	var data: Variant = _read(profile_path(n))
+	if data is Dictionary:
+		var p: Dictionary = (data as Dictionary).get("data", {})
+		p["name"] = name
+		_write(profile_path(n), p)
+
+## Copies slot `from` (profile and run) into the empty slot `to`.
+func copy_slot(from: int, to: int) -> bool:
+	if from == to or slot_exists(to) or not slot_exists(from):
+		return false
+	if from == current_slot():
+		save_profile()
+	var data: Variant = _read(profile_path(from))
+	if not (data is Dictionary):
+		return false
+	var p: Dictionary = ((data as Dictionary).get("data", {}) as Dictionary).duplicate(true)
+	p["name"] = "%s (copy)" % String(p.get("name", "Save %d" % from))
+	_write(profile_path(to), p)
+	if FileAccess.file_exists(run_path(from)):
+		DirAccess.copy_absolute(ProjectSettings.globalize_path(run_path(from)), ProjectSettings.globalize_path(run_path(to)))
+	return true
+
+## Deletes a slot that is not the one in use.
+func delete_slot(n: int) -> bool:
+	if n == current_slot() or not slot_exists(n):
+		return false
+	for path in [profile_path(n), run_path(n)]:
+		if FileAccess.file_exists(path):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path(path))
+	return true
+
+func first_empty_slot() -> int:
+	for n in range(1, SLOTS + 1):
+		if not slot_exists(n):
+			return n
+	return -1
 
 func _load_dict(path: String, defaults: Dictionary) -> Dictionary:
 	var out: Dictionary = defaults.duplicate(true)
@@ -80,6 +180,7 @@ func save_settings() -> void:
 	_write(SETTINGS_PATH, settings)
 
 func save_profile() -> void:
+	profile["played"] = int(Time.get_unix_time_from_system())
 	_write(PROFILE_PATH, profile)
 
 func has_run() -> bool:

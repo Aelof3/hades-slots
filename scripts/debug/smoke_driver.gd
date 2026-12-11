@@ -298,6 +298,7 @@ func _tour() -> void:
 		elif var_to_str(Game.run.to_dict()) != before:
 			errors.append("continue_run changed state")
 		Game.abandon_run()
+	await _slots_tour()
 	if errors.is_empty():
 		print("SMOKE OK")
 		get_tree().quit(0)
@@ -305,6 +306,36 @@ func _tour() -> void:
 		for e in errors:
 			print("SMOKE ERROR: ", e)
 		get_tree().quit(1)
+
+## Save slots: a fresh slot has its own profile and tilesets, rename / copy /
+## delete work, and switching back restores the first slot untouched.
+func _slots_tour() -> void:
+	var home := Persist.current_slot()
+	var legacy := int(Persist.profile.get("legacy", 0))
+	for n in range(2, Persist.SLOTS + 1):
+		if n != home and Persist.slot_exists(n):
+			Persist.delete_slot(n)
+	await _screen("saves")
+	await _snap("saves")
+	Persist.switch_slot(2)
+	if Persist.current_slot() != 2 or int(Persist.profile.get("legacy", 0)) != 0 or Persist.has_run():
+		errors.append("a new save slot is not fresh")
+	Loadout.tilesets(Persist.profile).append(Loadout.preset("judgment"))
+	Persist.save_profile()
+	if Loadout.tilesets(Persist.profile).size() != 2:
+		errors.append("a slot cannot hold several tilesets")
+	Persist.rename_slot(2, "Second Soul")
+	if not Persist.copy_slot(2, 3) or String(Persist.slot_info(3).get("name", "")) != "Second Soul (copy)" or int(Persist.slot_info(3).get("tilesets", 0)) != 2:
+		errors.append("copying a save slot failed")
+	await _screen("saves")
+	await _snap("saves_three")
+	Persist.switch_slot(home)
+	if int(Persist.profile.get("legacy", 0)) != legacy:
+		errors.append("switching back did not restore the first slot")
+	if not Persist.delete_slot(3) or not Persist.delete_slot(2) or Persist.slot_exists(2):
+		errors.append("deleting save slots failed")
+	if Persist.delete_slot(home):
+		errors.append("the slot in use was deleted")
 
 ## Plays the hands-on tutorial by doing exactly what the coach asks.
 func _tutorial_tour() -> void:

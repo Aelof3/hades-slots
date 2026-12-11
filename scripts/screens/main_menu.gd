@@ -73,6 +73,7 @@ func setup(_args: Dictionary) -> void:
 		["Codex", "@res://assets/icons/extra/grimoire.png", func() -> void: main.show_screen("codex", {"back": "menu"}), "Every tile, upgrade, condition and rule."],
 		["Achievements", "menu/achievement", func() -> void: main.show_screen("achievements"), ""],
 		["Settings", "@gear", func() -> void: main.show_screen("settings", {"back": "menu"}), ""],
+		["Save Slots", "@res://assets/icons/extra/soulgem.png", func() -> void: main.show_screen("saves"), "Playing: %s. Switch between separate save files." % Persist.profile.get("name", "Save 1")],
 	]
 	for i in grid.size():
 		var g: Array = grid[i]
@@ -110,6 +111,7 @@ func setup(_args: Dictionary) -> void:
 		last.add_child(UI.label("Rounds cleared %d   Souls saved %s" % [int(h["rounds_cleared"]), UI.big(int(h["score"]))], 15, UI.DIM))
 		last.add_child(UI.label("Best spin %s   Legacy +%d" % [UI.big(int(h["best_spin"])), int(h["legacy"])], 15, UI.DIM))
 	last.add_child(UI.label("Legacy available: %d" % int(Persist.profile.get("legacy", 0)), 17, UI.CYAN))
+	last.add_child(UI.label("Save: %s" % Persist.profile.get("name", "Save 1"), 15, UI.DIM))
 	var lp := PanelContainer.new()
 	lp.add_theme_stylebox_override("panel", UI.sbox("menu/previous_run_panel", Color.WHITE, Vector4(14, 22, 14, 10)))
 	lp.add_child(last)

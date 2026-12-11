@@ -15,6 +15,7 @@ const SCREENS := {
 	"credits": "res://scripts/screens/credits.gd",
 	"chronicle": "res://scripts/screens/chronicle_screen.gd",
 	"tileset": "res://scripts/screens/tileset_screen.gd",
+	"saves": "res://scripts/screens/saves_screen.gd",
 }
 
 var current: Control = null
