@@ -12,7 +12,7 @@ var _current := ""
 func _init() -> void:
 	var tests: Array[String] = [
 		"test_content_loads", "test_grid_lines", "test_read_line", "test_scoring_basic", "test_long_lines_and_chorus",
-		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
+		"test_tartarus", "test_scatter_and_effects", "test_combos", "test_stacked_descriptions", "test_hold_and_nudge", "test_wager", "test_collect_cards_and_round_end",
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
@@ -436,6 +436,25 @@ func test_combos() -> void:
 	check((score_at(r3, zeros(3))["combos"] as Array).size() == 1, "an Elysium pillar still counts beside a Tartarus one")
 	set_round_wheels(r3, ["tartarus", "void", "void"])
 	check((score_at(r3, zeros(3))["combos"] as Array).is_empty(), "a Tartarus pillar does not pay while Tartarus claims")
+
+func test_stacked_descriptions() -> void:
+	var db := ContentDB.db()
+	check(Effects.stacked_desc(db.upgrade("golden_laurels"), 1) == "Every winning Elysium line saves +6 souls.", "one copy reads as written")
+	check(Effects.stacked_desc(db.upgrade("golden_laurels"), 2) == "Every winning Elysium line saves +12 souls.", "two copies show the total")
+	check(Effects.stacked_desc(db.upgrade("golden_laurels"), 3).contains("+18 souls"), "three copies")
+	check(Effects.stacked_desc(db.upgrade("thousand_lamps"), 2) == "+2 souls for every tile in a winning line.", "plural after 1")
+	check(Effects.stacked_desc(db.upgrade("spare_change"), 3).contains("+3 more Soul Points"), "more Soul Points")
+	check(Effects.stacked_desc(db.upgrade("golden_road"), 2) == "Every winning line of 4 or more tiles adds +4 Mult.", "thresholds stay")
+	check(Effects.stacked_desc(db.upgrade("cerberus_watch"), 3).contains("100%"), "percentages cap at 100")
+	check(Effects.stacked_desc(db.upgrade("infernal_bargain"), 2).begins_with("x1.69"), "xMult multiplies")
+	check(Effects.stacked_desc(db.upgrade("combo_host"), 2).contains("Pays +20 souls and +4 Mult"), "combo levels")
+	check(Effects.stacked_desc(db.upgrade("combo_corners"), 3).contains("Pays x2.5"), "combo xMult scales linearly")
+	check(Effects.stacked_desc(db.upgrade("laurel_seeds"), 2) == String(db.upgrade("laurel_seeds")["desc"]), "edits are not totals")
+	var run := make_run(31)
+	check(Effects.copies_after_pick(run, "golden_laurels") == 1, "first pick")
+	run.upgrades.append({"id": "golden_laurels", "targets": {}, "source": "forge"})
+	run.round.boons.append({"id": "golden_laurels", "targets": {}})
+	check(Effects.copies_after_pick(run, "golden_laurels") == 3, "owned copies and live boons count")
 
 func test_hold_and_nudge() -> void:
 	var run := make_run(21)

@@ -12,7 +12,7 @@ var _choosing := false
 
 ## compact: smaller icon and spacing, no targeting note (Forge cards); the
 ## card grows to fit its content either way.
-static func make_card(def: Dictionary, key_label: String, scope: String, width: int = 290, hint: String = "", compact: bool = false) -> Button:
+static func make_card(def: Dictionary, key_label: String, scope: String, width: int = 290, hint: String = "", compact: bool = false, copies: int = 1) -> Button:
 	var b := Button.new()
 	b.set_meta("card", true)
 	ControlFeedback.attach(b)
@@ -58,7 +58,7 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 		# Combination progress: family resonance count and duets this would complete.
 		var hl := UI.rich("[center]%s[/center]" % hint, 12)
 		v.add_child(hl)
-	var desc := UI.rich("[center]%s[/center]" % UI.upgrade_desc(def, scope), 14 if width >= 200 and String(def.get("desc", "")).length() < 140 else 12)
+	var desc := UI.rich("[center]%s[/center]" % UI.upgrade_desc(def, scope, copies), 14 if width >= 200 and String(def.get("desc", "")).length() < 140 else 12)
 	desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(desc)
 	if Effects.needs_targets(def) and not compact:
@@ -110,7 +110,7 @@ func open(p_run: RunState) -> void:
 	var db := ContentDB.db()
 	for i in run.boon_offer.size():
 		var def := db.upgrade(String(run.boon_offer[i]))
-		var card := make_card(def, "[ %d ]" % (i + 1), "boon", 290 if run.boon_offer.size() <= 3 else 250, Resonance.card_hint(run, def))
+		var card := make_card(def, "[ %d ]" % (i + 1), "boon", 290 if run.boon_offer.size() <= 3 else 250, Resonance.card_hint(run, def), false, Effects.copies_after_pick(run, String(def["id"])))
 		card.pressed.connect(_pick.bind(i))
 		row.add_child(card)
 		ControlFeedback.reveal(card, 0.12 * i)

@@ -208,7 +208,7 @@ func _refresh() -> void:
 		var slot := UI.label(String(o["slot"]).to_upper(), 13, UI.CYAN, true)
 		slot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		col.add_child(slot)
-		var card := BoonModal.make_card(def, "", "shop", card_w, "", true)
+		var card := BoonModal.make_card(def, "", "shop", card_w, "", true, Effects.copies_after_pick(run, String(def["id"])))
 		card.custom_minimum_size = Vector2(card_w, 300)
 		card.disabled = bool(o["sold"])
 		card.pressed.connect(_buy.bind(i))

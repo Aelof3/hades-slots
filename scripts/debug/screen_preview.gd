@@ -150,10 +150,14 @@ func _run() -> void:
 	if OS.get_cmdline_user_args().has("--showcase"):
 		# A picked card in the spotlight: rays centred on it, running off-screen.
 		RunFlow.make_boon_offer(Game.run)
+		# Own one copy of each offer: the cards show level 2 totals.
+		for oid: Variant in Game.run.boon_offer:
+			Game.run.upgrades.append({"id": String(oid), "targets": {}, "source": "forge"})
 		var m := BoonModal.new()
 		g.call("_set_overlay", m)
 		m.open(Game.run)
 		await wait(0.8)
+		await snap("boon_levels")
 		var cards: Array = m.get("_cards")
 		UI.showcase_card(cards[cards.size() - 1], m, UI.rarity_color("rare"), cards)
 		await wait(0.55)

@@ -445,11 +445,17 @@ static func dim_overlay() -> ColorRect:
 	return c
 
 ## Full description of an upgrade including scope.
-static func upgrade_desc(def: Dictionary, scope: String) -> String:
+## copies > 1: a stacking upgrade the run already owns; amounts read as the
+## total after this pick (Effects.stacked_desc) and a level line is added.
+static func upgrade_desc(def: Dictionary, scope: String, copies: int = 1) -> String:
 	var dur := "Lasts: this round" if scope == "boon" else "Lasts: the rest of the run"
 	if Effects.is_edit(def) and scope != "boon":
 		dur = "Permanent wheel change for this run"
-	return "%s\n[color=#9d90bd]%s[/color]" % [def.get("desc", ""), dur]
+	var text := Effects.stacked_desc(def, copies)
+	var lvl := ""
+	if text != String(def.get("desc", "")):
+		lvl = "\n[color=#8fe9ff]Level %d: totals shown[/color]" % copies
+	return "%s%s\n[color=#9d90bd]%s[/color]" % [text, lvl, dur]
 
 ## Compact strip of a wheel's tiles in order, wrapping when long.
 static func wheel_strip(wheel: Array, icon: int, max_per_row: int = 30) -> Control:

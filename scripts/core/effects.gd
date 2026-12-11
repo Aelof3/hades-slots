@@ -464,3 +464,96 @@ static func applies_to_wheel(e: Dictionary, wi: int) -> bool:
 		if int(x) == wi:
 			return true
 	return false
+
+
+# ------------------------------------------------------ stacked descriptions ---
+
+## How many copies of upgrade `id` the run would hold after taking one more
+## (run upgrades plus this round's live boons, + 1).
+static func copies_after_pick(run: RunState, id: String) -> int:
+	var n := 1
+	for u: Dictionary in run.upgrades:
+		if String(u.get("id", "")) == id:
+			n += 1
+	if run.round != null and not run.round.finished:
+		for b: Dictionary in run.round.boons:
+			if String(b.get("id", "")) == id:
+				n += 1
+	return n
+
+## Params that describe a threshold or a unit, not an amount that stacks.
+const FIXED_PARAMS := ["min", "min_len", "per", "chance", "count", "wheels", "symbol", "type", "which"]
+const PLURALS := {"soul": "souls", "spin": "spins", "Hold": "Holds", "Nudge": "Nudges", "offer": "offers", "Soul Point": "Soul Points"}
+
+## The description of `def` as it reads with `copies` copies owned: amounts of
+## a stacking ("stack": "add") upgrade show their total (sums; xMult multiplies;
+## percentages cap at 100). Only numbers written as an amount are touched:
+## "+6", "x1.3", "25%", "1 more".
+static func stacked_desc(def: Dictionary, copies: int) -> String:
+	var desc := String(def.get("desc", ""))
+	if copies <= 1 or String(def.get("stack", "")) != "add":
+		return desc
+	var kind := String(def.get("kind", ""))
+	if kind == "reroll_dead":
+		return desc
+	var params: Dictionary = def.get("params", {})
+	if kind == "claim_points":
+		return desc.replace("Earn 1 Soul Point", "Earn %d Soul Points" % copies)
+	var values: Array = []
+	var x_linear := false
+	if kind == "combo_add":
+		# Combo levels scale the combo's souls / Mult, and its xMult as
+		# 1 + (x - 1) x level (SpinResolver.evaluate).
+		var cdef: Dictionary = ContentDB.db().combos.get(String(params.get("combo", "")), {})
+		for k2: String in ["souls", "mult", "x"]:
+			if cdef.has(k2) and float(cdef[k2]) != (1.0 if k2 == "x" else 0.0):
+				values.append(float(cdef[k2]))
+		x_linear = true
+	for k: String in params:
+		var v: Variant = params[k]
+		if (v is int or v is float) and not FIXED_PARAMS.has(k):
+			values.append(float(v))
+	if values.is_empty():
+		return desc
+	var re := RegEx.create_from_string("(\\+|x)?(\\d+(?:\\.\\d+)?)(%| more)?")
+	var out := ""
+	var at := 0
+	for m in re.search_all(desc):
+		var pre := m.get_string(1)
+		var post := m.get_string(3)
+		var v := float(m.get_string(2))
+		if (pre == "" and post == "") or not _has_value(values, v):
+			continue
+		var total: float
+		if pre == "x":
+			total = 1.0 + (v - 1.0) * copies if x_linear else pow(v, copies)
+		elif post == "%":
+			total = minf(100.0, v * copies)
+		else:
+			total = v * copies
+		out += desc.substr(at, m.get_start() - at) + pre + _num(total) + post
+		at = m.get_end()
+		# "+1 soul" becomes "+2 souls".
+		if v == 1.0 and total != 1.0:
+			var rest := desc.substr(at)
+			for one: String in PLURALS:
+				for lead: String in [" ", " more "]:
+					if rest.begins_with(lead + one) and not rest.begins_with(lead + String(PLURALS[one])):
+						out += lead + String(PLURALS[one])
+						at += (lead + one).length()
+						rest = ""
+						break
+				if rest == "":
+					break
+	return out + desc.substr(at)
+
+static func _has_value(values: Array, v: float) -> bool:
+	for x: float in values:
+		if absf(x - v) < 0.0001:
+			return true
+	return false
+
+static func _num(v: float) -> String:
+	if absf(v - round(v)) < 0.0001:
+		return str(int(round(v)))
+	return String.num(v, 2).rstrip("0").rstrip(".")
