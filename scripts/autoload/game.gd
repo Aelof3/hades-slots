@@ -32,7 +32,12 @@ func new_run(machine: String, difficulty: String, pact: String, seed_value: int 
 		var r := RandomNumberGenerator.new()
 		r.randomize()
 		seed_value = r.randi() % 1000000000
-	run = RunFlow.new_run(seed_value, machine, difficulty, pact, Persist.unlocked(), practice)
+	var deck := Loadout.selected(Persist.profile)
+	if String(deck.get("engine", "")) == machine and Loadout.problems(Persist.profile, deck, Persist.unlocked()).is_empty():
+		run = RunFlow.new_run(seed_value, machine, difficulty, pact, Persist.unlocked(), practice, deck["tiles"], Loadout.pool(Persist.profile, deck))
+	else:
+		# No playable deck for this engine: its preset, with the open pool.
+		run = RunFlow.new_run(seed_value, machine, difficulty, pact, Persist.unlocked(), practice, {}, Loadout.pool(Persist.profile, {}))
 	run.endless = endless
 	presenting = false
 	last_result = {}
@@ -319,7 +324,11 @@ func new_story(chapter_id: String, seed_value: int = -1, practice: bool = false)
 		var r := RandomNumberGenerator.new()
 		r.randomize()
 		seed_value = r.randi() % 1000000000
-	run = RunFlow.new_story_run(seed_value, chapter_id, Persist.unlocked(), practice)
+	var deck := Loadout.selected(Persist.profile)
+	if Loadout.problems(Persist.profile, deck, Persist.unlocked()).is_empty():
+		run = RunFlow.new_story_run(seed_value, chapter_id, Persist.unlocked(), practice, deck["tiles"], Loadout.pool(Persist.profile, deck))
+	else:
+		run = RunFlow.new_story_run(seed_value, chapter_id, Persist.unlocked(), practice, {}, Loadout.pool(Persist.profile, {}))
 	presenting = false
 	last_result = {}
 	run_end_info = {}

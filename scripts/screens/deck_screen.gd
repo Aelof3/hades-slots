@@ -1,0 +1,304 @@
+extends GrimoireScreen
+## The Deck of Fates: build the loadout a run starts from, outside gameplay.
+##   Decks: every saved deck (select, copy, delete, rename) and new decks
+##          from the unlocked Engines' presets.
+##   Tiles: the good tiles the wheels are dealt from (exact size, per-type
+##          caps, a point budget, a limit on special kinds). Tartarus, Void
+##          and hazards are added by the game and are shown for reference.
+##   Upgrade Pool: which unlocked upgrades the Forge and boon cards may offer.
+## Everything is stored in the profile (Loadout) and saved on each change.
+
+const CHAPTERS := [
+	["decks", "Your Decks", "@setup/judgment_engine"],
+	["tiles", "Tiles", "tiles/elysium"],
+	["pool", "Upgrade Pool", "extra/scythe"],
+]
+const ENGINE_ART := {"judgment": "setup/judgment_engine", "ferryman": "setup/ferryman", "mourning": "setup/mourning", "infernal": "setup/infernal"}
+
+var _summary: RichTextLabel
+var _counts := {}       # tile type -> Label
+var _pool_btns := {}    # upgrade id -> Button
+
+func setup(args: Dictionary) -> void:
+	back_target = String(args.get("back", "menu"))
+	build_grimoire("The Deck of Fates", "Choose the tiles your wheels are dealt from and the upgrades the Fates may offer.", CHAPTERS)
+	_summary = UI.rich("", 14)
+	_summary.fit_content = true
+	_index_box.add_child(UI.divider())
+	_index_box.add_child(_summary)
+	_open(String(args.get("page", "decks")))
+	(_index_btns[_chapter] as Button).grab_focus.call_deferred()
+
+func go_back() -> void:
+	if back_target == "setup":
+		main.show_screen("setup")
+	elif back_target == "chronicle":
+		main.show_screen("chronicle")
+	else:
+		super.go_back()
+
+func _profile() -> Dictionary:
+	return Persist.profile
+
+func _deck() -> Dictionary:
+	return Loadout.selected(_profile())
+
+func _save() -> void:
+	Persist.save_profile()
+	_update_summary()
+
+func _fill_page(id: String) -> void:
+	_counts.clear()
+	_pool_btns.clear()
+	match id:
+		"decks": _page_decks()
+		"tiles": _page_tiles()
+		"pool": _page_pool()
+	_update_summary()
+
+# -------------------------------------------------------------- summary ---
+
+func _update_summary() -> void:
+	var p := _profile()
+	var d := _deck()
+	var tiles: Dictionary = d["tiles"]
+	var n := Loadout.count(tiles)
+	var c := Loadout.cost(tiles)
+	var b := Loadout.budget(p)
+	var sk := Loadout.special_kinds(tiles).size()
+	var ok := Loadout.problems(p, d, Persist.unlocked()).is_empty()
+	var col := func(good: bool) -> String: return "#8fe9a0" if good else "#ff8a7a"
+	_summary.text = "[b]%s[/b]\n[color=#9d90bd]%s[/color]\nTiles [color=%s]%d / %d[/color]\nPoints [color=%s]%d / %d[/color]\nSpecial kinds [color=%s]%d / %d[/color]\nUpgrade pool [color=%s]%d[/color] (min %d)\n%s" % [
+		d["name"], ContentDB.db().machines[d["engine"]]["name"],
+		col.call(n == Loadout.size()), n, Loadout.size(),
+		col.call(c <= b), c, b,
+		col.call(sk <= Loadout.special_limit()), sk, Loadout.special_limit(),
+		col.call(Loadout.pool_size(p, d) >= Loadout.min_pool(p)), Loadout.pool_size(p, d), Loadout.min_pool(p),
+		"[color=#8fe9a0]Ready to play.[/color]" if ok else "[color=#ff8a7a]Not playable yet: the run uses the Engine's preset.[/color]"]
+	for t: String in _counts:
+		(_counts[t] as Label).text = "%d" % int(tiles.get(t, 0))
+
+func _small(text: String, cb: Callable, w: int = 0) -> Button:
+	var b := UI.button(text, cb, w)
+	_plate_button(b, "setup/back_button", 14)
+	b.custom_minimum_size = Vector2(maxf(w, 36), 34)
+	return b
+
+# ---------------------------------------------------------------- decks ---
+
+func _page_decks() -> void:
+	var p := _profile()
+	var decks := Loadout.decks(p)
+	var sel := clampi(int(p.get("deck", 0)), 0, decks.size() - 1)
+	# Rename the selected deck in the header.
+	var name_edit := LineEdit.new()
+	name_edit.text = String(decks[sel]["name"])
+	name_edit.max_length = 28
+	name_edit.custom_minimum_size = Vector2(240, 34)
+	name_edit.add_theme_stylebox_override("normal", UI.sbox("setup/seed_field", Color.WHITE, Vector4(8, 0, 8, 0)))
+	name_edit.add_theme_stylebox_override("focus", UI.sbox("setup/seed_field", Color(1.2, 1.15, 1.3), Vector4(8, 0, 8, 0)))
+	name_edit.tooltip_text = "Rename the selected deck."
+	name_edit.text_changed.connect(func(t: String) -> void:
+		if t.strip_edges() != "":
+			decks[sel]["name"] = t.strip_edges()
+			_save())
+	_filters.add_child(name_edit)
+	_section("Saved decks")
+	for i in decks.size():
+		var d: Dictionary = decks[i]
+		var tiles: Dictionary = d["tiles"]
+		var bits: PackedStringArray = []
+		for t: String in tiles:
+			if int(tiles[t]) > 0:
+				bits.append("%s %d" % [ContentDB.db().tiles[t]["name"], int(tiles[t])])
+		var probs := Loadout.problems(p, d, Persist.unlocked())
+		var tags := "%s · %d pts · %s" % [ContentDB.db().machines[d["engine"]]["name"], Loadout.cost(tiles), "ready" if probs.is_empty() else "[color=#ff8a7a]%s[/color]" % probs[0]]
+		var acts := UI.vbox(4)
+		var idx := i
+		if i == sel:
+			var on := UI.label("SELECTED", 14, UI.GOLD, true)
+			on.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			acts.add_child(on)
+		else:
+			acts.add_child(_small("Select", func() -> void:
+				Sfx.play("commit")
+				p["deck"] = idx
+				_save()
+				_open("decks"), 96))
+		acts.add_child(_small("Copy", func() -> void:
+			var cp: Dictionary = decks[idx].duplicate(true)
+			cp["name"] = "%s (copy)" % cp["name"]
+			decks.append(cp)
+			p["deck"] = decks.size() - 1
+			_save()
+			_open("decks"), 96))
+		if decks.size() > 1:
+			acts.add_child(_small("Delete", func() -> void: _confirm_delete(idx), 96))
+		var c := _card(UI.stex(String(ENGINE_ART.get(d["engine"], "setup/judgment_engine"))), String(d["name"]), UI.GOLD if i == sel else LIGHT, tags, ", ".join(bits), false, "", false, acts)
+		c.custom_minimum_size.y = 96
+	_section("New deck from an Engine")
+	for eid: String in ContentDB.db().machine_order:
+		var m: Dictionary = ContentDB.db().machines[eid]
+		var open := Persist.is_unlocked(String(m["unlock"]))
+		var bad: Dictionary = m.get("bad", {})
+		var badtxt := "%d Tartarus per wheel%s" % [int(bad.get("tartarus", 1)), ", a Void on every %s wheel" % _nth(int(bad.get("void_every", 0))) if int(bad.get("void_every", 0)) > 0 else ""]
+		var relics: PackedStringArray = []
+		for uid: Variant in m.get("upgrades", []):
+			relics.append(String(ContentDB.db().upgrade(String(uid))["name"]))
+		var desc := "%s\n[color=#9d90bd]Bad tiles: %s.%s[/color]" % [m["desc"], badtxt, (" Starts with " + ", ".join(relics) + ".") if not relics.is_empty() else ""]
+		var act: Control = null
+		if open:
+			var e := eid
+			act = _small("New deck", func() -> void:
+				Sfx.play("commit")
+				decks.append(Loadout.preset(e))
+				p["deck"] = decks.size() - 1
+				_save()
+				_open("tiles"), 120)
+		_card(UI.stex(String(ENGINE_ART.get(eid, "setup/judgment_engine"))), String(m["name"]), LIGHT, "Engine preset", desc, not open, "Unlock the Engine in the Underworld.", false, act)
+
+func _nth(n: int) -> String:
+	return {2: "second", 3: "third", 4: "fourth"}.get(n, "%dth" % n)
+
+func _confirm_delete(idx: int) -> void:
+	var p := _profile()
+	var decks := Loadout.decks(p)
+	var o := Control.new()
+	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(o)
+	o.add_child(UI.dim_overlay())
+	var v := UI.vbox(10)
+	v.add_child(UI.banner("Delete this deck?", 20))
+	v.add_child(UI.label("\"%s\" will be gone for good." % decks[idx]["name"], 15))
+	var h := UI.hbox(10)
+	var keep := UI.button("Keep it", func() -> void: o.queue_free(), 180)
+	h.add_child(keep)
+	h.add_child(UI.button("Delete", func() -> void:
+		decks.remove_at(idx)
+		var s := int(p.get("deck", 0))
+		if s >= idx and s > 0:
+			p["deck"] = s - 1
+		_save()
+		o.queue_free()
+		_open("decks"), 180))
+	v.add_child(h)
+	UI.center_in(o, UI.skinned(v, "modal_frame"))
+	keep.grab_focus.call_deferred()
+
+# ---------------------------------------------------------------- tiles ---
+
+func _page_tiles() -> void:
+	var p := _profile()
+	var db := ContentDB.db()
+	var d := _deck()
+	var tiles: Dictionary = d["tiles"]
+	_filters.add_child(_small("Fill with Asphodel", func() -> void:
+		var gap := Loadout.size() - Loadout.count(tiles)
+		tiles["asphodel"] = clampi(int(tiles.get("asphodel", 0)) + gap, 0, Loadout.cap(p, "asphodel"))
+		_save(), 0))
+	var rt: Dictionary = Loadout.rules()["tiles"]
+	for group: Array in [["Symbols", false], ["Special tiles", true]]:
+		_section(String(group[0]))
+		for t: String in rt:
+			if db.is_special(t) != bool(group[1]):
+				continue
+			var td: Dictionary = db.tiles[t]
+			var open := Loadout.tile_open(p, t, Persist.unlocked())
+			var note := ""
+			if not open:
+				var ch := Loadout.unlocked_by("tile", t)
+				note = "Unlock: clear %s in the Chronicle." % db.chapter(ch)["title"] if ch != "" else "Unlock in the Underworld."
+			var tags := "Cost %d · max %d%s" % [Loadout.cost_of(t), Loadout.cap(p, t), " · special" if db.is_special(t) else ""]
+			var act: Control = null
+			if open:
+				act = _stepper(t)
+			_card(UI.tile_icon({"type": t}, 52), String(td["name"]), Color(String(td.get("color", "#e8dcff"))), tags, String(td["desc"]), not open, note, false, act)
+	_section("Added by the game, not by you")
+	var bad: Dictionary = db.machines[d["engine"]].get("bad", {})
+	_card(UI.tile_icon({"type": "tartarus"}, 52), "Tartarus", Color("#e0473f"), "Your engine: %d per wheel" % int(bad.get("tartarus", 1)),
+		"Every wheel gets Tartarus from your Engine, one more on wheels forged from round %d on." % int(Loadout.rules().get("late_tartarus_round", 6)))
+	_card(UI.tile_icon({"type": "void"}, 52), "Void", Color("#9d90bd"), "Your engine: %s" % ("every %s wheel" % _nth(int(bad.get("void_every", 0))) if int(bad.get("void_every", 0)) > 0 else "none"),
+		"Breaks lines. Some Engines place one on every few wheels.")
+	for h in ["bomb", "plague", "chains", "cursed_coin", "shade", "rot"]:
+		var hd: Dictionary = db.tiles[h]
+		_card(UI.tile_icon({"type": h}, 52), String(hd["name"]), Color(String(hd.get("color", "#e0473f"))), "Hazard: from round conditions and bargains", String(hd["desc"]))
+
+## − count + for one tile type (shift-click moves 5).
+func _stepper(t: String) -> Control:
+	var h := UI.hbox(4)
+	var tiles: Dictionary = _deck()["tiles"]
+	var step := func(dir: int) -> void:
+		var p := _profile()
+		var n := 5 if Input.is_key_pressed(KEY_SHIFT) else 1
+		var cur := int(tiles.get(t, 0))
+		var nxt := clampi(cur + dir * n, 0, Loadout.cap(p, t))
+		if dir > 0:
+			nxt = mini(nxt, cur + maxi(0, Loadout.size() - Loadout.count(tiles)))
+			if cur == 0 and ContentDB.db().is_special(t) and Loadout.special_kinds(tiles).size() >= Loadout.special_limit():
+				main.show_toast("At most %d kinds of special tile in a deck." % Loadout.special_limit())
+				return
+		if nxt == cur:
+			if dir > 0:
+				main.show_toast("The deck is full (%d tiles) or this tile is at its maximum." % Loadout.size())
+			return
+		tiles[t] = nxt
+		_save()
+	h.add_child(_small("−", func() -> void: step.call(-1), 36))
+	var l := UI.number("%d" % int(tiles.get(t, 0)), 20, UI.GOLD, 5)
+	l.custom_minimum_size = Vector2(36, 0)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	h.add_child(l)
+	_counts[t] = l
+	h.add_child(_small("+", func() -> void: step.call(1), 36))
+	h.tooltip_text = "Shift-click to move 5."
+	return h
+
+# ----------------------------------------------------------------- pool ---
+
+func _page_pool() -> void:
+	var p := _profile()
+	var db := ContentDB.db()
+	var d := _deck()
+	var opts: Array = [["", "All", LIGHT], ["in", "In", Color("#8fe9a0")], ["out", "Out", Color("#ff8a7a")]]
+	_filter_buttons(opts)
+	for rar in ContentDB.RARITIES:
+		_section("%s upgrades" % rar.capitalize())
+		for id in db.upgrade_order:
+			var u := db.upgrade(id)
+			if u["rarity"] != rar or not Loadout.poolable(id):
+				continue
+			var open := Loadout.upgrade_open(p, id)
+			var note := ""
+			if not open:
+				note = "Unlock: clear %s in the Chronicle." % db.chapter(Loadout.unlocked_by("upgrade", id))["title"]
+			var fam := String(u.get("family", ""))
+			var kind := "Reel edit" if Effects.is_edit(u) else "Relic"
+			var tags := "%s · %s%s" % [rar.capitalize(), kind, (" · " + fam.capitalize()) if fam != "" else ""]
+			var act: Control = null
+			if open:
+				act = _pool_toggle(id)
+			var c := _card(UI.upgrade_tex(u), String(u["name"]), UI.rarity_color(rar), tags, String(u["desc"]), not open, note, false, act)
+			c.set_meta("filter", "out" if (d["banned"] as Array).has(id) or not open else "in")
+
+func _pool_toggle(id: String) -> Button:
+	var b := _small("", func() -> void: pass, 96)
+	var paint := func() -> void:
+		var out: bool = (_deck()["banned"] as Array).has(id)
+		b.text = "OUT" if out else "IN POOL"
+		b.add_theme_color_override("font_color", Color("#ff8a7a") if out else Color("#8fe9a0"))
+	b.pressed.connect(func() -> void:
+		var p := _profile()
+		var d := _deck()
+		var banned: Array = d["banned"]
+		if banned.has(id):
+			banned.erase(id)
+		else:
+			if Loadout.pool_size(p, d) <= Loadout.min_pool(p):
+				main.show_toast("The pool must keep at least %d upgrades." % Loadout.min_pool(p))
+				return
+			banned.append(id)
+		paint.call()
+		_save())
+	paint.call()
+	_pool_btns[id] = b
+	return b

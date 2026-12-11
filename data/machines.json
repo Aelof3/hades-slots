@@ -24,7 +24,17 @@
     "void": 1
    }
   ],
-  "upgrades": []
+  "upgrades": [],
+  "deck": {
+   "elysium": 36,
+   "asphodel": 18,
+   "obol": 3,
+   "wild": 3
+  },
+  "bad": {
+   "tartarus": 1,
+   "void_every": 3
+  }
  },
  {
   "id": "ferryman",
@@ -54,7 +64,17 @@
   ],
   "upgrades": [
    "spare_change"
-  ]
+  ],
+  "deck": {
+   "elysium": 28,
+   "asphodel": 20,
+   "obol": 10,
+   "wild": 2
+  },
+  "bad": {
+   "tartarus": 1,
+   "void_every": 0
+  }
  },
  {
   "id": "mourning",
@@ -81,7 +101,16 @@
   ],
   "upgrades": [
    "consolation"
-  ]
+  ],
+  "deck": {
+   "elysium": 36,
+   "asphodel": 21,
+   "wild": 3
+  },
+  "bad": {
+   "tartarus": 2,
+   "void_every": 0
+  }
  },
  {
   "id": "infernal",
@@ -109,6 +138,15 @@
   "upgrades": [
    "hellfire_harvest",
    "cerberus_watch"
-  ]
+  ],
+  "deck": {
+   "elysium": 32,
+   "asphodel": 25,
+   "wild": 3
+  },
+  "bad": {
+   "tartarus": 3,
+   "void_every": 0
+  }
  }
 ]

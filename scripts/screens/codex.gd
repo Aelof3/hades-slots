@@ -67,6 +67,11 @@ func _page_tiles() -> void:
 			if kind != String(group[1]):
 				continue
 			var locked := String(t.get("unlock", "")) != "" and not Persist.is_unlocked(String(t["unlock"]))
+			var lnote := "Unlock in the Underworld."
+			var ch := Loadout.unlocked_by("tile", id)
+			if ch != "" and not Chronicle.is_cleared(Persist.profile, ch):
+				locked = true
+				lnote = "Unlock: clear %s in the Chronicle." % db.chapter(ch)["title"]
 			var tags: PackedStringArray = []
 			if kind == "special":
 				tags.append("Special: counts toward your load-out")
@@ -77,7 +82,7 @@ func _page_tiles() -> void:
 			if t.has("line_souls"): tags.append("Line %d souls" % int(t["line_souls"]))
 			if t.has("claim"): tags.append("Claims %d" % int(t["claim"]))
 			if t.has("line_points"): tags.append("%d SP per line" % int(t["line_points"]))
-			_card(UI.tile_icon({"type": id}, 52), String(t["name"]), Color(String(t.get("color", "#e8dcff"))), " \u00b7 ".join(tags), String(t["desc"]), locked, "Unlock in the Underworld.")
+			_card(UI.tile_icon({"type": id}, 52), String(t["name"]), Color(String(t.get("color", "#e8dcff"))), " \u00b7 ".join(tags), String(t["desc"]), locked, lnote)
 	_section("Enchantments")
 	var r: Dictionary = db.rules
 	for e: Array in [
@@ -106,11 +111,14 @@ func _page_upgrades() -> void:
 				continue
 			var req := String(u.get("requires", ""))
 			var locked := req != "" and not Persist.is_unlocked(req)
+			var lnote := "Requires %s." % db.unlocks[req]["name"] if locked else ""
+			if not Loadout.upgrade_open(Persist.profile, id):
+				locked = true
+				lnote = "Unlock: clear %s in the Chronicle." % db.chapter(Loadout.unlocked_by("upgrade", id))["title"]
 			var kind := "Structure" if String(u.get("slot", "")) == "structure" else ("Reel edit" if Effects.is_edit(u) else "Relic / boon")
 			var fam := String(u.get("family", ""))
 			var tags := "%s · %s%s" % [rar.capitalize(), kind, (" · " + fam.capitalize()) if fam != "" else ""]
-			var c := _card(UI.upgrade_tex(u), String(u["name"]), UI.rarity_color(rar), tags, String(u["desc"]), locked,
-				"Requires %s." % db.unlocks[req]["name"] if locked else "")
+			var c := _card(UI.upgrade_tex(u), String(u["name"]), UI.rarity_color(rar), tags, String(u["desc"]), locked, lnote)
 			c.set_meta("filter", rar)
 
 func _page_combos() -> void:

@@ -209,12 +209,14 @@ static func validate_targets(def: Dictionary, targets: Dictionary, wheels: Array
 	return true
 
 ## Applies an instant wheel edit. Returns a human-readable summary, or "" on failure.
-static func apply_edit(def: Dictionary, targets: Dictionary, wheels: Array, uid_source: Callable) -> String:
+## new_wheel: the wheel add_wheel appends (dealt from the run's deck; empty =
+## built from rules.new_wheel).
+static func apply_edit(def: Dictionary, targets: Dictionary, wheels: Array, uid_source: Callable, new_wheel: Array = []) -> String:
 	var kind: String = def["kind"]
 	if kind == "add_wheel":
 		if wheels.size() >= Grid.MAX_WHEELS:
 			return ""
-		wheels.append(RunFlow.build_wheel(ContentDB.db().rules["new_wheel"], uid_source))
+		wheels.append(new_wheel if not new_wheel.is_empty() else RunFlow.build_wheel(ContentDB.db().rules["new_wheel"], uid_source))
 		return "%s: wheel %d joins the machine." % [def.get("name", kind), wheels.size()]
 	if not validate_targets(def, targets, wheels):
 		return ""

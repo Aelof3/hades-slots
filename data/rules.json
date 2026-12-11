@@ -174,5 +174,66 @@
  "overtime": true,
  "overkill_per_100": 10,
  "overkill_cap": 25,
- "endless_growth": 1.45
+ "endless_growth": 1.45,
+ "deck": {
+  "size": 60,
+  "per_wheel": 6,
+  "budget": 100,
+  "min_pool": 40,
+  "tiles": {
+   "asphodel": {
+    "cost": 0,
+    "cap": 30
+   },
+   "obol": {
+    "cost": 1,
+    "cap": 12
+   },
+   "elysium": {
+    "cost": 2,
+    "cap": 36
+   },
+   "key": {
+    "cost": 3,
+    "cap": 4
+   },
+   "wild": {
+    "cost": 5,
+    "cap": 4
+   },
+   "pomegranate": {
+    "cost": 4,
+    "cap": 3
+   },
+   "ferry": {
+    "cost": 4,
+    "cap": 3
+   },
+   "lantern": {
+    "cost": 6,
+    "cap": 3
+   },
+   "fury": {
+    "cost": 6,
+    "cap": 3
+   },
+   "mirror": {
+    "cost": 6,
+    "cap": 3
+   },
+   "bough": {
+    "cost": 6,
+    "cap": 3
+   },
+   "cerberus": {
+    "cost": 8,
+    "cap": 3
+   },
+   "hourglass": {
+    "cost": 8,
+    "cap": 3
+   }
+  },
+  "late_tartarus_round": 6
+ }
 }

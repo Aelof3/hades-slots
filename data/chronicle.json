@@ -41,7 +41,17 @@
   "scale": 1.33,
   "spins": 9,
   "card": "res://assets/chronicle/cards/deluge.png",
-  "background": "res://assets/scene/backgrounds/deluge.png"
+  "background": "res://assets/scene/backgrounds/deluge.png",
+  "unlocks": {
+   "tiles": [
+    "pomegranate"
+   ],
+   "upgrades": [
+    "ench_gild",
+    "exile"
+   ],
+   "budget": 6
+  }
  },
  {
   "id": "troy",
@@ -87,7 +97,17 @@
   "scale": 1.48,
   "spins": 9,
   "card": "res://assets/chronicle/cards/troy.png",
-  "background": "res://assets/scene/backgrounds/troy.png"
+  "background": "res://assets/scene/backgrounds/troy.png",
+  "unlocks": {
+   "tiles": [
+    "fury"
+   ],
+   "upgrades": [
+    "ench_crack",
+    "demolition_rites"
+   ],
+   "budget": 6
+  }
  },
  {
   "id": "thera",
@@ -133,7 +153,17 @@
   "scale": 1.41,
   "spins": 9,
   "card": "res://assets/chronicle/cards/thera.png",
-  "background": "res://assets/scene/backgrounds/thera.png"
+  "background": "res://assets/scene/backgrounds/thera.png",
+  "unlocks": {
+   "tiles": [
+    "lantern"
+   ],
+   "upgrades": [
+    "purify",
+    "salted_earth"
+   ],
+   "budget": 6
+  }
  },
  {
   "id": "athens",
@@ -180,7 +210,16 @@
   "scale": 1.39,
   "spins": 9,
   "card": "res://assets/chronicle/cards/athens.png",
-  "background": "res://assets/scene/backgrounds/athens.png"
+  "background": "res://assets/scene/backgrounds/athens.png",
+  "unlocks": {
+   "tiles": [],
+   "upgrades": [
+    "ench_seal",
+    "pestilence_choir",
+    "plague_doctors_gift"
+   ],
+   "budget": 6
+  }
  },
  {
   "id": "vesuvius",
@@ -229,7 +268,17 @@
   "scale": 1.52,
   "spins": 9,
   "card": "res://assets/chronicle/cards/vesuvius.png",
-  "background": "res://assets/scene/backgrounds/vesuvius.png"
+  "background": "res://assets/scene/backgrounds/vesuvius.png",
+  "unlocks": {
+   "tiles": [
+    "mirror"
+   ],
+   "upgrades": [
+    "transmute",
+    "connoisseur_of_ruin"
+   ],
+   "budget": 6
+  }
  },
  {
   "id": "justinian",
@@ -288,7 +337,17 @@
   "scale": 1.44,
   "spins": 9,
   "card": "res://assets/chronicle/cards/justinian.png",
-  "background": "res://assets/scene/backgrounds/justinian.png"
+  "background": "res://assets/scene/backgrounds/justinian.png",
+  "unlocks": {
+   "tiles": [
+    "hourglass"
+   ],
+   "upgrades": [
+    "warded_purse",
+    "rotten_riches"
+   ],
+   "budget": 6
+  }
  },
  {
   "id": "mongols",
@@ -348,7 +407,17 @@
   "scale": 1.42,
   "spins": 9,
   "card": "res://assets/chronicle/cards/mongols.png",
-  "background": "res://assets/scene/backgrounds/mongols.png"
+  "background": "res://assets/scene/backgrounds/mongols.png",
+  "unlocks": {
+   "tiles": [
+    "cerberus"
+   ],
+   "upgrades": [
+    "unbound",
+    "chained_fortune"
+   ],
+   "budget": 6
+  }
  },
  {
   "id": "black_death",
@@ -410,7 +479,17 @@
   "scale": 1.16,
   "spins": 9,
   "card": "res://assets/chronicle/cards/black_death.png",
-  "background": "res://assets/scene/backgrounds/black_death.png"
+  "background": "res://assets/scene/backgrounds/black_death.png",
+  "unlocks": {
+   "tiles": [
+    "bough"
+   ],
+   "upgrades": [
+    "ench_haunt",
+    "lamentations"
+   ],
+   "budget": 6
+  }
  },
  {
   "id": "thirty_years",
@@ -473,7 +552,16 @@
   "scale": 1.56,
   "spins": 9,
   "card": "res://assets/chronicle/cards/thirty_years.png",
-  "background": "res://assets/scene/backgrounds/thirty_years.png"
+  "background": "res://assets/scene/backgrounds/thirty_years.png",
+  "unlocks": {
+   "tiles": [
+    "ferry"
+   ],
+   "upgrades": [
+    "infernal_bargain"
+   ],
+   "budget": 6
+  }
  },
  {
   "id": "lisbon",
@@ -535,7 +623,15 @@
   "scale": 1.34,
   "spins": 9,
   "card": "res://assets/chronicle/cards/lisbon.png",
-  "background": "res://assets/scene/backgrounds/lisbon.png"
+  "background": "res://assets/scene/backgrounds/lisbon.png",
+  "unlocks": {
+   "tiles": [],
+   "upgrades": [
+    "arsenal",
+    "mourners_veil"
+   ],
+   "budget": 8
+  }
  },
  {
   "id": "famine",
@@ -599,7 +695,16 @@
   "scale": 1.15,
   "spins": 9,
   "card": "res://assets/chronicle/cards/famine.png",
-  "background": "res://assets/scene/backgrounds/famine.png"
+  "background": "res://assets/scene/backgrounds/famine.png",
+  "unlocks": {
+   "tiles": [],
+   "upgrades": [],
+   "budget": 8,
+   "caps": {
+    "wild": 1,
+    "elysium": 2
+   }
+  }
  },
  {
   "id": "krakatoa",
@@ -664,7 +769,15 @@
   "scale": 1.04,
   "spins": 9,
   "card": "res://assets/chronicle/cards/krakatoa.png",
-  "background": "res://assets/scene/backgrounds/krakatoa.png"
+  "background": "res://assets/scene/backgrounds/krakatoa.png",
+  "unlocks": {
+   "tiles": [],
+   "upgrades": [],
+   "budget": 10,
+   "caps": {
+    "wild": 1
+   }
+  }
  },
  {
   "id": "great_war",
@@ -731,7 +844,15 @@
   "scale": 1.29,
   "spins": 9,
   "card": "res://assets/chronicle/cards/great_war.png",
-  "background": "res://assets/scene/backgrounds/great_war.png"
+  "background": "res://assets/scene/backgrounds/great_war.png",
+  "unlocks": {
+   "tiles": [],
+   "upgrades": [],
+   "budget": 10,
+   "caps": {
+    "elysium": 2
+   }
+  }
  },
  {
   "id": "influenza",
@@ -799,6 +920,14 @@
   "scale": 1.22,
   "spins": 9,
   "card": "res://assets/chronicle/cards/influenza.png",
-  "background": "res://assets/scene/backgrounds/influenza.png"
+  "background": "res://assets/scene/backgrounds/influenza.png",
+  "unlocks": {
+   "tiles": [],
+   "upgrades": [],
+   "budget": 15,
+   "caps": {
+    "wild": 1
+   }
+  }
  }
 ]

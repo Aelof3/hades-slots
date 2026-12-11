@@ -67,6 +67,7 @@ func setup(_args: Dictionary) -> void:
 	y += begin.size.y + 22
 	var grid := [
 		["The Chronicle", "menu/chronicle", func() -> void: main.show_screen("chronicle"), "Story mode: judge the dead of history's great catastrophes, age by age."],
+		["Deck of Fates", "@res://assets/icons/tiles/elysium.png", func() -> void: main.show_screen("deck"), "Build your decks: the tiles your wheels are dealt from and the upgrades the Fates may offer."],
 		["How to Play", "menu/how_to_play", _how_to_play, "A guided practice run that explains everything as it happens."],
 		["The Underworld", "menu/underworld", func() -> void: main.show_screen("underworld"), "Spend Legacy on permanent unlocks and Dominion ranks."],
 		["Codex", "@res://assets/icons/extra/grimoire.png", func() -> void: main.show_screen("codex", {"back": "menu"}), "Every tile, upgrade, condition and rule."],
@@ -80,7 +81,7 @@ func setup(_args: Dictionary) -> void:
 		b.position = Vector2(4 + (i % 2) * 268, y + (i / 2) * 60)
 		col.add_child(b)
 		grid_btns.append(b)
-	y += 3 * 60 + 16
+	y += ((grid.size() + 1) / 2) * 60 + 16
 	var foot := UI.hbox(14)
 	foot.alignment = BoxContainer.ALIGNMENT_CENTER
 	foot.position = Vector2(0, y)
@@ -145,7 +146,7 @@ func _wire_nav(cont: Button, begin: Button, grid: Array[Button], credits: Button
 		rows.append([cont])
 	rows.append([begin])
 	for i in range(0, grid.size(), 2):
-		rows.append([grid[i], grid[i + 1]])
+		rows.append(grid.slice(i, i + 2))
 	rows.append([credits, quit])
 	for r in rows.size():
 		var row: Array = rows[r]

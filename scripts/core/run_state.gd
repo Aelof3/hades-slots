@@ -17,6 +17,8 @@ var mode: String = "standard"            # standard | story
 var chapter: String = ""                 # Chronicle chapter id in story mode
 var endless := false                     # the Abyss: rounds keep generating past the table
 var unlocked: Array[String] = []        # snapshot of profile unlocks at run start
+var deck: Dictionary = {}               # good tile counts the wheels are dealt from (Loadout)
+var pool: Array = []                    # upgrade ids the Forge/boons may offer (empty = all)
 
 var round_index: int = 0
 var plan: Array = []                    # per round {spins, target, conditions, cond_params}
@@ -83,7 +85,7 @@ func owns(id: String) -> bool:
 func to_dict() -> Dictionary:
 	return {
 		"version": VERSION, "seed": seed_value, "machine": machine, "difficulty": difficulty, "pact": pact,
-		"practice": practice, "mode": mode, "chapter": chapter, "endless": endless, "unlocked": Array(unlocked), "round_index": round_index, "plan": plan,
+		"practice": practice, "mode": mode, "chapter": chapter, "endless": endless, "unlocked": Array(unlocked), "deck": deck, "pool": pool, "round_index": round_index, "plan": plan,
 		"wheels": wheels, "upgrades": upgrades, "next_uid": next_uid, "grace": grace,
 		"grace_earned": grace_earned, "grace_spent": grace_spent, "score": score,
 		"pending_boons": pending_boons, "boon_offer": boon_offer,
@@ -109,6 +111,8 @@ static func from_dict(d: Dictionary) -> RunState:
 	r.chapter = String(d.get("chapter", ""))
 	r.endless = bool(d.get("endless", false))
 	r.unlocked.assign(d.get("unlocked", []))
+	r.deck = d.get("deck", {})
+	r.pool = d.get("pool", [])
 	r.round_index = int(d["round_index"])
 	r.plan = d["plan"]
 	r.wheels = d["wheels"]

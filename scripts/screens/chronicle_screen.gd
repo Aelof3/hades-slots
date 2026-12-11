@@ -100,6 +100,12 @@ func _show_detail() -> void:
 		r.custom_minimum_size.x = 680
 		_detail.add_child(r)
 	_detail.add_child(UI.label("Total souls to save: %s    Legacy on first clear: +%d" % [UI.big(total), int(c.get("legacy", 0))], 14, UI.TEXT))
+	var gifts := Loadout.chapter_gifts(_selected)
+	if gifts != "":
+		var g := UI.rich("[color=#9d90bd]Clearing it adds to the Deck of Fates:[/color] [color=#8fe9ff]%s[/color]" % gifts, 14)
+		g.fit_content = true
+		g.custom_minimum_size.x = 516
+		_detail.add_child(g)
 	var kit: Dictionary = c.get("kit", {})
 	var items: PackedStringArray = []
 	var counts := {}

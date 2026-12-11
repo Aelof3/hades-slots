@@ -14,6 +14,8 @@ var conditions: Dictionary = {}
 var condition_order: Array[String] = []
 var machines: Dictionary = {}
 var machine_order: Array[String] = []
+var handles: Dictionary = {}
+var handle_order: Array[String] = []
 var difficulties: Dictionary = {}
 var difficulty_order: Array[String] = []
 var pacts: Dictionary = {}
@@ -48,6 +50,7 @@ func load_all() -> void:
 	_load_list("res://data/upgrades.json", upgrades, upgrade_order)
 	_load_list("res://data/conditions.json", conditions, condition_order)
 	_load_list("res://data/machines.json", machines, machine_order)
+	_load_list("res://data/handles.json", handles, handle_order)
 	_load_list("res://data/difficulties.json", difficulties, difficulty_order)
 	_load_list("res://data/pacts.json", pacts, pact_order)
 	_load_list("res://data/unlocks.json", unlocks, unlock_order)

@@ -16,7 +16,7 @@ func _init() -> void:
 		"test_deterministic_seeds", "test_save_load_consistency", "test_boon_expiration", "test_shop_structure_and_purchase",
 		"test_structure_limits", "test_forge_size", "test_every_upgrade_applies", "test_condition_plans_compatible",
 		"test_chronicle_data_escalates", "test_story_chapter_flow", "test_story_progress_and_save",
-		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits", "test_overtime_and_abyss", "test_backdrops",
+		"test_resonance_tiers_and_duets", "test_tutorial_script", "test_capstones_scale", "test_dominion_ranks", "test_underworld_reset", "test_special_tiles", "test_hazards", "test_loadout_limits", "test_overtime_and_abyss", "test_backdrops", "test_deck_building",
 	]
 	for t in tests:
 		_current = t
@@ -712,6 +712,75 @@ func test_backdrops() -> void:
 	for uid in ContentDB.db().upgrade_order:
 		var ic := ContentDB.db().icon_path(String(ContentDB.db().upgrade(uid).get("icon", "")))
 		check(ResourceLoader.exists(ic), "upgrade %s icon exists" % uid)
+
+func test_deck_building() -> void:
+	var db := ContentDB.db()
+	var fresh := {}
+	var all := {"story": {"cleared": db.chapter_order.duplicate(), "best": {}}}
+	# Every Engine preset is a legal deck for a brand-new player.
+	for eid in db.machine_order:
+		var d := Loadout.preset(eid)
+		check(Loadout.problems(fresh, d).is_empty(), "%s preset is a valid starting deck: %s" % [eid, Loadout.problems(fresh, d)])
+	# Limits: size, caps, budget, locked tiles, special kinds, the pool.
+	var d2 := Loadout.preset("judgment")
+	d2["tiles"]["elysium"] = 30
+	check(not Loadout.problems(fresh, d2).is_empty(), "a short deck is refused")
+	d2 = Loadout.preset("judgment")
+	d2["tiles"]["asphodel"] = 0
+	d2["tiles"]["elysium"] = 54
+	check(Loadout.problems(fresh, d2).size() >= 2, "an all-Elysium deck breaks the cap and the budget")
+	d2 = Loadout.preset("judgment")
+	d2["tiles"]["asphodel"] = 15
+	d2["tiles"]["lantern"] = 3
+	check(not Loadout.problems(fresh, d2).is_empty(), "special tiles start locked")
+	check(Loadout.problems(all, d2).is_empty(), "clearing the Chronicle opens them: %s" % [Loadout.problems(all, d2)])
+	d2["tiles"]["asphodel"] = 6
+	for sp in ["fury", "mirror", "bough"]:
+		d2["tiles"][sp] = 3
+	check(not Loadout.problems(all, d2).is_empty(), "at most %d special kinds" % Loadout.special_limit())
+	check(Loadout.budget(all) > Loadout.budget(fresh) and Loadout.cap(all, "wild") > Loadout.cap(fresh, "wild"), "chapters raise the budget and caps")
+	check(not Loadout.upgrade_open(fresh, "ench_gild") and Loadout.upgrade_open(all, "ench_gild"), "Chronicle-gated upgrades")
+	check(not Loadout.upgrade_open(fresh, "tile_lantern") and not Loadout.upgrade_open(fresh, "boon_lantern"), "tile purchases follow their tile")
+	var d3 := Loadout.preset("judgment")
+	var pool := Loadout.pool(fresh, d3)
+	check(not pool.has("ench_gild") and pool.has("new_wheel"), "the pool holds open upgrades and Structure")
+	for id in pool:
+		if Loadout.poolable(String(id)) and Loadout.pool_size(fresh, d3) > Loadout.min_pool(fresh):
+			(d3["banned"] as Array).append(id)
+	check(Loadout.pool_size(fresh, d3) == Loadout.min_pool(fresh), "the pool can shrink to its minimum")
+	for id in Loadout.pool(fresh, d3):
+		if Loadout.poolable(String(id)):
+			(d3["banned"] as Array).append(id)
+			break
+	check(not Loadout.problems(fresh, d3).is_empty(), "a pool below the minimum is refused")
+	# Dealing: proportions per wheel, bad tiles added, deterministic, saved.
+	var tiles := {"elysium": 30, "asphodel": 20, "obol": 4, "wild": 2, "pomegranate": 3, "lantern": 1}
+	var piles := Loadout.deal(tiles, 99)
+	var tot := 0
+	for p: Dictionary in piles:
+		tot += Loadout.count(p)
+		check(Loadout.count(p) == Loadout.size() / Grid.MAX_WHEELS, "every wheel's pile is the same size")
+		check(int(p.get("elysium", 0)) == 3 and int(p.get("asphodel", 0)) == 2, "each pile carries the deck's proportions")
+	check(tot == Loadout.size(), "the whole deck is dealt")
+	check(var_to_str(piles) == var_to_str(Loadout.deal(tiles, 99)), "dealing is deterministic per seed")
+	var empty: Array[String] = []
+	var run := RunFlow.new_run(77, "judgment", "mortal", "none", empty, false, tiles, Loadout.pool(all, {}))
+	check(run.wheels.size() == 3, "three starting wheels")
+	var lanterns := 0
+	for wi in run.wheels.size():
+		var w: Array = run.wheels[wi]
+		check(WheelOps.count_type(w, "tartarus") == 1, "the engine adds Tartarus to wheel %d" % wi)
+		check(WheelOps.count_type(w, "void") == (1 if wi == 2 else 0), "a Void on every third wheel")
+		lanterns += WheelOps.count_type(w, "lantern")
+	var four := Effects.apply_edit(db.upgrade("new_wheel"), {}, run.wheels, run.uid_source(), RunFlow.next_wheel(run, db.upgrade("new_wheel"), run.wheels))
+	check(four != "" and run.wheels.size() == 4 and WheelOps.count_type(run.wheels[3], "elysium") == 3, "a forged wheel is dealt from the deck")
+	run.round_index = 7
+	check(int(Loadout.bad_for("judgment", 4, run.round_index)["tartarus"]) == 2, "late wheels carry more Tartarus")
+	var back := RunState.from_dict(run.to_dict().duplicate(true))
+	check(back.deck == run.deck and back.pool.size() == run.pool.size(), "deck and pool survive a save")
+	var narrow := RunFlow.new_run(78, "judgment", "mortal", "none", empty, false, {}, ["new_wheel", "golden_laurels"])
+	check(not RunFlow.eligible_upgrade(narrow, db.upgrade("fervour"), narrow.wheels, true), "upgrades outside the pool are never offered")
+	check(RunFlow.eligible_upgrade(narrow, db.upgrade("golden_laurels"), narrow.wheels, true), "pool upgrades are offered")
 
 func test_every_upgrade_applies() -> void:
 	var db := ContentDB.db()

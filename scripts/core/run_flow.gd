@@ -7,8 +7,10 @@ const P := RunState.Phase
 
 # ----------------------------------------------------------------- run ---
 
+## deck: tile counts to deal the wheels from (empty = the engine's preset
+## deck); pool: upgrade ids the Forge and boons may offer (empty = all).
 static func new_run(seed_value: int, machine: String, difficulty: String, pact: String,
-		unlocked: Array[String], practice: bool = false) -> RunState:
+		unlocked: Array[String], practice: bool = false, deck: Dictionary = {}, pool: Array = []) -> RunState:
 	var db := ContentDB.db()
 	var run := RunState.new()
 	run.seed_value = seed_value
@@ -20,8 +22,14 @@ static func new_run(seed_value: int, machine: String, difficulty: String, pact: 
 	run.reel_rng.seed = seed_value
 	run.meta_rng.seed = hash(seed_value * 7919 + 104729)
 	var mdef: Dictionary = db.machines[run.machine]
-	for comp: Dictionary in mdef["wheels"]:
-		run.wheels.append(build_wheel(comp, run.uid_source()))
+	run.deck = (deck if not deck.is_empty() else mdef.get("deck", {}) as Dictionary).duplicate()
+	run.pool = pool.duplicate()
+	if run.deck.is_empty():
+		for comp: Dictionary in mdef["wheels"]:
+			run.wheels.append(build_wheel(comp, run.uid_source()))
+	else:
+		for wi in int(db.rules.get("start_wheels", 3)):
+			run.wheels.append(Loadout.build(run, wi))
 	for uid: Variant in mdef.get("upgrades", []):
 		run.upgrades.append({"id": String(uid), "targets": {}, "source": "machine"})
 	match run.pact:
@@ -39,9 +47,9 @@ static func new_run(seed_value: int, machine: String, difficulty: String, pact: 
 ## Story mode: a Chronicle chapter. Its waves (target, spins, conditions,
 ## narration) come from data/chronicle.json; the chapter's kit grants Soul
 ## Points, upgrades and wheel edits up front so later catastrophes are playable.
-static func new_story_run(seed_value: int, chapter_id: String, unlocked: Array[String], practice: bool = false) -> RunState:
+static func new_story_run(seed_value: int, chapter_id: String, unlocked: Array[String], practice: bool = false, deck: Dictionary = {}, pool: Array = []) -> RunState:
 	var db := ContentDB.db()
-	var run := new_run(seed_value, "judgment", "mortal", "none", unlocked, practice)
+	var run := new_run(seed_value, "judgment", "mortal", "none", unlocked, practice, deck, pool)
 	run.mode = "story"
 	run.chapter = chapter_id
 	var c := db.chapter(chapter_id)
@@ -53,7 +61,7 @@ static func new_story_run(seed_value: int, chapter_id: String, unlocked: Array[S
 		var def := db.upgrade(String(eid))
 		if Effects.has_valid_targets(def, run.wheels):
 			var tg := Effects.auto_targets(def, run.wheels, run.meta_rng)
-			if Effects.apply_edit(def, tg, run.wheels, run.uid_source()) != "":
+			if Effects.apply_edit(def, tg, run.wheels, run.uid_source(), next_wheel(run, def, run.wheels)) != "":
 				run.upgrades.append({"id": String(eid), "targets": tg, "source": "chronicle"})
 	run.plan = []
 	for w: Dictionary in db.chapter_waves(chapter_id):
@@ -112,8 +120,12 @@ static func script_take(run: RunState, kind: String) -> Variant:
 static func build_wheel(comp: Dictionary, uid_source: Callable) -> Array:
 	var remaining := {}
 	var total := 0
-	for ty: String in ["elysium", "asphodel", "tartarus", "wild", "void", "obol", "key"]:
-		if comp.has(ty):
+	var order: Array[String] = ["elysium", "asphodel", "tartarus", "wild", "void", "obol", "key"]
+	for ty: String in comp:
+		if not order.has(ty):
+			order.append(ty)
+	for ty: String in order:
+		if comp.has(ty) and int(comp[ty]) > 0:
 			remaining[ty] = int(comp[ty])
 			total += int(comp[ty])
 	var wheel: Array = []
@@ -129,6 +141,13 @@ static func build_wheel(comp: Dictionary, uid_source: Callable) -> Array:
 		remaining[best] = int(remaining[best]) - 1
 		last = best
 	return wheel
+
+## The wheel an add_wheel edit would add: dealt from the run's deck ([] =
+## the rules.new_wheel fallback for runs without a deck).
+static func next_wheel(run: RunState, def: Dictionary, wheels: Array) -> Array:
+	if String(def.get("kind", "")) != "add_wheel":
+		return []
+	return Loadout.build(run, wheels.size())
 
 static func plan_rounds(run: RunState) -> Array:
 	var db := ContentDB.db()
@@ -390,6 +409,8 @@ static func legacy_for(run: RunState) -> int:
 # --------------------------------------------------------------- boons ---
 
 static func eligible_upgrade(run: RunState, def: Dictionary, wheels: Array, for_boon: bool) -> bool:
+	if not run.pool.is_empty() and not run.pool.has(String(def["id"])):
+		return false
 	var scope := String(def.get("scope", "both"))
 	if (scope == "boon" and not for_boon) or (scope == "shop" and for_boon):
 		return false
@@ -498,7 +519,7 @@ static func choose_boon(run: RunState, choice: int, targets: Dictionary) -> Stri
 	var def := ContentDB.db().upgrade(String(run.boon_offer[choice]))
 	var rs := run.round
 	if Effects.is_edit(def):
-		var summary := Effects.apply_edit(def, targets, rs.wheels, run.uid_source())
+		var summary := Effects.apply_edit(def, targets, rs.wheels, run.uid_source(), next_wheel(run, def, rs.wheels))
 		if summary == "":
 			return "Invalid targets."
 	elif Effects.needs_targets(def) and not Effects.validate_targets(def, targets, rs.wheels):
@@ -673,7 +694,7 @@ static func purchase(run: RunState, offer_idx: int, targets: Dictionary) -> Stri
 	if Effects.is_edit(def):
 		var trial := WheelOps.copy_wheels(run.wheels)
 		var uid_before := run.next_uid
-		if Effects.apply_edit(def, targets, trial, run.uid_source()) == "":
+		if Effects.apply_edit(def, targets, trial, run.uid_source(), next_wheel(run, def, trial)) == "":
 			run.next_uid = uid_before
 			return "Invalid targets."
 		run.wheels = trial
