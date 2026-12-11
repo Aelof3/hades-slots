@@ -58,14 +58,14 @@ func setup(_args: Dictionary) -> void:
 	canvas.add_child(banner)
 	var sub := UI.label("Choose your tileset. Test your fate.", 19, Color("#d8cdee"))
 	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	sub.position = Vector2(340, 68)
+	sub.position = Vector2(340, 72)
 	sub.size = Vector2(600, 28)
 	canvas.add_child(sub)
 	for side in [-1, 1]:
 		var line := ColorRect.new()
 		line.color = Color(UI.VIOLET, 0.6)
 		line.size = Vector2(120, 2)
-		line.position = Vector2(640 + side * 250 - (120 if side < 0 else 0), 82)
+		line.position = Vector2(640 + side * 250 - (120 if side < 0 else 0), 86)
 		canvas.add_child(line)
 
 	_machine_box = UI.vbox(6)
