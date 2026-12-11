@@ -174,7 +174,7 @@
   "name": "Oracle of Delphi",
   "unlock": "",
   "desc": "Foresight: +1 hold and +1 nudge every round, but one spin fewer.",
-  "icon": "upgrades/lachesis_measure",
+  "icon": "@setup/oracle_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -227,7 +227,7 @@
   "name": "Loom of the Moirai",
   "unlock": "",
   "desc": "A dead spin has a 35% chance to turn again, but a Void sits on every second wheel.",
-  "icon": "upgrades/second_chance",
+  "icon": "@setup/loom_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -268,7 +268,7 @@
   "name": "Golden Fleece",
   "unlock": "",
   "desc": "Every visible Elysium glimmers for +2 souls, but the Fates dislike gold: wager odds -10%.",
-  "icon": "upgrades/radiant_glimmer",
+  "icon": "@setup/fleece_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -316,7 +316,7 @@
   "name": "Chariot of Helios",
   "unlock": "",
   "desc": "Starts with a second row, but every wheel carries two Tartarus.",
-  "icon": "upgrades/wider_window",
+  "icon": "@setup/helios_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -357,7 +357,7 @@
   "name": "Lyre of Orpheus",
   "unlock": "",
   "desc": "Asphodel sings: its lines save +4 souls and add +1 Mult.",
-  "icon": "upgrades/meadow_song",
+  "icon": "@setup/orpheus_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -406,7 +406,7 @@
   "name": "Forge of Hephaestus",
   "unlock": "",
   "desc": "The Forge offers one more upgrade, and everything costs 10% less.",
-  "icon": "upgrades/hephaestus_anvil",
+  "icon": "@setup/hephaestus_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -453,7 +453,7 @@
   "name": "Aegis of Athena",
   "unlock": "",
   "desc": "Tartarus claims are halved, but wager odds -15%.",
-  "icon": "upgrades/brimstone_shield",
+  "icon": "@setup/aegis_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -500,7 +500,7 @@
   "name": "Trident of Poseidon",
   "unlock": "",
   "desc": "Starts with four wheels, but two spins fewer each round.",
-  "icon": "upgrades/new_wheel",
+  "icon": "@setup/poseidon_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -541,7 +541,7 @@
   "name": "Gates of Elysium",
   "unlock": "",
   "desc": "Elysium lines of 5 or more are worth x2.",
-  "icon": "upgrades/paradise_found",
+  "icon": "@setup/elysian_gates_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -584,7 +584,7 @@
   "name": "Engine of Midas",
   "unlock": "",
   "desc": "Every winning line pays 1 Soul Point, but a Void sits on every second wheel.",
-  "icon": "upgrades/toll_road",
+  "icon": "@setup/midas_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -625,7 +625,7 @@
   "name": "Sandals of Hermes",
   "unlock": "",
   "desc": "+2 nudges every round, and a nudged result gains +1 Mult.",
-  "icon": "upgrades/atropos_touch",
+  "icon": "@setup/hermes_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -672,7 +672,7 @@
   "name": "Wheel of Tyche",
   "unlock": "",
   "desc": "Wager odds +10%, and each Forge has a 25% chance of an extra offer.",
-  "icon": "upgrades/loaded_coin",
+  "icon": "@setup/tyche_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -719,7 +719,7 @@
   "name": "Pandora's Box",
   "unlock": "",
   "desc": "Every score is worth x1.5, but every wheel carries a Void.",
-  "icon": "upgrades/favour_of_hades",
+  "icon": "@setup/pandora_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -760,7 +760,7 @@
   "name": "Engine of Nyx",
   "unlock": "",
   "desc": "Momentum of the night: each winning spin in a row adds +1 Mult.",
-  "icon": "upgrades/momentum",
+  "icon": "@setup/nyx_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -801,7 +801,7 @@
   "name": "Engine of Lethe",
   "unlock": "",
   "desc": "Forget your losses: the first lost wager each round is forgiven, and wager odds +5%.",
-  "icon": "upgrades/hedged_bet",
+  "icon": "@setup/lethe_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -846,7 +846,7 @@
   "name": "Asphodel Mill",
   "unlock": "",
   "desc": "Every visible tile saves +1 soul on a winning spin, but two Tartarus per wheel.",
-  "icon": "upgrades/thousand_lamps",
+  "icon": "@setup/asphodel_mill_engine",
   "wheels": [
    {
     "elysium": 4,
@@ -887,7 +887,7 @@
   "name": "Titan's Engine",
   "unlock": "",
   "desc": "Two extra spins each round, but one hold fewer.",
-  "icon": "upgrades/the_longer_night",
+  "icon": "@setup/titan_engine",
   "wheels": [
    {
     "elysium": 4,

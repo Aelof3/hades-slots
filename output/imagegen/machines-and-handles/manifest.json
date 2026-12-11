@@ -1,0 +1,210 @@
+{
+  "tool": "built-in image_gen",
+  "alignment": "Godot post-processing authorized by user",
+  "assets": [
+    {
+      "id": "oracle",
+      "title": "Oracle of Delphi",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Oracle of Delphi: violet-shadowed marble, muted gold trim; centered veiled seeress eye above a small tripod brazier relief within crest, laurel smoke engraved only within crest",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-13d5234d-be56-4fcd-8398-5ed856479291.png"
+    },
+    {
+      "id": "fleece",
+      "title": "Golden Fleece",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Golden Fleece: antique gold and deep violet; golden ram head with curling horns and fleece texture contained inside centered crest; gold-leaf edges",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-1fbd4d97-8742-4950-bad0-b90339573f7a.png"
+    },
+    {
+      "id": "loom",
+      "title": "Loom of the Moirai",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Loom of the Moirai: dark carved plum wood and tarnished silver; three spindles and woven fate threads within centered crest, subtle wood-grain pillars; no threads across openings",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-e2731436-db15-4330-b470-c65ca6ec045d.png"
+    },
+    {
+      "id": "helios",
+      "title": "Chariot of Helios",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Chariot of Helios: dark bronze with pale gold highlights and restrained amber accents; centered sun disc crest; horse-head reliefs contained within existing tower faces",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-54b2dc92-a23a-4721-9709-e21a42c2f8a6.png"
+    },
+    {
+      "id": "hephaestus",
+      "title": "Forge of Hephaestus",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Forge of Hephaestus: black iron and bronze; centered anvil and hammer crest; restrained ember-red seams; rivets only on towers, embossed bellows motif inside base arches",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-4fef1a98-ce70-43d7-a699-422c73919ec9.png"
+    },
+    {
+      "id": "orpheus",
+      "title": "Lyre of Orpheus",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Lyre of Orpheus: blackened violet wood and silver; centered lyre crest, strings confined inside crest; small pale asphodel carvings on towers only",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-6af9d542-d498-46ec-8bf8-f1c667f4515b.png"
+    },
+    {
+      "id": "poseidon",
+      "title": "Trident of Poseidon",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Trident of Poseidon: dark sea-green stone shaded indigo with silver highlights; centered trident crest, small wave reliefs and coral motifs confined within tower faces",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9e7d34fd-90ef-40ee-98b4-199ff24c0355.png"
+    },
+    {
+      "id": "aegis",
+      "title": "Aegis of Athena",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Aegis of Athena: midnight blue steel and aged gold; centered shield with Medusa face relief inside crest; small owl reliefs within existing tower faces",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-865fcb10-da5c-4900-84bd-c3bafc7612f8.png"
+    },
+    {
+      "id": "elysian_gates",
+      "title": "Gates of Elysium",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Gates of Elysium: shadowed ivory marble and antique gold with lavender shadows; centered radiant gates emblem within crest, subtle laurel tower reliefs; window openings remain transparent",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9fabf94d-4a19-4340-b757-d59eda53b475.png"
+    },
+    {
+      "id": "midas",
+      "title": "Engine of Midas",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Engine of Midas: antique gold shaded dark purple; centered gilded hand crest; embossed coins confined inside base arches; no loose coins outside silhouette",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-60bfdd90-54b3-4b03-85f0-a26932eb4d2b.png"
+    },
+    {
+      "id": "tyche",
+      "title": "Wheel of Tyche",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Wheel of Tyche: dark plum metal with warm gold trim; centered wheel-of-fortune crest, tiny dice and cornucopia reliefs within base arches",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-93ab8f09-8564-45eb-bab7-bab950726def.png"
+    },
+    {
+      "id": "hermes",
+      "title": "Sandals of Hermes",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Sandals of Hermes: dark violet bronze and silver; centered caduceus crest; winged-sandal reliefs confined within tower faces",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-76bd9f30-bfab-425a-ae1c-c6856e1f0266.png"
+    },
+    {
+      "id": "pandora",
+      "title": "Pandora's Box",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Pandora's Box: blackened purple metal with subdued crimson and gold; centered ornate half-open box relief within crest, ominous violet wisps confined within crest",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-d0a83004-eced-4894-972c-46764d0ab4c9.png"
+    },
+    {
+      "id": "lethe",
+      "title": "Engine of Lethe",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Engine of Lethe: pale blue river stone shaded dark indigo, silver trim; centered urn pouring misty river-water relief within crest; smooth eroded pillars",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-f9fc134a-e9e1-4924-b25e-9eb4be39e1e1.png"
+    },
+    {
+      "id": "nyx",
+      "title": "Engine of Nyx",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Engine of Nyx: night-black indigo and silver; centered crescent moon crest and sparse tiny stars confined to crest and towers; deep violet highlights",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-8fdda8db-c70e-4fbe-9c61-1c94cb875c5b.png"
+    },
+    {
+      "id": "titan",
+      "title": "Titan's Engine",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Titan's Engine: rough dark blue-violet basalt and dull iron; centered chained titan face crest; muscular titan-arm reliefs contained inside existing outer tower columns, no protrusions",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-096ce12b-fa87-425d-94d6-f08624f12e8b.png"
+    },
+    {
+      "id": "asphodel_mill",
+      "title": "Asphodel Mill",
+      "kind": "cabinet",
+      "prompt": "Use case: precise-object-edit. Edit the supplied cabinet into a new SKIN, not a new shape. Source image is the fixed registration template. Output MUST be exactly 1254x1254 RGBA, transparent outside and through all three reel holes. Preserve exact silhouette, camera, pixel-art scale, coordinates and widths of every tower, window opening, pillar, top and bottom red rail, beam and arched base. Do not move, resize, add or remove geometry. Retexture existing opaque pixels only. Left hole x298..480, middle x543..723, right x786..967, y550..878 remain fully transparent. Pillars keep their original positions. Arched base starts around y970 and ends at original bottom. Crest stays centered above window beam, decorations only within existing crest silhouette. Keep horizontal beam regions on BOTH sides of crest and window rails plain flat material shading, no motifs or rivets on stretch regions. Do not add lever, symbols inside windows, ground, background, text, flames outside edges, or new protrusions. Match existing chunky gothic pixel-art rendering, dark blue/purple shadows, restrained detail. Skin theme: Asphodel Mill: weathered violet-gray wood and dark stone; centered waterwheel crest; small asphodel blossoms carved into tower faces; rustic but gothic",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-ff23222e-3461-4077-b8b5-6fb857479f43.png"
+    },
+    {
+      "id": "oar",
+      "title": "Charon's Oar",
+      "kind": "lever",
+      "prompt": "Use case: precise-object-edit. Reskin this exact six-frame lever animation. Output 1536x1024 transparent PNG; exact 3 columns x2 rows of 512x512 cells. REFERENCE IS A REGISTRATION TEMPLATE: keep all six original frame locations, mounting plate positions, shaft angles, shaft lengths, knob centers, knob sizes and foreshortening unchanged. Pull TOWARD VIEWER, never sideways. Frame order left-to-right top row then bottom row: upright, slight pull, partial pull, half pull, near-bottom, fully pulled with large grip almost covering pivot. Mounting plates remain exactly original purple shape in every cell, unmodified. Change only lever shaft and knob materials/decorations. Keep new artwork within original lever footprint. No extra limbs, no detached particles, no words, no numbers, no panels, no background, no shadows or glow haze. Dark gothic pixel-art, sharp pixel clusters, readable at small size. Theme: Charon's Oar: Charon's dark wooden oar, narrow wooden shaft, rounded paddle-shaped grip carrying an antique gold obol",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-aa74737b-d81d-41a6-bc16-32f3b5a6c330.png"
+    },
+    {
+      "id": "atropos",
+      "title": "Shears of Atropos",
+      "kind": "lever",
+      "prompt": "Use case: precise-object-edit. Reskin this exact six-frame lever animation. Output 1536x1024 transparent PNG; exact 3 columns x2 rows of 512x512 cells. REFERENCE IS A REGISTRATION TEMPLATE: keep all six original frame locations, mounting plate positions, shaft angles, shaft lengths, knob centers, knob sizes and foreshortening unchanged. Pull TOWARD VIEWER, never sideways. Frame order left-to-right top row then bottom row: upright, slight pull, partial pull, half pull, near-bottom, fully pulled with large grip almost covering pivot. Mounting plates remain exactly original purple shape in every cell, unmodified. Change only lever shaft and knob materials/decorations. Keep new artwork within original lever footprint. No extra limbs, no detached particles, no words, no numbers, no panels, no background, no shadows or glow haze. Dark gothic pixel-art, sharp pixel clusters, readable at small size. Theme: Shears of Atropos: blackened silver shears: two closed blades form shaft and intertwined circular scissor handles form the compact grip, violet steel highlights",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9085f172-223b-4d6d-8066-162104587bed.png"
+    },
+    {
+      "id": "clotho",
+      "title": "Spindle of Clotho",
+      "kind": "lever",
+      "prompt": "Use case: precise-object-edit. Reskin this exact six-frame lever animation. Output 1536x1024 transparent PNG; exact 3 columns x2 rows of 512x512 cells. REFERENCE IS A REGISTRATION TEMPLATE: keep all six original frame locations, mounting plate positions, shaft angles, shaft lengths, knob centers, knob sizes and foreshortening unchanged. Pull TOWARD VIEWER, never sideways. Frame order left-to-right top row then bottom row: upright, slight pull, partial pull, half pull, near-bottom, fully pulled with large grip almost covering pivot. Mounting plates remain exactly original purple shape in every cell, unmodified. Change only lever shaft and knob materials/decorations. Keep new artwork within original lever footprint. No extra limbs, no detached particles, no words, no numbers, no panels, no background, no shadows or glow haze. Dark gothic pixel-art, sharp pixel clusters, readable at small size. Theme: Spindle of Clotho: dark silver spindle shaft wrapped in violet fate thread, round thread-wound grip with silver spindle tip; keep thread inside original grip outline",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-ae501404-7af7-42f6-8527-07f6f95ec48a.png"
+    },
+    {
+      "id": "cerberus_chain",
+      "title": "Cerberus' Leash",
+      "kind": "lever",
+      "prompt": "Use case: precise-object-edit. Reskin this exact six-frame lever animation. Output 1536x1024 transparent PNG; exact 3 columns x2 rows of 512x512 cells. REFERENCE IS A REGISTRATION TEMPLATE: keep all six original frame locations, mounting plate positions, shaft angles, shaft lengths, knob centers, knob sizes and foreshortening unchanged. Pull TOWARD VIEWER, never sideways. Frame order left-to-right top row then bottom row: upright, slight pull, partial pull, half pull, near-bottom, fully pulled with large grip almost covering pivot. Mounting plates remain exactly original purple shape in every cell, unmodified. Change only lever shaft and knob materials/decorations. Keep new artwork within original lever footprint. No extra limbs, no detached particles, no words, no numbers, no panels, no background, no shadows or glow haze. Dark gothic pixel-art, sharp pixel clusters, readable at small size. Theme: Cerberus' Leash: heavy black iron chain shaft, compact knob sculpted as three snarling hound heads, tiny crimson eyes, deep purple steel",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-b1ffe076-a23a-41ff-bbd8-3d79ad6a6d2e.png"
+    },
+    {
+      "id": "crank",
+      "title": "Hourglass Crank",
+      "kind": "lever",
+      "prompt": "Use case: precise-object-edit. Reskin this exact six-frame lever animation. Output 1536x1024 transparent PNG; exact 3 columns x2 rows of 512x512 cells. REFERENCE IS A REGISTRATION TEMPLATE: keep all six original frame locations, mounting plate positions, shaft angles, shaft lengths, knob centers, knob sizes and foreshortening unchanged. Pull TOWARD VIEWER, never sideways. Frame order left-to-right top row then bottom row: upright, slight pull, partial pull, half pull, near-bottom, fully pulled with large grip almost covering pivot. Mounting plates remain exactly original purple shape in every cell, unmodified. Change only lever shaft and knob materials/decorations. Keep new artwork within original lever footprint. No extra limbs, no detached particles, no words, no numbers, no panels, no background, no shadows or glow haze. Dark gothic pixel-art, sharp pixel clusters, readable at small size. Theme: Hourglass Crank: bronze and violet crank shaft, miniature upright hourglass enclosed in a compact round dark metal grip, pale silver sand",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9e012e25-8156-4e8a-b024-4ed90125ae5d.png"
+    },
+    {
+      "id": "serpent",
+      "title": "Serpent Coil",
+      "kind": "lever",
+      "prompt": "Use case: precise-object-edit. Reskin this exact six-frame lever animation. Output 1536x1024 transparent PNG; exact 3 columns x2 rows of 512x512 cells. REFERENCE IS A REGISTRATION TEMPLATE: keep all six original frame locations, mounting plate positions, shaft angles, shaft lengths, knob centers, knob sizes and foreshortening unchanged. Pull TOWARD VIEWER, never sideways. Frame order left-to-right top row then bottom row: upright, slight pull, partial pull, half pull, near-bottom, fully pulled with large grip almost covering pivot. Mounting plates remain exactly original purple shape in every cell, unmodified. Change only lever shaft and knob materials/decorations. Keep new artwork within original lever footprint. No extra limbs, no detached particles, no words, no numbers, no panels, no background, no shadows or glow haze. Dark gothic pixel-art, sharp pixel clusters, readable at small size. Theme: Serpent Coil: dark emerald serpent tightly coiled along shaft, compact curled serpent head for grip, pale mint highlights and tiny amethyst eyes",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-ef84b232-71b2-4819-9030-456cd6579c3d.png"
+    },
+    {
+      "id": "grip",
+      "title": "Gambler's Grip",
+      "kind": "lever",
+      "prompt": "Use case: precise-object-edit. Reskin this exact six-frame lever animation. Output 1536x1024 transparent PNG; exact 3 columns x2 rows of 512x512 cells. REFERENCE IS A REGISTRATION TEMPLATE: keep all six original frame locations, mounting plate positions, shaft angles, shaft lengths, knob centers, knob sizes and foreshortening unchanged. Pull TOWARD VIEWER, never sideways. Frame order left-to-right top row then bottom row: upright, slight pull, partial pull, half pull, near-bottom, fully pulled with large grip almost covering pivot. Mounting plates remain exactly original purple shape in every cell, unmodified. Change only lever shaft and knob materials/decorations. Keep new artwork within original lever footprint. No extra limbs, no detached particles, no words, no numbers, no panels, no background, no shadows or glow haze. Dark gothic pixel-art, sharp pixel clusters, readable at small size. Theme: Gambler's Grip: dark leather-wrapped shaft, rounded burgundy leather grip with inset antique gold coin, tiny dice relief integrated into grip, no dangling charms",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-815a5c4a-76b8-45df-ba40-b0a5ddff9b34.png"
+    },
+    {
+      "id": "scepter",
+      "title": "Scepter of Hades",
+      "kind": "lever",
+      "prompt": "Use case: precise-object-edit. Reskin this exact six-frame lever animation. Output 1536x1024 transparent PNG; exact 3 columns x2 rows of 512x512 cells. REFERENCE IS A REGISTRATION TEMPLATE: keep all six original frame locations, mounting plate positions, shaft angles, shaft lengths, knob centers, knob sizes and foreshortening unchanged. Pull TOWARD VIEWER, never sideways. Frame order left-to-right top row then bottom row: upright, slight pull, partial pull, half pull, near-bottom, fully pulled with large grip almost covering pivot. Mounting plates remain exactly original purple shape in every cell, unmodified. Change only lever shaft and knob materials/decorations. Keep new artwork within original lever footprint. No extra limbs, no detached particles, no words, no numbers, no panels, no background, no shadows or glow haze. Dark gothic pixel-art, sharp pixel clusters, readable at small size. Theme: Scepter of Hades: dark gold sceptre shaft, compact bident prongs framing a central amethyst grip, purple and pale-gold highlights",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-08f8951e-e5a6-40b6-b7af-0a6c7fc23bcb.png"
+    },
+    {
+      "id": "weeping",
+      "title": "Weeping Lever",
+      "kind": "lever",
+      "prompt": "Use case: precise-object-edit. Reskin this exact six-frame lever animation. Output 1536x1024 transparent PNG; exact 3 columns x2 rows of 512x512 cells. REFERENCE IS A REGISTRATION TEMPLATE: keep all six original frame locations, mounting plate positions, shaft angles, shaft lengths, knob centers, knob sizes and foreshortening unchanged. Pull TOWARD VIEWER, never sideways. Frame order left-to-right top row then bottom row: upright, slight pull, partial pull, half pull, near-bottom, fully pulled with large grip almost covering pivot. Mounting plates remain exactly original purple shape in every cell, unmodified. Change only lever shaft and knob materials/decorations. Keep new artwork within original lever footprint. No extra limbs, no detached particles, no words, no numbers, no panels, no background, no shadows or glow haze. Dark gothic pixel-art, sharp pixel clusters, readable at small size. Theme: Weeping Lever: twisted willow-wood shaft, compact oval weeping silver mask grip with a blue tear carved into its face, muted lavender highlights",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-8ae08dcb-b687-46e2-a66e-b9228dab4243.png"
+    },
+    {
+      "id": "handle-icons",
+      "kind": "icons",
+      "columns": 5,
+      "rows": 2,
+      "ids": [
+        "bone",
+        "oar",
+        "clotho",
+        "atropos",
+        "cerberus_chain",
+        "serpent",
+        "crank",
+        "grip",
+        "weeping",
+        "scepter"
+      ],
+      "prompt": "Production asset sheet for gothic pixel-art game: TEN separate HANDLE SELECTION ICONS on truly transparent background, EXACT 5 columns x2 rows, equal square cells, generous empty gutters. Each complete handle centered within central 65% of its cell, diagonal upright view, entire object visible, no mounting plates, no labels, no text, no background or glow haze. Dark purple/indigo outlines, crisp pixel clusters and silver/gold edge highlights, restrained details. Row1 left to right: ivory bone lever with small skull grip; Charon's dark wooden oar with gold obol in paddle grip; Clotho silver spindle wrapped in violet thread; Atropos closed silver shears with ornate circular finger grips; black chain leash with three snarling hound-head knob. Row2: emerald serpent coiled into lever shaft and serpent-head grip; bronze crank with small hourglass knob; burgundy leather gambler grip with coin and two dice charms; willow branch lever with silver weeping mask and blue tear; Hades dark gold bident sceptre with central amethyst gemstone grip. Match severe gothic underworld style, no cute cartoon faces. Ten distinct isolated objects.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9e7119a1-a849-41f6-bc64-91734dd5540e.png",
+      "original_source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-d130b227-4059-4308-8224-7b1e9df3eb3b.png",
+      "cleanup_prompt": "Remove the white background from this ten-icon sprite sheet. Preserve all ten objects exactly with clean opaque pixel-art edges. Fully transparent empty background, including holes between scissors and chain links. Keep current positions and canvas size."
+    }
+  ]
+}

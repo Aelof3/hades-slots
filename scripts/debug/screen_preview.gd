@@ -94,6 +94,23 @@ func _run() -> void:
 		await snap("setup_pacts")
 		if added:
 			un.erase("pact_burden")
+	if OS.get_cmdline_user_args().has("--machines"):
+		# Machine skins and handle levers in gameplay (built directly, so
+		# locked bases can be shown), then pulled mid-animation.
+		for pair: Array in [["oracle", "oar"], ["pandora", "serpent"], ["poseidon", "scepter"], ["midas", "crank"]]:
+			Game.run = RunFlow.new_run(2024, String(pair[0]), "mortal", "none", [] as Array[String], true, {}, [], String(pair[1]))
+			main.go_to_run()
+			await wait(1.4)
+			Game.begin_round()
+			main.current.call("_sync_phase")
+			await wait(1.2)
+			await snap("machine_%s" % pair[0])
+			var fr: MachineFrame = (main.current.get("stage") as Stage).machine
+			fr.lever_t = 4.0
+			await wait(0.05)
+			await snap("lever_%s" % pair[1])
+		get_tree().quit()
+		return
 	Game.new_run("judgment", "mortal", "none", 2024, true)
 	main.go_to_run()
 	await wait(1.6)

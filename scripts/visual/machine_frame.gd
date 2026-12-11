@@ -48,10 +48,19 @@ var _lever_hit: Control
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
-	tex = UI.tex(SRC)
+	var cabinet_path := SRC
+	var lever_path := LEVER_DIR
+	if Game.run != null:
+		var skin := "res://assets/source/machines/%s.png" % Game.run.machine
+		if ResourceLoader.exists(skin):
+			cabinet_path = skin
+		var handle_dir := LEVER_DIR + Game.run.handle + "/"
+		if FileAccess.file_exists(handle_dir + "lever.json"):
+			lever_path = handle_dir
+	tex = UI.tex(cabinet_path)
 	for i in 6:
-		_lever.append(UI.tex(LEVER_DIR + "lever_%d.png" % i))
-	var f := FileAccess.open(LEVER_DIR + "lever.json", FileAccess.READ)
+		_lever.append(UI.tex(lever_path + "lever_%d.png" % i))
+	var f := FileAccess.open(lever_path + "lever.json", FileAccess.READ)
 	if f != null:
 		var d: Dictionary = JSON.parse_string(f.get_as_text())
 		_lever_box = Rect2(float(d["x"]), float(d["y"]), float(d["w"]), float(d["h"]))

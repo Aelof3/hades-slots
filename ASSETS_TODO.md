@@ -186,23 +186,23 @@ Chosen per deck in the Deck of Fates (Machine and Handle pages). They currently 
 | [x] | Ferryman's Engine | `ferryman` | Spare Change: every visible Obol pays Soul Points. No Void. | (exists) Charon's boat-prow cabinet | Underworld |
 | [x] | Mourning Engine | `mourning` | Two Tartarus per wheel, but every dead spin feeds Consolation. | (exists) weeping-willow cabinet | Underworld |
 | [x] | Infernal Engine | `infernal` | Three Tartarus per wheel, with Hellfire Harvest and Cerberus' Watch: the damned become fuel. | (exists) brimstone cabinet of fire | Underworld |
-| [ ] | Oracle of Delphi | `oracle` | Foresight: +1 hold and +1 nudge every round, but one spin fewer. | marble temple cabinet with tripod, laurel smoke and a veiled seeress' eye | Chronicle: The Great Deluge |
-| [ ] | Loom of the Moirai | `loom` | A dead spin has a 35% chance to turn again, but a Void sits on every second wheel. | cabinet built as a great loom, three spindles, threads strung across the reels | Chronicle: The Black Death |
-| [ ] | Golden Fleece | `fleece` | Every visible Elysium glimmers for +2 souls, but the Fates dislike gold: wager odds -10%. | golden ram's fleece draped over the crest, gold-leaf trim | Chronicle: The Plague of Justinian |
-| [ ] | Chariot of Helios | `helios` | Starts with a second row, but every wheel carries two Tartarus. | sun-chariot cabinet: blazing sun disc crest, golden horses' heads on the towers | Chronicle: The Wrath of Thera |
-| [ ] | Lyre of Orpheus | `orpheus` | Asphodel sings: its lines save +4 souls and add +1 Mult. | lyre-shaped crest, strings over the window, asphodel flowers twined round | Chronicle: The Plague of Athens |
-| [ ] | Forge of Hephaestus | `hephaestus` | The Forge offers one more upgrade, and everything costs 10% less. | bronze forge cabinet: anvil base, bellows, glowing seams and rivets | Chronicle: The Burying of Pompeii |
-| [ ] | Aegis of Athena | `aegis` | Tartarus claims are halved, but wager odds -15%. | shield-faced cabinet with Medusa's head on the crest, owl motifs | Chronicle: The Fall of Troy |
-| [ ] | Trident of Poseidon | `poseidon` | Starts with four wheels, but two spins fewer each round. | sea-green cabinet: trident crest, coral and wave carvings, dripping water | Chronicle: The Fall of Troy |
-| [ ] | Gates of Elysium | `elysian_gates` | Elysium lines of 5 or more are worth x2. | white-gold gates cabinet, Elysian light pouring out of the window | Chronicle: The Voice of Krakatoa |
-| [ ] | Engine of Midas | `midas` | Every winning line pays 1 Soul Point, but a Void sits on every second wheel. | solid gold cabinet, coins spilling from the base, a gilded hand crest | Chronicle: The Great Hunger |
-| [ ] | Sandals of Hermes | `hermes` | +2 nudges every round, and a nudged result gains +1 Mult. | winged cabinet: winged sandals on the towers, caduceus crest | Chronicle: The Lisbon Earthquake |
-| [ ] | Wheel of Tyche | `tyche` | Wager odds +10%, and each Forge has a 25% chance of an extra offer. | wheel-of-fortune crest, cornucopia, dice and coins | Chronicle: The Thirty Years' War |
-| [ ] | Pandora's Box | `pandora` | Every score is worth x1.5, but every wheel carries a Void. | an ornate box half-open, shadows and wisps escaping the lid | Chronicle: The Burying of Pompeii |
-| [ ] | Engine of Nyx | `nyx` | Momentum of the night: each winning spin in a row adds +1 Mult. | night-black cabinet with stars and a crescent moon, deep violet glow | Chronicle: The Great War |
-| [ ] | Engine of Lethe | `lethe` | Forget your losses: the first lost wager each round is forgiven, and wager odds +5%. | pale river-stone cabinet, misty water flowing from the crest | Chronicle: The Influenza of 1918 |
-| [ ] | Asphodel Mill | `asphodel_mill` | Every visible tile saves +1 soul on a winning spin, but two Tartarus per wheel. | rustic grey mill cabinet with a water wheel and asphodel flowers | Chronicle: The Black Death |
-| [ ] | Titan's Engine | `titan` | Two extra spins each round, but one hold fewer. | huge rough stone cabinet held up by chained titan arms | Chronicle: The Mongol Conquests |
+| [x] | Oracle of Delphi | `oracle` | Foresight: +1 hold and +1 nudge every round, but one spin fewer. | marble temple cabinet with tripod, laurel smoke and a veiled seeress' eye | Chronicle: The Great Deluge |
+| [x] | Loom of the Moirai | `loom` | A dead spin has a 35% chance to turn again, but a Void sits on every second wheel. | cabinet built as a great loom, three spindles, threads strung across the reels | Chronicle: The Black Death |
+| [x] | Golden Fleece | `fleece` | Every visible Elysium glimmers for +2 souls, but the Fates dislike gold: wager odds -10%. | golden ram's fleece draped over the crest, gold-leaf trim | Chronicle: The Plague of Justinian |
+| [x] | Chariot of Helios | `helios` | Starts with a second row, but every wheel carries two Tartarus. | sun-chariot cabinet: blazing sun disc crest, golden horses' heads on the towers | Chronicle: The Wrath of Thera |
+| [x] | Lyre of Orpheus | `orpheus` | Asphodel sings: its lines save +4 souls and add +1 Mult. | lyre-shaped crest, strings over the window, asphodel flowers twined round | Chronicle: The Plague of Athens |
+| [x] | Forge of Hephaestus | `hephaestus` | The Forge offers one more upgrade, and everything costs 10% less. | bronze forge cabinet: anvil base, bellows, glowing seams and rivets | Chronicle: The Burying of Pompeii |
+| [x] | Aegis of Athena | `aegis` | Tartarus claims are halved, but wager odds -15%. | shield-faced cabinet with Medusa's head on the crest, owl motifs | Chronicle: The Fall of Troy |
+| [x] | Trident of Poseidon | `poseidon` | Starts with four wheels, but two spins fewer each round. | sea-green cabinet: trident crest, coral and wave carvings, dripping water | Chronicle: The Fall of Troy |
+| [x] | Gates of Elysium | `elysian_gates` | Elysium lines of 5 or more are worth x2. | white-gold gates cabinet, Elysian light pouring out of the window | Chronicle: The Voice of Krakatoa |
+| [x] | Engine of Midas | `midas` | Every winning line pays 1 Soul Point, but a Void sits on every second wheel. | solid gold cabinet, coins spilling from the base, a gilded hand crest | Chronicle: The Great Hunger |
+| [x] | Sandals of Hermes | `hermes` | +2 nudges every round, and a nudged result gains +1 Mult. | winged cabinet: winged sandals on the towers, caduceus crest | Chronicle: The Lisbon Earthquake |
+| [x] | Wheel of Tyche | `tyche` | Wager odds +10%, and each Forge has a 25% chance of an extra offer. | wheel-of-fortune crest, cornucopia, dice and coins | Chronicle: The Thirty Years' War |
+| [x] | Pandora's Box | `pandora` | Every score is worth x1.5, but every wheel carries a Void. | an ornate box half-open, shadows and wisps escaping the lid | Chronicle: The Burying of Pompeii |
+| [x] | Engine of Nyx | `nyx` | Momentum of the night: each winning spin in a row adds +1 Mult. | night-black cabinet with stars and a crescent moon, deep violet glow | Chronicle: The Great War |
+| [x] | Engine of Lethe | `lethe` | Forget your losses: the first lost wager each round is forgiven, and wager odds +5%. | pale river-stone cabinet, misty water flowing from the crest | Chronicle: The Influenza of 1918 |
+| [x] | Asphodel Mill | `asphodel_mill` | Every visible tile saves +1 soul on a winning spin, but two Tartarus per wheel. | rustic grey mill cabinet with a water wheel and asphodel flowers | Chronicle: The Black Death |
+| [x] | Titan's Engine | `titan` | Two extra spins each round, but one hold fewer. | huge rough stone cabinet held up by chained titan arms | Chronicle: The Mongol Conquests |
 
 ### Handles
 
@@ -211,13 +211,15 @@ Chosen per deck in the Deck of Fates (Machine and Handle pages). They currently 
 
 | Done | Handle | Id | Effect when pulled | Art idea | Unlock |
 |---|---|---|---|---|---|
-| [ ] | Bone Lever | `bone` | Every 5th pull of a round: +2 Mult. | the current in-game lever stays its pull animation; needs an icon: a lever of bone with a skull knob | starter |
-| [ ] | Charon's Oar | `oar` | Every pull pays 1 Soul Point. | Charon's oar as the lever, an obol set in the grip | Chronicle: The Great Deluge |
-| [ ] | Spindle of Clotho | `clotho` | The first pull of each round is worth x2. | a spindle with thread wound round, thread trailing from the knob | Chronicle: The Fall of Troy |
-| [ ] | Shears of Atropos | `atropos` | The last pull of each round is worth x2.5. | shears as the lever, the blades forming the knob | Chronicle: The Voice of Krakatoa |
-| [ ] | Cerberus' Leash | `cerberus_chain` | Every 3rd pull: Tartarus claims are halved. | a heavy black chain leash ending in a three-headed hound knob | Chronicle: The Plague of Athens |
-| [ ] | Serpent Coil | `serpent` | Even pulls: every visible tile saves +1 soul on a win. Odd pulls: +1 Mult. | a coiled snake forming the shaft, its head as the knob | Chronicle: The Burying of Pompeii |
-| [ ] | Hourglass Crank | `crank` | Every 6th pull of a round turns the hourglass: that spin is free. | a crank handle with a small hourglass as the knob | Chronicle: The Lisbon Earthquake |
-| [ ] | Gambler's Grip | `grip` | Wager odds +10% on every pull, but one hold fewer. | a leather-wrapped gambler's grip with a coin and dice charm | Chronicle: The Plague of Justinian |
-| [ ] | Weeping Lever | `weeping` | A pull after a dead spin: +3 Mult. | a willow-wood lever with a weeping mask knob, tear drops | Chronicle: The Black Death |
-| [ ] | Scepter of Hades | `scepter` | Every 4th pull: Elysium lines are worth x1.5. | Hades' bident sceptre, dark gold with a gem knob | Chronicle: The Influenza of 1918 |
+| [x] | Bone Lever | `bone` | Every 5th pull of a round: +2 Mult. | the current in-game lever stays its pull animation; needs an icon: a lever of bone with a skull knob | starter |
+| [x] | Charon's Oar | `oar` | Every pull pays 1 Soul Point. | Charon's oar as the lever, an obol set in the grip | Chronicle: The Great Deluge |
+| [x] | Spindle of Clotho | `clotho` | The first pull of each round is worth x2. | a spindle with thread wound round, thread trailing from the knob | Chronicle: The Fall of Troy |
+| [x] | Shears of Atropos | `atropos` | The last pull of each round is worth x2.5. | shears as the lever, the blades forming the knob | Chronicle: The Voice of Krakatoa |
+| [x] | Cerberus' Leash | `cerberus_chain` | Every 3rd pull: Tartarus claims are halved. | a heavy black chain leash ending in a three-headed hound knob | Chronicle: The Plague of Athens |
+| [x] | Serpent Coil | `serpent` | Even pulls: every visible tile saves +1 soul on a win. Odd pulls: +1 Mult. | a coiled snake forming the shaft, its head as the knob | Chronicle: The Burying of Pompeii |
+| [x] | Hourglass Crank | `crank` | Every 6th pull of a round turns the hourglass: that spin is free. | a crank handle with a small hourglass as the knob | Chronicle: The Lisbon Earthquake |
+| [x] | Gambler's Grip | `grip` | Wager odds +10% on every pull, but one hold fewer. | a leather-wrapped gambler's grip with a coin and dice charm | Chronicle: The Plague of Justinian |
+| [x] | Weeping Lever | `weeping` | A pull after a dead spin: +3 Mult. | a willow-wood lever with a weeping mask knob, tear drops | Chronicle: The Black Death |
+| [x] | Scepter of Hades | `scepter` | Every 4th pull: Elysium lines are worth x1.5. | Hades' bident sceptre, dark gold with a gem knob | Chronicle: The Influenza of 1918 |
+
+Generated and connected 2026-12-11: 17 portraits and cabinet skins, 10 handle icons, and 9 registered pull animations (Bone retains the default). See `output/imagegen/machines-and-handles/README.md`.

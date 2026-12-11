@@ -3,7 +3,7 @@
   "id": "bone",
   "name": "Bone Lever",
   "desc": "Every 5th pull of a round: +2 Mult.",
-  "icon": "extra/scythe",
+  "icon": "handles/bone",
   "effects": [
    {
     "on": {
@@ -20,7 +20,7 @@
   "id": "oar",
   "name": "Charon's Oar",
   "desc": "Every pull pays 1 Soul Point.",
-  "icon": "tiles/obol",
+  "icon": "handles/oar",
   "effects": [
    {
     "kind": "pull_points",
@@ -34,7 +34,7 @@
   "id": "clotho",
   "name": "Spindle of Clotho",
   "desc": "The first pull of each round is worth x2.",
-  "icon": "upgrades/clothos_thread",
+  "icon": "handles/clotho",
   "effects": [
    {
     "kind": "spin_xmult",
@@ -49,7 +49,7 @@
   "id": "atropos",
   "name": "Shears of Atropos",
   "desc": "The last pull of each round is worth x2.5.",
-  "icon": "upgrades/last_light",
+  "icon": "handles/atropos",
   "effects": [
    {
     "kind": "spin_xmult",
@@ -64,7 +64,7 @@
   "id": "cerberus_chain",
   "name": "Cerberus' Leash",
   "desc": "Every 3rd pull: Tartarus claims are halved.",
-  "icon": "upgrades/cerberus_watch",
+  "icon": "handles/cerberus_chain",
   "effects": [
    {
     "on": {
@@ -81,7 +81,7 @@
   "id": "serpent",
   "name": "Serpent Coil",
   "desc": "Even pulls: every visible tile saves +1 soul on a win. Odd pulls: +1 Mult.",
-  "icon": "upgrades/line_serpent",
+  "icon": "handles/serpent",
   "effects": [
    {
     "on": {
@@ -107,7 +107,7 @@
   "id": "crank",
   "name": "Hourglass Crank",
   "desc": "Every 6th pull of a round turns the hourglass: that spin is free.",
-  "icon": "tiles/hourglass",
+  "icon": "handles/crank",
   "effects": [
    {
     "on": {
@@ -122,7 +122,7 @@
   "id": "grip",
   "name": "Gambler's Grip",
   "desc": "Wager odds +10% on every pull, but one hold fewer.",
-  "icon": "upgrades/loaded_coin",
+  "icon": "handles/grip",
   "effects": [
    {
     "kind": "wager_odds",
@@ -142,7 +142,7 @@
   "id": "weeping",
   "name": "Weeping Lever",
   "desc": "A pull after a dead spin: +3 Mult.",
-  "icon": "upgrades/consolation",
+  "icon": "handles/weeping",
   "effects": [
    {
     "on": {
@@ -159,7 +159,7 @@
   "id": "scepter",
   "name": "Scepter of Hades",
   "desc": "Every 4th pull: Elysium lines are worth x1.5.",
-  "icon": "upgrades/paradise_echo",
+  "icon": "handles/scepter",
   "effects": [
    {
     "on": {
