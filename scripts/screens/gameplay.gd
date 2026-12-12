@@ -421,6 +421,8 @@ func _fit_edges() -> void:
 	var top := maxf(0.0, stage.canvas.position.y)
 	_slack = Vector2(top, maxf(0.0, stage.size.y - top - Stage.DESIGN.y))
 	_rail.position.y = 2.0 - _slack.x
+	# The soul bar rides just under the rail, not over Hades' head.
+	_bar.position.y = (64.0 if Touch.enabled else 50.0) - _slack.x
 	_spin_btn.position.y = 702.0 + _slack.y - _spin_btn.size.y
 	for btn: Button in [_wager_btn, _collect_btn]:
 		btn.position.y = (630.0 if Touch.enabled else 650.0) + _slack.y
