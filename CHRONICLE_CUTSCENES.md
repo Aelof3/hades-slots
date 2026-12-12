@@ -27,7 +27,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
-| 1 | An ancient river valley at dusk: reed huts, terraced fields, cattle pens, a wall of black storm clouds massing on the horizon.<br>`assets/chronicle/cutscenes/deluge/shot_1.webp` | Before the first cities had names, the rains came, and did not stop. | mist, lightning_far |
+| 1 | An ancient river valley at dusk: reed huts, terraced fields, cattle pens, a wall of black storm clouds massing on the horizon.<br>`assets/chronicle/cutscenes/deluge/shot_1.webp` | Before the first cities had names, the rains came, and did not stop. | mist, lightning_far, dust |
 | 2 | Torrential rain over a river bursting its banks; villagers dragging livestock and children up a muddy hillside, lightning overhead.<br>`assets/chronicle/cutscenes/deluge/shot_2.webp` | Rivers left their beds. The sea crept inland. Every people that survived would remember this. | rain, lightning, lens_rain |
 | 3 | A lone reed boat on a vast grey sea, rooftops and treetops barely breaking the surface, lightning splitting the sky.<br>`assets/chronicle/cutscenes/deluge/shot_3.webp` | Whole valleys vanished beneath the water. Those on the hilltops watched the world go under. | rain, lightning, mist, lens_rain |
 | 4 | Underwater: silhouettes of the drowned drifting slowly down through murky green water toward a faint violet glow far below.<br>`assets/chronicle/cutscenes/deluge/shot_4.webp` | One by one, the drowned sank past the light, down and down, to the gates of the Underworld. | bubbles, godrays, caustics, lightshafts |
@@ -126,7 +126,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
 | 1 | A Mediterranean port at dusk: trading galleys at the quay, sailors unloading, rats running along the mooring ropes.<br>`assets/chronicle/cutscenes/black_death/shot_1.webp` | 1347. Trading galleys reach the ports of the Mediterranean carrying something deadlier than cargo. | godrays, water, lightshafts, dust_heavy, dusthaze |
-| 2 | A medieval street: doors marked with painted crosses, a bell-ringer and a cart collecting the dead.<br>`assets/chronicle/cutscenes/black_death/shot_2.webp` | The plague spreads along every road and river. Doors are marked, and carts collect the dead. | mist, flicker, fever |
+| 2 | A medieval street: doors marked with painted crosses, a bell-ringer and a cart collecting the dead.<br>`assets/chronicle/cutscenes/black_death/shot_2.webp` | The plague spreads along every road and river. Doors are marked, and carts collect the dead. | mist, flicker, fever, dust |
 | 3 | A procession of penitents through a town square, banners and smoke, crowds kneeling.<br>`assets/chronicle/cutscenes/black_death/shot_3.webp` | Some see God's punishment. Processions of penitents march from town to town. | smoke, flicker, dust, dusthaze |
 | 4 | A churchyard at night, lit by candles, rows of shrouded bodies beside a long open trench.<br>`assets/chronicle/cutscenes/black_death/shot_4.webp` | Churchyards overflow. In some towns, half the people are gone. | flicker, mist, souls, firelight, ghost |
 | 5 | An abandoned village in winter fog: empty fields, a silent church, smoke from no chimneys.<br>`assets/chronicle/cutscenes/black_death/shot_5.webp` | In four years perhaps a third of Europe dies, and the world that follows is a different one. | snow, mist, grief |
@@ -155,7 +155,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 |---|---|---|---|
 | 1 | Lisbon's grand waterfront on a bright morning, palaces and churches, crowds in their best clothes heading to Mass.<br>`assets/chronicle/cutscenes/lisbon/shot_1.webp` | 1 November 1755. All Saints' Day. Lisbon's churches are full and their candles lit. | godrays, dust |
 | 2 | Inside a cathedral as the vaults crack and fall, dust pouring through shafts of light.<br>`assets/chronicle/cutscenes/lisbon/shot_2.webp` | At half past nine the earth heaves. Churches and palaces fall on the faithful. | dust, quake, shockwave, aberration, sandhaze, dust_heavy, dusthaze |
-| 3 | Survivors crowding the riverbank, the harbour floor exposed as the sea draws back, ships tilted in the mud.<br>`assets/chronicle/cutscenes/lisbon/shot_3.webp` | Survivors flee to the open waterfront, and watch the sea draw back from the harbour. | mist, water |
+| 3 | Survivors crowding the riverbank, the harbour floor exposed as the sea draws back, ships tilted in the mud.<br>`assets/chronicle/cutscenes/lisbon/shot_3.webp` | Survivors flee to the open waterfront, and watch the sea draw back from the harbour. | mist, water, dust |
 | 4 | A great wave crashing over the quay and the ships, people running from it.<br>`assets/chronicle/cutscenes/lisbon/shot_4.webp` | Then the wave comes in. | spray, quake, rain_light |
 | 5 | Night: fires burning across the ruined city for days, a red sky reflected in the river.<br>`assets/chronicle/cutscenes/lisbon/shot_5.webp` | Candles toppled in the churches become fires that burn for days. | embers, fireglow, smoke, heat, firelight |
 
@@ -181,7 +181,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
-| 1 | The tropical Sunda Strait: palm-fringed coasts of Java, sailing ships, and Krakatoa island smoking offshore.<br>`assets/chronicle/cutscenes/krakatoa/shot_1.webp` | 1883. In the strait between Java and Sumatra, the island of Krakatoa begins to smoke. | smoke, godrays |
+| 1 | The tropical Sunda Strait: palm-fringed coasts of Java, sailing ships, and Krakatoa island smoking offshore.<br>`assets/chronicle/cutscenes/krakatoa/shot_1.webp` | 1883. In the strait between Java and Sumatra, the island of Krakatoa begins to smoke. | smoke, godrays, dust |
 | 2 | A cataclysmic explosion, shock-wave rings rippling through the clouds over the sea.<br>`assets/chronicle/cutscenes/krakatoa/shot_2.webp` | On 27 August it destroys itself with the loudest sound in recorded history. | flash, quake, ash, heat, shockwave, aberration, sandhaze, dust_heavy, dusthaze |
 | 3 | A towering tsunami sweeping into a coastal town of stilt houses, a lighthouse and palm trees.<br>`assets/chronicle/cutscenes/krakatoa/shot_3.webp` | Waves up to thirty metres high sweep the coasts of Java and Sumatra. | spray, quake, rain_light |
 | 4 | Rafts of grey pumice drifting on a dark sea, a steamship stranded far inland in the jungle.<br>`assets/chronicle/cutscenes/krakatoa/shot_4.webp` | Ships are carried inland, and rafts of pumice drift across the ocean. | mist, water, dust, dusthaze |
@@ -198,7 +198,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 1 | A railway station in 1914: crowds cheering soldiers onto a train, flags and flowers.<br>`assets/chronicle/cutscenes/great_war/shot_1.webp` | 1914. Crowds cheer the soldiers off. Everyone says it will be over by Christmas. | smoke, dust, film, dusthaze |
 | 2 | Trench lines across a cratered no man's land, barbed wire, rain and mud.<br>`assets/chronicle/cutscenes/great_war/shot_2.webp` | The armies dig in. A line of trenches runs from the sea to the Alps. | rain, mist, lens_rain, film |
 | 3 | Soldiers climbing over the top into artillery smoke and flashes.<br>`assets/chronicle/cutscenes/great_war/shot_3.webp` | Machine guns and artillery turn every advance into slaughter. | sparks, smoke, flash, shockwave, smoke_drift, film, aberration |
-| 4 | A yellow-green gas cloud drifting over the trenches, soldiers in gas masks.<br>`assets/chronicle/cutscenes/great_war/shot_4.webp` | Gas drifts across the mud. A few miles of ground become the deadliest on Earth. | gas, mist, film, gas_heavy |
+| 4 | A yellow-green gas cloud drifting over the trenches, soldiers in gas masks.<br>`assets/chronicle/cutscenes/great_war/shot_4.webp` | Gas drifts across the mud. A few miles of ground become the deadliest on Earth. | gas, mist, film, gas_heavy, dust |
 | 5 | Endless rows of white crosses across a field of red poppies under a pale sky.<br>`assets/chronicle/cutscenes/great_war/shot_5.webp` | Four years later, the guns fall silent over a continent of graves. | petals, dust, grief, film |
 
 **The toll:** "Roughly 15 to 22 million dead, soldiers and civilians." Then the counter: **8,674 souls** await your judgment.
@@ -210,7 +210,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
 | 1 | A 1918 army camp hospital: long rows of beds, nurses in white, windows open to the cold.<br>`assets/chronicle/cutscenes/influenza/shot_1.webp` | 1918. The war is ending, and a new influenza moves through the crowded army camps. | dust, godrays, fever, film, lightshafts |
-| 2 | Troop ships and steam trains carrying soldiers home through a grey port.<br>`assets/chronicle/cutscenes/influenza/shot_2.webp` | Troop ships and trains carry it home to every continent. | smoke, mist, film |
+| 2 | Troop ships and steam trains carrying soldiers home through a grey port.<br>`assets/chronicle/cutscenes/influenza/shot_2.webp` | Troop ships and trains carry it home to every continent. | smoke, mist, film, dust |
 | 3 | A city street with people in cloth masks, a theatre's doors chained shut, a 'closed' sign.<br>`assets/chronicle/cutscenes/influenza/shot_3.webp` | Cities close their schools and theatres. People wear masks in the streets. | mist, dust, film |
 | 4 | An overwhelmed hospital corridor, masked nurses, coffins stacked by the door.<br>`assets/chronicle/cutscenes/influenza/shot_4.webp` | It kills the young and healthy most of all. Coffins run short. | flicker, dust, fever, film |
 | 5 | A quiet, empty street at dawn in 1920, a single figure walking, a world map ghosted in the sky behind.<br>`assets/chronicle/cutscenes/influenza/shot_5.webp` | In three waves it circles the globe, killing more people than the war itself. | mist, dust, souls, ghost, film |

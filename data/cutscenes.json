@@ -7,7 +7,8 @@
     "text": "Before the first cities had names, the rains came, and did not stop.",
     "fx": [
      "mist",
-     "lightning_far"
+     "lightning_far",
+     "dust"
     ]
    },
    {
@@ -483,7 +484,8 @@
     "fx": [
      "mist",
      "flicker",
-     "fever"
+     "fever",
+     "dust"
     ]
    },
    {
@@ -631,7 +633,8 @@
     "text": "Survivors flee to the open waterfront, and watch the sea draw back from the harbour.",
     "fx": [
      "mist",
-     "water"
+     "water",
+     "dust"
     ]
    },
    {
@@ -714,7 +717,8 @@
     "text": "1883. In the strait between Java and Sumatra, the island of Krakatoa begins to smoke.",
     "fx": [
      "smoke",
-     "godrays"
+     "godrays",
+     "dust"
     ]
    },
    {
@@ -827,7 +831,8 @@
      "gas",
      "mist",
      "film",
-     "gas_heavy"
+     "gas_heavy",
+     "dust"
     ],
     "lamps": [
      [
@@ -869,7 +874,8 @@
     "fx": [
      "smoke",
      "mist",
-     "film"
+     "film",
+     "dust"
     ]
    },
    {
