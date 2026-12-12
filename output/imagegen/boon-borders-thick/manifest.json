@@ -1,0 +1,32 @@
+[
+  {
+    "id": "laurel",
+    "prompt": "Edit this game card border: make ALL four straight structural rails 2.5 TIMES THICKER (roughly 45-50 pixels instead of 18-20 at this canvas). Strong substantial weight, broad beveled metal bands, not thin wires. Preserve original portrait canvas, outer frame placement, laurel ornaments, gold/purple palette and pixel art style. Grow rail thickness inward. Keep corner decorations and top emblem recognizable with sturdier connections. No text. Entire center and exterior genuinely alpha transparent, no backdrop or checkerboard. Output single complete border.",
+    "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-800e7e35-4155-458a-bf3f-442f46e7669d.png",
+    "file": "/Users/richardfolea/Projects/bukkit/hades-slots/assets/ui/boon_borders/laurel-thick.png"
+  },
+  {
+    "id": "mercy",
+    "prompt": "Edit this game card border: make ALL four straight structural rails 2.5 TIMES THICKER (roughly 45-50 pixels instead of 18-20 at this canvas). Strong substantial weight, broad beveled metal bands, not thin wires. Preserve original portrait canvas, outer frame placement, asphodel flower ornaments, silver/lavender palette and pixel art style. Grow rail thickness inward. Keep corner decorations and top emblem recognizable with sturdier connections. No text. Entire center and exterior genuinely alpha transparent, no backdrop or checkerboard. Output single complete border.",
+    "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0f1ea115-5bc7-4859-87f3-ab72b917e71b.png",
+    "file": "/Users/richardfolea/Projects/bukkit/hades-slots/assets/ui/boon_borders/mercy-thick.png"
+  },
+  {
+    "id": "ferry",
+    "prompt": "Edit this game card border: make ALL four straight structural rails 2.5 TIMES THICKER (roughly 45-50 pixels instead of 18-20 at this canvas). Strong substantial weight, broad beveled metal bands, not thin wires. Preserve original portrait canvas, outer frame placement, boat, coin and oar ornaments, aged bronze/purple palette and pixel art style. Grow rail thickness inward. Keep corner decorations and top emblem recognizable with sturdier connections. No text. Entire center and exterior genuinely alpha transparent, no backdrop or checkerboard. Output single complete border.",
+    "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-6dbbdbb9-4b09-4815-b4af-5d5efa0a9ab3.png",
+    "file": "/Users/richardfolea/Projects/bukkit/hades-slots/assets/ui/boon_borders/ferry-thick.png"
+  },
+  {
+    "id": "fate",
+    "prompt": "Edit this game card border: make ALL four straight structural rails 2.5 TIMES THICKER (roughly 45-50 pixels instead of 18-20 at this canvas). Strong substantial weight, broad beveled metal bands, not thin wires. Preserve original portrait canvas, outer frame placement, hourglass, spindle and fate-thread ornaments, silver/violet palette and pixel art style. Grow rail thickness inward. Keep corner decorations and top emblem recognizable with sturdier connections. No text. Entire center and exterior genuinely alpha transparent, no backdrop or checkerboard. Output single complete border.",
+    "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-18874a3a-ff28-4cc0-a616-97a843e106b6.png",
+    "file": "/Users/richardfolea/Projects/bukkit/hades-slots/assets/ui/boon_borders/fate-thick.png"
+  },
+  {
+    "id": "abyss",
+    "prompt": "Edit this game card border: make ALL four straight structural rails 2.5 TIMES THICKER (roughly 45-50 pixels instead of 18-20 at this canvas). Strong substantial weight, broad beveled metal bands, not thin wires. Preserve original portrait canvas, outer frame placement, fractured obsidian and crystal ornaments, dark blue/black/violet palette and pixel art style. Grow rail thickness inward. Keep corner decorations and top emblem recognizable with sturdier connections. No text. Entire center and exterior genuinely alpha transparent, no backdrop or checkerboard. Output single complete border.",
+    "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-c52b0cf7-56e3-4164-9648-8510c2a6bae7.png",
+    "file": "/Users/richardfolea/Projects/bukkit/hades-slots/assets/ui/boon_borders/abyss-thick.png"
+  }
+]

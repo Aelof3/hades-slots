@@ -1,0 +1,185 @@
+{
+  "tool": "built-in image_gen",
+  "assets": [
+    {
+      "id": 1,
+      "motif": "sparse interlocking pointed gothic arches",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: sparse interlocking pointed gothic arches. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-d2eea8c6-1a90-4578-9e6c-d65131754e68.png",
+      "path": "assets/ui/boon_patterns/01-interlocking-pointed-gothic-arches.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 2,
+      "motif": "widely spaced Greek key meanders",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: widely spaced Greek key meanders. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-d503865e-6a36-48ef-a741-9a1ddf410c21.png",
+      "path": "assets/ui/boon_patterns/02--reek-key-meanders.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 3,
+      "motif": "faint woven threads of the three Fates",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: faint woven threads of the three Fates. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-f83ecbb1-9215-4132-8f3c-9e88c18f1c27.png",
+      "path": "assets/ui/boon_patterns/03-woven-threads-of-the-three-ates.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 4,
+      "motif": "subtle overlapping raven feathers",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: subtle overlapping raven feathers. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0c5c2183-1895-487f-ae3d-9459813c2f8e.png",
+      "path": "assets/ui/boon_patterns/04-overlapping-raven-feathers.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 5,
+      "motif": "sparse delicate asphodel stems",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: sparse delicate asphodel stems. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-04afb2d2-3028-462f-bdc3-595f422b7548.png",
+      "path": "assets/ui/boon_patterns/05-delicate-asphodel-stems.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 6,
+      "motif": "restrained laurel branch damask",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: restrained laurel branch damask. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-4adee462-89b9-4a76-8942-510698bb081b.png",
+      "path": "assets/ui/boon_patterns/06-laurel-branch-damask.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 7,
+      "motif": "quiet concentric ripples of the river Styx",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: quiet concentric ripples of the river Styx. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-8ff82554-4997-4e15-ab8b-5506807437ca.png",
+      "path": "assets/ui/boon_patterns/07-concentric-ripples-of-the-river-tyx.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 8,
+      "motif": "faint curling underworld mist",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: faint curling underworld mist. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-02caa5b6-f9ee-49c2-ad4b-eb2f8006be53.png",
+      "path": "assets/ui/boon_patterns/08-curling-underworld-mist.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 9,
+      "motif": "sparse angular obsidian fracture lines",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: sparse angular obsidian fracture lines. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-34fcdcc5-0658-4b94-b63e-d85e5a7ba6aa.png",
+      "path": "assets/ui/boon_patterns/09-angular-obsidian-fracture-lines.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 10,
+      "motif": "tiny scattered four-point stars and crescent motifs",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: tiny scattered four-point stars and crescent motifs. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-3f90b7f2-c63f-48ba-b323-625d2b832d37.png",
+      "path": "assets/ui/boon_patterns/10-scattered-four-point-stars-and-crescent-motifs.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 11,
+      "motif": "subtle overlapping shadow scales",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: subtle overlapping shadow scales. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-50b5c2ed-9b0a-4d01-a22b-1eeba5785abf.png",
+      "path": "assets/ui/boon_patterns/11-overlapping-shadow-scales.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 12,
+      "motif": "faint vertical cathedral tracery",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: faint vertical cathedral tracery. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-eb58c99d-82e6-46b8-90ca-2a081d8cf2c1.png",
+      "path": "assets/ui/boon_patterns/12-vertical-cathedral-tracery.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 13,
+      "motif": "widely spaced linked chain loops",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: widely spaced linked chain loops. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-97a8a421-354f-48d7-81dc-ba2cc2a5452f.png",
+      "path": "assets/ui/boon_patterns/13-linked-chain-loops.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 14,
+      "motif": "soft engraved pomegranate branch pattern",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: soft engraved pomegranate branch pattern. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-64a0e7a2-16d8-4e75-b377-29b857995623.png",
+      "path": "assets/ui/boon_patterns/14-engraved-pomegranate-branch-pattern.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 15,
+      "motif": "quiet ancient labyrinth geometry",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: quiet ancient labyrinth geometry. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-4672a090-d3ba-4fa7-8c7f-6b1bfe53fe3b.png",
+      "path": "assets/ui/boon_patterns/15-ancient-labyrinth-geometry.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 16,
+      "motif": "faint overlapping skeletal leaf veins",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: faint overlapping skeletal leaf veins. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-3841bde8-f7ab-4bd5-86f3-a80fd97e79ca.png",
+      "path": "assets/ui/boon_patterns/16-overlapping-skeletal-leaf-veins.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 17,
+      "motif": "restrained bat-wing inspired damask",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: restrained bat-wing inspired damask. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a989b1f3-8950-453b-b3a7-cc969fb025b2.png",
+      "path": "assets/ui/boon_patterns/17-bat-wing-inspired-damask.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 18,
+      "motif": "sparse hourglass silhouettes in a diagonal repeat",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: sparse hourglass silhouettes in a diagonal repeat. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9b5c189c-757b-4dbd-a5b6-e29165cef38a.png",
+      "path": "assets/ui/boon_patterns/18-hourglass-silhouettes-in-a-diagonal-repeat.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 19,
+      "motif": "subtle worn black marble veins",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: subtle worn black marble veins. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-7c8b0fce-8234-431f-8050-8bffebefb8a2.png",
+      "path": "assets/ui/boon_patterns/19-worn-black-marble-veins.png",
+      "width": 1122,
+      "height": 1402
+    },
+    {
+      "id": 20,
+      "motif": "quiet layered pointed coffin-shaped diamonds",
+      "prompt": "Generate one production BACKGROUND TEXTURE for a portrait boon upgrade card in a gothic Greek-underworld pixel-art game. Portrait 4:5 aspect ratio, ideally 1024x1280. Full bleed opaque dark texture, NOT a card mockup. Pattern: quiet layered pointed coffin-shaped diamonds. Extremely subtle low contrast tone-on-tone pattern: near-black aubergine base #160e27 with dark indigo and muted plum pattern marks only slightly lighter (#201630 to #281b38). ALL pixels should remain very dark. Broad simple pixel-art shapes and clean restrained texture, not tiny noisy speckles. Motifs spaced generously, most visible near outer sides and corners, fade to an almost plain deep-purple center across central 65% where white text and an icon will sit. Flat front-facing 2D texture. Edge-to-edge background ONLY: NO frame, border, text, letters, numbers, logo, focal object, glow, bright highlights, gold, luminous stars, mockup, perspective, cast shadow or transparency. Elegant spooky metal / gothic mood; visually quiet, no visual clutter.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-d2a338f1-0e99-455b-96d2-1124a832a741.png",
+      "path": "assets/ui/boon_patterns/20-layered-pointed-coffin-shaped-diamonds.png",
+      "width": 1122,
+      "height": 1402
+    }
+  ]
+}

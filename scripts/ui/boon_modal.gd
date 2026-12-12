@@ -26,6 +26,25 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 	# No focus box: the selected card's aura flares up instead (CardAura).
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	CardAura.attach(b, String(def["rarity"]))
+	# Family cards: the family's border over one of 20 subtle patterns
+	# (CardFace) instead of the plain frame and crest.
+	var face_on := CardFace.has_face(def)
+	if face_on:
+		var empty := StyleBoxEmpty.new()
+		for st in ["normal", "hover", "pressed", "hover_pressed", "disabled"]:
+			b.add_theme_stylebox_override(st, empty)
+		var face := CardFace.new()
+		face.setup(def)
+		b.add_child(face)
+		var lit := func() -> void:
+			face.modulate = Color(0.55, 0.52, 0.6) if b.disabled else (UI.HOVER_MOD if (b.is_hovered() or b.has_focus()) else Color.WHITE)
+		b.mouse_entered.connect(lit.call_deferred)
+		b.mouse_exited.connect(lit.call_deferred)
+		b.focus_entered.connect(lit)
+		b.focus_exited.connect(lit)
+		b.button_down.connect(func() -> void: face.modulate = UI.PRESS_MOD)
+		b.button_up.connect(lit)
+		b.ready.connect(lit)
 	# Crest gem on the card's top edge, tinted by rarity (drawn separately so it never stretches).
 	var crest := TextureRect.new()
 	crest.texture = UI.ui_tex("card_crest")
@@ -36,18 +55,20 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 	crest.offset_right = crest.texture.get_width() / 2.0
 	crest.offset_top = 0
 	crest.offset_bottom = crest.texture.get_height()
-	b.add_child(crest)
+	if not face_on:
+		b.add_child(crest)
 	var v := UI.vbox(3 if compact else 6)
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	v.offset_left = 18
-	v.offset_right = -18
-	v.offset_top = 36
-	v.offset_bottom = -16
+	var side := CardFace.content_inset(width) if face_on else 18.0
+	v.offset_left = side
+	v.offset_right = -side
+	v.offset_top = (width * (0.12 if compact else 0.15) if face_on else 36.0)
+	v.offset_bottom = -(width * (0.075 if compact else 0.11) if face_on else 16.0)
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var rar := UI.label(String(def["rarity"]).to_upper(), 13, rc, true)
 	rar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(rar)
-	var ic := UI.icon_rect(UI.upgrade_tex(def), 64 if compact else 88)
+	var ic := UI.icon_rect(UI.upgrade_tex(def), (52 if face_on else 64) if compact else (72 if face_on else 88))
 	v.add_child(ic)
 	var nm := UI.label(String(def["name"]).to_upper(), 16 if compact else 18, Color("#f0e6ff"), true)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -58,7 +79,7 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 		# Combination progress: family resonance count and duets this would complete.
 		var hl := UI.rich("[center]%s[/center]" % hint, 12)
 		v.add_child(hl)
-	var desc := UI.rich("[center]%s[/center]" % UI.upgrade_desc(def, scope, copies), 14 if width >= 200 and String(def.get("desc", "")).length() < 140 else 12)
+	var desc := UI.rich("[center]%s[/center]" % UI.upgrade_desc(def, scope, copies), 14 if width >= 200 and String(def.get("desc", "")).length() < (100 if face_on else 140) and not (face_on and compact) else 12)
 	desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(desc)
 	if Effects.needs_targets(def) and not compact:
