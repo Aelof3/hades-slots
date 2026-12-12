@@ -72,6 +72,43 @@ func _run() -> void:
 		await wait(0.7)
 		await snap("touch_tooltip")
 		lift.call(wat)
+		await wait(0.4)
+		var flick := func(from: Vector2, to: Vector2) -> void:
+			hold.call(from)
+			await get_tree().process_frame
+			var mv2 := InputEventMouseMotion.new()
+			mv2.position = to * sc
+			mv2.global_position = to * sc
+			get_viewport().push_input(mv2)
+			await get_tree().process_frame
+			lift.call(to)
+		# Swipe down on the machine's crest: the lever pulls.
+		var spins0 := Game.run.round.spins_used
+		var mc: Vector2 = st.machine_center() + Vector2(0, -150)
+		await flick.call(mc, mc + Vector2(0, 160))
+		await wait(4.5)
+		print("TOUCHDBG swipe-down spin: spins %d -> %d" % [spins0, Game.run.round.spins_used])
+		# Swipe up on a wheel with a result pending: it nudges.
+		var n0 := SpinResolver.nudges_left(Game.run)
+		var r0: Vector2 = st.reels[0].get_global_rect().get_center()
+		await flick.call(r0 + Vector2(0, 40), r0 + Vector2(0, -60))
+		await wait(1.5)
+		print("TOUCHDBG swipe-up nudge: nudges %d -> %d" % [n0, SpinResolver.nudges_left(Game.run)])
+		await snap("touch_after_gestures")
+		# Back closes a dialog first, then leaves the screen.
+		main.show_screen("saves")
+		await wait(0.6)
+		main.current.call("_rename", 1)
+		await wait(0.3)
+		var back := InputEventAction.new()
+		back.action = "pause"
+		back.pressed = true
+		Input.parse_input_event(back)
+		await wait(0.3)
+		print("TOUCHDBG back with a dialog open: still on %s" % main.current_name)
+		Input.parse_input_event(back)
+		await wait(0.5)
+		print("TOUCHDBG back again: now on %s" % main.current_name)
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--cutscene"):

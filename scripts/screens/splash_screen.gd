@@ -70,6 +70,10 @@ func _process(delta: float) -> void:
 	# No auto-advance: the splash waits for the player (handy for recording).
 
 func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause") and OS.has_feature("android"):
+		# Back at the very first screen leaves the app.
+		get_tree().quit()
+		return
 	if _setup_open:
 		return
 	# Only a press made while the game window is focused moves on (clicking
