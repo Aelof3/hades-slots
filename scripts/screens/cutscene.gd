@@ -431,6 +431,7 @@ func _to_toll() -> void:
 	add_child(_toll_box)
 	move_child(_embers, get_child_count() - 1)
 	var tw := create_tween()
+	_toll_tw = tw
 	tw.tween_interval(0.6)
 	tw.tween_property(_toll_box, "modulate:a", 1.0, 0.9)
 	tw.tween_interval(0.5)
@@ -497,11 +498,19 @@ func _unhandled_input(event: InputEvent) -> void:
 ## Clicks and taps are caught before the GUI (the shot layers would
 ## otherwise swallow them, so a tap on a phone never advanced). Presses on
 ## the Skip button are left to it.
+var _toll_tw: Tween
+
 func _input(event: InputEvent) -> void:
-	if _in_toll or not (event is InputEventMouseButton):
+	if not (event is InputEventMouseButton):
 		return
 	var mb := event as InputEventMouseButton
 	if not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if _in_toll:
+		# A tap while the toll counts up lands straight on the final number.
+		if _toll_tw != null and _toll_tw.is_valid() and _toll_tw.is_running():
+			get_viewport().set_input_as_handled()
+			_toll_tw.custom_step(30.0)
 		return
 	if _skip != null and _skip.visible and _skip.get_global_rect().has_point(mb.position):
 		return
