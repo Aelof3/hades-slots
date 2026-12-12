@@ -813,7 +813,9 @@ func _play_outcome(kind: String) -> void:
 		stage.hades.engulf_in(Color("#a3121a"), Color("#ff2a2a"))
 	else:
 		stage.hades.engulf_in(Color("#3a7bff"), Color("#9fe8ff"))
-	Sfx.play("fail" if kind == "loss" else "win")
+	# A won round is the round-complete music alone, no extra fanfare.
+	if kind == "loss":
+		Sfx.play("fail")
 	_busy = true
 	_refresh_buttons()
 	await get_tree().create_timer(T(3.2 if kind != "win" else 2.6)).timeout
@@ -1508,8 +1510,8 @@ func _do_collect() -> bool:
 ## The target is met with spins to spare: the round is won, and the player
 ## may keep judging for an Overkill bonus or close it.
 func _announce_overtime() -> void:
-	stage.slam(2, [])
-	Sfx.play("overtime")
+	# Silent: the round-complete music carries the moment.
+	stage.slam(2, [], false)
 	stage.impact.caption("TARGET REACHED", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
 
 ## Asks whether to close the won round now or keep spinning in Overtime.

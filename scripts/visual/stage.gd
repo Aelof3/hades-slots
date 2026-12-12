@@ -405,15 +405,16 @@ func _update_camera(delta: float) -> void:
 
 ## The salvation slam: the bigger the result, the harder it hits.
 ## tier 1 = a win, 2 = a big spin, 3 = a monster. winners: [[col, row], ...]
-func slam(tier: int, winners: Array) -> void:
+func slam(tier: int, winners: Array, sound: bool = true) -> void:
 	var gold := UI.GOLD
 	tier = clampi(tier, 1, 3)
 	var c := machine_center()
 	flash(Color("#fff3c4"), [0.0, 0.3, 0.5, 0.8][tier])
 	punch([0.0, 0.02, 0.04, 0.07][tier])
 	shake([0.0, 4.0, 8.0, 13.0][tier])
-	Sfx.play("boom", [1.0, 1.15, 1.0, 0.85][tier])
-	Sfx.play("salvation" if tier >= 2 else "elysium", 1.0)
+	if sound:
+		Sfx.play("boom", [1.0, 1.15, 1.0, 0.85][tier])
+		Sfx.play("salvation" if tier >= 2 else "elysium", 1.0)
 	impact.ray_burst(c, gold, 0.6 + tier * 0.35)
 	var seen := {}
 	for wv: Variant in winners:

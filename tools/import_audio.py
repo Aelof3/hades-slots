@@ -47,8 +47,7 @@ MAP = {
     "shatter":   (["Window Break 002.wav", "Soul Shatter.wav"], 1.6),
     "cursed":    (["Dread Wave.wav", "Horrify.wav"], 2.5),
     "hourglass": (["Wind Up A.wav", "Wind Up B.wav", "Steampunk Clockworks A.wav"], 2.2),
-    # Target reached; Overtime chosen.
-    "overtime":  (["Orchestral Stage Complete.wav"], 3.5),
+    # Overtime chosen. (Reaching the target stays silent: the round-complete music plays.)
     "horn":      (["Warhorn B.wav", "Warhorn D.wav"], 3.0),
     # Hades' spells, one per Stage.cast kind ("spell_<kind>").
     "spell_bolt":   (["Shadow Bolt Cast A.wav", "Shadow Bolt Cast B.wav", "Shadow Bolt Cast C.wav"], 1.3),
