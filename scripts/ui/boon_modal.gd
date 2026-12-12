@@ -161,7 +161,11 @@ func open(p_run: RunState) -> void:
 	var db := ContentDB.db()
 	for i in run.boon_offer.size():
 		var def := db.upgrade(String(run.boon_offer[i]))
-		var card := make_card(def, "[ %d ]" % (i + 1), "boon", 290 if run.boon_offer.size() <= 3 else 250, Resonance.card_hint(run, def), false, Effects.copies_after_pick(run, String(def["id"])))
+		# Wider with larger text (phones) so the text need not shrink.
+		var grow := maxf(1.0, 0.55 + 0.45 * UI.text_scale())
+		var cw := int((290 if run.boon_offer.size() <= 3 else 250) * grow)
+		var card := make_card(def, "[ %d ]" % (i + 1), "boon", cw, Resonance.card_hint(run, def), false, Effects.copies_after_pick(run, String(def["id"])))
+		card.custom_minimum_size.y = roundf(370.0 * grow)
 		card.pressed.connect(_pick.bind(i))
 		row.add_child(card)
 		ControlFeedback.reveal(card, 0.12 * i)
