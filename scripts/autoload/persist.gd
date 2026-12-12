@@ -36,6 +36,7 @@ const DEFAULT_PROFILE := {
 
 func _ready() -> void:
 	var fresh := not FileAccess.file_exists(SETTINGS_PATH)
+	_maybe_test_slot.call_deferred()
 	settings = _load_dict(SETTINGS_PATH, DEFAULT_SETTINGS)
 	if fresh and OS.has_feature("mobile"):
 		# Phones: the 1280x720 layout is a few inches tall, so text starts larger.
@@ -73,6 +74,54 @@ static func progress_of(p: Dictionary) -> int:
 
 ## Slot 1 keeps the original file names, so saves from before slots existed
 ## become slot 1.
+## Debug builds (the editor, debug exports) get a testing thread in the last
+## slot once: everything bought, every chapter cleared, every achievement,
+## upgrade and cosmetic, plenty of Legacy and Shards. Never in release builds
+## or smoke runs; severing it keeps it gone (settings.test_slot_made).
+func _maybe_test_slot() -> void:
+	if not OS.is_debug_build() or _prefix != "" or bool(settings.get("test_slot_made", false)):
+		return
+	settings["test_slot_made"] = true
+	save_settings()
+	if slot_exists(SLOTS) or current_slot() == SLOTS:
+		return
+	_write(profile_path(SLOTS), test_profile())
+
+## A profile with everything unlocked (see _maybe_test_slot).
+static func test_profile() -> Dictionary:
+	var db := ContentDB.db()
+	var p: Dictionary = DEFAULT_PROFILE.duplicate(true)
+	p["name"] = "Testing: Everything Unlocked"
+	var unl: Array = []
+	for u: Dictionary in db.unlocks.values():
+		var ranks: Array = u.get("ranks", [])
+		for i in maxi(1, ranks.size()):
+			unl.append(String(u["id"]))
+	p["unlocked"] = unl
+	var now := Time.get_unix_time_from_system()
+	var got := {}
+	for id: String in db.achievements:
+		got[id] = now
+	p["achievements"] = got
+	var best := {}
+	for ch: String in db.chapter_order:
+		best[ch] = Chronicle.total_souls(ch)
+	p["story"] = {"cleared": (db.chapter_order as Array).duplicate(), "best": best}
+	p["discovered"] = (db.upgrade_order as Array).duplicate()
+	var cos: Array = []
+	for c: Dictionary in Abyss.data()["cosmetics"]:
+		cos.append(String(c["id"]))
+	p["cosmetics"] = cos
+	p["legacy"] = 9999
+	p["legacy_total"] = 9999
+	p["shards"] = 9999
+	p["abyss_best"] = 30
+	p["runs"] = 1
+	p["wins"] = 1
+	p["machines_won"] = (db.machines.keys() as Array).duplicate()
+	p["played"] = int(now)
+	return p
+
 func profile_path(n: int) -> String:
 	return "user://%sprofile%s.save" % [_prefix, "" if n == 1 else "_%d" % n]
 

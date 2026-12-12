@@ -974,11 +974,13 @@ func _on_swipe(start: Vector2, delta: Vector2) -> void:
 	for i in stage.reels.size():
 		var r: Control = stage.reels[i]
 		if r.get_global_rect().has_point(start) and not rs().pending.is_empty() and SpinResolver.nudges_left(run()) > 0:
+			Touch.swipe_used = true
 			_on_nudge(i, 1 if delta.y < 0.0 else -1)
 			return
 	var m := stage.machine
 	var area := Rect2(m.global_position, m.size * m.get_global_transform().get_scale())
 	if delta.y > 0.0 and area.grow(30).has_point(start):
+		Touch.swipe_used = true
 		_on_spin_pressed()
 
 func _on_nudge(i: int, dir: int) -> void:
