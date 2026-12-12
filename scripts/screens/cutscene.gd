@@ -288,8 +288,9 @@ func _make_shot(n: int, got: Array) -> Dictionary:
 	fx.lamps = slide.get("lamps", [])
 	holder.add_child(fx)
 	fx.size = vs
+	# setup() anchors the layer to fill the holder (already screen-sized), so
+	# it needs no size of its own afterwards (setting one only warns).
 	fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, holder, got[0])
-	fx.size = vs
 	var view := TextureRect.new()
 	view.texture = vp.get_texture()
 	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
