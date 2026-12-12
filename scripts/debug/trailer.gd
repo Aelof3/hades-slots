@@ -83,6 +83,10 @@ func _caption(text: String, style: String, hold: float, color: Color = Color("#f
 	var newest := _overlay.get_child(_overlay.get_child_count() - 1)
 	if newest is Label:
 		newest.set_meta("cap_y", y)
+		# No soft glow: a translucent shadow is drawn per letter, so where
+		# neighbours overlap it stacks into blotches. The opaque outline stays.
+		newest.add_theme_constant_override("shadow_outline_size", 0)
+		newest.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
 		if style != "whisper":
 			UI.use_display(newest)   # carved letters for the big captions
 
