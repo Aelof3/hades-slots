@@ -54,7 +54,7 @@ func sample(label: String, seconds: float = 2.0) -> Dictionary:
 
 func _run() -> void:
 	Persist.settings["master"] = 0.1
-	Persist.settings["tutorial_done"] = true
+	Persist.profile["tutorial_done"] = true
 	Persist.settings["anim_speed"] = 1.0
 	Prefs.apply_all()
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)

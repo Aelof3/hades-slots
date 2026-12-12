@@ -25,7 +25,7 @@ func _ready() -> void:
 	# Keep audio quiet during automated test runs (10% master volume).
 	Persist.settings["master"] = 0.1
 	# The hands-on tutorial is exercised separately in _tutorial_tour.
-	Persist.settings["tutorial_done"] = true
+	Persist.profile["tutorial_done"] = true
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--text="):
 			Persist.settings["text_scale"] = float(a.substr(7))
@@ -423,7 +423,7 @@ func _tutorial_tour() -> void:
 					(ov as BoonModal).chosen.emit(0, {})
 	if Game.run == null or int(Game.run.charges.get("tut_step", 0)) < preload("res://scripts/screens/gameplay.gd").LESSON.size():
 		errors.append("tutorial stalled at step %s" % (Game.run.charges.get("tut_step", "?") if Game.run else "no run"))
-	if not bool(Persist.settings.get("tutorial_done", false)):
+	if not Persist.thread_flag("tutorial_done"):
 		errors.append("tutorial completion not recorded")
 	await _wait(10)
 	await _snap("lesson_done")
@@ -450,7 +450,7 @@ func _tutorial_tour() -> void:
 			else:
 				var box := ((ds.get("_counts") as Dictionary)[want.split(":")[1]] as Control).get_parent()
 				(box.get_child(0 if want.begins_with("minus") else box.get_child_count() - 1) as Button).pressed.emit()
-		if int(ds.get("_tour_i")) >= 0 or not bool(Persist.settings.get("tileset_tour_done", false)):
+		if int(ds.get("_tour_i")) >= 0 or not Persist.thread_flag("tileset_tour_done"):
 			errors.append("Play the Odds tour stalled at step %s" % ds.get("_tour_i"))
 		var after := Loadout.selected(Persist.profile)
 		if Loadout.count(after["tiles"]) != Loadout.size():
@@ -458,7 +458,7 @@ func _tutorial_tour() -> void:
 		# Put the smoke profile's tileset back as it was.
 		Loadout.tilesets(Persist.profile)[clampi(int(Persist.profile.get("tileset", 0)), 0, Loadout.tilesets(Persist.profile).size() - 1)] = str_to_var(tileset_before)
 	Game.abandon_run()
-	Persist.settings["tutorial_done"] = true
+	Persist.profile["tutorial_done"] = true
 
 ## A grown machine: the cabinet must stretch to 6 and 10 wheels with extra
 ## rows and paylines, and a spin must trace lines across all of it.
