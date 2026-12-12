@@ -54,6 +54,31 @@ func _run() -> void:
 	main.show_screen("menu")
 	await wait(1.5)
 	await snap("menu")
+	if OS.get_cmdline_user_args().has("--focustrap"):
+		# Arrow keys inside a dialog must never walk out to the screen behind.
+		main.current.call("_descent")
+		await wait(0.5)
+		var modal: Control = main.current.get("_confirm")
+		var outside := 0
+		var seen := {}
+		for key in [KEY_LEFT, KEY_LEFT, KEY_LEFT, KEY_UP, KEY_UP, KEY_UP, KEY_UP, KEY_UP, KEY_DOWN, KEY_DOWN, KEY_DOWN,
+				KEY_DOWN, KEY_DOWN, KEY_DOWN, KEY_RIGHT, KEY_RIGHT, KEY_RIGHT, KEY_LEFT, KEY_UP, KEY_UP, KEY_LEFT, KEY_DOWN]:
+			for pressed in [true, false]:
+				var ev := InputEventKey.new()
+				ev.keycode = key
+				ev.physical_keycode = key
+				ev.pressed = pressed
+				Input.parse_input_event(ev)
+				await get_tree().process_frame
+			await wait(0.08)
+			var f := get_viewport().gui_get_focus_owner()
+			if f == null or not modal.is_ancestor_of(f):
+				outside += 1
+			else:
+				seen[f.get_path()] = true
+		print("FOCUSTRAP outside=%d distinct_inside=%d" % [outside, seen.size()])
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--dialogs"):
 		# Toasts and the confirmation / naming dialogs the smoke tour skips.
 		main.show_toast("Laurel awakens: Hymn")
