@@ -25,13 +25,17 @@ var card_w := 446.0
 func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_search: bool = true) -> void:
 	chapters = p_chapters
 	_screen_title = title
+	wide = true
 	_canvas = chrome(title, subtitle)
+	var w := design_w()
 	var page_x := 30.0
 	if not chapters.is_empty():
 		var index := PanelContainer.new()
 		index.add_theme_stylebox_override("panel", UI.sbox("setup/briefing_panel", Color.WHITE, Vector4(8, 26, 8, 10)))
+		# Wider with larger text (phones), so chapter names fit.
+		var iw := floorf(250.0 * maxf(1.0, 0.45 + 0.55 * UI.text_scale()))
 		index.position = Vector2(30, 112)
-		index.size = Vector2(250, 584)
+		index.size = Vector2(iw, 584)
 		_index_box = UI.vbox(8)
 		for ch: Array in chapters:
 			var b := _chapter_button(String(ch[0]), String(ch[1]), String(ch[2]))
@@ -40,15 +44,15 @@ func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_sea
 		index.add_child(_index_box)
 		_canvas.add_child(index)
 		var ih := _heading_plate("Chapters")
-		ih.position = Vector2(30 + (250 - 200) * 0.5, 96)
+		ih.position = Vector2(30 + (iw - 200) * 0.5, 96)
 		_canvas.add_child(ih)
-		page_x = 296.0
-	else:
-		card_w = 593.0
+		page_x = 46.0 + iw
 	var page := PanelContainer.new()
 	page.add_theme_stylebox_override("panel", UI.sbox("setup/briefing_panel", Color.WHITE, Vector4(14, 26, 10, 10)))
 	page.position = Vector2(page_x, 112)
-	page.size = Vector2(1250 - page_x, 584)
+	page.size = Vector2(w - 30 - page_x, 584)
+	# Two columns filling the page (446 / 593 at 1280 wide).
+	card_w = floorf((page.size.x - 58.0) * 0.5) if not chapters.is_empty() else floorf((page.size.x - 34.0) * 0.5)
 	var pv := UI.vbox(8)
 	var top := UI.hbox(12)
 	_page_title = UI.heading("", 24, UI.GOLD)
