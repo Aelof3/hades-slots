@@ -171,6 +171,8 @@ var _ray_uv := Vector2(-1, -1)
 ## flickering glow and rising embers (braziers, torches, pyres).
 var focus_points: Array = []
 var fires: Array = []
+## Lamps and lanterns: the same flickering light, but no embers.
+var lamps: Array = []
 ## The picture the light source sits in (set by the cutscene): the shafts
 ## follow its crop, Ken Burns zoom and drift every frame.
 var ray_picture: TextureRect = null
@@ -419,14 +421,20 @@ func _draw() -> void:
 		for d: Dictionary in _parts["souls"]:
 			souls.append([d["p"], d["v"], 5.0 * float(d["s"]), Color("#d9c8ff"), _t + float(d["ph"]), 0.55])
 		SoulArt.draw_souls(self, souls)
-	# Fires (braziers, torches): a flickering pool of light at each.
-	for fi in fires.size():
-		var f: Array = fires[fi]
+	# Fires (braziers, torches) and lamps: a flickering pool of light at each
+	# (lamps a steadier, yellower flame).
+	var lights: Array = fires + lamps
+	for fi in lights.size():
+		var f: Array = lights[fi]
+		var lamp := fi >= fires.size()
 		var at := _pic_local(Vector2(float(f[0]), float(f[1])))
-		var fl := 0.78 + 0.14 * sin(_t * 9.0 + fi * 2.1) + 0.08 * sin(_t * 23.0 + fi * 1.3)
+		var fl := (0.86 + 0.09 * sin(_t * 6.0 + fi * 2.1) + 0.05 * sin(_t * 17.0 + fi * 1.3)) if lamp \
+			else (0.78 + 0.14 * sin(_t * 9.0 + fi * 2.1) + 0.08 * sin(_t * 23.0 + fi * 1.3))
 		var r := vs.y * 0.075 * (float(f[2]) if f.size() > 2 else 1.0)
-		SoulArt.glow(self, at, r * 1.6 * fl, Color(1.0, 0.45, 0.15, 0.22 * fl))
-		SoulArt.glow(self, at, r * 0.6 * fl, Color(1.0, 0.75, 0.4, 0.38 * fl))
+		var outer := Color(1.0, 0.6, 0.25, 0.2 * fl) if lamp else Color(1.0, 0.45, 0.15, 0.22 * fl)
+		var inner := Color(1.0, 0.85, 0.5, 0.36 * fl) if lamp else Color(1.0, 0.75, 0.4, 0.38 * fl)
+		SoulArt.glow(self, at, r * 1.6 * fl, outer)
+		SoulArt.glow(self, at, r * 0.6 * fl, inner)
 	for k: String in ["embers", "sparks", "fire_embers"]:
 		if _parts.has(k):
 			for d: Dictionary in _parts[k]:
