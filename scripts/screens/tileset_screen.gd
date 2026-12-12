@@ -232,14 +232,14 @@ func _page_tilesets() -> void:
 				Sfx.play("commit")
 				p["tileset"] = idx
 				_save()
-				_open("tilesets"), 96))
+				_reopen(), 96))
 		acts.add_child(_small("Copy", func() -> void:
 			var cp: Dictionary = tilesets[idx].duplicate(true)
 			cp["name"] = "%s (copy)" % cp["name"]
 			tilesets.append(cp)
 			p["tileset"] = tilesets.size() - 1
 			_save()
-			_open("tilesets"), 96))
+			_reopen(), 96))
 		if tilesets.size() > 1:
 			acts.add_child(_small("Delete", func() -> void: _confirm_delete(idx), 96))
 		var hname := String(ContentDB.db().handles.get(Loadout.handle_of(d), {}).get("name", "-"))
@@ -300,7 +300,7 @@ func _page_machines() -> void:
 			act = _use_button(_tileset()["engine"] == eid, func() -> void:
 				_tileset()["engine"] = eid
 				_save()
-				_open("machine"))
+				_reopen())
 		var c := _card(_icon_tex(_machine_icon(eid)), String(m["name"]), UI.GOLD if _tileset()["engine"] == eid else LIGHT, "Machine base", desc, not open, Loadout.lock_note("machine", eid), false, act)
 		c.set_meta("search", ("%s %s" % [m["name"], m["desc"]]).to_lower())
 
@@ -317,7 +317,7 @@ func _page_handles() -> void:
 			act = _use_button(Loadout.handle_of(_tileset()) == hid, func() -> void:
 				_tileset()["handle"] = hid
 				_save()
-				_open("handle"))
+				_reopen())
 		_card(_icon_tex(String(h.get("icon", "extra/scythe"))), String(h["name"]), UI.GOLD if Loadout.handle_of(_tileset()) == hid else LIGHT, "Handle: works when pulled", String(h["desc"]), not open, Loadout.lock_note("handle", hid), false, act)
 
 func _use_button(in_use: bool, cb: Callable) -> Control:
@@ -354,7 +354,7 @@ func _confirm_delete(idx: int) -> void:
 			p["tileset"] = s - 1
 		_save()
 		o.queue_free()
-		_open("tilesets"), 180))
+		_reopen(), 180))
 	v.add_child(h)
 	UI.center_in(o, UI.skinned(v, "modal_frame"))
 	keep.grab_focus.call_deferred()

@@ -165,6 +165,46 @@ func _open(id: String) -> void:
 	_apply_filter()
 	_scroll.add_child(_grid)
 
+## Rebuilds the open page in place after an action on it (selecting a
+## machine, buying, copying...): keeps the scroll position, and keyboard focus
+## goes back to the same spot in the grid. `_open` is for changing pages.
+func _reopen() -> void:
+	var keep := _scroll.scroll_vertical
+	var focus_idx := -1
+	var f := get_viewport().gui_get_focus_owner()
+	if f != null and _grid.is_ancestor_of(f):
+		for i in _grid.get_child_count():
+			if (_grid.get_child(i) as Node).is_ancestor_of(f) or _grid.get_child(i) == f:
+				focus_idx = i
+				break
+	_open(_chapter)
+	# Layout has to run before the old offset fits again.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	_scroll.scroll_vertical = keep
+	if focus_idx >= 0:
+		# The same card, else the nearest one that still has a button (the
+		# picked card shows IN USE instead of its button).
+		var n := _grid.get_child_count()
+		for off in n:
+			for idx in [focus_idx + off, focus_idx - off]:
+				if idx >= 0 and idx < n:
+					var target := _first_button(_grid.get_child(idx))
+					if target != null:
+						target.grab_focus()
+						return
+
+func _first_button(n: Node) -> Control:
+	if n is BaseButton and (n as Control).is_visible_in_tree():
+		return n as Control
+	for ch in n.get_children():
+		var b := _first_button(ch)
+		if b != null:
+			return b
+	return null
+
 ## Override: add the chapter's cards.
 func _fill_page(_id: String) -> void:
 	pass

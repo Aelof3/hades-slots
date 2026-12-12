@@ -54,6 +54,40 @@ func _run() -> void:
 	main.show_screen("menu")
 	await wait(1.5)
 	await snap("menu")
+	if OS.get_cmdline_user_args().has("--scrollkeep"):
+		# Selecting a machine far down the list must not jump the page.
+		Persist.profile = Persist.test_profile()
+		main.show_screen("tileset", {"back": "menu", "page": "machine"})
+		await wait(1.0)
+		var scr: Node = main.current
+		for n in scr.get_children():
+			if n is Control and n.has_meta("tour"):
+				n.queue_free()
+		scr.call("_open", "machine")
+		await wait(0.5)
+		var sc: ScrollContainer = scr.get("_scroll")
+		sc.scroll_vertical = 900
+		await wait(0.3)
+		var before := sc.scroll_vertical
+		var pick: Button = null
+		for b: Node in scr.find_children("*", "Button", true, false):
+			var bt := b as Button
+			if bt.is_visible_in_tree() and not bt.disabled and sc.get_global_rect().encloses(bt.get_global_rect()) and String(bt.text).to_lower().begins_with("use"):
+				pick = bt
+				break
+		var uses := scr.find_children("*", "Button", true, false).filter(func(x: Node) -> bool: return String((x as Button).text) == "Use")
+		print("SCROLLKEEP uses=%d max=%d chapter=%s" % [uses.size(), sc.get_v_scroll_bar().max_value, scr.get("_chapter")])
+		print("SCROLLKEEP pick=%s" % (pick.text if pick else "none"))
+		if pick:
+			pick.grab_focus()
+			pick.pressed.emit()
+		await wait(0.5)
+		var sc2: ScrollContainer = main.current.get("_scroll")
+		var f := get_viewport().gui_get_focus_owner()
+		print("SCROLLKEEP before=%d after=%d focus=%s" % [before, sc2.scroll_vertical, (f as Button).text if f is Button else str(f)])
+		await snap("scrollkeep")
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--focustrap"):
 		# Arrow keys inside a dialog must never walk out to the screen behind.
 		main.current.call("_descent")
