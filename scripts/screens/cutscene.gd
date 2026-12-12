@@ -276,6 +276,7 @@ func _make_shot(n: int, got: Array) -> Dictionary:
 		var fc: Array = slide["focus"]
 		fx.focus_points = fc if fc[0] is Array else [fc]
 	fx.fires = slide.get("fires", [])
+	fx.lamps = slide.get("lamps", [])
 	holder.add_child(fx)
 	fx.size = vs
 	fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, holder, got[0])
