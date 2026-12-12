@@ -21,7 +21,7 @@ L.append("- **Title**: over the first shot, the chapter title, era and place fad
 L.append("- **The toll**: the screen sinks to black with rising embers, *THE TOLL* in the title font, the historical line beneath it, then the souls you must judge count up quickly from zero, with ticking, to the chapter's total. Then **Begin the judgment**.\n")
 L.append("## Asset spec\n")
 L.append("- **5 images per chapter, 70 in all.** 1920x1080 PNG (16:9), no text or logos in the image.")
-L.append("- **Path**: `assets/chronicle/cutscenes/<chapter id>/shot_<n>.png`, n = 1 to 5 (for example `assets/chronicle/cutscenes/troy/shot_3.png`). The game picks them up automatically. Until an image exists, the chapter's background stands in, with a different crop and colour grade per shot.")
+L.append("- **Path**: `assets/chronicle/cutscenes/<chapter id>/shot_<n>.webp` (or `.png`), n = 1 to 5 (for example `assets/chronicle/cutscenes/troy/shot_3.webp`). The repo keeps WebP (quality 92); the PNG originals stay local in `assets/chronicle/cutscenes_png/` (git-ignored). The game picks them up automatically. Until an image exists, the chapter's background stands in, with a different crop and colour grade per shot.")
 L.append("- **Style**: the game's painted gothic look (like `assets/scene/backgrounds/*.png`): dramatic light, muted palette with violet shadows, cinematic wide framing. Keep the **bottom quarter** fairly calm and dark (the narration sits there) and leave some room around the subject (the camera slowly pushes in about 10%).")
 L.append("- **Tone**: these are real catastrophes. Show scale, fear and grief, not gore. Distant figures, silhouettes, shrouded bodies, smoke and light carry it.\n")
 L.append("## The chapters\n")
@@ -37,7 +37,7 @@ for i, c in enumerate(chapters):
     L.append("| Shot | Snapshot (image) | Narration (text on screen) |")
     L.append("|---|---|---|")
     for n, s in enumerate(cs["slides"]):
-        L.append("| %d | %s<br>`assets/chronicle/cutscenes/%s/shot_%d.png` | %s |" % (n + 1, s["shot"], cid, n + 1, s["text"]))
+        L.append("| %d | %s<br>`assets/chronicle/cutscenes/%s/shot_%d.webp` | %s |" % (n + 1, s["shot"], cid, n + 1, s["text"]))
     L.append("")
     L.append("**The toll:** \"%s\" Then the counter: **%s souls** await your judgment.\n" % (cs["toll"], f"{total:,}"))
 open(os.path.join(root, "CHRONICLE_CUTSCENES.md"), "w").write("\n".join(L))

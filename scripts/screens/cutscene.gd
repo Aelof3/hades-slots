@@ -50,8 +50,10 @@ static func _data() -> Dictionary:
 	var f := FileAccess.open("res://data/cutscenes.json", FileAccess.READ)
 	return JSON.parse_string(f.get_as_text()) if f != null else {}
 
+## The shot's file: .webp (as stored in the repo) or .png.
 static func shot_path(chapter_id: String, n: int) -> String:
-	return "res://assets/chronicle/cutscenes/%s/shot_%d.png" % [chapter_id, n]
+	var base := "res://assets/chronicle/cutscenes/%s/shot_%d" % [chapter_id, n]
+	return base + ".webp" if ResourceLoader.exists(base + ".webp") else base + ".png"
 
 func setup(args: Dictionary) -> void:
 	_chapter = String(args.get("chapter", ""))
