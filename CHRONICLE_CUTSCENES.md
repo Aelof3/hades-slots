@@ -209,10 +209,10 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
-| 1 | A 1918 army camp hospital: long rows of beds, nurses in white, windows open to the cold.<br>`assets/chronicle/cutscenes/influenza/shot_1.webp` | 1918. The war is ending, and a new influenza moves through the crowded army camps. | dust, godrays, fever, film, lightshafts |
-| 2 | Troop ships and steam trains carrying soldiers home through a grey port.<br>`assets/chronicle/cutscenes/influenza/shot_2.webp` | Troop ships and trains carry it home to every continent. | smoke, mist, film, dust |
+| 1 | A 1918 army camp hospital: long rows of beds, nurses in white, windows open to the cold.<br>`assets/chronicle/cutscenes/influenza/shot_1.webp` | 1918. The war is ending, and a new influenza moves through the crowded army camps. | dust, fever, film |
+| 2 | Troop ships and steam trains carrying soldiers home through a grey port.<br>`assets/chronicle/cutscenes/influenza/shot_2.webp` | Troop ships and trains carry it home to every continent. | smoke, mist, film, dust, dusthaze |
 | 3 | A city street with people in cloth masks, a theatre's doors chained shut, a 'closed' sign.<br>`assets/chronicle/cutscenes/influenza/shot_3.webp` | Cities close their schools and theatres. People wear masks in the streets. | mist, dust, film |
-| 4 | An overwhelmed hospital corridor, masked nurses, coffins stacked by the door.<br>`assets/chronicle/cutscenes/influenza/shot_4.webp` | It kills the young and healthy most of all. Coffins run short. | flicker, dust, fever, film |
+| 4 | An overwhelmed hospital corridor, masked nurses, coffins stacked by the door.<br>`assets/chronicle/cutscenes/influenza/shot_4.webp` | It kills the young and healthy most of all. Coffins run short. | flicker, dust, fever, film, dusthaze |
 | 5 | A quiet, empty street at dawn in 1920, a single figure walking, a world map ghosted in the sky behind.<br>`assets/chronicle/cutscenes/influenza/shot_5.webp` | In three waves it circles the globe, killing more people than the war itself. | mist, dust, souls, ghost, film |
 
 **The toll:** "Estimates range from 17 to 50 million dead, and some as high as 100 million." Then the counter: **10,311 souls** await your judgment.
