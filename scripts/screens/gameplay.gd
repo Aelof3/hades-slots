@@ -128,7 +128,7 @@ func _tip(l: Control, text: String) -> void:
 	l.mouse_filter = Control.MOUSE_FILTER_PASS
 
 func _build_top_bar() -> void:
-	var h := UI.hbox(14)
+	var h := UI.hbox(8 if Touch.enabled else 14)
 	h.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var lead := Control.new()
 	lead.custom_minimum_size = Vector2(18, 0)
@@ -150,15 +150,22 @@ func _build_top_bar() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(spacer)
-	h.add_child(UI.icon_button("btn_info", func() -> void: _open_inspector(-1), "Inspect wheels, lines and payouts [%s]" % Prefs.key_label("inspect"), 32))
-	h.add_child(UI.icon_button("btn_settings", _open_pause, "Menu, settings and codex [%s]" % Prefs.key_label("pause"), 32))
+	h.add_child(UI.icon_button("btn_info", func() -> void: _open_inspector(-1), "Inspect wheels, lines and payouts [%s]" % Prefs.key_label("inspect"), 52 if Touch.enabled else 32))
+	h.add_child(UI.icon_button("btn_settings", _open_pause, "Menu, settings and codex [%s]" % Prefs.key_label("pause"), 52 if Touch.enabled else 32))
 	var tail := Control.new()
 	tail.custom_minimum_size = Vector2(10, 0)
 	h.add_child(tail)
+	if Touch.enabled:
+		for l in [_round_lbl, _spins_lbl, _grace_lbl, _score_lbl]:
+			l.clip_text = true
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		spacer.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		_round_lbl.size_flags_stretch_ratio = 1.2
+		_grace_lbl.size_flags_stretch_ratio = 1.25
 	var p := _panel_at(h, Vector2(4, 2), Vector2(1272, 44), "hud/status_rail")
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
 	_bar = SoulBar.new()
-	_bar.position = Vector2(300, 50)
+	_bar.position = Vector2(300, 64 if Touch.enabled else 50)
 	_bar.size = Vector2(694, 40)
 	hud.add_child(_bar)
 
@@ -249,7 +256,16 @@ func _build_info_panel() -> void:
 	_effects_row.add_theme_constant_override("h_separation", 2)
 	_effects_row.add_theme_constant_override("v_separation", 2)
 	v.add_child(_effects_row)
-	_info_panel = _panel_at(v, Vector2(8, 54), Vector2(SIDE_W, 0), "hud/objective_panel")
+	var content: Control = v
+	if Touch.enabled:
+		# Long condition lists and stacks of upgrades must not displace the verdict.
+		var sc := ScrollContainer.new()
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.custom_minimum_size = Vector2(SIDE_W - 12, 184)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(v)
+		content = sc
+	_info_panel = _panel_at(content, Vector2(8, 54), Vector2(SIDE_W, 0), "hud/objective_panel")
 
 ## A compact one-line tag (condition / objective), full text on hover.
 func _tag(text: String, tip: String, color: Color) -> Control:
@@ -382,6 +398,11 @@ func _build_buttons() -> void:
 	_collect_btn.size = Vector2(192, 44)
 	_side_button(_collect_btn, Color("#8fe9ff"))
 	hud.add_child(_collect_btn)
+	if Touch.enabled:
+		_spin_btn.size.y = 76
+		for btn: Button in [_wager_btn, _collect_btn]:
+			btn.position.y = 630
+			btn.size.y = 72
 
 ## The big plate's label: its size (growing a little with the text size),
 ## shrunk if needed to stay between the plate's end ornaments.
@@ -415,6 +436,8 @@ func _build_nudges() -> void:
 	for i in stage.reels.size():
 		var reel := stage.reels[i]
 		var px := int(clampf(reel.size.x * 0.42, 18, 26))
+		if Touch.enabled:
+			px = mini(46, int(reel.size.x))
 		# The arrow is the direction the wheel turns: down rolls the tiles down
 		# (the tile above slides in), up rolls them up (the tile below slides in).
 		var up := UI.icon_button("btn_up", _on_nudge.bind(i, 1), "Nudge wheel %d up (the tile below rolls into view)" % (i + 1), px)
@@ -506,6 +529,14 @@ func _refresh() -> void:
 	_spins_lbl.text = "SPINS %d / %d" % [SpinResolver.spins_left(r), SpinResolver.spins_total(r)]
 	_grace_lbl.text = "SOUL POINTS %d" % r.grace
 	_score_lbl.text = "SAVED %s" % UI.big(r.score)
+	if Touch.enabled:
+		_grace_lbl.text = "POINTS %s" % UI.short(r.grace)
+		_score_lbl.text = "SAVED %s" % UI.short(r.score)
+		if r.is_dive():
+			_round_lbl.text = "DEPTH %d" % (rnd.index + 1)
+		for l: Label in [_round_lbl, _spins_lbl, _grace_lbl, _score_lbl]:
+			if l.size.x > 1:
+				UI.fit_width(l, l.size.x)
 	var pend := int(rnd.pending.get("score", 0)) if not rnd.pending.is_empty() else 0
 	_bar.set_state(rnd.souls, rnd.target, rnd.cards_given, pend)
 	(stage.portals["elysium"] as Portal).set_count(rnd.souls, rnd.target)
@@ -596,6 +627,12 @@ func _refresh_buttons() -> void:
 	var odds := SpinResolver.wager_odds(r) if _wager_freeze.is_empty() else int(_wager_freeze["odds"])
 	_wager_btn.disabled = not can_act or odds <= 0
 	_wager_btn.text = "WAGER  x%d  (%d%%)" % [SpinResolver.wager_multiplier(r), odds] if odds > 0 else "THE FATES REFUSE"
+	if Touch.enabled:
+		_wager_btn.text = "WAGER x%d\n%d%%" % [SpinResolver.wager_multiplier(r), odds] if odds > 0 else "NO WAGER"
+		if overtime_idle:
+			_collect_btn.text = "BANK SPINS"
+		elif pending:
+			_collect_btn.text = "BANK +%s" % UI.short(score) if score >= 0 else "TAKE %s" % UI.short(score)
 	# The side plates keep their 192 px slots either side of the big plate.
 	for sb2: Button in [_wager_btn, _collect_btn]:
 		UI.fit_width(sb2, 192.0 - 30.0)
@@ -647,7 +684,7 @@ func _stack_side() -> void:
 		return
 	# The objective sits under the status rail, the tools tray at the bottom,
 	# and the Verdict fills the column between them (as in the HUD design).
-	var top := 50.0
+	var top := 76.0 if Touch.enabled else 50.0
 	var bottom := 708.0
 	for p: PanelContainer in [_info_panel, _agency_panel]:
 		p.size = Vector2(SIDE_W, 0)
@@ -662,7 +699,7 @@ func _stack_side() -> void:
 	# Too tight even without the score log (a tall round panel at large
 	# text): the decorative heading goes first, so the gauges and total fit.
 	if _verdict_head != null:
-		_verdict_head.visible = true
+		_verdict_head.visible = not Touch.enabled
 		if _verdict_panel.get_combined_minimum_size().y - 96.0 > room:
 			_verdict_head.visible = false
 	var rest := _verdict_panel.get_combined_minimum_size().y - 96.0

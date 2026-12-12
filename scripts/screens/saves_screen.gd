@@ -13,15 +13,17 @@ func setup(args: Dictionary) -> void:
 func _fill_page(_id: String) -> void:
 	_page_title.text = "THREADS OF FATE"
 	var cur := Persist.current_slot()
+	if Touch.enabled:
+		_thread_width = floorf((design_w() - 144.0) / 3.0)
 	var head := UI.label("Following: %s" % Persist.profile.get("name", Persist.default_name(cur)), 17, UI.GOLD, true)
-	UI.fit_width(head, 230.0)
+	UI.fit_width(head, 750.0 if Touch.enabled else 230.0)
 	# Never wider than its slot (long thread names shrink into it).
 	head.clip_text = true
-	head.custom_minimum_size.x = 230.0
+	head.custom_minimum_size.x = 750.0 if Touch.enabled else 230.0
 	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	UI.fit_width(_page_title, 340.0)
 	_filters.add_child(head)
-	_grid.columns = Persist.SLOTS
+	_grid.columns = 3 if Touch.enabled else Persist.SLOTS
 	_grid.add_theme_constant_override("h_separation", 10)
 	var focus: Control = null
 	for n in range(1, Persist.SLOTS + 1):
@@ -31,7 +33,7 @@ func _fill_page(_id: String) -> void:
 	if focus != null:
 		focus.grab_focus.call_deferred()
 
-const CARD_W := 228.0
+var _thread_width := 228.0
 
 ## One thread as a gate like the Elysium / Asphodel / Tartarus portals: the
 ## nameplate carries its name, the painted arch its overall progress (the
@@ -44,10 +46,10 @@ func _thread_card(n: int, cur: int) -> Button:
 	var damaged := bool(info.get("damaged", false))
 	var slot := n
 	var col := UI.vbox(6)
-	col.custom_minimum_size = Vector2(CARD_W, 0)
+	col.custom_minimum_size = Vector2(_thread_width, 0)
 	var gate := Portal.new()
 	gate.setup("tartarus" if damaged else ("elysium" if n == cur else "asphodel"))
-	gate.custom_minimum_size = Vector2(CARD_W, 206)
+	gate.custom_minimum_size = Vector2(_thread_width, 206)
 	gate.set_title(String(info.get("name", Persist.default_name(n))) if not empty else Persist.default_name(n))
 	if empty:
 		gate.modulate = Color(0.62, 0.6, 0.72)
@@ -55,14 +57,17 @@ func _thread_card(n: int, cur: int) -> Button:
 		gate.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		gate.mouse_entered.connect(func() -> void: gate.pulse = 0.6)
 		gate.gui_input.connect(func(e: InputEvent) -> void:
-			if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			if e is InputEventMouseButton and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+				# A cancelled scroll sends a release outside the original control.
+				if e.pressed == Touch.enabled or not Rect2(Vector2.ZERO, gate.size).has_point(e.position):
+					return
 				_load(slot))
 	col.add_child(gate)
 	# Progress inside the arch.
 	var inside := UI.vbox(0)
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	inside.position = Vector2(28, 122)
-	inside.size = Vector2(CARD_W - 56, 76)
+	inside.size = Vector2(_thread_width - 56, 76)
 	inside.alignment = BoxContainer.ALIGNMENT_END
 	gate.add_child(inside)
 	if empty:
@@ -84,7 +89,7 @@ func _thread_card(n: int, cur: int) -> Button:
 	# The plaque.
 	var plaque := PanelContainer.new()
 	plaque.add_theme_stylebox_override("panel", UI.sbox("setup/briefing_panel", Color(0.9, 0.85, 1.0), Vector4(12, 12, 12, 10)))
-	plaque.custom_minimum_size = Vector2(CARD_W, 128)
+	plaque.custom_minimum_size = Vector2(_thread_width, 128)
 	var t := ""
 	if empty:
 		t = "[color=#9d90bd]A new save: no Legacy, no unlocks, a clean Chronicle.[/color]"
@@ -121,10 +126,10 @@ func _thread_card(n: int, cur: int) -> Button:
 	acts.add_theme_constant_override("h_separation", 6)
 	acts.add_theme_constant_override("v_separation", 6)
 	var first: Button = null
-	var bw := int((CARD_W - 6) / 2)
+	var bw := int((_thread_width - 6) / 2)
 	if empty:
 		acts.columns = 1
-		first = _small("Spin thread", func() -> void: _load(slot), int(CARD_W))
+		first = _small("Spin thread", func() -> void: _load(slot), int(_thread_width))
 		acts.add_child(first)
 	else:
 		if n != cur and not damaged:
@@ -142,7 +147,7 @@ func _thread_card(n: int, cur: int) -> Button:
 	col.add_child(acts)
 	if not empty:
 		# Sever: clears this save (the one in use too; see Persist.sever_slot).
-		var sev := _small("Sever thread", func() -> void: _confirm_delete(slot), int(CARD_W))
+		var sev := _small("Sever thread", func() -> void: _confirm_delete(slot), int(_thread_width))
 		sev.add_theme_color_override("font_color", Color("#ff8a7a"))
 		col.add_child(sev)
 	_grid.add_child(col)
@@ -158,7 +163,7 @@ func _small(text: String, cb: Callable, w: int) -> Button:
 	_plate_button(b, "setup/back_button", 14)
 	# Five cards share the width: the buttons must not widen them.
 	UI.fit_width(b, float(w) - 16.0)
-	b.custom_minimum_size = Vector2(w, 34)
+	b.custom_minimum_size = Vector2(w, 58 if Touch.enabled else 34)
 	return b
 
 func _load(n: int) -> void:
@@ -190,7 +195,7 @@ func _rename(n: int) -> void:
 	var e := LineEdit.new()
 	e.text = String(Persist.slot_info(n).get("name", Persist.default_name(n)))
 	e.max_length = 24
-	e.custom_minimum_size = Vector2(320, 36)
+	e.custom_minimum_size = Vector2(420, 60) if Touch.enabled else Vector2(320, 36)
 	e.add_theme_stylebox_override("normal", UI.sbox("setup/seed_field", Color.WHITE, Vector4(8, 0, 8, 0)))
 	e.add_theme_stylebox_override("focus", UI.sbox("setup/seed_field", Color(1.2, 1.15, 1.3), Vector4(8, 0, 8, 0)))
 	_modal("Rename the thread", e, "Rename", func() -> void: Persist.rename_slot(n, e.text))

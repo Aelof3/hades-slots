@@ -33,6 +33,62 @@ const LONG_PRESS := 0.45
 const SLOP := 14.0            # px a finger may drift and still count as held
 
 var enabled := false
+
+# Landscape phones and split-screen tablets have less physical height.
+# Use the short edge in density-independent units, not raw pixel count.
+var phone := false
+var safe_rect := Rect2()
+var _insets := Vector4.ZERO
+
+func configure_canvas(host: Control) -> void:
+	if not enabled:
+		return
+	var win := get_window()
+	var pixels := Vector2(win.size)
+	if pixels.x < 1 or pixels.y < 1:
+		return
+	var safe := Rect2(Vector2.ZERO, pixels)
+	var density := 1.0
+	if OS.has_feature("mobile"):
+		var bounds := Rect2(DisplayServer.get_display_safe_area())
+		bounds.position -= Vector2(win.position)
+		if safe.intersects(bounds):
+			safe = safe.intersection(bounds)
+		density = maxf(1.0, DisplayServer.screen_get_scale()) if OS.has_feature("ios") else maxf(1.0, DisplayServer.screen_get_dpi() / 160.0)
+	phone = minf(safe.size.x, safe.size.y) / density < 600.0
+	# Keep a full design canvas *inside* the cutout and home indicator.
+	var units := maxf(1280.0 / safe.size.x, 720.0 / safe.size.y)
+	var canvas := Vector2i((pixels * units).ceil())
+	if canvas != win.content_scale_size:
+		win.content_scale_size = canvas
+	# Use the actual canvas scale after integer rounding. Only the interactive
+	# layout is inset. Art and full-screen effects extend behind system UI.
+	var logical := win.get_visible_rect().size
+	var factor := logical / pixels
+	var first := (safe.position * factor).floor()
+	var last := ((pixels - safe.end) * factor).floor()
+	safe_rect = Rect2(first, logical - first - last)
+	host.offset_left = first.x
+	host.offset_top = first.y
+	host.offset_right = -last.x
+	host.offset_bottom = -last.y
+	_insets = Vector4(first.x, first.y, last.x, last.y)
+	for layer in get_tree().get_nodes_in_group("screen_backdrops"):
+		_extend_edges(layer)
+
+## For layers parented to a safe-area-sized screen, never its buttons or HUD.
+func full_bleed(layer: Control) -> void:
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if enabled:
+		layer.add_to_group("screen_backdrops")
+		_extend_edges(layer)
+
+func _extend_edges(layer: Control) -> void:
+	layer.offset_left = -_insets.x
+	layer.offset_top = -_insets.y
+	layer.offset_right = _insets.z
+	layer.offset_bottom = _insets.w
+
 var _down := false
 var _t := 0.0
 var _at := Vector2.ZERO
@@ -123,6 +179,7 @@ func _scroll_input(event: InputEvent) -> bool:
 		var mb := event as InputEventMouseButton
 		if mb.pressed:
 			_sc = _scroll_at(mb.position)
+			_sc_vel = 0.0
 			_sc_dragging = false
 			_sc_moved = 0.0
 			_sc_glide = null
@@ -130,6 +187,7 @@ func _scroll_input(event: InputEvent) -> bool:
 		if _sc_dragging:
 			# The drag ends: glide on, and the release clicks nothing.
 			_sc_glide = _sc
+			_shift = Vector2.ZERO
 			_sc_dragging = false
 			_sc = null
 			_down = false
@@ -167,7 +225,9 @@ func _scroll_input(event: InputEvent) -> bool:
 ## The innermost visible ScrollContainer (that can scroll) under a point.
 func _scroll_at(at: Vector2) -> ScrollContainer:
 	var found: ScrollContainer = null
-	for n in get_tree().root.find_children("*", "ScrollContainer", true, false):
+	var modal := _top_modal(get_tree().root)
+	var scope := modal if modal != null else get_tree().root
+	for n in scope.find_children("*", "ScrollContainer", true, false):
 		var sc := n as ScrollContainer
 		if sc.is_visible_in_tree() and sc.get_global_rect().has_point(at) \
 				and sc.get_v_scroll_bar().max_value > sc.get_v_scroll_bar().page + 1.0:
@@ -190,6 +250,13 @@ func _assist(at: Vector2) -> Vector2:
 			return Vector2.ZERO   # a scroll bar: leave the touch where it is
 	for c: Control in _targets(scope, []):
 		var r := c.get_global_rect()
+		var parent := c.get_parent()
+		while parent is Control:
+			if parent.clip_contents:
+				r = r.intersection(parent.get_global_rect())
+			parent = parent.get_parent()
+		if not r.has_area():
+			continue
 		if r.has_point(at):
 			return Vector2.ZERO
 		var nearest := at.clamp(r.position + Vector2(2, 2), r.end - Vector2(2, 2))
@@ -302,10 +369,10 @@ func _show_bubble(text: String) -> void:
 	_bubble_label.text = text
 	_bubble.size = Vector2.ZERO
 	_bubble.reset_size()
-	var vs := get_viewport().get_visible_rect().size
+	var bounds := safe_rect if safe_rect.has_area() else get_viewport().get_visible_rect()
 	var sz := _bubble.get_combined_minimum_size()
 	var p := _at - Vector2(sz.x * 0.5, sz.y + 40)
-	_bubble.position = p.clamp(Vector2(8, 8), vs - sz - Vector2(8, 8))
+	_bubble.position = p.clamp(bounds.position + Vector2(8, 8), bounds.end - sz - Vector2(8, 8))
 	_bubble.visible = true
 	_bubble.modulate.a = 0.0
 	if _bubble_tw:

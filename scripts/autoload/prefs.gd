@@ -39,7 +39,7 @@ func apply_all() -> void:
 	_set_bus("Music", float(s("music")))
 	_set_bus("SFX", float(s("sfx")))
 	if not DisplayServer.get_name().begins_with("headless"):
-		var want_fs := bool(s("fullscreen"))
+		var want_fs := OS.has_feature("mobile") or bool(s("fullscreen"))
 		var mode := DisplayServer.window_get_mode()
 		var is_fs := mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 		if want_fs != is_fs:

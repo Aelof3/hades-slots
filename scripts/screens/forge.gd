@@ -25,14 +25,14 @@ func setup(_args: Dictionary) -> void:
 	Sfx.track("upgrades")
 	var bgr := TextureRect.new()
 	bgr.texture = UI.tex("res://assets/source/background.png")
-	bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(bgr)
 	bgr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bgr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bgr.modulate = Color(0.55, 0.45, 0.6)
 	add_child(bgr)
 	var forge_glow := ColorRect.new()
 	forge_glow.color = Color(0.5, 0.12, 0.05, 0.18)
-	forge_glow.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(forge_glow)
 	forge_glow.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(forge_glow)
 	# Fixed layout that always fits 1280x720: header with the actions, the
@@ -40,7 +40,7 @@ func setup(_args: Dictionary) -> void:
 	var root := UI.vbox(6)
 	root.custom_minimum_size = Vector2(1200, 0)
 	var head := UI.hbox(16)
-	head.add_child(UI.banner("THE FORGE OF JUDGMENT", 24))
+	head.add_child(UI.banner("THE FORGE" if Touch.enabled else "THE FORGE OF JUDGMENT", 24))
 	_grace_lbl = UI.label("", 20, Color("#ffe08a"), true)
 	head.add_child(_grace_lbl)
 	var sp := Control.new()
@@ -220,7 +220,7 @@ func _refresh() -> void:
 		c.queue_free()
 	_cards.clear()
 	var offers: Array = run.shop.get("offers", [])
-	var card_w := clampi(int((1180 - 12 * (offers.size() - 1)) / maxf(1.0, offers.size())), 180, 220)
+	var card_w := clampi(int((1180 - 12 * (offers.size() - 1)) / maxf(1.0, offers.size())), 180, 354 if Touch.enabled else 220)
 	for i in offers.size():
 		var o: Dictionary = offers[i]
 		var def := db.upgrade(String(o["id"]))

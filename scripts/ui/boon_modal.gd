@@ -133,7 +133,7 @@ static func _fit_card(b: Button, v: VBoxContainer, width: int) -> void:
 		nm0.add_theme_font_size_override("font_size", nsz)
 	var room := b.size.y - v.offset_top + v.offset_bottom
 	var need := v.get_combined_minimum_size().y
-	if need > room + 0.5:
+	if need > room + 0.5 and not Touch.enabled:
 		var desc: RichTextLabel = v.get_meta("desc", null)
 		var ic: Control = v.get_meta("icon", null)
 		var nm: Label = v.get_meta("name", null)
@@ -182,7 +182,9 @@ func open(p_run: RunState) -> void:
 		# Wider with larger text (phones) so the text need not shrink.
 		var grow := maxf(1.0, 0.55 + 0.45 * UI.text_scale())
 		var cw := int((290 if run.boon_offer.size() <= 3 else 250) * grow)
-		var card := make_card(def, "[ %d ]" % (i + 1), "boon", cw, Resonance.card_hint(run, def), false, Effects.copies_after_pick(run, String(def["id"])))
+		if Touch.enabled:
+			cw = mini(int((size.x - 96.0) / run.boon_offer.size()), 400)
+		var card := make_card(def, "" if Touch.enabled else "[ %d ]" % (i + 1), "boon", cw, Resonance.card_hint(run, def), false, Effects.copies_after_pick(run, String(def["id"])))
 		card.custom_minimum_size.y = roundf(370.0 * grow)
 		card.pressed.connect(_pick.bind(i))
 		row.add_child(card)
