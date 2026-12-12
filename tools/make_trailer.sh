@@ -14,10 +14,20 @@ W=${RES%x*}
 H=${RES#*x}
 printf '[display]\nwindow/size/window_width_override=%s\nwindow/size/window_height_override=%s\n[editor]\nmovie_writer/mjpeg_quality=0.97\n' "$W" "$H" > override.cfg
 trap 'rm -f override.cfg' EXIT
-godot --audio-driver Dummy --path . --write-movie "$PWD/$OUT/trailer_raw.avi" --fixed-fps "$FPS" -- --smoke --trailer
+# Always on top: macOS stops drawing a covered window, and Movie Maker then
+# records the last drawn frame over and over (a frozen video). Leave the
+# render window visible until it closes.
+godot --audio-driver Dummy --always-on-top --path . --write-movie "$PWD/$OUT/trailer_raw.avi" --fixed-fps "$FPS" -- --smoke --trailer
 rm -f override.cfg
 ffmpeg -y -loglevel error -i "$OUT/trailer_raw.avi" -i "$TRACK" \
 	-map 0:v -map 1:a -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -c:a aac -b:a 256k \
 	-shortest -movflags +faststart "$OUT/gambling-below-rock-bottom-trailer.mp4"
 rm -f "$OUT/trailer_raw.avi" "$OUT/trailer_raw.wav"
 echo "Wrote $OUT/gambling-below-rock-bottom-trailer.mp4"
+# Catch a glitched render: no shot in the trailer holds still for 3 s.
+FREEZES=$(ffmpeg -hide_banner -i "$OUT/gambling-below-rock-bottom-trailer.mp4" -vf "freezedetect=n=0.0005:d=3" -map 0:v -f null - 2>&1 | grep -c "freeze_start" || true)
+if [ "$FREEZES" -gt 0 ]; then
+	echo "WARNING: $FREEZES frozen stretch(es) of 3 s or more: the render window was probably covered. Re-render with it visible."
+	exit 2
+fi
+echo "No frozen stretches."
