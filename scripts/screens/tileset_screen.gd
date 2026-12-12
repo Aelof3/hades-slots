@@ -60,7 +60,14 @@ func setup(args: Dictionary) -> void:
 	guide.custom_minimum_size = Vector2(0, 38)
 	guide.tooltip_text = "Charon walks you through building a tileset."
 	_index_box.add_child(guide)
-	var tour := bool(args.get("tour", false)) or not (bool(Persist.settings.get("tileset_tour_done", false)) or bool(Persist.settings.get("deck_tour_done", false)))
+	# The tour runs when asked for (the How to Play lesson hands over to it,
+	# or Guided Tour), and on its own only on the very first visit.
+	var seen := bool(Persist.settings.get("tileset_tour_done", false)) or bool(Persist.settings.get("deck_tour_done", false)) \
+		or bool(Persist.settings.get("tileset_tour_offered", false))
+	var tour := bool(args.get("tour", false)) or not seen
+	if tour and not seen:
+		Persist.settings["tileset_tour_offered"] = true
+		Persist.save_settings()
 	_open("tilesets" if tour else String(args.get("page", "tilesets")))
 	(_index_btns[_chapter] as Button).grab_focus.call_deferred()
 	if tour:
@@ -73,8 +80,17 @@ func _start_tour() -> void:
 		_coach = Coach.new()
 		add_child(_coach)
 		_coach.next_pressed.connect(func() -> void: _tour_did("next"))
+		_coach.skippable = true
+		_coach.skip_pressed.connect(_end_tour)
 	_tour_i = 0
 	_tour_show()
+
+func _end_tour() -> void:
+	_tour_i = -1
+	if _coach != null:
+		_coach.hide_task()
+	Persist.settings["tileset_tour_done"] = true
+	Persist.save_settings()
 
 func _tour_show() -> void:
 	if _coach == null or _tour_i < 0 or _tour_i >= TOUR.size():
@@ -88,10 +104,7 @@ func _tour_did(action: String) -> void:
 		return
 	_tour_i += 1
 	if _tour_i >= TOUR.size():
-		_tour_i = -1
-		_coach.hide_task()
-		Persist.settings["tileset_tour_done"] = true
-		Persist.save_settings()
+		_end_tour()
 		return
 	# Skip an "open" step for the page already showing.
 	var nxt := String(TOUR[_tour_i]["do"])

@@ -188,6 +188,9 @@ func _shot_texture(n: int) -> Array:
 		return [UI.tex(bg), true]
 	return [UI.tex("res://assets/source/background.png"), true]
 
+var _burn_end := 0
+var _queued := false
+
 func _next() -> void:
 	if _in_toll:
 		return
@@ -229,6 +232,7 @@ func _next() -> void:
 		kb.tween_property(img, "scale", Vector2.ONE * zoom1, life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 		kb.tween_property(img, "position", (mv[1] as Vector2) * vs, life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	if _i > 0:
+		_burn_end = Time.get_ticks_msec() + int(DISSOLVE * (0.5 if _calm() else 1.0) * 1000.0)
 		var tw := img.create_tween()
 		tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 0.0, 1.0, DISSOLVE * (0.5 if _calm() else 1.0))
 		tw.tween_callback(_drop_old_layers.bind(img))
@@ -292,7 +296,7 @@ func _set_caption(text: String, n: int) -> void:
 	_caption.position = Vector2((vs.x - _caption.size.x) * 0.5, vs.y * 0.82)
 	_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	_caption.visible_ratio = 0.0
+	_caption.visible_ratio = 1.0
 	_caption.modulate.a = 0.0
 	_band.add_child(_caption)
 	_numeral.text = UI.roman(n)
@@ -306,8 +310,8 @@ func _set_caption(text: String, n: int) -> void:
 		_wait_tw.kill()
 	_type_tw = _caption.create_tween()
 	_type_tw.tween_interval(0.45)
-	_type_tw.tween_property(_caption, "modulate:a", 1.0, 0.35)
-	_type_tw.parallel().tween_property(_caption, "visible_ratio", 1.0, maxf(0.4, text.length() * TYPE_RATE))
+	# The whole line fades in at once (no letter-by-letter typing).
+	_type_tw.tween_property(_caption, "modulate:a", 1.0, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_type_tw.tween_callback(_line_done)
 
 func _line_done() -> void:
@@ -330,6 +334,17 @@ func _advance() -> void:
 	if _wait_tw:
 		_wait_tw.kill()
 	Sfx.play("ui", 0.9)
+	# Mid-burn, the next shot waits for this one to finish burning in
+	# (starting now would cut its transition short).
+	var left := (_burn_end - Time.get_ticks_msec()) / 1000.0
+	if left > 0.0:
+		if not _queued:
+			_queued = true
+			get_tree().create_timer(left).timeout.connect(func() -> void:
+				_queued = false
+				if is_inside_tree() and not _in_toll:
+					_next())
+		return
 	_next()
 
 # -------------------------------------------------------------- the toll ---
