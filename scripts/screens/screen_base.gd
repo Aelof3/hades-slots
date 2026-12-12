@@ -34,7 +34,10 @@ func chrome(title: String, subtitle: String = "") -> Control:
 	var banner := PanelContainer.new()
 	banner.add_theme_stylebox_override("panel", UI.sbox("setup/title_banner", Color.WHITE, Vector4(30, -2, 30, 0)))
 	banner.custom_minimum_size = Vector2(480, 54)
-	banner.add_child(UI.heading(title, 32))
+	var th := UI.heading(title, 32)
+	# The banner sits above a fixed subtitle line: the title grows only a little.
+	th.add_theme_font_size_override("font_size", UI.fs_cap(32, 1.1))
+	banner.add_child(th)
 	top.add_child(banner)
 	canvas.add_child(top)
 	if subtitle != "":
@@ -42,6 +45,7 @@ func chrome(title: String, subtitle: String = "") -> Control:
 		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		sub.position = Vector2(200, 72)
 		sub.size = Vector2(w - 400, 26)
+		UI.fit_width(sub, w - 400)
 		canvas.add_child(sub)
 	var back := UI.button("BACK", go_back)
 	plate_button(back, "setup/back_button", 17)

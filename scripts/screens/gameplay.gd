@@ -346,7 +346,7 @@ func _build_buttons() -> void:
 	_spin_btn.text = "SPIN"
 	ControlFeedback.attach(_spin_btn)
 	_spin_btn.add_theme_font_override("font", UI.title_font())
-	_spin_btn.add_theme_font_size_override("font_size", UI.fs(30))
+	_spin_btn.add_theme_font_size_override("font_size", UI.fs_cap(30))
 	_spin_btn.add_theme_stylebox_override("normal", UI.sbox("hud/spin_normal"))
 	_spin_btn.add_theme_stylebox_override("hover", UI.sbox("hud/spin_hover"))
 	_spin_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
@@ -361,6 +361,10 @@ func _build_buttons() -> void:
 	_spin_btn.add_theme_color_override("font_outline_color", Color(0.12, 0.0, 0.06, 0.95))
 	_spin_btn.position = Vector2(500, 640)
 	_spin_btn.size = Vector2(300, 62)
+	# Larger text makes the plate taller: keep its bottom edge where it sits.
+	_spin_btn.resized.connect(func() -> void:
+		_spin_btn.position.y = 702.0 - _spin_btn.size.y
+		_spin_btn.position.x = 650.0 - _spin_btn.size.x * 0.5)
 	_spin_btn.pressed.connect(_on_spin_pressed)
 	hud.add_child(_spin_btn)
 	_wager_btn = UI.button("WAGER", _on_wager_pressed)
@@ -373,6 +377,17 @@ func _build_buttons() -> void:
 	_collect_btn.size = Vector2(192, 44)
 	_side_button(_collect_btn, Color("#8fe9ff"))
 	hud.add_child(_collect_btn)
+
+## The big plate's label: its size (growing a little with the text size),
+## shrunk if needed to stay between the plate's end ornaments.
+func _fit_spin(base: int) -> void:
+	_spin_btn.set_meta("fit_base", UI.fs_cap(base))
+	# The room inside the plate's padding (its end gems), not the plate width,
+	# so the plate never grows past its 300 px slot between Wager and Collect.
+	var sb := _spin_btn.get_theme_stylebox("normal")
+	var pad := sb.get_content_margin(SIDE_LEFT) + sb.get_content_margin(SIDE_RIGHT) if sb != null else 64.0
+	UI.fit_width(_spin_btn, 300.0 - pad - 28.0)
+	_spin_btn.size.x = 300.0
 
 ## Wager / Collect: the menu's secondary plates with coloured engraved text.
 func _side_button(b: Button, color: Color) -> void:
@@ -552,10 +567,10 @@ func _refresh_buttons() -> void:
 		# round (target reached) or stop for a boon card.
 		var spins_after := left > 0 and not _collect_interrupts(round)
 		_spin_btn.text = "COLLECT & SPIN" if spins_after else "COLLECT"
-		_spin_btn.add_theme_font_size_override("font_size", UI.fs(22 if spins_after else 28))
+		_fit_spin(22 if spins_after else 28)
 	else:
 		_spin_btn.text = "OVERTIME SPIN" if bool(round.counters.get("overtime", false)) else "SPIN"
-		_spin_btn.add_theme_font_size_override("font_size", UI.fs(24 if bool(round.counters.get("overtime", false)) else 30))
+		_fit_spin(24 if bool(round.counters.get("overtime", false)) else 30)
 	_spin_btn.tooltip_text = "Spin the wheels [%s]. A pending result is collected first." % Prefs.key_label("spin")
 	_spin_btn.disabled = not can_act or (not pending and left <= 0)
 	var score := int(round.pending.get("score", 0)) if pending else 0
@@ -575,6 +590,10 @@ func _refresh_buttons() -> void:
 	var odds := SpinResolver.wager_odds(r) if _wager_freeze.is_empty() else int(_wager_freeze["odds"])
 	_wager_btn.disabled = not can_act or odds <= 0
 	_wager_btn.text = "WAGER  x%d  (%d%%)" % [SpinResolver.wager_multiplier(r), odds] if odds > 0 else "THE FATES REFUSE"
+	# The side plates keep their 192 px slots either side of the big plate.
+	for sb2: Button in [_wager_btn, _collect_btn]:
+		UI.fit_width(sb2, 192.0 - 30.0)
+		sb2.size.x = 192.0
 	_wager_btn.tooltip_text = ("Double or nothing against the Fates [%s]: win and the result is multiplied, lose and it is gone. Every lost wager this round lowers the odds by 5%%." % Prefs.key_label("wager")) if odds > 0 else "You have lost too often: the Fates take no more wagers this round."
 	var can_nudge := pending and can_act and SpinResolver.nudges_left(r) > 0 and int(round.pending.get("wagers", 0)) == 0
 	var chained: Array = (round.pending.get("ev", {}) as Dictionary).get("chained", []) if pending else []
@@ -633,7 +652,11 @@ func _stack_side() -> void:
 	var room := _agency_panel.position.y - 8.0 - vy
 	_breakdown.custom_minimum_size.y = 96.0
 	var rest := _verdict_panel.get_combined_minimum_size().y - 96.0
-	_breakdown.custom_minimum_size.y = clampf(room - rest, 30.0, 96.0)
+	# Whole lines only (no half-cut line peeking out), hidden if none fit.
+	var lh := float(UI.fs(14)) * 1.35
+	var lines := floorf(minf(room - rest, 96.0) / lh)
+	_breakdown.visible = lines >= 1.0
+	_breakdown.custom_minimum_size.y = maxf(1.0, lines) * lh if _breakdown.visible else 0.0
 	var vh := maxf(_verdict_panel.get_combined_minimum_size().y, room)
 	_verdict_panel.position = Vector2(8, vy)
 	_verdict_panel.size = Vector2(SIDE_W, vh)

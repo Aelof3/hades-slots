@@ -26,6 +26,9 @@ func _ready() -> void:
 	Persist.settings["master"] = 0.1
 	# The hands-on tutorial is exercised separately in _tutorial_tour.
 	Persist.settings["tutorial_done"] = true
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--text="):
+			Persist.settings["text_scale"] = float(a.substr(7))
 	Prefs.apply_all()
 	_tour.call_deferred()
 
@@ -35,6 +38,8 @@ func _wait(frames: int = 10) -> void:
 
 func _snap(name: String) -> void:
 	await _wait(6)
+	if OS.get_cmdline_user_args().has("--overflow"):
+		OverflowCheck.run(get_tree().root, name)
 	if shots_dir == "" or DisplayServer.get_name() == "headless":
 		return
 	var img := get_viewport().get_texture().get_image()

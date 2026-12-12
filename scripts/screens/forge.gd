@@ -75,10 +75,12 @@ func setup(_args: Dictionary) -> void:
 	root.add_child(_offers_row)
 	var lower := UI.hbox(12)
 	_wheels_box = UI.vbox(4)
-	lower.add_child(_scroll_panel(_wheels_box, Vector2(600, 150)))
+	# The lower panels scroll, so they give up height to large text first.
+	var low_h := clampf(150.0 - 110.0 * (UI.text_scale() - 1.0), 88.0, 150.0)
+	lower.add_child(_scroll_panel(_wheels_box, Vector2(600, low_h)))
 	_build_lbl = UI.rich("", 13)
 	_build_lbl.custom_minimum_size = Vector2(560, 0)
-	_build_panel = _scroll_panel(_build_lbl, Vector2(588, 150))
+	_build_panel = _scroll_panel(_build_lbl, Vector2(588, low_h))
 	lower.add_child(_build_panel)
 	root.add_child(lower)
 	UI.center_in(self, root)
@@ -208,6 +210,7 @@ func _refresh() -> void:
 		var col := UI.vbox(4)
 		var slot := UI.label(String(o["slot"]).to_upper(), 13, UI.CYAN, true)
 		slot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		slot.add_theme_font_size_override("font_size", UI.fs_cap(13))
 		col.add_child(slot)
 		var card := BoonModal.make_card(def, "", "shop", card_w, "", true, Effects.copies_after_pick(run, String(def["id"])))
 		card.custom_minimum_size = Vector2(card_w, 300)
@@ -217,12 +220,15 @@ func _refresh() -> void:
 		col.add_child(card)
 		var price := UI.label("SOLD" if bool(o["sold"]) else "%d SP" % int(o["cost"]), 17, UI.DIM if bool(o["sold"]) else (Color("#ffe08a") if run.grace >= int(o["cost"]) else UI.CRIMSON), true)
 		price.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		price.add_theme_font_size_override("font_size", UI.fs_cap(17))
 		col.add_child(price)
 		var hint := Resonance.card_hint(run, def)
 		if Effects.needs_targets(def) and not bool(o["sold"]):
 			hint = ("[color=#7fe6ff]Choose targets after buying[/color]\n" + hint).strip_edges()
 		if hint != "" and not bool(o["sold"]):
 			var hl := UI.rich("[center]%s[/center]" % hint, 12)
+			for k in ["normal_font_size", "bold_font_size", "italics_font_size"]:
+				hl.add_theme_font_size_override(k, UI.fs_cap(12))
 			hl.custom_minimum_size.x = card_w
 			col.add_child(hl)
 		_offers_row.add_child(col)
