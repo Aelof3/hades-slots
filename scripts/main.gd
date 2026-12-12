@@ -85,10 +85,20 @@ func show_screen(name: String, args: Dictionary = {}) -> void:
 ## Like show_screen, but the old screen burns away through drifting smoke
 ## (the cutscene dissolve, with a ghostly violet edge) revealing the new one.
 ## Reduced motion: a plain cross-fade.
+## True while a screen transition plays: all input waits (a second key
+## press must not land on the new screen's focused button mid-burn).
+var _transitioning := false
+
+func _input(event: InputEvent) -> void:
+	if _transitioning and (event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch \
+			or event is InputEventJoypadButton or event is InputEventAction):
+		get_viewport().set_input_as_handled()
+
 func transition_to(name: String, args: Dictionary = {}, dur: float = 1.1) -> void:
 	if DisplayServer.get_name() == "headless":
 		show_screen(name, args)
 		return
+	_transitioning = true
 	await RenderingServer.frame_post_draw
 	var snap := ImageTexture.create_from_image(get_viewport().get_texture().get_image())
 	show_screen(name, args)
@@ -114,7 +124,9 @@ func transition_to(name: String, args: Dictionary = {}, dur: float = 1.1) -> voi
 		veil.material = m
 		tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 1.0, 0.0, dur) \
 			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tw.tween_callback(layer.queue_free)
+	tw.tween_callback(func() -> void:
+		layer.queue_free()
+		_transitioning = false)
 
 ## Routes to the right screen for the current run phase.
 func go_to_run() -> void:

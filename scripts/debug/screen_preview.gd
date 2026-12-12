@@ -33,6 +33,19 @@ func _run() -> void:
 	await snap("splash")
 	if OS.get_cmdline_user_args().has("--transition"):
 		main.transition_to("menu")
+		if OS.get_cmdline_user_args().has("--mash"):
+			for k in 2:
+				await wait(0.15)
+				for pr in [true, false]:
+					var key := InputEventKey.new()
+					key.keycode = KEY_SPACE
+					key.physical_keycode = KEY_SPACE
+					key.pressed = pr
+					Input.parse_input_event(key)
+			await wait(2.0)
+			print("MASHDBG screen after mashing Space: %s" % main.current_name)
+			get_tree().quit()
+			return
 		for k in 4:
 			await wait(0.27)
 			await snap("transition_%d" % k)
@@ -171,6 +184,48 @@ func _run() -> void:
 		Input.parse_input_event(back)
 		await wait(0.5)
 		print("TOUCHDBG back again: now on %s" % main.current_name)
+		get_tree().quit()
+		return
+	if OS.get_cmdline_user_args().has("--wheelprobe"):
+		for scr: String in ["tileset", "codex"]:
+			main.show_screen(scr, {"back": "menu"})
+			await wait(0.8)
+			var g: Node = main.current
+			g.call("_open", "machine" if scr == "tileset" else "tiles")
+			await wait(0.4)
+			var sc: ScrollContainer = g.get("_scroll")
+			var at := sc.get_global_rect().get_center()
+			var mv := InputEventMouseMotion.new()
+			mv.position = at
+			mv.global_position = at
+			get_viewport().push_input(mv)
+			await get_tree().process_frame
+			print("WHEELDBG %s hovered=%s path=%s" % [scr, get_viewport().gui_get_hovered_control(), get_viewport().gui_get_hovered_control().get_path() if get_viewport().gui_get_hovered_control() else ""])
+			for k in 3:
+				for pressed in [true, false]:
+					var wb := InputEventMouseButton.new()
+					wb.button_index = MOUSE_BUTTON_WHEEL_DOWN
+					wb.pressed = pressed
+					wb.position = at
+					wb.global_position = at
+					get_viewport().push_input(wb)
+				await get_tree().process_frame
+			await wait(0.3)
+			print("WHEELDBG %s scroll_vertical=%d" % [scr, sc.scroll_vertical])
+		get_tree().quit()
+		return
+	if OS.get_cmdline_user_args().has("--scrollprobe"):
+		for scr: String in ["tileset", "codex", "underworld", "achievements"]:
+			main.show_screen(scr, {"back": "menu"})
+			await wait(0.6)
+			var g: Node = main.current
+			for ch: Array in g.get("chapters"):
+				g.call("_open", String(ch[0]))
+				await wait(0.4)
+				var sc: ScrollContainer = g.get("_scroll")
+				var bar := sc.get_v_scroll_bar()
+				var grid: Control = g.get("_grid")
+				print("SCROLLDBG %s/%s scroll=%s grid=%s parent_ok=%s max=%d page=%d visible=%s" % [scr, ch[0], sc.size, grid.size, grid.get_parent() == sc, bar.max_value, bar.page, bar.visible])
 		get_tree().quit()
 		return
 	if OS.get_cmdline_user_args().has("--toll"):
