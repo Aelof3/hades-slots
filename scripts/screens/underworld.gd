@@ -160,7 +160,7 @@ func _unlock_card(uid: String, u: Dictionary) -> void:
 			var l := UI.heading(t, 14 if t.begins_with("RANK") or t == "UNLOCK" else 13, UI.GOLD if not b.disabled else Color("#9d90bd"))
 			l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			l.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			UI.fit_width(l, b.custom_minimum_size.x - 28.0)
+			UI.fit_width(l, b.custom_minimum_size.x - 40.0)
 			lines.add_child(l)
 		b.add_child(lines)
 		b.tooltip_text = "%d Legacy" % next

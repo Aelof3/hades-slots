@@ -1,0 +1,17 @@
+[remap]
+
+importer="font_data_bmfont"
+type="FontFile"
+uid="uid://s45r0nqtmtd1"
+path="res://.godot/imported/underworld_font.fnt-4897a1f254c57da375bd710ee0831145.fontdata"
+
+[deps]
+
+source_file="res://assets/fonts/underworld_font.fnt"
+dest_files=["res://.godot/imported/underworld_font.fnt-4897a1f254c57da375bd710ee0831145.fontdata"]
+
+[params]
+
+fallbacks=[]
+compress=true
+scaling_mode=2

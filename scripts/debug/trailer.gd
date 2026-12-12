@@ -83,6 +83,8 @@ func _caption(text: String, style: String, hold: float, color: Color = Color("#f
 	var newest := _overlay.get_child(_overlay.get_child_count() - 1)
 	if newest is Label:
 		newest.set_meta("cap_y", y)
+		if style != "whisper":
+			UI.use_display(newest)   # carved letters for the big captions
 
 ## A big win's lines: a couple of straight rows plus every special pattern
 ## the machine can show (serpent, valley, crown, ...), each its own shade.
