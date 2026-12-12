@@ -23,6 +23,9 @@ func wait(s: float) -> void:
 func _run() -> void:
 	Persist.settings["master"] = 0.1
 	Persist.settings["tutorial_done"] = true
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--text="):
+			Persist.settings["text_scale"] = float(a.substr(7))
 	Prefs.apply_all()
 	await wait(2.6)
 	await snap("splash")
@@ -95,6 +98,25 @@ func _run() -> void:
 		await wait(1.5)
 		print("TOUCHDBG swipe-up nudge: nudges %d -> %d" % [n0, SpinResolver.nudges_left(Game.run)])
 		await snap("touch_after_gestures")
+		# Tap assist: a tap 14 px below the Back plate still presses it.
+		main.show_screen("codex")
+		await wait(0.6)
+		var bb: Button = main.current.get("_back_btn")
+		var miss := Vector2(bb.get_global_rect().get_center().x, bb.get_global_rect().end.y + 14)
+		hold.call(miss)
+		await get_tree().process_frame
+		lift.call(miss)
+		await wait(0.5)
+		print("TOUCHDBG tap just below Back: now on %s" % main.current_name)
+		main.show_screen("codex")
+		await wait(0.6)
+		var bb2: Button = main.current.get("_back_btn")
+		var hit := bb2.get_global_rect().get_center()
+		hold.call(hit)
+		await get_tree().process_frame
+		lift.call(hit)
+		await wait(0.5)
+		print("TOUCHDBG tap ON Back: now on %s" % main.current_name)
 		# Back closes a dialog first, then leaves the screen.
 		main.show_screen("saves")
 		await wait(0.6)

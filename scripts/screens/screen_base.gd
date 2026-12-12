@@ -22,13 +22,14 @@ func chrome(title: String, subtitle: String = "") -> Control:
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(holder)
 	var canvas := Control.new()
-	canvas.custom_minimum_size = Vector2(1280, 720)
+	var w := design_w()
+	canvas.custom_minimum_size = Vector2(w, 720)
 	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(canvas)
 	# Title banner, centred (long titles widen it both ways).
 	var top := CenterContainer.new()
 	top.position = Vector2(0, 8)
-	top.size = Vector2(1280, 54)
+	top.size = Vector2(w, 54)
 	top.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var banner := PanelContainer.new()
 	banner.add_theme_stylebox_override("panel", UI.sbox("setup/title_banner", Color.WHITE, Vector4(30, -2, 30, 0)))
@@ -40,7 +41,7 @@ func chrome(title: String, subtitle: String = "") -> Control:
 		var sub := UI.label(subtitle, 17, Color("#d8cdee"))
 		sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		sub.position = Vector2(200, 72)
-		sub.size = Vector2(880, 26)
+		sub.size = Vector2(w - 400, 26)
 		canvas.add_child(sub)
 	var back := UI.button("BACK", go_back)
 	plate_button(back, "setup/back_button", 17)
@@ -52,6 +53,15 @@ func chrome(title: String, subtitle: String = "") -> Control:
 	return canvas
 
 var _back_btn: Button
+## Wide screens (the grimoires) stretch their canvas across wider-than-16:9
+## displays (phones), up to MAX_W, instead of staying 1280 wide.
+var wide := false
+const MAX_W := 1680.0
+
+func design_w() -> float:
+	if not wide:
+		return 1280.0
+	return clampf(floorf(get_viewport_rect().size.x), 1280.0, MAX_W)
 
 ## Skins a button with one of the screen-sheet plates.
 func plate_button(b: Button, piece: String, size: int) -> void:
@@ -74,7 +84,7 @@ func build(title: String, width: int = 1000, subtitle: String = "") -> void:
 	var canvas := chrome(title, subtitle)
 	var page := PanelContainer.new()
 	page.add_theme_stylebox_override("panel", UI.sbox("setup/briefing_panel", Color.WHITE, Vector4(16, 22, 12, 12)))
-	page.position = Vector2((1280 - width) * 0.5, 112)
+	page.position = Vector2((design_w() - width) * 0.5, 112)
 	page.size = Vector2(width, 584)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED

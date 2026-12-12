@@ -44,7 +44,7 @@ func setup(args: Dictionary) -> void:
 	if not OS.has_feature("mobile"):
 		body.add_child(fs_row)
 	_slider("UI scale", "ui_scale", 0.75, 1.5, 0.05)
-	_slider("Text size", "text_scale", 0.85, 1.4, 0.05)
+	_slider("Text size", "text_scale", 0.85, 1.7, 0.05)
 	_h("Accessibility")
 	_check("Reduced motion", "reduced_motion")
 	_check("Reduced flashing", "reduced_flashes")

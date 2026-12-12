@@ -35,7 +35,11 @@ const DEFAULT_PROFILE := {
 }
 
 func _ready() -> void:
+	var fresh := not FileAccess.file_exists(SETTINGS_PATH)
 	settings = _load_dict(SETTINGS_PATH, DEFAULT_SETTINGS)
+	if fresh and OS.has_feature("mobile"):
+		# Phones: the 1280x720 layout is a few inches tall, so text starts larger.
+		settings["text_scale"] = 1.4
 	_use_slot(clampi(int(settings.get("slot", 1)), 1, SLOTS))
 
 ## Time played on the thread in use (profile.playtime, seconds) ticks while
