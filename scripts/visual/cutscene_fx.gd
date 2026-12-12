@@ -28,13 +28,13 @@ var _calm := false
 ## Particle count multiplier (backdrops behind Hades run lighter).
 var density := 1.0
 
-const COUNTS := {"rain": 180, "rain_light": 80, "dust": 70, "bubbles": 45, "souls": 16, "embers": 120,
+const COUNTS := {"rain": 320, "rain_light": 150, "dust": 70, "bubbles": 45, "souls": 16, "embers": 120,
 	"smoke": 16, "ash": 150, "snow": 110, "spray": 70, "petals": 40, "sparks": 60, "mist": 12, "gas": 12, "water": 45}
 
 ## Post kinds -> their uniform in cutscene_post.gdshader.
 const POST := {"heat": "heat", "caustics": "caustics", "lens_rain": "lens_rain", "shockwave": "shock",
 	"firelight": "firelight", "smoke_drift": "smoke", "fever": "fever", "ghost": "ghost", "grief": "grief",
-	"film": "film", "aberration": "aberr", "bloom": "bloom", "lightshafts": "rays"}
+	"film": "film", "aberration": "aberr", "bloom": "bloom", "lightshafts": "rays", "rainfall": "rainfall"}
 
 var _post: ColorRect = null
 var _next_shock := 0.6
@@ -57,6 +57,10 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 			_parts[k] = arr
 	_next_strike = _rng.randf_range(0.8, 2.5)
 	var post_kinds: Array = kinds.filter(func(k: String) -> bool: return POST.has(k))
+	# Rainy shots also get rain streaks in the picture itself.
+	var rainy := kinds.has("rain") or kinds.has("rain_light") or kinds.has("lens_rain")
+	if rainy and not post_kinds.has("rainfall"):
+		post_kinds.append("rainfall")
 	if not post_kinds.is_empty():
 		# One full-frame pass that reworks whatever is behind it (the snapshot
 		# and the particles drawn so far), over the picture, under the captions.
@@ -304,7 +308,7 @@ func _draw() -> void:
 				var v: Vector2 = d["v"]
 				lines.append(p)
 				lines.append(p + v * 0.022)
-				var c := Color(0.75, 0.8, 0.95, 0.32 if k == "rain" else 0.2)
+				var c := Color(0.75, 0.8, 0.95, 0.16 if k == "rain" else 0.1)
 				cols.append(c)
 				cols.append(c)
 			draw_multiline_colors(lines, cols, 1.0)

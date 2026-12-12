@@ -7,6 +7,15 @@ extends Control
 ## Prompts with `button` show a Continue button instead of waiting for an action.
 
 signal next_pressed
+signal skip_pressed
+
+## Shows a "Skip tutorial" button beside Continue (optional tours).
+var skippable := false:
+	set(v):
+		skippable = v
+		if _skip != null:
+			_skip.visible = v
+var _skip: Button
 
 var _panel: PanelContainer
 var _text: RichTextLabel
@@ -32,8 +41,15 @@ func _ready() -> void:
 	_btn = UI.button("Continue", func() -> void:
 		Sfx.play("ui")
 		next_pressed.emit(), 160)
-	_btn.size_flags_horizontal = Control.SIZE_SHRINK_END
-	v.add_child(_btn)
+	var row := UI.hbox(8)
+	row.alignment = BoxContainer.ALIGNMENT_END
+	_skip = UI.button("Skip tutorial", func() -> void:
+		Sfx.play("ui")
+		skip_pressed.emit(), 160)
+	_skip.visible = skippable
+	row.add_child(_skip)
+	row.add_child(_btn)
+	v.add_child(row)
 	_panel.add_child(v)
 	_panel.mouse_filter = Control.MOUSE_FILTER_STOP
 	add_child(_panel)
