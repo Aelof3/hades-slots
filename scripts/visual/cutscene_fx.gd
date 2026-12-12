@@ -69,10 +69,12 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 		kinds = kinds + ["sandhaze", "grit"]
 	if kinds.has("dust_heavy") and not kinds.has("dust"):
 		kinds = kinds + ["dust"]
+	if kinds.has("gas_heavy") and not kinds.has("gas"):
+		kinds = kinds + ["gas"]
 	for k: String in kinds:
 		if COUNTS.has(k):
 			var arr: Array = []
-			var mult := 3.0 if k == "dust" and kinds.has("dust_heavy") else 1.0
+			var mult := 3.0 if (k == "dust" and kinds.has("dust_heavy")) or (k == "gas" and kinds.has("gas_heavy")) else 1.0
 			for i in int(int(COUNTS[k]) * density * mult) / (2 if _calm else 1):
 				arr.append(_spawn(k, true))
 			_parts[k] = arr
@@ -98,6 +100,7 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 			_ray_uv = sun_uv if sun_uv.x >= 0.0 else _brightest(picture)
 			m.set_shader_parameter("rays", sun_strength)
 			m.set_shader_parameter("ray_c", _ray_uv)
+			m.set_shader_parameter("ray_r", _sun_r)
 		_post.material = m
 		add_child(_post)
 
@@ -177,6 +180,13 @@ func _brightest(tex: Texture2D) -> Vector2:
 				sum += Vector2(x + 0.5, y + 0.5) * w
 				wsum += w
 	var c := sum / wsum if wsum > 0.0 else Vector2(bx + 0.5, by + 0.5)
+	# The disc's size: the bright area as a circle, in picture heights.
+	var area := 0
+	for y in range(maxi(0, by - r), mini(H, by + r + 1)):
+		for x in range(maxi(0, bx - r), mini(W, bx + r + 1)):
+			if img.get_pixel(x, y).get_luminance() >= best - 0.1:
+				area += 1
+	_sun_r = clampf(sqrt(float(area) / PI) / H, 0.012, 0.12)
 	return Vector2(c.x / W, c.y / H)
 
 var _ray_uv := Vector2(-1, -1)
@@ -188,6 +198,7 @@ var focus_points: Array = []
 ## brightest spot is not it (a white facade, say). Else it is detected.
 var sun_uv := Vector2(-1, -1)
 var sun_strength := 1.0
+var _sun_r := 0.03          # the light source's radius, in picture heights
 var fires: Array = []
 ## Lamps and lanterns: the same flickering light, but no embers.
 var lamps: Array = []
@@ -362,6 +373,8 @@ func _process(delta: float) -> void:
 		m.set_shader_parameter("clock", _t)
 		if ray_picture != null and _ray_uv.x >= 0.0:
 			m.set_shader_parameter("ray_c", _ray_screen())
+			var edge := _pic_local(_ray_uv + Vector2(0.0, _sun_r))
+			m.set_shader_parameter("ray_r", (edge - _pic_local(_ray_uv)).length() / maxf(1.0, size.y))
 		m.set_shader_parameter("aspect", vs.x / maxf(1.0, vs.y))
 		m.set_shader_parameter("grief_t", clampf(_t / 9.0, 0.0, 1.0))
 		if kinds.has("shockwave") and not _calm:

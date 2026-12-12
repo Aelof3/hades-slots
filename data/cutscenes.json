@@ -726,7 +726,10 @@
      "ash",
      "heat",
      "shockwave",
-     "aberration"
+     "aberration",
+     "sandhaze",
+     "dust_heavy",
+     "dusthaze"
     ],
     "focus": [
      0.57,
@@ -738,7 +741,8 @@
     "text": "Waves up to thirty metres high sweep the coasts of Java and Sumatra.",
     "fx": [
      "spray",
-     "quake"
+     "quake",
+     "rain_light"
     ]
    },
    {
@@ -746,7 +750,9 @@
     "text": "Ships are carried inland, and rafts of pumice drift across the ocean.",
     "fx": [
      "mist",
-     "water"
+     "water",
+     "dust",
+     "dusthaze"
     ]
    },
    {
@@ -770,7 +776,8 @@
     "fx": [
      "smoke",
      "dust",
-     "film"
+     "film",
+     "dusthaze"
     ]
    },
    {
@@ -781,6 +788,13 @@
      "mist",
      "lens_rain",
      "film"
+    ],
+    "lamps": [
+     [
+      0.893,
+      0.474,
+      0.5
+     ]
     ]
    },
    {
@@ -812,7 +826,15 @@
     "fx": [
      "gas",
      "mist",
-     "film"
+     "film",
+     "gas_heavy"
+    ],
+    "lamps": [
+     [
+      0.087,
+      0.425,
+      0.45
+     ]
     ]
    },
    {
