@@ -51,6 +51,7 @@ static func pattern_row(pattern: String, c: int, cols: int, rows: int) -> int:
 		return -1
 	match pattern:
 		"serpent":
+			@warning_ignore("integer_division")
 			var top := maxi(0, (rows - 2) / 2)
 			return top + c % 2
 		"descent":

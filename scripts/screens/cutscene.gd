@@ -450,6 +450,7 @@ func _to_toll() -> void:
 	tw.tween_method(func(x: float) -> void:
 		var val := int(round(x))
 		num.text = UI.big(val)
+		@warning_ignore("integer_division")
 		if val - int(last[0]) >= maxi(1, total / 40):
 			last[0] = val
 			Sfx.play("tick", 0.8 + 0.6 * float(val) / maxf(1.0, total)), 0.0, float(total), 2.2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)

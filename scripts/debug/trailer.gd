@@ -117,6 +117,7 @@ func _build_timeline() -> void:
 	if is_equal_approx(_end, END):
 		_end = TRAILER_END
 	# Everything unlocked, so every screen has something to show (in memory).
+	@warning_ignore("static_called_on_instance")
 	Persist.profile = Persist.test_profile()
 	for f: String in Persist.THREAD_FLAGS:
 		Persist.profile[f] = true
@@ -392,10 +393,10 @@ func _build_timeline() -> void:
 	# Play the Odds: the real screens.
 	_cap(B(97), "PLAY THE ODDS", "slam", 1.4, GOLD, 640, 54)
 	at(B(97), func() -> void:
-		var t := _screen("res://scripts/screens/tileset_screen.gd", {"back": "menu", "page": "machine"}, 1.07, 2.6))
+		_screen("res://scripts/screens/tileset_screen.gd", {"back": "menu", "page": "machine"}, 1.07, 2.6))
 	_cap(B(101), "BUILD YOUR TILESET", "slam", 1.2, Color("#e8dcff"), 640, 50)
 	at(B(101), func() -> void:
-		var t := _screen("res://scripts/screens/tileset_screen.gd", {"back": "menu", "page": "tiles"}, 1.06, 2.4))
+		_screen("res://scripts/screens/tileset_screen.gd", {"back": "menu", "page": "tiles"}, 1.06, 2.4))
 	# 64.55 HIT: the machines parade.
 	_cap(64.55, "21 MACHINES", "slam", 1.0, GOLD, 640, 56)
 	at(64.55, func() -> void:

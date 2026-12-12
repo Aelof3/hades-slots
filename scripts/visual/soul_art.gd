@@ -59,6 +59,7 @@ static var _quv := PackedVector2Array()
 ## Index / UV lists for `n` quads (grown on demand, sliced per call).
 static func _quad_indices(n: int) -> PackedInt32Array:
 	while _qidx.size() < n * 6:
+		@warning_ignore("integer_division")
 		var b := (_qidx.size() / 6) * 4
 		_qidx.append_array(PackedInt32Array([b, b + 1, b + 2, b, b + 2, b + 3]))
 	return _qidx.slice(0, n * 6)
