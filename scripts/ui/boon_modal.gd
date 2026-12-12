@@ -48,17 +48,19 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 		b.button_down.connect(face.press_look)
 		b.button_up.connect(lit)
 		b.ready.connect(lit)
-	# Crest gem on the card's top edge, tinted by rarity (drawn separately so it never stretches).
-	var crest := TextureRect.new()
-	crest.texture = UI.ui_tex("card_crest")
-	crest.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	crest.modulate = Color.WHITE.lerp(rc, 0.55)
-	crest.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
-	crest.offset_left = -crest.texture.get_width() / 2.0
-	crest.offset_right = crest.texture.get_width() / 2.0
-	crest.offset_top = 0
-	crest.offset_bottom = crest.texture.get_height()
+	# Crest gem on the card's top edge, tinted by rarity (drawn separately so it
+	# never stretches). Plain cards only: family faces carry their own emblem
+	# (creating it unconditionally orphaned one TextureRect per family card).
 	if not face_on:
+		var crest := TextureRect.new()
+		crest.texture = UI.ui_tex("card_crest")
+		crest.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		crest.modulate = Color.WHITE.lerp(rc, 0.55)
+		crest.set_anchors_and_offsets_preset(Control.PRESET_CENTER_TOP)
+		crest.offset_left = -crest.texture.get_width() / 2.0
+		crest.offset_right = crest.texture.get_width() / 2.0
+		crest.offset_top = 0
+		crest.offset_bottom = crest.texture.get_height()
 		b.add_child(crest)
 	var v := UI.vbox(3 if compact else 6)
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
