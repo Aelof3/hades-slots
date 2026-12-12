@@ -46,6 +46,7 @@ func chrome(title: String, subtitle: String = "") -> Control:
 		sub.position = Vector2(200, 72)
 		sub.size = Vector2(w - 400, 26)
 		UI.fit_width(sub, w - 400)
+		sub.size = Vector2(w - 400, 26)   # keep the full width: centred under the title
 		canvas.add_child(sub)
 	var back := UI.button("BACK", go_back)
 	plate_button(back, "setup/back_button", 17)
