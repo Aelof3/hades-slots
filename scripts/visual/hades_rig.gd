@@ -102,6 +102,10 @@ void fragment() {
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# Drawn at ~0.6x: smooth, mipmapped sampling (mipmaps on in the parts'
+	# .import files; art smoothed by tools/smooth_hades.sh) instead of the
+	# project's nearest filter, which made him look pixelated.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	size = Vector2(1536, 1024)
 	aura_color = rest_aura()
 	if Abyss.slot_on(Persist.profile, "hades_glow"):
