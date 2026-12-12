@@ -74,6 +74,8 @@ func setup(_args: Dictionary) -> void:
 	_build_info_panel()
 	_build_score_panel()
 	_build_buttons()
+	stage.resized.connect(_fit_edges)
+	_fit_edges.call_deferred()
 	Game.state_changed.connect(_on_state_changed)
 	Sfx.track(Sfx.run_track(Game.run))
 	if Game.run == null:
@@ -164,6 +166,7 @@ func _build_top_bar() -> void:
 		_grace_lbl.size_flags_stretch_ratio = 1.25
 	var p := _panel_at(h, Vector2(4, 2), Vector2(1272, 44), "hud/status_rail")
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
+	_rail = p
 	_bar = SoulBar.new()
 	_bar.position = Vector2(300, 64 if Touch.enabled else 50)
 	_bar.size = Vector2(694, 40)
@@ -384,7 +387,7 @@ func _build_buttons() -> void:
 	_spin_btn.size = Vector2(300, 62)
 	# Larger text makes the plate taller: keep its bottom edge where it sits.
 	_spin_btn.resized.connect(func() -> void:
-		_spin_btn.position.y = 702.0 - _spin_btn.size.y
+		_spin_btn.position.y = 702.0 + _slack.y - _spin_btn.size.y
 		_spin_btn.position.x = 650.0 - _spin_btn.size.x * 0.5)
 	_spin_btn.pressed.connect(_on_spin_pressed)
 	hud.add_child(_spin_btn)
@@ -403,6 +406,25 @@ func _build_buttons() -> void:
 		for btn: Button in [_wager_btn, _collect_btn]:
 			btn.position.y = 630
 			btn.size.y = 72
+
+var _rail: PanelContainer
+## Room (design px) between the 1280x720 canvas and the screen's top (x) and
+## bottom (y) edges: taller screens such as 4:3 iPads have it to spare.
+var _slack := Vector2.ZERO
+
+## Pins the status rail and sidebar to the top of the screen and the spin
+## plates to the bottom, so taller screens uncramp the HUD; Hades, the
+## machine and the gates stay centred with the canvas.
+func _fit_edges() -> void:
+	if stage == null or stage.canvas == null:
+		return
+	var top := maxf(0.0, stage.canvas.position.y)
+	_slack = Vector2(top, maxf(0.0, stage.size.y - top - Stage.DESIGN.y))
+	_rail.position.y = 2.0 - _slack.x
+	_spin_btn.position.y = 702.0 + _slack.y - _spin_btn.size.y
+	for btn: Button in [_wager_btn, _collect_btn]:
+		btn.position.y = (630.0 if Touch.enabled else 650.0) + _slack.y
+	_queue_stack()
 
 ## The big plate's label: its size (growing a little with the text size),
 ## shrunk if needed to stay between the plate's end ornaments.
@@ -608,8 +630,10 @@ func _refresh_buttons() -> void:
 		_spin_btn.text = "COLLECT & SPIN" if spins_after else "COLLECT"
 		_fit_spin(22 if spins_after else 28)
 	else:
-		_spin_btn.text = "OVERTIME SPIN" if bool(rnd.counters.get("overtime", false)) else "SPIN"
-		_fit_spin(24 if bool(rnd.counters.get("overtime", false)) else 30)
+		# OVERTIME SPIN only once the player chose "Keep spinning".
+		var kept := bool(rnd.counters.get("overtime_kept", false))
+		_spin_btn.text = "OVERTIME SPIN" if kept else "SPIN"
+		_fit_spin(24 if kept else 30)
 	_spin_btn.tooltip_text = "Spin the wheels [%s]. A pending result is collected first." % Prefs.key_label("spin")
 	_spin_btn.disabled = not can_act or (not pending and left <= 0)
 	var score := int(rnd.pending.get("score", 0)) if pending else 0
@@ -632,9 +656,9 @@ func _refresh_buttons() -> void:
 	if Touch.enabled:
 		_wager_btn.text = "WAGER x%d\n%d%%" % [SpinResolver.wager_multiplier(r), odds] if odds > 0 else "NO WAGER"
 		if overtime_idle:
-			_collect_btn.text = "BANK SPINS"
+			_collect_btn.text = "CLOSE THE\nJUDGMENT"
 		elif pending:
-			_collect_btn.text = "BANK +%s" % UI.short(score) if score >= 0 else "TAKE %s" % UI.short(score)
+			_collect_btn.text = "COLLECT\n+%s" % UI.short(score) if score >= 0 else "ACCEPT\n%s" % UI.short(score)
 	# The side plates keep their 192 px slots either side of the big plate.
 	for sb2: Button in [_wager_btn, _collect_btn]:
 		UI.fit_width(sb2, 192.0 - 30.0)
@@ -686,8 +710,8 @@ func _stack_side() -> void:
 		return
 	# The objective sits under the status rail, the tools tray at the bottom,
 	# and the Verdict fills the column between them (as in the HUD design).
-	var top := 76.0 if Touch.enabled else 50.0
-	var bottom := 708.0
+	var top := (76.0 if Touch.enabled else 50.0) - _slack.x
+	var bottom := 708.0 - _slack.x
 	for p: PanelContainer in [_info_panel, _agency_panel]:
 		p.size = Vector2(SIDE_W, 0)
 		p.size = Vector2(SIDE_W, p.get_combined_minimum_size().y)
@@ -1539,6 +1563,8 @@ func _ask_overtime() -> void:
 		_clear_overlay()
 		stage.impact.caption("OVERTIME", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
 		Sfx.play("horn")
+		Game.keep_overtime()
+		_refresh()
 		_spin_btn.grab_focus.call_deferred(), 250))
 	v.add_child(h)
 	UI.center_in(o, UI.skinned(v, "modal_frame"))
