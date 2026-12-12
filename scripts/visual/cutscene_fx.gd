@@ -75,7 +75,8 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 		for k: String in post_kinds:
 			m.set_shader_parameter(String(POST[k]), 1.0)
 		if (kinds.has("lightshafts") or kinds.has("godrays")) and picture != null:
-			m.set_shader_parameter("ray_c", _brightest(picture))
+			_ray_uv = _brightest(picture)
+			m.set_shader_parameter("ray_c", _ray_uv)
 		_post.material = m
 		add_child(_post)
 
@@ -122,22 +123,60 @@ func _sky_at(px: float, w: float) -> float:
 	return _sky[clampi(int(px / maxf(1.0, w) * SKY_COLS), 0, SKY_COLS - 1)]
 
 ## Where the light comes from: the brightest spot in the picture's upper part.
+## Where the light comes from, in picture UV: the centre of the brightest
+## blob (the whole sun disc, not its hottest rim) in the upper part.
 func _brightest(tex: Texture2D) -> Vector2:
 	var img := tex.get_image()
 	if img == null:
 		return Vector2(0.5, 0.2)
 	if img.is_compressed():
 		img.decompress()
-	img.resize(48, 27, Image.INTERPOLATE_BILINEAR)
+	const W := 128
+	const H := 72
+	img.resize(W, H, Image.INTERPOLATE_BILINEAR)
 	var best := -1.0
-	var at := Vector2(0.5, 0.2)
-	for y in int(27 * 0.75):
-		for x in 48:
+	var bx := 0
+	var by := 0
+	for y in int(H * 0.75):
+		for x in W:
 			var l := img.get_pixel(x, y).get_luminance()
 			if l > best:
 				best = l
-				at = Vector2((x + 0.5) / 48.0, (y + 0.5) / 27.0)
-	return at
+				bx = x
+				by = y
+	# Weighted centre of the bright pixels around the hottest one.
+	var sum := Vector2.ZERO
+	var wsum := 0.0
+	var r := 14
+	for y in range(maxi(0, by - r), mini(H, by + r + 1)):
+		for x in range(maxi(0, bx - r), mini(W, bx + r + 1)):
+			var l := img.get_pixel(x, y).get_luminance()
+			if l >= best - 0.1:
+				var w := l - (best - 0.1)
+				sum += Vector2(x + 0.5, y + 0.5) * w
+				wsum += w
+	var c := sum / wsum if wsum > 0.0 else Vector2(bx + 0.5, by + 0.5)
+	return Vector2(c.x / W, c.y / H)
+
+var _ray_uv := Vector2(-1, -1)
+## The picture the light source sits in (set by the cutscene): the shafts
+## follow its crop, Ken Burns zoom and drift every frame.
+var ray_picture: TextureRect = null
+
+func _ray_screen() -> Vector2:
+	var pic := ray_picture
+	if pic == null or not is_instance_valid(pic) or pic.texture == null or _ray_uv.x < 0.0:
+		return _ray_uv
+	var ts := Vector2(pic.texture.get_size())
+	var sz := pic.size
+	var k := maxf(sz.x / ts.x, sz.y / ts.y)   # STRETCH_KEEP_ASPECT_COVERED
+	var uv := _ray_uv
+	if pic.flip_h:
+		uv.x = 1.0 - uv.x
+	var local := (sz - ts * k) * 0.5 + uv * ts * k
+	var world := pic.get_global_transform() * local
+	var mine := get_global_transform().affine_inverse() * world
+	return mine / size
 
 
 
@@ -242,6 +281,8 @@ func _process(delta: float) -> void:
 		# Follows the layer's fade (a screen-reading rect ignores modulate).
 		m.set_shader_parameter("fade", modulate.a * (0.5 if _calm else 1.0))
 		m.set_shader_parameter("clock", _t)
+		if ray_picture != null and _ray_uv.x >= 0.0:
+			m.set_shader_parameter("ray_c", _ray_screen())
 		m.set_shader_parameter("aspect", vs.x / maxf(1.0, vs.y))
 		m.set_shader_parameter("grief_t", clampf(_t / 9.0, 0.0, 1.0))
 		if kinds.has("shockwave") and not _calm:
