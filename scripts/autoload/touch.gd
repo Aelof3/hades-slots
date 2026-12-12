@@ -40,6 +40,9 @@ var _bubble_label: Label
 var _layer: CanvasLayer
 var _bubble_tw: Tween
 var _shift := Vector2.ZERO    # tap-assist offset applied until the release
+## A swipe handler sets this when it acted on the swipe; only then is the
+## release swallowed (scroll lists and everything else see it normally).
+var swipe_used := false
 
 func _ready() -> void:
 	enabled = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or OS.get_cmdline_user_args().has("--touch")
@@ -91,8 +94,10 @@ func _track(event: InputEvent, left: bool) -> bool:
 		_down = false
 		var d := mb.position - _start
 		if not _fired and d.length() >= SWIPE_MIN and Time.get_ticks_msec() - _start_ms <= int(SWIPE_TIME * 1000.0):
+			swipe_used = false
 			swiped.emit(_start, d)
-			return true
+			if swipe_used:
+				return true
 		if _fired:
 			_fired = false
 			return true

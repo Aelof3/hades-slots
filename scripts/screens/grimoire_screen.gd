@@ -154,6 +154,14 @@ func _open(id: String) -> void:
 	# Fill the grid detached from the tree: layout runs once, not per card.
 	_scroll.remove_child(_grid)
 	_fill_page(id)
+	# Room after the last row (see ScreenBase._pad_scroll_end).
+	if _grid.columns == 2 and _grid.get_child_count() % 2 == 1:
+		_grid.add_child(Control.new())
+	for k in _grid.columns:
+		var pad := Control.new()
+		pad.custom_minimum_size = Vector2(0, 72 if Touch.enabled else 24)
+		pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		_grid.add_child(pad)
 	_apply_filter()
 	_scroll.add_child(_grid)
 

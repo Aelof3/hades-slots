@@ -44,7 +44,13 @@ func apply_all() -> void:
 		var is_fs := mode == DisplayServer.WINDOW_MODE_FULLSCREEN or mode == DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN
 		if want_fs != is_fs:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if want_fs else DisplayServer.WINDOW_MODE_WINDOWED)
-	get_tree().root.content_scale_factor = float(s("ui_scale"))
+	# Every screen is laid out on a fixed 1280x720 canvas, so the content
+	# scale stays 1 (a larger one cut screens off); Text size is the setting
+	# for readability. Saves that changed it are put back.
+	get_tree().root.content_scale_factor = 1.0
+	if float(s("ui_scale")) != 1.0:
+		Persist.settings["ui_scale"] = 1.0
+		Persist.save_settings()
 	if OS.has_feature("mobile"):
 		# 120 Hz phones would draw every animation twice as often for little
 		# gain; 60 fps keeps them cooler and saves battery.
