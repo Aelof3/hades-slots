@@ -22,27 +22,16 @@ func setup(args: Dictionary) -> void:
 		opt.add_item(String(Sfx.REEL_PRESETS[keys[i]]), i)
 		if keys[i] == Sfx.reel_preset():
 			opt.select(i)
-	opt.custom_minimum_size.x = 220
+	opt.custom_minimum_size = Vector2(280, 60) if Touch.enabled else Vector2(220, 0)
 	opt.item_selected.connect(func(i: int) -> void:
 		Prefs.set_value("reel_sound", String(keys[i]))
 		_preview_reel())
 	rs_row.add_child(opt)
 	rs_row.add_child(UI.button("Preview", _preview_reel, 120))
 	body.add_child(rs_row)
-	_h("Display")
-	var fs_row := UI.hbox(8)
-	fs_row.add_child(UI.icon_button("btn_fullscreen", func() -> void:
-		Prefs.set_value("fullscreen", not bool(Prefs.s("fullscreen")))
-		main.show_screen("settings", {"back": back_target}), "Toggle fullscreen", 32))
-	var fs_check := CheckButton.new()
-	fs_check.text = "Fullscreen"
-	fs_check.button_pressed = bool(Prefs.s("fullscreen"))
-	fs_check.toggled.connect(func(on: bool) -> void: Prefs.set_value("fullscreen", on))
-	fs_check.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	fs_row.add_child(fs_check)
-	# Phones and tablets are always full screen.
 	if not OS.has_feature("mobile"):
-		body.add_child(fs_row)
+		_h("Display")
+		_fullscreen_row()
 	if UI.TEXT_SCALE_ENABLED:
 		_slider("Text size", "text_scale", 0.85, 1.5, 0.05)
 	_h("Accessibility")
@@ -141,7 +130,7 @@ func _slider(text: String, key: String, lo: float, hi: float, st: float, icon_on
 	if icon_on != "":
 		# Speaker/music icon: click to mute, click again to restore the previous level.
 		var muted := float(Prefs.s(key)) <= 0.001
-		var ib := UI.icon_button(icon_off if muted else icon_on, func() -> void: pass, "Mute / unmute", 32)
+		var ib := UI.icon_button(icon_off if muted else icon_on, func() -> void: pass, "Mute / unmute", 58 if Touch.enabled else 32)
 		ib.pressed.connect(func() -> void:
 			var cur := float(Prefs.s(key))
 			if cur > 0.001:
@@ -154,16 +143,16 @@ func _slider(text: String, key: String, lo: float, hi: float, st: float, icon_on
 		h.add_child(ib)
 	else:
 		var pad := Control.new()
-		pad.custom_minimum_size.x = 32
+		pad.custom_minimum_size.x = 58 if Touch.enabled else 32
 		h.add_child(pad)
 	var l := UI.label(text, 15)
-	l.custom_minimum_size.x = 190
+	l.custom_minimum_size.x = 285 if Touch.enabled else 190
 	h.add_child(l)
 	s.min_value = lo
 	s.max_value = hi
 	s.step = st
 	s.value = float(Prefs.s(key))
-	s.custom_minimum_size = Vector2(300, 24)
+	s.custom_minimum_size = Vector2(520, 64) if Touch.enabled else Vector2(300, 24)
 	var val := UI.label("%.2f" % s.value, 14, UI.DIM)
 	s.value_changed.connect(func(v: float) -> void:
 		val.text = "%.2f" % v)
@@ -178,6 +167,8 @@ func _slider(text: String, key: String, lo: float, hi: float, st: float, icon_on
 func _check(text: String, key: String) -> void:
 	var c := CheckButton.new()
 	c.text = text
+	if Touch.enabled:
+		c.custom_minimum_size.y = 62
 	c.button_pressed = bool(Prefs.s(key))
 	c.toggled.connect(func(on: bool) -> void: Prefs.set_value(key, on))
 	body.add_child(c)
@@ -204,3 +195,16 @@ func _unhandled_input(event: InputEvent) -> void:
 	if _waiting_action != "":
 		return
 	super._unhandled_input(event)
+
+func _fullscreen_row() -> void:
+	var fs_row := UI.hbox(8)
+	fs_row.add_child(UI.icon_button("btn_fullscreen", func() -> void:
+		Prefs.set_value("fullscreen", not bool(Prefs.s("fullscreen")))
+		main.show_screen("settings", {"back": back_target}), "Toggle fullscreen", 32))
+	var fs_check := CheckButton.new()
+	fs_check.text = "Fullscreen"
+	fs_check.button_pressed = bool(Prefs.s("fullscreen"))
+	fs_check.toggled.connect(func(on: bool) -> void: Prefs.set_value("fullscreen", on))
+	fs_check.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	fs_row.add_child(fs_check)
+	body.add_child(fs_row)

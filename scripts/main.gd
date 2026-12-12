@@ -27,6 +27,9 @@ var _ach_queue: Array = []
 var _ach_busy := false
 
 func _ready() -> void:
+	if Touch.enabled:
+		Touch.configure_canvas(self)
+		get_window().size_changed.connect(Touch.configure_canvas.bind(self), CONNECT_DEFERRED)
 	theme = UI.theme()
 	get_viewport().gui_focus_changed.connect(_trap_focus)
 	_toast_box = VBoxContainer.new()
@@ -294,4 +297,3 @@ func _first_focusable(n: Node) -> Control:
 		if deeper != null:
 			return deeper
 	return null
-

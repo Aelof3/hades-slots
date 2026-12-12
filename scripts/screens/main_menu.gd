@@ -29,7 +29,7 @@ func setup(_args: Dictionary) -> void:
 		r.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var shade := ColorRect.new()
 	shade.color = Color(0.02, 0.0, 0.06, 0.45)
-	shade.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(shade)
 	shade.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(shade)
 
@@ -165,6 +165,42 @@ func setup(_args: Dictionary) -> void:
 		plaque.size = plaque.get_combined_minimum_size()
 		plaque.position = lp.position + Vector2((lp.size.x - plaque.size.x) * 0.5, -plaque.size.y * 0.5)
 	_place_plaque = place
+	if Touch.enabled:
+		# Separate primary actions from the library so every row has a full tap area.
+		col.size = Vector2(1240, 690)
+		col.set_anchors_and_offsets_preset(Control.PRESET_CENTER, Control.PRESET_MODE_KEEP_SIZE)
+		logo.position = Vector2(24, 0)
+		var row := 235
+		for action: Button in [cont, begin, dive]:
+			if action == null:
+				continue
+			action.custom_minimum_size = Vector2(480, 76)
+			action.size = action.custom_minimum_size
+			action.position = Vector2(12, row)
+			row += 84
+		for i in grid_btns.size():
+			var btn := grid_btns[i]
+			btn.custom_minimum_size = Vector2(338, 84)
+			btn.size = btn.custom_minimum_size
+			btn.position = Vector2(536 + (i % 2) * 354, 120 + floori(i / 2.0) * 96)
+			for child in btn.get_children():
+				if child is TextureRect:
+					child.position.y = 27
+		foot.position = Vector2(712, 536)
+		foot.size = Vector2(348, 72)
+		star.visible = quit.visible
+		for button in [credits, quit]:
+			button.custom_minimum_size = Vector2(148, 68)
+		lp.anchor_left = 0.5
+		lp.anchor_right = 0.5
+		lp.offset_left = -608
+		lp.offset_right = lp.offset_left + 480
+		lp.offset_bottom = -20
+		lp.offset_top = -20
+		for line in last.get_children():
+			line.clip_text = true
+			line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			line.tooltip_text = line.text
 	Sfx.track("menu")
 
 ## Arrow keys move through the layout as it looks: up/down between rows,

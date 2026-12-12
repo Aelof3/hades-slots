@@ -67,8 +67,8 @@ static func _load_display(path: String) -> Font:
 ## Text at 22 px and under gets the small bake (crisp, solid strokes); call
 ## it after setting the font size.
 static func use_display(c: Control) -> void:
-	var fs := c.get_theme_font_size("font_size") if c.has_theme_font_size_override("font_size") else 0
-	c.add_theme_font_override("font", display_font(fs > 0 and fs <= 22))
+	var px := c.get_theme_font_size("font_size") if c.has_theme_font_size_override("font_size") else 0
+	c.add_theme_font_override("font", display_font(px > 0 and px <= 22))
 	c.add_theme_constant_override("outline_size", 0)
 	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 
@@ -106,17 +106,19 @@ static func body_italic() -> Font:
 		_body_italic = _variant("res://assets/fonts/CrimsonPro-Italic.ttf", 450)
 	return _body_italic
 
-## Text size is fixed at 1.0 for now (the setting is hidden; larger sizes
-## need layout work). fs()/fs_cap()/fit_width() still route through here,
-## so returning the setting again re-enables it.
+## Desktop retains its original metrics. Touch screens scale body text first.
 const TEXT_SCALE_ENABLED := false
 
 static func text_scale() -> float:
+	if Touch.enabled:
+		return 1.4 if Touch.phone else 1.22
 	if not TEXT_SCALE_ENABLED:
 		return 1.0
 	return float(Persist.settings.get("text_scale", 1.0))
 
 static func fs(size: int) -> int:
+	if Touch.enabled:
+		return maxi(19 if Touch.phone else 17, fs_cap(size, 1.4 if size <= 20 else 1.16))
 	return int(round(size * text_scale()))
 
 ## fs() for big display text in fixed layouts (headings, chunky buttons):
@@ -518,6 +520,8 @@ static func number(text: String, size: int, color: Color = Color.WHITE, outline:
 static func button(text: String, cb: Callable, min_w: int = 0) -> Button:
 	var b := Button.new()
 	b.text = text
+	if Touch.enabled:
+		b.custom_minimum_size.y = 60 if Touch.phone else 52
 	ControlFeedback.attach(b)
 	if min_w > 0:
 		b.custom_minimum_size.x = min_w
@@ -600,7 +604,7 @@ static func roman(n: int) -> String:
 static func dim_overlay() -> ColorRect:
 	var c := ColorRect.new()
 	c.color = Color(0.02, 0.0, 0.06, 0.78)
-	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(c)
 	c.mouse_filter = Control.MOUSE_FILTER_STOP
 	c.set_meta("modal_dim", true)
 	return c
@@ -665,7 +669,18 @@ static func center_in(parent: Control, child: Control) -> void:
 	var c := CenterContainer.new()
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	c.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	parent.add_child(c)
+	if Touch.enabled:
+		var scroll := ScrollContainer.new()
+		scroll.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_AUTO
+		scroll.follow_focus = true
+		scroll.mouse_filter = Control.MOUSE_FILTER_PASS
+		parent.add_child(scroll)
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		c.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		scroll.add_child(c)
+	else:
+		parent.add_child(c)
 	c.add_child(child)
 
 

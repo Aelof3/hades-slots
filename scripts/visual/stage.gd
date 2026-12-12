@@ -90,7 +90,7 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg = TextureRect.new()
 	bg.texture = UI.tex(_backdrop)
-	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(bg)
 	bg.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -138,7 +138,7 @@ func _ready() -> void:
 	world.add_child(lines)
 	layout(3, 1)
 
-	var ys := [56, 252, 448]
+	var ys := [78, 274, 470] if Touch.enabled else [56, 252, 448]
 	var dests := ["elysium", "asphodel", "tartarus"]
 	for i in 3:
 		var p := Portal.new()
@@ -245,6 +245,7 @@ func cast(kind: String, target: Vector2, color: Color, hand: int = 2, duration: 
 		hand = 0 if target.x < DESIGN.x * 0.5 else 1
 	hades.gesture(hand, color)
 	hand_fx.flare(hand, color, 1.0, duration)
+	Sfx.play("spell_" + kind, randf_range(0.93, 1.07))
 	var hands: Array = [true, false] if hand < 0 else [hand == 0]
 	for left: bool in hands:
 		spells.cast(kind, hand_fx.crest(left), target, color, duration)
@@ -392,7 +393,7 @@ func _update_camera(delta: float) -> void:
 	bg.pivot_offset = bg.size * 0.5
 	bg.scale = Vector2.ONE * (1.08 + (z - 1.0) * 0.35)
 	bg.rotation = tilt * 0.35
-	bg.position = shift * 0.25 - _look * 0.6
+	bg.position = shift * 0.25 - _look * 0.6 - Touch.safe_rect.position
 	var hz := 1.0 - (z - 1.0) * 0.45 if hades_parallax else 1.0
 	hades.scale = Vector2.ONE * HADES_SCALE * hz
 	var head := Vector2(768, 400) * HADES_SCALE
