@@ -38,6 +38,7 @@ uniform float aberr = 0.0;
 uniform float bloom = 0.0;
 uniform float rays = 0.0;
 uniform vec2 ray_c = vec2(0.5, 0.2);
+uniform float ray_r = 0.03;   // light source radius (screen heights): shafts start at its edge
 uniform float clock = 0.0;
 uniform float aspect = 1.7778;
 
@@ -174,7 +175,9 @@ void fragment() {
 		}
 		acc /= wsum;
 		vec3 warm = vec3(1.0, 0.86, 0.62);
-		col += acc * warm * 3.4 * rays * shafts * (0.25 + 0.75 * exp(-dist * 1.3));
+		// No shafts across the disc itself: they begin at its edge.
+		float outside = smoothstep(ray_r * 0.95, ray_r * 1.6, dist);
+		col += acc * warm * 3.4 * rays * shafts * outside * (0.25 + 0.75 * exp(-dist * 1.3));
 		col += warm * 0.08 * rays * exp(-dist * 7.0);
 	}
 	if (firelight > 0.0) {
