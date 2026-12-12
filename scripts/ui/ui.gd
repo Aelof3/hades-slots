@@ -41,22 +41,34 @@ static var _display: Font = null
 ## The carved underworld display font (tools/bake_underworld_font.gd): neutral
 ## shaded metal glyphs that take each label's font colour; capitals, digits
 ## and small-capital lowercase, other characters from Cinzel.
-static func display_font() -> Font:
+static func display_font(small := false) -> Font:
+	if small:
+		if _display_small == null:
+			_display_small = _load_display("res://assets/fonts/underworld_font_small.fnt")
+		return _display_small
 	if _display == null:
-		var src: FontFile = load("res://assets/fonts/underworld_font.fnt")
-		if src == null:
-			return title_font()
-		var f: FontFile = src.duplicate()
-		f.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_ENABLED
-		f.generate_mipmaps = true
-		f.fallbacks = [title_font()]
-		_display = f
+		_display = _load_display("res://assets/fonts/underworld_font.fnt")
 	return _display
+
+static var _display_small: Font
+
+static func _load_display(path: String) -> Font:
+	var src: FontFile = load(path)
+	if src == null:
+		return title_font()
+	var f: FontFile = src.duplicate()
+	f.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_ENABLED
+	f.generate_mipmaps = true
+	f.fallbacks = [title_font()]
+	return f
 
 ## Puts a Label / Button in the display font: smooth scaling (the project
 ## default filter is nearest) and no outline (the glyphs carry their own).
+## Text at 22 px and under gets the small bake (crisp, solid strokes); call
+## it after setting the font size.
 static func use_display(c: Control) -> void:
-	c.add_theme_font_override("font", display_font())
+	var fs := c.get_theme_font_size("font_size") if c.has_theme_font_size_override("font_size") else 0
+	c.add_theme_font_override("font", display_font(fs > 0 and fs <= 22))
 	c.add_theme_constant_override("outline_size", 0)
 	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 

@@ -121,7 +121,7 @@
  {
   "id": "grip",
   "name": "Gambler's Grip",
-  "desc": "Wager odds +10% on every pull, but one hold fewer.",
+  "desc": "Wager odds +10% (always on), but one hold fewer.",
   "icon": "handles/grip",
   "effects": [
    {
