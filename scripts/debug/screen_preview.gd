@@ -173,6 +173,36 @@ func _run() -> void:
 		print("TOUCHDBG back again: now on %s" % main.current_name)
 		get_tree().quit()
 		return
+	if OS.get_cmdline_user_args().has("--burnseq"):
+		# Troy shot 1 settling, then a dense run of frames across 1 -> 2.
+		main.show_screen("cutscene", {"chapter": "troy", "then": "chronicle"})
+		await wait(4.0)
+		await snap("seq_00")
+		var cs3: Node = main.current
+		cs3.call("_advance")
+		await wait(0.1)
+		cs3.call("_advance")
+		for k in 12:
+			await wait(0.2)
+			await snap("seq_%02d" % (k + 1))
+		get_tree().quit()
+		return
+	if OS.get_cmdline_user_args().has("--bolts"):
+		# Every close-lightning shot, many strikes overlaid per capture.
+		for pair: Array in [["deluge", 2], ["deluge", 3], ["thera", 3]]:
+			main.show_screen("cutscene", {"chapter": String(pair[0]), "then": "chronicle"})
+			await wait(0.3)
+			var csb: Node = main.current
+			csb.set("_i", int(pair[1]) - 2)
+			csb.call("_next")
+			await wait(2.5)
+			var fxn: CutsceneFX = csb.get("_fx")
+			for k in 3:
+				fxn.call("_strike")
+				await get_tree().process_frame
+				await snap("bolt_%s_%d_%d" % [pair[0], pair[1], k])
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--fxhandover"):
 		# Deluge shot 2 (rain, lightning) burning into shot 3: the rain must
 		# leave with its picture, not before it.
@@ -195,7 +225,14 @@ func _run() -> void:
 		return
 	if OS.get_cmdline_user_args().has("--cutscenefx"):
 		# One shot per effect family, settled for a few seconds.
-		for pair: Array in [["deluge", 2], ["deluge", 4], ["krakatoa", 2], ["athens", 3], ["black_death", 1], ["great_war", 5], ["influenza", 4], ["deluge", 5], ["mongols", 4]]:
+		var shots: Array = [["deluge", 2], ["deluge", 4], ["krakatoa", 2], ["athens", 3], ["black_death", 1], ["great_war", 5], ["influenza", 4], ["deluge", 5], ["mongols", 4]]
+		for a2 in OS.get_cmdline_user_args():
+			if a2.begins_with("--fxshots="):
+				shots = []
+				for one in a2.substr(10).split(","):
+					var bits := one.split(":")
+					shots.append([bits[0], int(bits[1])])
+		for pair: Array in shots:
 			main.show_screen("cutscene", {"chapter": String(pair[0]), "then": "chronicle"})
 			await wait(0.3)
 			var cs: Node = main.current
