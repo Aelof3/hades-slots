@@ -126,6 +126,10 @@ func _show_detail() -> void:
 	begin.add_theme_stylebox_override("normal", UI.skin("btn_danger"))
 	begin.add_theme_stylebox_override("hover", UI.skin("btn_danger", UI.HOVER_MOD))
 	h.add_child(begin)
+	if CUTSCENE.has_cutscene(_selected):
+		var cs := UI.button("Watch the opening", func() -> void: main.show_screen("cutscene", {"chapter": _selected, "then": "chronicle"}), 200)
+		cs.tooltip_text = "Replay this chapter's opening cutscene."
+		h.add_child(cs)
 	if Chronicle.is_cleared(Persist.profile, _selected):
 		var pr := UI.button("Practice", _start.bind(true), 160)
 		pr.tooltip_text = "Practice runs award no Legacy or achievements."
@@ -137,7 +141,16 @@ func _start(practice: bool) -> void:
 		_confirm_abandon(practice)
 		return
 	Game.new_story(_selected, -1, practice)
-	main.go_to_run()
+	_play_opening()
+
+## Each chapter opens with its cutscene (screens/cutscene.gd), then the run.
+func _play_opening() -> void:
+	if CUTSCENE.has_cutscene(_selected):
+		main.show_screen("cutscene", {"chapter": _selected, "then": "run"})
+	else:
+		main.go_to_run()
+
+const CUTSCENE := preload("res://scripts/screens/cutscene.gd")
 
 func _confirm_abandon(practice: bool) -> void:
 	var o := Control.new()
@@ -154,7 +167,7 @@ func _confirm_abandon(practice: bool) -> void:
 		Game.continue_run()
 		Game.abandon_run()
 		Game.new_story(_selected, -1, practice)
-		main.go_to_run(), 220))
+		_play_opening(), 220))
 	v.add_child(h)
 	UI.center_in(o, UI.skinned(v, "modal_frame"))
 	keep.grab_focus.call_deferred()

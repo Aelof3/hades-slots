@@ -498,6 +498,24 @@ func _story_tour() -> void:
 		Game.abandon_run()
 	await _screen("chronicle")
 	await _snap("chronicle")
+	# A chapter's opening cutscene: shots, captions, skip to the toll, back.
+	main.show_screen("cutscene", {"chapter": "troy", "then": "chronicle"})
+	await _wait(30)
+	await _snap("cutscene_shot1")
+	for k in 3:
+		main.current.call("_advance")
+		main.current.call("_advance")
+		await _wait(20)
+	await _snap("cutscene_shot")
+	main.current.call("_to_toll")
+	await _wait(240)
+	await _snap("cutscene_toll")
+	if not bool(main.current.get("_in_toll")):
+		errors.append("the cutscene did not reach its toll")
+	main.current.call("_finish")
+	await _wait(10)
+	if main.current_name != "chronicle":
+		errors.append("the cutscene did not return to the Chronicle (on %s)" % main.current_name)
 	Game.new_story("deluge")
 	var elysium_wheel := func() -> Array:
 		var w: Array = []

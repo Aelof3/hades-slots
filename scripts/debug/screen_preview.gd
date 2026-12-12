@@ -29,6 +29,31 @@ func _run() -> void:
 	main.show_screen("menu")
 	await wait(1.5)
 	await snap("menu")
+	if OS.get_cmdline_user_args().has("--cutscene"):
+		# A chapter opening: first shot with its title, a caption typing,
+		# a smoke dissolve mid-way, a later shot, and the toll counting up.
+		main.show_screen("cutscene", {"chapter": "black_death", "then": "chronicle"})
+		await wait(2.2)
+		await snap("cut_1_title")
+		await wait(2.0)
+		await snap("cut_1_text")
+		main.current.call("_advance")
+		main.current.call("_advance")
+		await wait(0.9)
+		await snap("cut_2_dissolve")
+		await wait(3.0)
+		await snap("cut_2")
+		main.current.call("_advance")
+		main.current.call("_advance")
+		await wait(4.0)
+		await snap("cut_3")
+		main.current.call("_to_toll")
+		await wait(2.6)
+		await snap("cut_toll_counting")
+		await wait(2.5)
+		await snap("cut_toll")
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--abyss"):
 		# Abyss cosmetics equipped, the Treasury, the Descent, a relic offer.
 		var prof := Persist.profile
