@@ -193,13 +193,51 @@ func setup(_args: Dictionary) -> void:
 			button.custom_minimum_size = Vector2(148, 68)
 		# Tuck the panel under the last action button instead of pinning it
 		# to the screen's bottom edge (far away on tall 4:3 iPads).
-		var last_action: Button = dive if dive != null else begin
 		lp.set_anchors_preset(Control.PRESET_TOP_LEFT)
 		lp.custom_minimum_size.x = 480
+		var actions: Array[Button] = []
+		for a: Button in [cont, begin, dive]:
+			if a != null:
+				actions.append(a)
 		_place_plaque = func() -> void:
+			# Credits / Quit: bottom centre of the screen.
+			foot.size = foot.get_combined_minimum_size()
+			foot.global_position = Vector2(global_position.x + (size.x - foot.size.x) * 0.5, global_position.y + size.y - foot.size.y - 14.0)
+			var limit := foot.global_position.y - col.global_position.y - 12.0   # col coordinates
 			lp.size = Vector2(480, 0)
 			var gap := plaque.get_combined_minimum_size().y * 0.5 + 14.0
-			lp.global_position = Vector2(last_action.global_position.x, last_action.global_position.y + last_action.size.y + gap)
+			# Left column: action buttons, then the panel. On short screens the
+			# buttons give up height so the column ends above Credits / Quit.
+			var n := actions.size()
+			var ah := 76.0
+			var need := 235.0 + n * (ah + 8.0) - 8.0 + gap + lp.size.y
+			if need > limit:
+				ah = maxf(58.0, ah - (need - limit) / maxf(1.0, n))
+			var ay := 235.0
+			for a: Button in actions:
+				a.custom_minimum_size = Vector2(480, ah)
+				a.size = a.custom_minimum_size
+				a.position = Vector2(12, ay)
+				ay += ah + 8.0
+			var lp_top := ay - 8.0 + gap
+			# Bottoms flush: the grid's buttons grow (then spread) so its last
+			# row ends where the panel ends; a shorter panel drops to the grid.
+			var rows := ceili(grid_btns.size() / 2.0)
+			var grid_top := 120.0
+			var want := minf(lp_top + lp.size.y, limit)
+			var bh := clampf((want - grid_top - (rows - 1) * 12.0) / rows, 84.0, 104.0)
+			var step := maxf(bh + 8.0, (want - grid_top - bh) / maxf(1.0, rows - 1))
+			for gi in grid_btns.size():
+				var gb := grid_btns[gi]
+				gb.custom_minimum_size.y = bh
+				gb.size.y = bh
+				gb.position.y = grid_top + floori(gi / 2.0) * step
+				for child in gb.get_children():
+					if child is TextureRect:
+						child.position.y = (bh - (child as TextureRect).size.y) * 0.5
+			var grid_bottom := grid_top + (rows - 1) * step + bh
+			lp_top = maxf(lp_top, grid_bottom - lp.size.y)
+			lp.global_position = col.global_position + Vector2(12, lp_top)
 			place.call()
 		for line in last.get_children():
 			line.clip_text = true
