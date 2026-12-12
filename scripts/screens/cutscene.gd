@@ -59,7 +59,12 @@ func setup(args: Dictionary) -> void:
 	var d: Dictionary = _data().get(_chapter, {})
 	_slides = d.get("slides", [])
 	_toll_text = String(d.get("toll", ""))
-	if _slides.is_empty():
+	# Only chapters the player has unlocked (the Chronicle only offers those;
+	# this guards any other way in). The smoke tour previews any chapter.
+	var locked := not Chronicle.is_unlocked(Persist.profile, _chapter) and not OS.get_cmdline_user_args().has("--smoke")
+	if locked:
+		_then = "chronicle"
+	if _slides.is_empty() or locked:
 		_finish()
 		return
 	_build()
