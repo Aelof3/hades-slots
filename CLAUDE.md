@@ -6,6 +6,12 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 "Gambling Below Rock Bottom: Testing the Fates" (repo name hades-slots; `UI.GAME_NAME`, title lockup `UI.game_title` with a Greek-key `UI.meander` band): a 2D gothic roguelike slot-machine game (Balatro-like scoring on a growing payline grid) in **Godot 4.6, typed GDScript** (`godot` at `/usr/local/bin/godot`, renderer gl_compatibility, base viewport 1280x720, stretch `canvas_items`/`expand`). Design sources: `claude_prompt.md` (implementation spec, wins on conflicts), `flow.md` (player-facing flow), `upgrades.md` (idea catalogue — speed / "reduced consumption" / "free spin" ideas predate the grid redesign; souls are now a score, not a conserved batch).
 
+## Branches
+
+- `main`: the game (the deck-building update was promoted to main). Shared work goes here, including anything every platform benefits from (touch input, UI scale, saves).
+- `platform/steam`, `platform/ios`, `platform/android`: platform-only work (store SDKs such as GodotSteam, export presets and signing, platform services). Merge `main` into them regularly; never the other way round for platform-only code.
+- `archive/pre-deckbuilding` (and tag `v0-pre-deckbuilding`): the game before the deck-building update, kept for reference.
+
 ## Commands
 
 ```sh
