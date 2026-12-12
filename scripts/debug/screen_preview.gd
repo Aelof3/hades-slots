@@ -228,6 +228,13 @@ func _run() -> void:
 				print("SCROLLDBG %s/%s scroll=%s grid=%s parent_ok=%s max=%d page=%d visible=%s" % [scr, ch[0], sc.size, grid.size, grid.get_parent() == sc, bar.max_value, bar.page, bar.visible])
 		get_tree().quit()
 		return
+	if OS.get_cmdline_user_args().has("--musicprobe"):
+		for ch: String in ContentDB.db().chapter_order:
+			var t := Sfx.chapter_track(ch)
+			print("MUSICDBG %s -> %s %s" % [ch, t if t != "" else "(gameplay songs)", Sfx.call("_list", t) if t != "" else ""])
+		print("MUSICDBG abyss -> %s" % [Sfx.call("_list", "abyss-track-")])
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--toll"):
 		main.show_screen("cutscene", {"chapter": "troy", "then": "chronicle"})
 		await wait(0.5)
