@@ -190,6 +190,12 @@ func _shot_texture(n: int) -> Array:
 
 var _burn_end := 0
 var _queued := false
+## Shots on screen, oldest first: {vp, view, holder, img, fx}. Each shot is
+## rendered whole (picture, Ken Burns, particles, post-processing) into its
+## own SubViewport; the transition is the next shot's finished image burning
+## in over the previous one, so effects never bleed between shots and always
+## leave with their picture.
+var _shots: Array = []
 
 func _next() -> void:
 	if _in_toll:
@@ -200,6 +206,46 @@ func _next() -> void:
 		return
 	var n := _i + 1
 	var got := _shot_texture(n)
+	var shot := _make_shot(n, got)
+	_shots.append(shot)
+	_fx = shot["fx"]
+	var view: TextureRect = shot["view"]
+	var m := view.material as ShaderMaterial
+	if _i > 0:
+		var dur := DISSOLVE * (0.5 if _calm() else 1.0)
+		_burn_end = Time.get_ticks_msec() + int(dur * 1000.0)
+		var tw := view.create_tween()
+		tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 0.0, 1.0, dur)
+		tw.tween_callback(_drop_covered.bind(shot))
+	else:
+		m.set_shader_parameter("progress", 1.0)
+		view.modulate.a = 0.0
+		view.create_tween().tween_property(view, "modulate:a", 1.0, 1.2)
+		var tt := _title_box.create_tween()
+		tt.tween_interval(0.6)
+		tt.tween_property(_title_box, "modulate:a", 1.0, 1.2)
+	_set_caption(String(_slides[_i]["text"]), n)
+	if _i == 1:
+		_title_box.create_tween().tween_property(_title_box, "modulate:a", 0.0, 1.0)
+
+## One shot rendered into its own SubViewport (at the screen's real pixel
+## resolution), shown by a TextureRect carrying the burn-in dissolve.
+func _make_shot(n: int, got: Array) -> Dictionary:
+	var vs := get_viewport_rect().size
+	var px := get_viewport().get_final_transform().get_scale()
+	var vp := SubViewport.new()
+	vp.disable_3d = true
+	vp.transparent_bg = false
+	vp.size = Vector2i(maxi(1, int(vs.x * px.x)), maxi(1, int(vs.y * px.y)))
+	vp.size_2d_override = Vector2i(int(vs.x), int(vs.y))
+	vp.size_2d_override_stretch = true
+	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	_stage.add_child(vp)
+	# holder: shaken by quakes; img: the Ken Burns move.
+	var holder := Control.new()
+	holder.size = vs
+	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	vp.add_child(holder)
 	var img := TextureRect.new()
 	img.texture = got[0]
 	img.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -207,75 +253,56 @@ func _next() -> void:
 	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	img.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	img.flip_h = bool(got[1]) and n % 2 == 0
-	var vs := get_viewport_rect().size
 	img.size = vs
 	img.pivot_offset = vs * 0.5
+	holder.add_child(img)
+	# Ken Burns: a slow push-in and drift, different for every shot (stronger
+	# on placeholders so the same background reads as five shots).
+	var mv: Array = MOVES[_i % MOVES.size()]
+	var zoom0 := 1.06 if not bool(got[1]) else 1.12 + 0.05 * (_i % 3)
+	img.scale = Vector2.ONE * zoom0
+	img.position = (mv[0] as Vector2) * vs
+	var life := DISSOLVE + String(_slides[_i]["text"]).length() * TYPE_RATE + SHOT_TIME + DISSOLVE * 2.0
+	if not _calm():
+		var kb := img.create_tween().set_parallel(true)
+		kb.tween_property(img, "scale", Vector2.ONE * (zoom0 + 0.09), life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		kb.tween_property(img, "position", (mv[1] as Vector2) * vs, life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	# The shot's atmosphere lives inside its own render.
+	var fx := CutsceneFX.new()
+	holder.add_child(fx)
+	fx.size = vs
+	fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, holder, got[0])
+	fx.size = vs
+	var view := TextureRect.new()
+	view.texture = vp.get_texture()
+	view.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	view.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	view.stretch_mode = TextureRect.STRETCH_SCALE
+	view.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	view.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var m := ShaderMaterial.new()
 	m.shader = preload("res://shaders/smoke_dissolve.gdshader")
 	m.set_shader_parameter("seed", float(n) * 13.7)
 	if bool(got[1]):
 		m.set_shader_parameter("tint", GRADES[_i % GRADES.size()])
 		m.set_shader_parameter("contrast", 1.0 + 0.08 * (_i % 3))
-	m.set_shader_parameter("progress", 0.0 if _i > 0 else 1.0)
-	img.material = m
-	_stage.add_child(img)
-	# Ken Burns: a slow push-in and drift, different for every shot (stronger
-	# on placeholders so the same background reads as five shots).
-	var mv: Array = MOVES[_i % MOVES.size()]
-	var zoom0 := 1.06 if not bool(got[1]) else 1.12 + 0.05 * (_i % 3)
-	var zoom1 := zoom0 + 0.09
-	img.scale = Vector2.ONE * zoom0
-	img.position = (mv[0] as Vector2) * vs
-	var life := DISSOLVE + String(_slides[_i]["text"]).length() * TYPE_RATE + SHOT_TIME + DISSOLVE
-	if not _calm():
-		var kb := img.create_tween().set_parallel(true)
-		kb.tween_property(img, "scale", Vector2.ONE * zoom1, life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		kb.tween_property(img, "position", (mv[1] as Vector2) * vs, life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	if _i > 0:
-		_burn_end = Time.get_ticks_msec() + int(DISSOLVE * (0.5 if _calm() else 1.0) * 1000.0)
-		var tw := img.create_tween()
-		tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 0.0, 1.0, DISSOLVE * (0.5 if _calm() else 1.0))
-		tw.tween_callback(_drop_old_layers.bind(img))
-	else:
-		img.modulate.a = 0.0
-		img.create_tween().tween_property(img, "modulate:a", 1.0, 1.2)
-		var tt := _title_box.create_tween()
-		tt.tween_interval(0.6)
-		tt.tween_property(_title_box, "modulate:a", 1.0, 1.2)
-	# The shot's atmosphere (rain, embers, ash, mist...). The previous shot's
-	# stays at full strength under the incoming snapshot, so the burn takes
-	# it away together with its picture (freed in _drop_old_layers); the new
-	# one fades in a beat behind the burn.
-	_fx = CutsceneFX.new()
-	_stage.add_child(_fx)   # in the tree first: particles spread over the real screen size
-	_fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, _stage, got[0])
-	if _i > 0:
-		_fx.modulate.a = 0.0
-		var fin := _fx.create_tween()
-		fin.tween_interval(DISSOLVE * 0.35)
-		fin.tween_property(_fx, "modulate:a", 1.0, DISSOLVE * 0.75).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
-	else:
-		_fx.appear(1.2)
-	_set_caption(String(_slides[_i]["text"]), n)
-	if _i == 1:
-		_title_box.create_tween().tween_property(_title_box, "modulate:a", 0.0, 1.0)
+	m.set_shader_parameter("progress", 0.0)
+	view.material = m
+	_stage.add_child(view)
+	return {"vp": vp, "view": view, "holder": holder, "img": img, "fx": fx}
 
-func _drop_old_layers(shown: Control = null) -> void:
-	# Keep the two newest snapshots (effect layers free themselves).
-	var imgs: Array = []
-	for c in _stage.get_children():
-		if c is TextureRect:
-			imgs.append(c)
-	while imgs.size() > 2:
-		var old: Node = imgs.pop_front()
-		_stage.remove_child(old)
-		old.queue_free()
-	# Effect layers under the snapshot that just finished burning in are now
-	# fully covered: they go with it.
-	if shown != null and is_instance_valid(shown) and shown.get_parent() == _stage:
-		for c in _stage.get_children():
-			if c is CutsceneFX and c.get_index() < shown.get_index():
-				c.queue_free()
+## A shot finished burning in: every shot under it is now hidden; free them.
+func _drop_covered(shown: Dictionary) -> void:
+	var at := _shots.find(shown)
+	if at <= 0:
+		return
+	for k in at:
+		var old: Dictionary = _shots[0]
+		_shots.remove_at(0)
+		for key in ["view", "vp"]:
+			var nd: Node = old[key]
+			if is_instance_valid(nd):
+				nd.queue_free()
 
 # -------------------------------------------------------------- text ---
 
