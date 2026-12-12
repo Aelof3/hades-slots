@@ -191,12 +191,16 @@ func setup(_args: Dictionary) -> void:
 		star.visible = quit.visible
 		for button in [credits, quit]:
 			button.custom_minimum_size = Vector2(148, 68)
-		lp.anchor_left = 0.5
-		lp.anchor_right = 0.5
-		lp.offset_left = -608
-		lp.offset_right = lp.offset_left + 480
-		lp.offset_bottom = -20
-		lp.offset_top = -20
+		# Tuck the panel under the last action button instead of pinning it
+		# to the screen's bottom edge (far away on tall 4:3 iPads).
+		var last_action: Button = dive if dive != null else begin
+		lp.set_anchors_preset(Control.PRESET_TOP_LEFT)
+		lp.custom_minimum_size.x = 480
+		_place_plaque = func() -> void:
+			lp.size = Vector2(480, 0)
+			var gap := plaque.get_combined_minimum_size().y * 0.5 + 14.0
+			lp.global_position = Vector2(last_action.global_position.x, last_action.global_position.y + last_action.size.y + gap)
+			place.call()
 		for line in last.get_children():
 			line.clip_text = true
 			line.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
