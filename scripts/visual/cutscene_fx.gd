@@ -95,7 +95,8 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 		for k: String in post_kinds:
 			m.set_shader_parameter(String(POST[k]), 1.0)
 		if (kinds.has("lightshafts") or kinds.has("godrays")) and picture != null:
-			_ray_uv = _brightest(picture)
+			_ray_uv = sun_uv if sun_uv.x >= 0.0 else _brightest(picture)
+			m.set_shader_parameter("rays", sun_strength)
 			m.set_shader_parameter("ray_c", _ray_uv)
 		_post.material = m
 		add_child(_post)
@@ -183,6 +184,10 @@ var _ray_uv := Vector2(-1, -1)
 ## shockwaves start (else the picture's brightest spot); `fires` get a
 ## flickering glow and rising embers (braziers, torches, pyres).
 var focus_points: Array = []
+## The light source for sunbeams, in picture UV (data "sun"), when the
+## brightest spot is not it (a white facade, say). Else it is detected.
+var sun_uv := Vector2(-1, -1)
+var sun_strength := 1.0
 var fires: Array = []
 ## Lamps and lanterns: the same flickering light, but no embers.
 var lamps: Array = []
