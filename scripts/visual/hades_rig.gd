@@ -76,6 +76,12 @@ var _rng := RandomNumberGenerator.new()
 const BODY_SHADER := """
 shader_type canvas_item;
 uniform float amp = 1.0;
+// The modulate from vertex(): in fragment() COLOR may already include the
+// texture on some GPUs (phones), which squared Hades dark.
+varying vec4 v_mod;
+void vertex() {
+	v_mod = COLOR;
+}
 void fragment() {
 	vec2 uv = UV;
 	float robe = smoothstep(0.42, 1.0, uv.y);
@@ -89,7 +95,7 @@ void fragment() {
 	float w2 = sin(TIME * 0.9 + uv.y * 11.0 + uv.x * 17.0);
 	uv.x += (w1 * 0.0045 + w2 * 0.003) * hair * tip * amp;
 	uv.y += sin(TIME * 1.1 + uv.x * 30.0) * 0.003 * hair * tip * amp;
-	COLOR = texture(TEXTURE, uv) * COLOR;
+	COLOR = texture(TEXTURE, uv) * v_mod;
 }
 """
 

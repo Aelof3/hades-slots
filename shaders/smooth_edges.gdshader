@@ -6,6 +6,14 @@ shader_type canvas_item;
 
 uniform float radius = 2.5;   // source texels per screen pixel
 
+// The node's modulate, taken in vertex(): in fragment() COLOR may already
+// include the texture on some GPUs (it did on phones, squaring the art dark).
+varying vec4 v_mod;
+
+void vertex() {
+	v_mod = COLOR;
+}
+
 void fragment() {
 	vec2 px = TEXTURE_PIXEL_SIZE * radius;
 	vec4 c = texture(TEXTURE, UV);
@@ -21,5 +29,5 @@ void fragment() {
 	vec3 rgb = a > 0.001 ? acc.rgb / a : c.rgb;
 	float edge = 1.0 - step(0.999, a) * step(0.999, c.a);
 	vec3 outc = mix(c.rgb, rgb, edge);
-	COLOR = vec4(outc, a) * COLOR;
+	COLOR = vec4(outc, a) * v_mod;
 }
