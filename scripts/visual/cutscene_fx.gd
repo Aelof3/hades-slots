@@ -21,6 +21,7 @@ var _parts: Dictionary = {}       # kind -> Array of particles
 var _flash := 0.0                 # current full-screen flash
 var _bolt := []                   # lightning polyline while it shows
 var _bolt_t := 0.0
+var _bolt_power := 1.0            # 0.25 (distant, short) .. 1 (near, reaching down)
 var _next_strike := 1.5
 var _shake := 0.0
 var _home := Vector2.ZERO
@@ -34,7 +35,7 @@ const COUNTS := {"rain": 320, "rain_light": 150, "dust": 70, "bubbles": 45, "sou
 ## Post kinds -> their uniform in cutscene_post.gdshader.
 const POST := {"heat": "heat", "caustics": "caustics", "lens_rain": "lens_rain", "shockwave": "shock",
 	"firelight": "firelight", "smoke_drift": "smoke", "fever": "fever", "ghost": "ghost", "grief": "grief",
-	"film": "film", "aberration": "aberr", "bloom": "bloom", "lightshafts": "rays", "rainfall": "rainfall"}
+	"film": "film", "aberration": "aberr", "bloom": "bloom", "lightshafts": "rays", "godrays": "rays", "rainfall": "rainfall"}
 
 var _post: ColorRect = null
 var _next_shock := 0.6
@@ -56,6 +57,8 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 				arr.append(_spawn(k, true))
 			_parts[k] = arr
 	_next_strike = _rng.randf_range(0.8, 2.5)
+	if kinds.has("lightning") and picture != null:
+		_sky = _sky_line(picture)
 	var post_kinds: Array = kinds.filter(func(k: String) -> bool: return POST.has(k))
 	# Rainy shots also get rain streaks in the picture itself.
 	var rainy := kinds.has("rain") or kinds.has("rain_light") or kinds.has("lens_rain")
@@ -71,10 +74,52 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 		m.shader = preload("res://shaders/cutscene_post.gdshader")
 		for k: String in post_kinds:
 			m.set_shader_parameter(String(POST[k]), 1.0)
-		if kinds.has("lightshafts") and picture != null:
+		if (kinds.has("lightshafts") or kinds.has("godrays")) and picture != null:
 			m.set_shader_parameter("ray_c", _brightest(picture))
 		_post.material = m
 		add_child(_post)
+
+var _sky: PackedFloat32Array = PackedFloat32Array()   # per column: where open sky ends (0..1 of height)
+const SKY_COLS := 48
+const SKY_ROWS := 27
+
+## Where the open sky ends in each column of the picture: scanning down from
+## the top, the first sharp edge (a hill, roof, figure, mast) marks it.
+## Lightning only forms above this line.
+func _sky_line(tex: Texture2D) -> PackedFloat32Array:
+	var out := PackedFloat32Array()
+	out.resize(SKY_COLS)
+	var img := tex.get_image()
+	if img == null:
+		out.fill(0.45)
+		return out
+	if img.is_compressed():
+		img.decompress()
+	img.resize(SKY_COLS, SKY_ROWS, Image.INTERPOLATE_BILINEAR)
+	for x in SKY_COLS:
+		var line := 0.6
+		for y in range(1, int(SKY_ROWS * 0.6)):
+			var l := img.get_pixel(x, y).get_luminance()
+			var up := img.get_pixel(x, y - 1).get_luminance()
+			var side := img.get_pixel(mini(x + 1, SKY_COLS - 1), y).get_luminance()
+			if absf(l - up) + absf(l - side) > 0.16:
+				line = float(y) / SKY_ROWS
+				break
+		out[x] = line
+	# A little caution: take the lowest-reaching neighbour into account.
+	var safe := PackedFloat32Array()
+	safe.resize(SKY_COLS)
+	for x in SKY_COLS:
+		var m := out[x]
+		for dx in [-1, 1]:
+			m = minf(m, out[clampi(x + dx, 0, SKY_COLS - 1)])
+		safe[x] = m
+	return safe
+
+func _sky_at(px: float, w: float) -> float:
+	if _sky.is_empty():
+		return 0.45
+	return _sky[clampi(int(px / maxf(1.0, w) * SKY_COLS), 0, SKY_COLS - 1)]
 
 ## Where the light comes from: the brightest spot in the picture's upper part.
 func _brightest(tex: Texture2D) -> Vector2:
@@ -233,14 +278,35 @@ func _strike() -> void:
 	_next_strike = _rng.randf_range(2.0, 5.0)
 	if far:
 		return
-	# A forked bolt from the sky.
+	# A forked bolt in the open sky: it starts over the deepest sky and stops
+	# short of the first thing below it (hills, buildings, people), never
+	# lower than 45% of the frame.
 	var x := _rng.randf_range(vs.x * 0.15, vs.x * 0.85)
+	if not _sky.is_empty():
+		var best := -1.0
+		for k in 6:
+			var cx := _rng.randf_range(vs.x * 0.1, vs.x * 0.9)
+			if _sky_at(cx, vs.x) > best:
+				best = _sky_at(cx, vs.x)
+				x = cx
+		if best < 0.12:
+			return   # no open sky to strike in: just the flash
 	var pts := PackedVector2Array([Vector2(x, -10)])
 	var y := 0.0
-	while y < vs.y * 0.55:
-		y += _rng.randf_range(30, 70)
-		x += _rng.randf_range(-45, 45)
+	while true:
+		var ny := y + _rng.randf_range(30, 70)
+		var nx := x + _rng.randf_range(-45, 45)
+		var floor_y := minf(_sky_at(nx, vs.x) - 0.04, 0.45) * vs.y
+		if ny > floor_y:
+			break
+		x = nx
+		y = ny
 		pts.append(Vector2(x, y))
+	if pts.size() < 3:
+		return
+	# Short bolts read as far away: dimmer, thinner and a weaker flash.
+	_bolt_power = clampf(y / (vs.y * 0.45), 0.25, 1.0)
+	_flash *= 0.35 + 0.65 * _bolt_power
 	_bolt = [pts]
 	_bolt_t = 0.22
 
@@ -250,7 +316,7 @@ func _draw() -> void:
 	var vs := _vs()
 	for k: String in kinds:
 		match k:
-			"godrays": _draw_rays(vs)
+			"godrays": pass   # drawn by the post pass (rays from the picture's light)
 			"fireglow", "torchglow", "redsky", "flicker": _draw_glow(k, vs)
 	# Soft layers first (glows), then streaks and points, so draws batch.
 	for k: String in ["mist", "gas", "smoke"]:
@@ -308,15 +374,15 @@ func _draw() -> void:
 				var v: Vector2 = d["v"]
 				lines.append(p)
 				lines.append(p + v * 0.022)
-				var c := Color(0.75, 0.8, 0.95, 0.16 if k == "rain" else 0.1)
-				cols.append(c)
-				cols.append(c)
+				# One colour per segment (two would make Godot drop the call).
+				cols.append(Color(0.75, 0.8, 0.95, 0.11 if k == "rain" else 0.07))
 			draw_multiline_colors(lines, cols, 1.0)
 	if _bolt_t > 0.0 and not _bolt.is_empty():
 		var pts: PackedVector2Array = _bolt[0]
-		var a := _bolt_t / 0.22
-		draw_polyline(pts, Color(0.75, 0.8, 1.0, 0.35 * a), 6.0, true)
-		draw_polyline(pts, Color(1, 1, 1, 0.95 * a), 2.0, true)
+		var a := _bolt_t / 0.22 * (0.3 + 0.7 * _bolt_power)
+		var w := 0.45 + 0.55 * _bolt_power
+		draw_polyline(pts, Color(0.75, 0.8, 1.0, 0.35 * a), 6.0 * w, true)
+		draw_polyline(pts, Color(1, 1, 1, 0.95 * a), maxf(1.0, 2.0 * w), true)
 	if _flash > 0.0:
 		draw_rect(Rect2(Vector2.ZERO, vs), Color(0.92, 0.94, 1.0, _flash * 0.35))
 

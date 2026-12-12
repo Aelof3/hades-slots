@@ -153,15 +153,29 @@ void fragment() {
 		col += max(b * 0.5 - 0.42, vec3(0.0)) * 1.4 * bloom;
 	}
 	if (rays > 0.0) {
-		// Light streaming out from the brightest spot: sample toward it.
-		vec2 dvec = (ray_c - lu);
+		// Volumetric light from the picture's own light source (ray_c): a
+		// radial blur of its bright areas toward the source, broken into
+		// distinct shafts that drift slowly, warm, fading with distance.
+		vec2 dvec = ray_c - lu;
+		vec2 dir = dvec * vec2(aspect, 1.0);
+		float dist = length(dir);
+		float ang = atan(dir.y, dir.x);
+		float shafts = 0.35 + 0.65 * (0.5 + 0.5 * sin(ang * 11.0 + t * 0.22)) * (0.55 + 0.45 * sin(ang * 23.0 - t * 0.15 + 1.3));
+		// Samples along the line to the source; those nearest the source
+		// (where the light is) count most.
 		vec3 acc = vec3(0.0);
-		for (int i = 1; i <= 12; i++) {
-			vec2 s = uv + dvec * (float(i) / 12.0) * 0.6;
-			acc += max(tap(s, 2.5) - 0.45, vec3(0.0));
+		float wsum = 0.0;
+		for (int i = 1; i <= 24; i++) {
+			float k = float(i) / 24.0;
+			vec2 s = uv + dvec * k;
+			float w = 0.4 + 0.6 * k;
+			acc += max(tap(s, 2.5) - 0.38, vec3(0.0)) * w;
+			wsum += w;
 		}
-		float fall = 1.0 - clamp(length(dvec * vec2(aspect, 1.0)) * 0.9, 0.0, 1.0);
-		col += acc / 12.0 * 1.6 * rays * (0.4 + 0.6 * fall);
+		acc /= wsum;
+		vec3 warm = vec3(1.0, 0.86, 0.62);
+		col += acc * warm * 3.4 * rays * shafts * (0.25 + 0.75 * exp(-dist * 1.3));
+		col += warm * 0.08 * rays * exp(-dist * 7.0);
 	}
 	if (firelight > 0.0) {
 		float f = 0.05 + 0.07 * sin(t * 7.1) + 0.05 * sin(t * 13.7 + 1.3) + 0.03 * sin(t * 23.0);

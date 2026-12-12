@@ -284,8 +284,8 @@ func _set_caption(text: String, n: int) -> void:
 		# The outgoing line sinks and fades.
 		var old := _caption
 		var ot := old.create_tween().set_parallel(true)
-		ot.tween_property(old, "position:y", old.position.y + 18.0, 0.7).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
-		ot.tween_property(old, "modulate:a", 0.0, 0.6)
+		ot.tween_property(old, "position:y", old.position.y + 18.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
+		ot.tween_property(old, "modulate:a", 0.0, 0.4)
 		ot.chain().tween_callback(old.queue_free)
 	var vs := get_viewport_rect().size
 	_caption = UI.rich("[center]%s[/center]" % text, 22)
@@ -309,7 +309,7 @@ func _set_caption(text: String, n: int) -> void:
 	if _wait_tw:
 		_wait_tw.kill()
 	_type_tw = _caption.create_tween()
-	_type_tw.tween_interval(0.45)
+	_type_tw.tween_interval(0.55)   # after the old line has gone
 	# The whole line fades in at once (no letter-by-letter typing).
 	_type_tw.tween_property(_caption, "modulate:a", 1.0, 0.9).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_OUT)
 	_type_tw.tween_callback(_line_done)
