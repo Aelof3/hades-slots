@@ -91,7 +91,7 @@ func _finish() -> void:
 	if not bool(Persist.settings.get("first_launch_done", false)):
 		_first_launch()
 	else:
-		main.show_screen("menu")
+		main.transition_to("menu")
 
 func _first_launch() -> void:
 	_setup_open = true
@@ -100,12 +100,12 @@ func _first_launch() -> void:
 	v.custom_minimum_size = Vector2(460, 0)
 	v.add_child(UI.banner("Before the judgment begins", 20))
 	v.add_child(_slider_row("Master volume", "master", 0.0, 1.0, 0.05))
-	v.add_child(_slider_row("Text size", "text_scale", 0.85, 1.7, 0.05))
+	v.add_child(_slider_row("Text size", "text_scale", 0.85, 1.5, 0.05))
 	v.add_child(_check_row("Reduced motion", "reduced_motion"))
 	v.add_child(_check_row("Reduced flashing", "reduced_flashes"))
 	var b := UI.button("Enter the Underworld", func() -> void:
 		Prefs.set_value("first_launch_done", true)
-		main.show_screen("menu"), 260)
+		main.transition_to("menu"), 260)
 	v.add_child(b)
 	UI.center_in(self, UI.skinned(v, "modal_frame"))
 	b.grab_focus.call_deferred()

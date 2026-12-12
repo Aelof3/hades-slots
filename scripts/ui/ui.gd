@@ -67,6 +67,11 @@ static func text_scale() -> float:
 static func fs(size: int) -> int:
 	return int(round(size * text_scale()))
 
+## fs() for big display text in fixed layouts (headings, chunky buttons):
+## grows with the text size only up to `cap` x, since it is legible already.
+static func fs_cap(size: int, cap: float = 1.2) -> int:
+	return int(round(size * minf(text_scale(), cap)))
+
 static func box(bg: Color, border: Color, bw: int = 2, radius: int = 3, pad: int = 8) -> StyleBoxFlat:
 	var s := StyleBoxFlat.new()
 	s.bg_color = bg
@@ -368,6 +373,59 @@ static func condition_img(cid: String, size: int) -> String:
 
 static func upgrade_tex(def: Dictionary) -> Texture2D:
 	return tex(ContentDB.db().icon_path(String(def.get("icon", "extra/skull"))))
+
+## Shrinks a one-line Label / Button font until its text fits `width` px
+## (large text sizes, long names). Never below `min_size`; returns the size.
+static func fit_width(c: Control, width: float, min_size: int = 10) -> int:
+	var text := ""
+	if c is Label:
+		text = (c as Label).text
+		if (c as Label).uppercase:
+			text = text.to_upper()
+	elif c is Button:
+		text = (c as Button).text
+	var font := c.get_theme_font("font")
+	var size := c.get_theme_font_size("font_size")
+	if c.has_meta("fit_base"):
+		size = int(c.get_meta("fit_base"))
+	else:
+		c.set_meta("fit_base", size)
+	var outline := c.get_theme_constant("outline_size")
+	while size > min_size and font.get_multiline_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x + outline + 4 > width:
+		size -= 1
+	c.add_theme_font_size_override("font_size", size)
+	if c is Label and not (c.get_parent() is Container) and not (c as Label).clip_text:
+		c.size = Vector2.ZERO   # free-standing: shrink back to the new text
+	return size
+
+## A wrapping Label never breaks inside a word: whenever it is laid out,
+## its font shrinks until the longest word fits its width.
+static func keep_words(l: Label, min_size: int = 11) -> void:
+	l.set_meta("fit_base", l.get_theme_font_size("font_size"))
+	var fit := func() -> void:
+		if l.size.x < 8.0:
+			return
+		var longest := ""
+		for wd in l.text.split(" "):
+			if wd.length() > longest.length():
+				longest = wd
+		if l.uppercase:
+			longest = longest.to_upper()
+		var f := l.get_theme_font("font")
+		var size := int(l.get_meta("fit_base"))
+		while size > min_size and f.get_string_size(longest, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x > l.size.x - 2.0:
+			size -= 1
+		if size != l.get_theme_font_size("font_size"):
+			l.add_theme_font_size_override("font_size", size)
+	l.resized.connect(fit)
+
+## Shrinks a RichTextLabel's fonts until its text fits `height` px.
+static func fit_rich_height(r: RichTextLabel, height: float, min_size: int = 10) -> void:
+	var size := r.get_theme_font_size("normal_font_size")
+	while size > min_size and r.get_content_height() > height:
+		size -= 1
+		for k in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
+			r.add_theme_font_size_override(k, size)
 
 static func label(text: String, size: int = 16, color: Color = TEXT, title: bool = false) -> Label:
 	var l := Label.new()
