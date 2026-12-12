@@ -78,9 +78,23 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	# Only a press made while the game window is focused moves on (clicking
 	# into an unfocused window just focuses it).
-	if not get_window().has_focus() or _focused_for < 0.25:
+	_try_begin(event)
+
+## Taps and clicks are caught before the GUI (the backdrop controls would
+## otherwise swallow them and nothing would ever reach _unhandled_input).
+func _input(event: InputEvent) -> void:
+	if _setup_open or _done:
 		return
-	if (event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton) and event.is_pressed() and not event.is_echo() and _t > 0.2:
+	if event is InputEventScreenTouch or event is InputEventMouseButton:
+		_try_begin(event)
+
+func _try_begin(event: InputEvent) -> void:
+	# Only a press made while the game window is focused moves on (clicking
+	# into an unfocused window just focuses it). Phones have no such thing.
+	if not Touch.enabled and (not get_window().has_focus() or _focused_for < 0.25):
+		return
+	var any := event is InputEventKey or event is InputEventMouseButton or event is InputEventJoypadButton or event is InputEventScreenTouch
+	if any and event.is_pressed() and not event.is_echo() and _t > 0.2:
 		get_viewport().set_input_as_handled()
 		_finish()
 
