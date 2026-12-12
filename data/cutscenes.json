@@ -189,7 +189,16 @@
     "text": "The city swells with refugees, crammed together in the summer heat.",
     "fx": [
      "smoke",
-     "dust"
+     "dust",
+     "mist",
+     "smoke_drift"
+    ],
+    "fires": [
+     [
+      0.198,
+      0.69,
+      0.55
+     ]
     ]
    },
    {
@@ -199,6 +208,18 @@
      "flicker",
      "dust",
      "fever"
+    ],
+    "fires": [
+     [
+      0.603,
+      0.41,
+      0.6
+     ],
+     [
+      0.829,
+      0.395,
+      0.6
+     ]
     ]
    },
    {
