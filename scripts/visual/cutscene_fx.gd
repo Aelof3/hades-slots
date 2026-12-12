@@ -1,0 +1,270 @@
+class_name CutsceneFX
+extends Control
+## Animated atmosphere over a cutscene snapshot (like the Elysium / Asphodel /
+## Tartarus portals): procedural, batched layers chosen per shot in
+## data/cutscenes.json ("fx": [...]). Kinds:
+##   rain, rain_light, lightning, lightning_far, mist, dust, godrays, bubbles,
+##   souls, embers, smoke, fireglow, torchglow, flicker, ash, quake, water,
+##   sparks, flash, snow, spray, gas, petals, redsky
+## `shake_target` (the cutscene stage) is jolted by quake / flash. Fades in with
+## `appear()` and out with `vanish()`.
+
+var kinds: Array = []
+var shake_target: Control
+var _t := 0.0
+var _rng := RandomNumberGenerator.new()
+var _parts: Dictionary = {}       # kind -> Array of particles
+var _flash := 0.0                 # current full-screen flash
+var _bolt := []                   # lightning polyline while it shows
+var _bolt_t := 0.0
+var _next_strike := 1.5
+var _shake := 0.0
+var _home := Vector2.ZERO
+var _calm := false
+
+const COUNTS := {"rain": 180, "rain_light": 80, "dust": 70, "bubbles": 45, "souls": 16, "embers": 120,
+	"smoke": 16, "ash": 150, "snow": 110, "spray": 70, "petals": 40, "sparks": 60, "mist": 12, "gas": 12, "water": 45}
+
+func setup(p_kinds: Array, seed_value: int, target: Control) -> void:
+	kinds = p_kinds
+	shake_target = target
+	_rng.seed = seed_value
+	_calm = bool(Persist.settings.get("reduced_motion", false)) or bool(Persist.settings.get("reduced_flashes", false))
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	if shake_target != null:
+		_home = shake_target.position
+	for k: String in kinds:
+		if COUNTS.has(k):
+			var arr: Array = []
+			for i in int(COUNTS[k]) / (2 if _calm else 1):
+				arr.append(_spawn(k, true))
+			_parts[k] = arr
+	_next_strike = _rng.randf_range(0.8, 2.5)
+
+func appear(t: float) -> void:
+	modulate.a = 0.0
+	create_tween().tween_property(self, "modulate:a", 1.0, t)
+
+func vanish(t: float) -> void:
+	var tw := create_tween()
+	tw.tween_property(self, "modulate:a", 0.0, t)
+	tw.tween_callback(queue_free)
+	kinds = kinds.filter(func(k: String) -> bool: return k != "quake")
+
+func _exit_tree() -> void:
+	if shake_target != null and is_instance_valid(shake_target):
+		shake_target.position = _home
+
+func _vs() -> Vector2:
+	if size.x > 1.0:
+		return size
+	return get_viewport_rect().size if is_inside_tree() else Vector2(1280, 720)
+
+# ------------------------------------------------------------ particles ---
+
+func _spawn(k: String, anywhere: bool) -> Dictionary:
+	var vs := _vs()
+	var p := Vector2(_rng.randf() * vs.x, _rng.randf() * vs.y)
+	var d := {"p": p, "ph": _rng.randf() * TAU, "s": _rng.randf_range(0.6, 1.4)}
+	match k:
+		"rain", "rain_light":
+			d["v"] = Vector2(-140, 1250) * _rng.randf_range(0.8, 1.2)
+			if not anywhere: d["p"] = Vector2(_rng.randf() * (vs.x + 200), -30)
+		"dust":
+			d["v"] = Vector2(_rng.randf_range(-6, 10), _rng.randf_range(-6, 6))
+		"bubbles":
+			d["v"] = Vector2(0, -_rng.randf_range(30, 80))
+			if not anywhere: d["p"] = Vector2(_rng.randf() * vs.x, vs.y + 10)
+		"souls":
+			d["v"] = Vector2(_rng.randf_range(-12, 12), -_rng.randf_range(18, 40))
+			if not anywhere: d["p"] = Vector2(_rng.randf() * vs.x, vs.y + 20)
+		"embers", "sparks":
+			var up := 1.0 if k == "embers" else 2.6
+			d["v"] = Vector2(_rng.randf_range(-20, 20), -_rng.randf_range(40, 110) * up)
+			d["life"] = _rng.randf_range(1.5, 4.0) / up
+			if not anywhere: d["p"] = Vector2(_rng.randf() * vs.x, vs.y * _rng.randf_range(0.35, 1.0))
+		"smoke":
+			d["v"] = Vector2(_rng.randf_range(4, 16), -_rng.randf_range(8, 20))
+			d["r"] = _rng.randf_range(90, 220)
+		"ash", "snow":
+			d["v"] = Vector2(_rng.randf_range(-15, 15) + (12.0 if k == "ash" else 0.0), _rng.randf_range(25, 60) * (0.7 if k == "snow" else 1.0))
+			if not anywhere: d["p"] = Vector2(_rng.randf() * vs.x, -10)
+		"spray":
+			d["v"] = Vector2(_rng.randf_range(-260, 260), -_rng.randf_range(80, 320))
+			d["life"] = _rng.randf_range(0.6, 1.4)
+			if not anywhere: d["p"] = Vector2(_rng.randf() * vs.x, vs.y * _rng.randf_range(0.6, 0.95))
+		"petals":
+			d["v"] = Vector2(_rng.randf_range(10, 40), _rng.randf_range(30, 60))
+			if not anywhere: d["p"] = Vector2(_rng.randf() * vs.x - 60, -10)
+		"mist", "gas":
+			d["p"] = Vector2(_rng.randf() * vs.x, vs.y * _rng.randf_range(0.55, 0.95))
+			d["v"] = Vector2(_rng.randf_range(8, 22) * (1.0 if _rng.randf() < 0.5 else -1.0), 0)
+			d["r"] = _rng.randf_range(200, 380)
+		"water":
+			d["p"] = Vector2(_rng.randf() * vs.x, vs.y * _rng.randf_range(0.55, 0.9))
+			d["v"] = Vector2.ZERO
+	d["age"] = 0.0 if not anywhere else _rng.randf() * 3.0
+	return d
+
+func _process(delta: float) -> void:
+	_t += delta
+	var vs := _vs()
+	for k: String in _parts:
+		var arr: Array = _parts[k]
+		for i in arr.size():
+			var d: Dictionary = arr[i]
+			d["age"] = float(d["age"]) + delta
+			var v: Vector2 = d["v"]
+			if k in ["dust", "souls", "petals", "ash", "snow"]:
+				v.x += sin(_t * 0.8 + float(d["ph"])) * 6.0 * delta
+			if k == "spray":
+				v.y += 520.0 * delta
+				d["v"] = v
+			d["p"] = (d["p"] as Vector2) + v * delta
+			var p: Vector2 = d["p"]
+			var dead := p.y > vs.y + 40 or p.y < -60 or p.x < -320 or p.x > vs.x + 320
+			if d.has("life") and float(d["age"]) > float(d["life"]):
+				dead = true
+			if k in ["mist", "gas"] and (p.x < -340 or p.x > vs.x + 340):
+				d["v"] = -v
+				dead = false
+			if dead and not (k in ["mist", "gas", "water", "dust"]):
+				arr[i] = _spawn(k, false)
+			elif dead and k == "dust":
+				arr[i] = _spawn(k, true)
+	# Lightning, flashes and quakes.
+	if not _calm and (kinds.has("lightning") or kinds.has("lightning_far") or kinds.has("flash")):
+		_next_strike -= delta
+		if _next_strike <= 0.0:
+			_strike()
+	_flash = maxf(0.0, _flash - delta * 2.6)
+	_bolt_t = maxf(0.0, _bolt_t - delta)
+	if shake_target != null and is_instance_valid(shake_target):
+		if kinds.has("quake") and not _calm:
+			_shake = maxf(_shake, 0.35 + 0.65 * maxf(0.0, sin(_t * 0.9)) * (0.5 + 0.5 * sin(_t * 7.3)))
+		_shake = maxf(0.0, _shake - delta * 1.8)
+		var j := Vector2(sin(_t * 41.0), cos(_t * 37.0)) * 7.0 * _shake
+		shake_target.position = _home + j if j.length() > 0.01 else shake_target.position
+	queue_redraw()
+
+func _strike() -> void:
+	var vs := _vs()
+	var far := kinds.has("lightning_far") and not kinds.has("lightning")
+	if kinds.has("flash") and not kinds.has("lightning") and not kinds.has("lightning_far"):
+		_flash = 0.9
+		_shake = 1.0
+		_next_strike = _rng.randf_range(2.5, 4.5)
+		return
+	_flash = 0.22 if far else 0.55
+	_next_strike = _rng.randf_range(2.0, 5.0)
+	if far:
+		return
+	# A forked bolt from the sky.
+	var x := _rng.randf_range(vs.x * 0.15, vs.x * 0.85)
+	var pts := PackedVector2Array([Vector2(x, -10)])
+	var y := 0.0
+	while y < vs.y * 0.55:
+		y += _rng.randf_range(30, 70)
+		x += _rng.randf_range(-45, 45)
+		pts.append(Vector2(x, y))
+	_bolt = [pts]
+	_bolt_t = 0.22
+
+# ------------------------------------------------------------ drawing ---
+
+func _draw() -> void:
+	var vs := _vs()
+	for k: String in kinds:
+		match k:
+			"godrays": _draw_rays(vs)
+			"fireglow", "torchglow", "redsky", "flicker": _draw_glow(k, vs)
+	# Soft layers first (glows), then streaks and points, so draws batch.
+	for k: String in ["mist", "gas", "smoke"]:
+		if _parts.has(k):
+			for d: Dictionary in _parts[k]:
+				var c := Color(0.66, 0.6, 0.8, 0.11) if k == "mist" else (Color(0.62, 0.72, 0.22, 0.2) if k == "gas" else Color(0.07, 0.05, 0.09, 0.24))
+				var r := float(d["r"]) * (1.0 + 0.08 * sin(_t * 0.6 + float(d["ph"])))
+				SoulArt.glow(self, d["p"], r, c)
+	if _parts.has("souls"):
+		var souls: Array = []
+		for d: Dictionary in _parts["souls"]:
+			souls.append([d["p"], d["v"], 5.0 * float(d["s"]), Color("#d9c8ff"), _t + float(d["ph"]), 0.55])
+		SoulArt.draw_souls(self, souls)
+	for k: String in ["embers", "sparks"]:
+		if _parts.has(k):
+			for d: Dictionary in _parts[k]:
+				var life := float(d.get("life", 3.0))
+				var a := clampf(float(d["age"]) * 3.0, 0.0, 1.0) * clampf(1.0 - float(d["age"]) / life, 0.0, 1.0)
+				var c := Color(1.0, 0.55 + 0.3 * sin(float(d["ph"])), 0.2, 0.85 * a) if k == "embers" else Color(1.0, 0.9, 0.6, a)
+				SoulArt.glow(self, d["p"], (11.0 if k == "embers" else 7.0) * float(d["s"]), Color(c, c.a * 0.65))
+				draw_rect(Rect2(d["p"], Vector2(3, 3) * float(d["s"])), c)
+	if _parts.has("dust"):
+		for d: Dictionary in _parts["dust"]:
+			var tw := 0.5 + 0.5 * sin(_t * 1.7 + float(d["ph"]))
+			draw_rect(Rect2(d["p"], Vector2(1.6, 1.6) * float(d["s"])), Color(1.0, 0.92, 0.75, 0.35 * tw))
+	if _parts.has("bubbles"):
+		for d: Dictionary in _parts["bubbles"]:
+			draw_arc(d["p"], 2.5 + 3.0 * float(d["s"]), 0, TAU, 10, Color(0.75, 0.9, 1.0, 0.45), 1.0)
+	for k: String in ["ash", "snow"]:
+		if _parts.has(k):
+			for d: Dictionary in _parts[k]:
+				var c := Color(0.6, 0.57, 0.62, 0.8) if k == "ash" else Color(0.95, 0.97, 1.0, 0.85)
+				draw_rect(Rect2(d["p"], Vector2(3.0, 3.0) * float(d["s"])), c)
+	if _parts.has("petals"):
+		for d: Dictionary in _parts["petals"]:
+			var p: Vector2 = d["p"]
+			# A tumbling petal: its width flips as it turns.
+			var w := 7.0 * absf(sin(_t * 2.0 + float(d["ph"]))) + 1.5
+			draw_rect(Rect2(p, Vector2(w, 6) * float(d["s"])), Color(0.86, 0.12, 0.14, 0.9))
+	if _parts.has("spray"):
+		for d: Dictionary in _parts["spray"]:
+			var a := clampf(1.0 - float(d["age"]) / float(d["life"]), 0.0, 1.0)
+			draw_rect(Rect2(d["p"], Vector2(2.5, 2.5)), Color(0.85, 0.93, 1.0, 0.7 * a))
+	if _parts.has("water"):
+		for d: Dictionary in _parts["water"]:
+			var a := 0.5 + 0.5 * sin(_t * 2.2 + float(d["ph"]) * 3.0)
+			var p: Vector2 = d["p"]
+			draw_line(p, p + Vector2(10 + 10 * float(d["s"]), 0), Color(0.85, 0.9, 1.0, 0.28 * a), 1.0)
+	for k: String in ["rain", "rain_light"]:
+		if _parts.has(k):
+			var lines := PackedVector2Array()
+			var cols := PackedColorArray()
+			for d: Dictionary in _parts[k]:
+				var p: Vector2 = d["p"]
+				var v: Vector2 = d["v"]
+				lines.append(p)
+				lines.append(p + v * 0.022)
+				var c := Color(0.75, 0.8, 0.95, 0.32 if k == "rain" else 0.2)
+				cols.append(c)
+				cols.append(c)
+			draw_multiline_colors(lines, cols, 1.0)
+	if _bolt_t > 0.0 and not _bolt.is_empty():
+		var pts: PackedVector2Array = _bolt[0]
+		var a := _bolt_t / 0.22
+		draw_polyline(pts, Color(0.75, 0.8, 1.0, 0.35 * a), 6.0, true)
+		draw_polyline(pts, Color(1, 1, 1, 0.95 * a), 2.0, true)
+	if _flash > 0.0:
+		draw_rect(Rect2(Vector2.ZERO, vs), Color(0.92, 0.94, 1.0, _flash * 0.35))
+
+func _draw_rays(vs: Vector2) -> void:
+	# Soft shafts of light slanting down from the upper left.
+	for i in 6:
+		var x := vs.x * (0.05 + 0.17 * i) + sin(_t * 0.15 + i) * 30.0
+		var w := 50.0 + 40.0 * sin(i * 1.7)
+		var a := 0.045 + 0.025 * sin(_t * 0.5 + i * 1.3)
+		var poly := PackedVector2Array([Vector2(x, -10), Vector2(x + w, -10), Vector2(x + w + vs.y * 0.45, vs.y * 0.85), Vector2(x + vs.y * 0.45 - w * 0.6, vs.y * 0.85)])
+		draw_colored_polygon(poly, Color(1.0, 0.92, 0.7, a))
+
+func _draw_glow(k: String, vs: Vector2) -> void:
+	var f := 0.75 + 0.15 * sin(_t * 9.0) + 0.1 * sin(_t * 23.0 + 1.3)
+	match k:
+		"fireglow":
+			SoulArt.glow(self, Vector2(vs.x * 0.5, vs.y * 1.05), vs.x * 0.75, Color(1.0, 0.42, 0.12, 0.22 * f))
+		"torchglow":
+			for i in 4:
+				SoulArt.glow(self, Vector2(vs.x * (0.15 + 0.23 * i), vs.y * (0.55 + 0.08 * sin(i * 2.0))), 120.0, Color(1.0, 0.6, 0.25, 0.14 * f))
+		"flicker":
+			draw_rect(Rect2(Vector2.ZERO, vs), Color(1.0, 0.7, 0.35, 0.05 * f))
+		"redsky":
+			SoulArt.glow(self, Vector2(vs.x * 0.5, vs.y * 0.1), vs.x * 0.8, Color(1.0, 0.25, 0.15, 0.16 + 0.04 * sin(_t * 0.7)))
