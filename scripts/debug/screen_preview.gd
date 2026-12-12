@@ -173,6 +173,26 @@ func _run() -> void:
 		print("TOUCHDBG back again: now on %s" % main.current_name)
 		get_tree().quit()
 		return
+	if OS.get_cmdline_user_args().has("--fxhandover"):
+		# Deluge shot 2 (rain, lightning) burning into shot 3: the rain must
+		# leave with its picture, not before it.
+		main.show_screen("cutscene", {"chapter": "deluge", "then": "chronicle"})
+		await wait(0.3)
+		var cs2: Node = main.current
+		cs2.set("_i", 0)
+		cs2.call("_next")
+		await wait(4.0)
+		await snap("hand_0_before")
+		cs2.call("_next")
+		for k in 4:
+			await wait(0.45)
+			await snap("hand_%d" % (k + 1))
+		await wait(2.0)
+		cs2.call("_to_toll")
+		await wait(6.0)
+		await snap("hand_toll")
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--cutscenefx"):
 		# One shot per effect family, settled for a few seconds.
 		for pair: Array in [["deluge", 2], ["deluge", 4], ["krakatoa", 2], ["athens", 3], ["black_death", 1], ["great_war", 5], ["influenza", 4], ["deluge", 5], ["mongols", 4]]:

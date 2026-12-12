@@ -78,14 +78,15 @@ void fragment() {
 			vec2 id = floor(st);
 			vec2 f = fract(st) - 0.5;
 			vec2 dp = vec2(hash(id + fl) - 0.5, hash(id + 3.1 + fl) - 0.5) * 0.45;
-			float rad = 0.12 + 0.08 * hash(id + 11.0 + fl);
+			// Radius in cell units: at most ~0.067 (about 12 px across at 720p).
+			float rad = 0.03 + 0.037 * hash(id + 11.0 + fl);
 			vec2 q = (f - dp) * vec2(1.0, 0.85);
 			float d = length(q);
-			float present = step(0.7, hash(id + 7.3 + fl));
-			float inside = (1.0 - smoothstep(rad - 0.03, rad, d)) * present;
+			float present = step(0.55, hash(id + 7.3 + fl));
+			float inside = (1.0 - smoothstep(rad * 0.8, rad, d)) * present;
 			// Lens: sample from the opposite side of the drop (inverted view).
 			off -= q / g * 2.2 * inside * lens_rain;
-			rim += (smoothstep(rad - 0.06, rad - 0.01, d) - smoothstep(rad - 0.01, rad + 0.01, d)) * present * lens_rain;
+			rim += (smoothstep(rad * 0.6, rad * 0.93, d) - smoothstep(rad * 0.93, rad * 1.07, d)) * present * lens_rain;
 			hi += (1.0 - smoothstep(0.0, rad * 0.25, length(q - vec2(-rad * 0.35, -rad * 0.4)))) * present * 0.18 * lens_rain;
 		}
 	}

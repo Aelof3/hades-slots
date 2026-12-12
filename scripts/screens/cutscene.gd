@@ -231,25 +231,32 @@ func _next() -> void:
 	if _i > 0:
 		var tw := img.create_tween()
 		tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 0.0, 1.0, DISSOLVE * (0.5 if _calm() else 1.0))
-		tw.tween_callback(_drop_old_layers)
+		tw.tween_callback(_drop_old_layers.bind(img))
 	else:
 		img.modulate.a = 0.0
 		img.create_tween().tween_property(img, "modulate:a", 1.0, 1.2)
 		var tt := _title_box.create_tween()
 		tt.tween_interval(0.6)
 		tt.tween_property(_title_box, "modulate:a", 1.0, 1.2)
-	# The shot's atmosphere (rain, embers, ash, mist...): fades in with it.
-	if _fx != null and is_instance_valid(_fx):
-		_fx.vanish(DISSOLVE * 0.8)
+	# The shot's atmosphere (rain, embers, ash, mist...). The previous shot's
+	# stays at full strength under the incoming snapshot, so the burn takes
+	# it away together with its picture (freed in _drop_old_layers); the new
+	# one fades in a beat behind the burn.
 	_fx = CutsceneFX.new()
 	_stage.add_child(_fx)   # in the tree first: particles spread over the real screen size
 	_fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, _stage, got[0])
-	_fx.appear(DISSOLVE if _i > 0 else 1.2)
+	if _i > 0:
+		_fx.modulate.a = 0.0
+		var fin := _fx.create_tween()
+		fin.tween_interval(DISSOLVE * 0.35)
+		fin.tween_property(_fx, "modulate:a", 1.0, DISSOLVE * 0.75).set_ease(Tween.EASE_IN_OUT).set_trans(Tween.TRANS_SINE)
+	else:
+		_fx.appear(1.2)
 	_set_caption(String(_slides[_i]["text"]), n)
 	if _i == 1:
 		_title_box.create_tween().tween_property(_title_box, "modulate:a", 0.0, 1.0)
 
-func _drop_old_layers() -> void:
+func _drop_old_layers(shown: Control = null) -> void:
 	# Keep the two newest snapshots (effect layers free themselves).
 	var imgs: Array = []
 	for c in _stage.get_children():
@@ -259,6 +266,12 @@ func _drop_old_layers() -> void:
 		var old: Node = imgs.pop_front()
 		_stage.remove_child(old)
 		old.queue_free()
+	# Effect layers under the snapshot that just finished burning in are now
+	# fully covered: they go with it.
+	if shown != null and is_instance_valid(shown) and shown.get_parent() == _stage:
+		for c in _stage.get_children():
+			if c is CutsceneFX and c.get_index() < shown.get_index():
+				c.queue_free()
 
 # -------------------------------------------------------------- text ---
 
@@ -348,7 +361,8 @@ func _to_toll() -> void:
 	hist.custom_minimum_size = Vector2(820, 0)
 	v.add_child(hist)
 	v.add_child(UI.divider(420))
-	var num := UI.number("0", 84, UI.GOLD, 10)
+	var num := UI.number("0", 84, UI.GOLD, 5)
+	num.add_theme_font_override("font", UI.number_font_light())
 	num.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(num)
 	var sub := UI.heading("SOULS AWAIT YOUR JUDGMENT", 20, Color("#c9a8ff"))
