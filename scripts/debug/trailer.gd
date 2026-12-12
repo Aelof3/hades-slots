@@ -65,6 +65,21 @@ func _skin(id: String) -> void:
 		stage.machine.tex = UI.tex(path)
 		stage.machine.queue_redraw()
 
+## Swaps the lever art (one of the handles).
+func _handle(id: String) -> void:
+	var dir := "res://assets/scene/lever/%s/" % id
+	if not FileAccess.file_exists(dir + "lever.json"):
+		return
+	var m := stage.machine
+	var frames: Array[Texture2D] = []
+	for i in 6:
+		frames.append(UI.tex(dir + "lever_%d.png" % i))
+	m.set("_lever", frames)
+	var f := FileAccess.open(dir + "lever.json", FileAccess.READ)
+	var d: Dictionary = JSON.parse_string(f.get_as_text())
+	m.set("_lever_box", Rect2(float(d["x"]), float(d["y"]), float(d["w"]), float(d["h"])))
+	m.queue_redraw()
+
 ## A small chapter title at the top for the Chronicle montage.
 func _era(title: String, era: String) -> void:
 	_caption("%s  ·  %s" % [title.to_upper(), era], "whisper", 2.0, Color("#e8dcff"), 70)
@@ -408,13 +423,24 @@ func _build_timeline() -> void:
 		stage.flash(VIO, 0.5)
 		_cut(M.call(), 1.25, 0.0, 0.0)
 		_caption("21 MACHINES", "slam", 1.0, GOLD, 640, 56))
-	var skins := ["poseidon", "hephaestus", "midas", "nyx", "helios", "orpheus", "pandora", "titan"]
+	# The machines: a steady wide shot, a new cabinet every 0.75 s.
+	var skins := ["poseidon", "hephaestus", "midas", "nyx"]
 	for i in skins.size():
-		at(64.55 + 0.6 + i * 0.6, func() -> void:
+		at(64.55 + i * 0.75, func() -> void:
 			_skin(String(skins[i]))
-			stage.flash(VIO, 0.18)
-			stage.cam_kick(0.03, (-1.0 if i % 2 == 0 else 1.0) * 2.0))
-	at(B(114), func() -> void: _caption("10 HANDLES · ENDLESS BUILDS", "slam", 1.0, Color("#e8dcff"), 650, 44))
+			stage.flash(VIO, 0.15))
+	# The handles: close on the lever, the caption up front, a new handle on
+	# each beat, pulled so the change reads.
+	at(67.6, func() -> void:
+		_cut(stage.lever_point() + Vector2(30, 60), 2.6, 3.0, 0.0)
+		_move(stage.lever_point() + Vector2(30, 50), 2.8, 0.0, 0.0, 3.0)
+		_caption("10 HANDLES", "slam", 2.6, Color("#e8dcff"), 620, 54))
+	var handles := ["crank", "clotho", "atropos", "cerberus_chain", "grip"]
+	for i in handles.size():
+		at(67.6 + i * 0.6, func() -> void:
+			_handle(String(handles[i]))
+			stage.machine.pull()
+			stage.flash(GOLD, 0.12))
 	at(B(116.5), func() -> void:
 		_screen("res://scripts/screens/underworld.gd", {"back": "menu"}, 1.06, 2.2)
 		_caption("SPEND YOUR LEGACY IN THE UNDERWORLD", "slam", 1.3, GOLD, 640, 40))
