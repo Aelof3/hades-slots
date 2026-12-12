@@ -276,6 +276,10 @@ func _make_shot(n: int, got: Array) -> Dictionary:
 		var fc: Array = slide["focus"]
 		fx.focus_points = fc if fc[0] is Array else [fc]
 	fx.fires = slide.get("fires", [])
+	if slide.has("sun"):
+		fx.sun_uv = Vector2(float(slide["sun"][0]), float(slide["sun"][1]))
+		if (slide["sun"] as Array).size() > 2:
+			fx.sun_strength = float(slide["sun"][2])
 	fx.lamps = slide.get("lamps", [])
 	holder.add_child(fx)
 	fx.size = vs

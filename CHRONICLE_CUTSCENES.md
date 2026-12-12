@@ -153,10 +153,10 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
-| 1 | Lisbon's grand waterfront on a bright morning, palaces and churches, crowds in their best clothes heading to Mass.<br>`assets/chronicle/cutscenes/lisbon/shot_1.webp` | 1 November 1755. All Saints' Day. Lisbon's churches are full and their candles lit. | godrays, dust, bloom |
-| 2 | Inside a cathedral as the vaults crack and fall, dust pouring through shafts of light.<br>`assets/chronicle/cutscenes/lisbon/shot_2.webp` | At half past nine the earth heaves. Churches and palaces fall on the faithful. | dust, quake, shockwave, aberration |
+| 1 | Lisbon's grand waterfront on a bright morning, palaces and churches, crowds in their best clothes heading to Mass.<br>`assets/chronicle/cutscenes/lisbon/shot_1.webp` | 1 November 1755. All Saints' Day. Lisbon's churches are full and their candles lit. | godrays, dust |
+| 2 | Inside a cathedral as the vaults crack and fall, dust pouring through shafts of light.<br>`assets/chronicle/cutscenes/lisbon/shot_2.webp` | At half past nine the earth heaves. Churches and palaces fall on the faithful. | dust, quake, shockwave, aberration, sandhaze, dust_heavy, dusthaze |
 | 3 | Survivors crowding the riverbank, the harbour floor exposed as the sea draws back, ships tilted in the mud.<br>`assets/chronicle/cutscenes/lisbon/shot_3.webp` | Survivors flee to the open waterfront, and watch the sea draw back from the harbour. | mist, water |
-| 4 | A great wave crashing over the quay and the ships, people running from it.<br>`assets/chronicle/cutscenes/lisbon/shot_4.webp` | Then the wave comes in. | spray, quake |
+| 4 | A great wave crashing over the quay and the ships, people running from it.<br>`assets/chronicle/cutscenes/lisbon/shot_4.webp` | Then the wave comes in. | spray, quake, rain_light |
 | 5 | Night: fires burning across the ruined city for days, a red sky reflected in the river.<br>`assets/chronicle/cutscenes/lisbon/shot_5.webp` | Candles toppled in the churches become fires that burn for days. | embers, fireglow, smoke, heat, firelight |
 
 **The toll:** "Estimates for Lisbon range from 30,000 to 50,000 dead." Then the counter: **5,392 souls** await your judgment.
@@ -167,9 +167,9 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
-| 1 | Green Irish fields of potato plants around small stone cottages under a soft grey sky.<br>`assets/chronicle/cutscenes/famine/shot_1.webp` | Ireland, 1845. For millions, the potato is almost the only food. | mist, dust |
+| 1 | Green Irish fields of potato plants around small stone cottages under a soft grey sky.<br>`assets/chronicle/cutscenes/famine/shot_1.webp` | Ireland, 1845. For millions, the potato is almost the only food. | mist, dust, dusthaze |
 | 2 | Blackened, rotting potato plants; a farmer kneeling in the field, holding a ruined tuber.<br>`assets/chronicle/cutscenes/famine/shot_2.webp` | A blight turns the fields black overnight, and it returns year after year. | mist, rain_light, lens_rain |
-| 3 | A harbour where ships are loaded with sacks of grain while a hungry crowd watches from behind a line of soldiers.<br>`assets/chronicle/cutscenes/famine/shot_3.webp` | Food is still shipped away while the people who grew it go hungry. | mist, dust |
+| 3 | A harbour where ships are loaded with sacks of grain while a hungry crowd watches from behind a line of soldiers.<br>`assets/chronicle/cutscenes/famine/shot_3.webp` | Food is still shipped away while the people who grew it go hungry. | mist, dust, dusthaze |
 | 4 | Rain over a soup-kitchen queue; a family evicted, their cottage being torn down behind them.<br>`assets/chronicle/cutscenes/famine/shot_4.webp` | Families are evicted, workhouses overflow, and fever follows hunger. | rain, lens_rain |
 | 5 | An emigrant ship leaving at dusk, abandoned cottages on the hillside behind.<br>`assets/chronicle/cutscenes/famine/shot_5.webp` | A million die. A million more leave on crowded ships, and Ireland is changed forever. | mist, water, souls, grief |
 
