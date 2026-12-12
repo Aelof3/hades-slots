@@ -62,12 +62,10 @@ func setup(args: Dictionary) -> void:
 	_index_box.add_child(guide)
 	# The tour runs when asked for (the How to Play lesson hands over to it,
 	# or Guided Tour), and on its own only on the very first visit.
-	var seen := bool(Persist.settings.get("tileset_tour_done", false)) or bool(Persist.settings.get("deck_tour_done", false)) \
-		or bool(Persist.settings.get("tileset_tour_offered", false))
+	var seen := Persist.thread_flag("tileset_tour_done") or Persist.thread_flag("tileset_tour_offered")
 	var tour := bool(args.get("tour", false)) or not seen
 	if tour and not seen:
-		Persist.settings["tileset_tour_offered"] = true
-		Persist.save_settings()
+		Persist.set_thread_flag("tileset_tour_offered")
 	_open("tilesets" if tour else String(args.get("page", "tilesets")))
 	(_index_btns[_chapter] as Button).grab_focus.call_deferred()
 	if tour:
@@ -89,8 +87,7 @@ func _end_tour() -> void:
 	_tour_i = -1
 	if _coach != null:
 		_coach.hide_task()
-	Persist.settings["tileset_tour_done"] = true
-	Persist.save_settings()
+	Persist.set_thread_flag("tileset_tour_done")
 
 func _tour_show() -> void:
 	if _coach == null or _tour_i < 0 or _tour_i >= TOUR.size():

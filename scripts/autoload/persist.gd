@@ -122,6 +122,30 @@ static func test_profile() -> Dictionary:
 	p["played"] = int(now)
 	return p
 
+## Per-thread "seen it" flags (the How to Play offer, the Play the Odds
+## tour): kept in the profile, so a new or severed thread offers them again.
+const THREAD_FLAGS := ["tutorial_done", "tileset_tour_done", "tileset_tour_offered"]
+
+func thread_flag(name: String) -> bool:
+	return bool(profile.get(name, false))
+
+func set_thread_flag(name: String, on: bool = true) -> void:
+	profile[name] = on
+	save_profile()
+
+## Threads played before the flags moved here keep them (from the old
+## shared settings), so nobody is offered the tutorial again; fresh threads
+## start without them.
+func _migrate_thread_flags() -> void:
+	var played := int(profile.get("runs", 0)) > 0 or float(profile.get("playtime", 0.0)) > 60.0 \
+		or int(profile.get("legacy_total", 0)) > 0 or not (profile.get("story", {}) as Dictionary).is_empty()
+	if not played:
+		return
+	for f: String in THREAD_FLAGS:
+		var legacy := f == "tileset_tour_done" and bool(settings.get("deck_tour_done", false))
+		if not profile.has(f) and (bool(settings.get(f, false)) or legacy):
+			profile[f] = true
+
 func profile_path(n: int) -> String:
 	return "user://%sprofile%s.save" % [_prefix, "" if n == 1 else "_%d" % n]
 
@@ -137,6 +161,7 @@ func _use_slot(n: int) -> void:
 	profile = _load_dict(PROFILE_PATH, DEFAULT_PROFILE)
 	if String(profile.get("name", "Save %d" % n)) == "Save %d" % n:
 		profile["name"] = default_name(n)
+	_migrate_thread_flags()
 
 const ROMAN := ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 

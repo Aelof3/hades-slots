@@ -1664,8 +1664,7 @@ func _coach_did(action: String) -> void:
 	if _coach_expect() == action:
 		run().charges["tut_step"] = _coach_step() + 1
 		if _coach_step() >= LESSON.size():
-			Persist.settings["tutorial_done"] = true
-			Persist.save_settings()
+			Persist.set_thread_flag("tutorial_done")
 		if _coach != null:
 			_coach.hide_task()
 
