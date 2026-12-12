@@ -289,10 +289,10 @@ The placeholder descriptions above record the original request; the new images a
 
 ## 12. App icons for the stores (must have before release)
 
-Placeholders are in `assets/icon/` (the cabinet on dark violet); replace them with a proper icon. Keep the subject inside the middle ~80% (iOS rounds the corners, Android masks adaptive icons to a circle or squircle).
+The icon is Hades' dark silhouette with glowing eyes and a gold-lit crown, built from the rig art by `tools/make_app_icon.sh` (re-run it to regenerate every size). Replace the files below only if you want a hand-made version. Keep the subject inside the middle ~80% (iOS rounds the corners, Android masks adaptive icons to a circle or squircle).
 
-- [ ] `assets/icon/app_icon_1024.png`: 1024x1024, opaque, no transparency (App Store and the project icon). Every other iOS size is generated from it.
-- [ ] `assets/icon/app_icon_192.png`: 192x192 (Android legacy launcher icon).
-- [ ] `assets/icon/adaptive_fg_432.png`: 432x432, transparent, subject in the middle 288x288 (Android adaptive icon foreground).
-- [ ] `assets/icon/adaptive_bg_432.png`: 432x432, opaque (Android adaptive icon background).
+- [x] `assets/icon/app_icon_1024.png`: 1024x1024, opaque, no transparency (App Store and the project icon). Every other iOS size is generated from it.
+- [x] `assets/icon/app_icon_192.png`: 192x192 (Android legacy launcher icon).
+- [x] `assets/icon/adaptive_fg_432.png`: 432x432, transparent, subject in the middle 288x288 (Android adaptive icon foreground).
+- [x] `assets/icon/adaptive_bg_432.png`: 432x432, opaque (Android adaptive icon background).
 - [ ] Steam: 184x69 capsule, 460x215 header, 616x353 small capsule, 1920x620 library hero, 600x900 library capsule (store page, later).
