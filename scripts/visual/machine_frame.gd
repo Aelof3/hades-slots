@@ -48,6 +48,10 @@ var _lever_hit: Control
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	# The cabinet and lever art is drawn at ~0.4x: smooth, mipmapped sampling
+	# (mipmaps on in their .import files) instead of the project's nearest
+	# filter, which left the edges jagged.
+	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if silhouette:
 		return
 	var cabinet_path := SRC
