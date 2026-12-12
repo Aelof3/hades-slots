@@ -33,6 +33,7 @@ var _in_toll := false
 var _toll_box: Control
 var _embers: Control
 var _ember_t := 0.0
+var _fx: CutsceneFX = null
 
 const SHOT_TIME := 5.5        # seconds a line stays after it has typed in
 const DISSOLVE := 1.9
@@ -237,13 +238,25 @@ func _next() -> void:
 		var tt := _title_box.create_tween()
 		tt.tween_interval(0.6)
 		tt.tween_property(_title_box, "modulate:a", 1.0, 1.2)
+	# The shot's atmosphere (rain, embers, ash, mist...): fades in with it.
+	if _fx != null and is_instance_valid(_fx):
+		_fx.vanish(DISSOLVE * 0.8)
+	_fx = CutsceneFX.new()
+	_stage.add_child(_fx)   # in the tree first: particles spread over the real screen size
+	_fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, _stage)
+	_fx.appear(DISSOLVE if _i > 0 else 1.2)
 	_set_caption(String(_slides[_i]["text"]), n)
 	if _i == 1:
 		_title_box.create_tween().tween_property(_title_box, "modulate:a", 0.0, 1.0)
 
 func _drop_old_layers() -> void:
-	while _stage.get_child_count() > 2:
-		var old := _stage.get_child(0)
+	# Keep the two newest snapshots (effect layers free themselves).
+	var imgs: Array = []
+	for c in _stage.get_children():
+		if c is TextureRect:
+			imgs.append(c)
+	while imgs.size() > 2:
+		var old: Node = imgs.pop_front()
 		_stage.remove_child(old)
 		old.queue_free()
 
@@ -265,6 +278,7 @@ func _set_caption(text: String, n: int) -> void:
 	_caption.size = Vector2(minf(vs.x * 0.7, 900.0), 0)
 	_caption.position = Vector2((vs.x - _caption.size.x) * 0.5, vs.y * 0.82)
 	_caption.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_caption.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_caption.visible_ratio = 0.0
 	_caption.modulate.a = 0.0
 	_band.add_child(_caption)
@@ -311,6 +325,8 @@ func _to_toll() -> void:
 	if _in_toll:
 		return
 	_in_toll = true
+	if _fx != null and is_instance_valid(_fx):
+		_fx.vanish(1.0)
 	if _type_tw:
 		_type_tw.kill()
 	if _wait_tw:
