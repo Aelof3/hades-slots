@@ -151,7 +151,7 @@ These currently reuse existing sounds. Put them in `assets/audio/sfx/` as `<name
 - [x] **Chains rattle**, when a hold is refused: `chains`.
 - [x] **Cursed coin dropping onto a wheel**: `cursed`.
 - [x] **Hourglass turning**: `hourglass`.
-- [x] **Overtime sting**, when the target is reached: `overtime`.
+- [x] ~~**Overtime sting**~~: not wanted; the round-complete music carries it.
 
 ---
 
