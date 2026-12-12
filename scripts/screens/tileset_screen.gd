@@ -404,15 +404,27 @@ func _page_tiles() -> void:
 ## the icon opens a modal with its description and REMOVE / Cancel.
 var _overview: GridContainer = null
 var _ov_cells: Array = []   # [cell, badge]
-const OV_CELL := 40.0
+const OV_CELL_DESK := 40.0
+
+## Touch screens: tiles twice the size each way (each takes a 2x2 block's
+## space), half as many per row, so they are easy to see and tap.
+func _ov_cell() -> float:
+	return OV_CELL_DESK * 2.0 if Touch.enabled else OV_CELL_DESK
+
+func _ov_cols() -> int:
+	if not Touch.enabled:
+		return 20
+	# As many as fit across the page (both card columns).
+	return clampi(int((card_w * 2.0 + 12.0 - 24.0) / (_ov_cell() + 3.0)), 6, 20)
 
 func _tile_overview() -> void:
 	_section("Your %d tiles" % Loadout.size())
 	# The panel spans both grid columns: it sits in a first-column holder and
 	# overflows across the second (a pad of the same height), so the columns
 	# keep their card width.
-	var rows := ceili(float(Loadout.size()) / 20.0)
-	var hgt := rows * OV_CELL + (rows - 1) * 3.0 + 18.0
+	var cs := _ov_cell()
+	var rows := ceili(float(Loadout.size()) / float(_ov_cols()))
+	var hgt := rows * cs + (rows - 1) * 3.0 + 18.0
 	var gap := 10.0   # breathing room above the next section heading
 	var holder := Control.new()
 	holder.custom_minimum_size = Vector2(card_w, hgt + gap)
@@ -422,7 +434,7 @@ func _tile_overview() -> void:
 	box.size = Vector2(card_w * 2.0 + 12.0, hgt)
 	holder.add_child(box)
 	_overview = GridContainer.new()
-	_overview.columns = 20
+	_overview.columns = _ov_cols()
 	_overview.add_theme_constant_override("h_separation", 3)
 	_overview.add_theme_constant_override("v_separation", 3)
 	box.add_child(_overview)
@@ -444,9 +456,10 @@ func _fill_overview() -> void:
 	for t: String in Loadout.rules()["tiles"]:
 		for k in int(tiles.get(t, 0)):
 			order.append(t)
+	var cs := _ov_cell()
 	for i in Loadout.size():
 		var cell := Control.new()
-		cell.custom_minimum_size = Vector2(OV_CELL, OV_CELL)
+		cell.custom_minimum_size = Vector2(cs, cs)
 		if i >= order.size():
 			var empty := Panel.new()
 			var sb := StyleBoxFlat.new()
@@ -470,14 +483,16 @@ func _fill_overview() -> void:
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 		b.pressed.connect(func() -> void: _tile_modal(t))
 		cell.add_child(b)
-		var ic := UI.tile_icon({"type": t}, int(OV_CELL) - 4)
+		var ic := UI.tile_icon({"type": t}, int(cs) - 4)
 		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		ic.position = Vector2(2, 2)
 		cell.add_child(ic)
 		# The remove badge: a white "-" in a solid red circle with a white border.
 		var badge := RemoveBadge.new()
 		badge.tooltip_text = "Remove one %s" % ContentDB.db().tiles[t]["name"]
-		badge.position = Vector2(OV_CELL - 16, -4)
+		var bs := 1.5 if Touch.enabled else 1.0
+		badge.scale = Vector2(bs, bs)
+		badge.position = Vector2(cs - 16.0 * bs, -4.0 * bs)
 		badge.visible = false
 		badge.clicked.connect(func() -> void: _remove_tile(t))
 		cell.add_child(badge)
