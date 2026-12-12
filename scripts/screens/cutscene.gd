@@ -41,6 +41,7 @@ const TYPE_RATE := 0.032      # seconds per character
 # Placeholder grades: warm, cold, blood, ash, violet.
 const GRADES := [Color(1.0, 0.97, 0.92), Color(1.08, 0.88, 0.72), Color(0.78, 0.86, 1.05), Color(1.05, 0.7, 0.68), Color(0.82, 0.76, 0.98)]
 # Camera moves per shot: [start offset, end offset] as fractions of the frame.
+const BLEED := 16.0   # px the shot overhangs the screen on each side (see _make_shot)
 const MOVES := [[Vector2(-0.02, 0.01), Vector2(0.02, -0.01)], [Vector2(0.03, 0.0), Vector2(-0.02, 0.01)],
 	[Vector2(0.0, 0.02), Vector2(0.0, -0.02)], [Vector2(-0.03, -0.01), Vector2(0.01, 0.02)], [Vector2(0.02, 0.02), Vector2(-0.01, -0.02)]]
 
@@ -125,7 +126,14 @@ func _build() -> void:
 	band_bg.anchor_top = 0.66
 	band_bg.anchor_bottom = 1.0
 	band_bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	_band.add_child(band_bg)
+	# The band's shade runs to the real screen edge, under the home indicator
+	# too: stopping at the safe area left a strip of bare picture at the
+	# bottom of iPads where lightning flashes showed through.
+	var band_bleed := Control.new()
+	band_bleed.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	Touch.full_bleed(band_bleed)
+	_band.add_child(band_bleed)
+	band_bleed.add_child(band_bg)
 	_numeral = UI.heading("", 18, Color("#c9a8ff"))
 	_numeral.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_numeral.anchor_left = 0.0
@@ -248,8 +256,11 @@ func _make_shot(n: int, got: Array) -> Dictionary:
 	vp.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	_stage.add_child(vp)
 	# holder: shaken by quakes; img: the Ken Burns move.
+	# The holder overhangs the screen by BLEED on every side so quake / flash
+	# jolts (up to ~7 px) never pull its edge, or the effects drawn to it, in.
 	var holder := Control.new()
-	holder.size = vs
+	holder.position = -Vector2.ONE * BLEED
+	holder.size = vs + Vector2.ONE * BLEED * 2.0
 	holder.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	vp.add_child(holder)
 	var img := TextureRect.new()
@@ -261,18 +272,22 @@ func _make_shot(n: int, got: Array) -> Dictionary:
 	img.flip_h = bool(got[1]) and n % 2 == 0
 	img.size = vs
 	img.pivot_offset = vs * 0.5
+	var home := Vector2.ONE * BLEED   # the screen's corner inside the holder
 	holder.add_child(img)
 	# Ken Burns: a slow push-in and drift, different for every shot (stronger
 	# on placeholders so the same background reads as five shots).
 	var mv: Array = MOVES[_i % MOVES.size()]
-	var zoom0 := 1.06 if not bool(got[1]) else 1.12 + 0.05 * (_i % 3)
+	# Overscan: the drift moves the picture up to 3% of the screen and quakes
+	# jolt it ~7 px more, so it starts zoomed 4% per side to keep its edges
+	# off screen.
+	var zoom0 := 1.08 if not bool(got[1]) else 1.12 + 0.05 * (_i % 3)
 	img.scale = Vector2.ONE * zoom0
-	img.position = (mv[0] as Vector2) * vs
+	img.position = home + (mv[0] as Vector2) * vs
 	var life := DISSOLVE + String(_slides[_i]["text"]).length() * TYPE_RATE + SHOT_TIME + DISSOLVE * 2.0
 	if not _calm():
 		var kb := img.create_tween().set_parallel(true)
 		kb.tween_property(img, "scale", Vector2.ONE * (zoom0 + 0.09), life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-		kb.tween_property(img, "position", (mv[1] as Vector2) * vs, life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+		kb.tween_property(img, "position", home + (mv[1] as Vector2) * vs, life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	# The shot's atmosphere lives inside its own render.
 	var fx := CutsceneFX.new()
 	fx.ray_picture = img   # sunbeams follow the sun through crop and Ken Burns
@@ -288,7 +303,6 @@ func _make_shot(n: int, got: Array) -> Dictionary:
 			fx.sun_strength = float(slide["sun"][2])
 	fx.lamps = slide.get("lamps", [])
 	holder.add_child(fx)
-	fx.size = vs
 	# setup() anchors the layer to fill the holder (already screen-sized), so
 	# it needs no size of its own afterwards (setting one only warns).
 	fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, holder, got[0])
