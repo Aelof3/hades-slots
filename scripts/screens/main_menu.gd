@@ -201,8 +201,8 @@ func _wire_nav(cont: Button, begin: Button, grid: Array[Button], credits: Button
 			b.focus_neighbor_right = b.get_path_to(right)
 
 func _style_text(b: Button, p_size: int, color: Color) -> void:
-	UI.use_display(b)
 	b.add_theme_font_size_override("font_size", UI.fs_cap(p_size))
+	UI.use_display(b)   # after the size: small text gets the small bake
 	b.add_theme_color_override("font_color", color)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_focus_color", Color.WHITE)
