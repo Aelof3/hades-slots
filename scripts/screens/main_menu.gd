@@ -11,6 +11,7 @@ func _process(_delta: float) -> void:
 		_place_plaque.call()
 
 func setup(_args: Dictionary) -> void:
+	UI.warm_icons.call_deferred()
 	_stage = Stage.new()
 	add_child(_stage)
 	_stage.stream.intensity = 0.15

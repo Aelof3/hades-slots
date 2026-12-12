@@ -301,10 +301,37 @@ static func tex(path: String) -> Texture2D:
 	if _tex_cache.has(path):
 		return _tex_cache[path]
 	var t: Texture2D = null
-	if ResourceLoader.exists(path):
+	if _warming.has(path):
+		_warming.erase(path)
+		t = ResourceLoader.load_threaded_get(path) as Texture2D
+	elif ResourceLoader.exists(path):
 		t = load(path)
 	_tex_cache[path] = t
 	return t
+
+static var _warming := {}
+
+## Starts loading every upgrade / tile / condition icon on background threads
+## (called once from the main menu), so the Codex, Forge, boon cards and Play
+## the Odds open without decoding ~150 icons on the spot.
+static func warm_icons() -> void:
+	if not _warming.is_empty() or _tex_cache.size() > 200:
+		return
+	var db := ContentDB.db()
+	var paths: Array = []
+	for id in db.upgrade_order:
+		paths.append(db.icon_path(String(db.upgrade(id).get("icon", "extra/skull"))))
+	for id in db.tile_order:
+		paths.append(String(db.tile(id).get("icon", "")))
+	for cid in db.conditions:
+		var ic := String((db.conditions[cid] as Dictionary).get("icon", ""))
+		if ic != "":
+			paths.append(db.icon_path(ic))
+	for p: String in paths:
+		if p == "" or _tex_cache.has(p) or _warming.has(p) or not ResourceLoader.exists(p):
+			continue
+		if ResourceLoader.load_threaded_request(p, "Texture2D") == OK:
+			_warming[p] = true
 
 static func tile_tex(type: String) -> Texture2D:
 	return tex(String(ContentDB.db().tile(type).get("icon", "res://assets/icons/tiles/void.png")))
@@ -708,8 +735,17 @@ static func _margins(name: String) -> Array:
 
 ## A nine-patch from a sheet piece ("hud/objective_panel"). pad: extra
 ## content padding on top of the texture margins (can be negative).
+static var _sbox_cache := {}
+
+## Shared per (piece, tint, padding): screens build hundreds of these, and a
+## StyleBox is never changed after it is handed out.
 static func sbox(name: String, modulate: Color = Color.WHITE, pad: Vector4 = Vector4.ZERO) -> StyleBoxTexture:
+	var key := "%s|%s|%s" % [name, modulate, pad]
+	var hit: StyleBoxTexture = _sbox_cache.get(key)
+	if hit != null:
+		return hit
 	var sb := StyleBoxTexture.new()
+	_sbox_cache[key] = sb
 	sb.texture = stex(name + "_flat")
 	var m := _margins(name)
 	sb.texture_margin_left = float(m[0])

@@ -268,7 +268,12 @@ func engulf_in(color: Color, eye: Color, on: bool = true) -> void:
 func set_hand_fire(i: int, power: float, color: Color) -> void:
 	if i >= _hand_fire.size():
 		return
-	var m := (_hand_fire[i] as ColorRect).material as ShaderMaterial
+	var rect := _hand_fire[i] as ColorRect
+	# Unlit hands skip the shader entirely (it samples ~34 times per pixel).
+	rect.visible = power > 0.005
+	if not rect.visible:
+		return
+	var m := rect.material as ShaderMaterial
 	m.set_shader_parameter("strength", power * (0.6 if not _flashes_ok() else 1.0))
 	m.set_shader_parameter("flame_color", color)
 	m.set_shader_parameter("core_color", color.lightened(0.7))
