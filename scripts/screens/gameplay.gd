@@ -422,7 +422,9 @@ func _fit_edges() -> void:
 	_slack = Vector2(top, maxf(0.0, stage.size.y - top - Stage.DESIGN.y))
 	_rail.position.y = 2.0 - _slack.x
 	# The soul bar rides just under the rail, not over Hades' head.
-	_bar.position.y = (64.0 if Touch.enabled else 50.0) - _slack.x
+	# Its plaque's top lines up with the sidebar's top edge (_stack_side), so
+	# both sit the same distance under the rail.
+	_bar.position.y = (73.0 if Touch.enabled else 50.0) - _slack.x
 	_spin_btn.position.y = 702.0 + _slack.y - _spin_btn.size.y
 	for btn: Button in [_wager_btn, _collect_btn]:
 		btn.position.y = (630.0 if Touch.enabled else 650.0) + _slack.y
@@ -571,7 +573,13 @@ func _refresh() -> void:
 	stage.stream.intensity = clampf(float(SpinResolver.spins_left(r)) / maxf(1.0, SpinResolver.spins_total(r)), 0.1, 1.0)
 	_info.text = "[color=#7fe6ff]%s[/color]" % db.chapter(r.chapter).get("title", "") if r.is_story() else ""
 	_info.visible = r.is_story()
-	_round_title.text = "\u2726 %s \u2726" % r.round_title(rnd.index).to_upper()
+	# Diamonds frame the title only when it fits on one line with them; a
+	# wrapping title drops them rather than leave one stranded on a line.
+	var plain := r.round_title(rnd.index).to_upper()
+	var framed := "\u2726\u00a0%s\u00a0\u2726" % plain
+	var tf := _round_title.get_theme_font("font")
+	var tsize := _round_title.get_theme_font_size("font_size")
+	_round_title.text = framed if tf.get_string_size(framed, HORIZONTAL_ALIGNMENT_LEFT, -1, tsize).x <= _round_title.custom_minimum_size.x else plain
 	(_chips["wheels"] as Label).text = str(rnd.wheels.size())
 	(_chips["rows"] as Label).text = str(SpinResolver.rows(r))
 	(_chips["lines"] as Label).text = str(SpinResolver.line_count(r))
