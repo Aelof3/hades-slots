@@ -129,8 +129,8 @@ void fragment() {
 		}
 	}
 	if (film > 0.0) {
-		// Gate weave: the whole frame jitters a little, now and then.
-		off += vec2(sin(t * 11.0) * 0.0012, step(0.97, hash(vec2(floor(t * 12.0), 1.0))) * 0.004) * film;
+		// Gate weave: a slow, barely-there drift (no jumps: they read as shaking).
+		off += vec2(sin(t * 0.7) * 0.0004, sin(t * 0.53 + 1.1) * 0.0003) * film;
 	}
 
 	vec2 suv = uv + off;
