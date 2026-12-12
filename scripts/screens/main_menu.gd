@@ -200,6 +200,8 @@ func setup(_args: Dictionary) -> void:
 			if a != null:
 				actions.append(a)
 		_place_plaque = func() -> void:
+			# Start from the centred column; it may slide down at the end.
+			col.position.y = floorf((size.y - col.size.y) * 0.5)
 			# Credits / Quit: bottom centre of the screen.
 			foot.size = foot.get_combined_minimum_size()
 			foot.global_position = Vector2(global_position.x + (size.x - foot.size.x) * 0.5, global_position.y + size.y - foot.size.y - 14.0)
@@ -237,6 +239,13 @@ func setup(_args: Dictionary) -> void:
 						child.position.y = (bh - (child as TextureRect).size.y) * 0.5
 			var grid_bottom := grid_top + (rows - 1) * step + bh
 			lp_top = maxf(lp_top, grid_bottom - lp.size.y)
+			# Tall screens (iPads): slide the whole block down so it ends one
+			# button gap above Credits / Quit, clearing Hades' head and shoulders.
+			var foot_top := foot.global_position.y
+			var bottom := maxf(grid_bottom, lp_top + lp.size.y)
+			var shift := maxf(0.0, foot_top - (step - bh) - (col.global_position.y + bottom))
+			col.position.y += floorf(shift)
+			foot.global_position.y = foot_top
 			lp.global_position = col.global_position + Vector2(12, lp_top)
 			place.call()
 		for line in last.get_children():
