@@ -98,7 +98,18 @@ func build(title: String, width: int = 1000, subtitle: String = "") -> void:
 	scroll.add_child(body)
 	page.add_child(scroll)
 	canvas.add_child(page)
+	_pad_scroll_end.call_deferred()
 	_back_btn.grab_focus.call_deferred()
+
+## Room after the last item of a scrolling page, so it can scroll clear of
+## the bottom edge (on phones the system gesture bar lives there).
+func _pad_scroll_end() -> void:
+	if body == null or not is_instance_valid(body):
+		return
+	var pad := Control.new()
+	pad.custom_minimum_size = Vector2(0, 72 if Touch.enabled else 24)
+	pad.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	body.add_child(pad)
 
 func go_back() -> void:
 	if back_target == "menu" or Game.run == null:
