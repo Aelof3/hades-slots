@@ -113,6 +113,19 @@ static func _fit_card(b: Button, v: VBoxContainer, width: int) -> void:
 	for c in v.get_children():
 		if c is RichTextLabel and (c as Control).size.x < v.size.x * 0.9:
 			return
+	# Names never break inside a word: shrink until the longest word fits.
+	var nm0: Label = v.get_meta("name", null)
+	if nm0 != null and not v.has_meta("name_fitted"):
+		v.set_meta("name_fitted", true)
+		var longest := ""
+		for wd in nm0.text.split(" "):
+			if wd.length() > longest.length():
+				longest = wd
+		var f := nm0.get_theme_font("font")
+		var nsz := nm0.get_theme_font_size("font_size")
+		while nsz > 10 and f.get_string_size(longest, HORIZONTAL_ALIGNMENT_LEFT, -1, nsz).x > inner - 4.0:
+			nsz -= 1
+		nm0.add_theme_font_size_override("font_size", nsz)
 	var room := b.size.y - v.offset_top + v.offset_bottom
 	var need := v.get_combined_minimum_size().y
 	if need > room + 0.5:
@@ -120,7 +133,7 @@ static func _fit_card(b: Button, v: VBoxContainer, width: int) -> void:
 		var ic: Control = v.get_meta("icon", null)
 		var nm: Label = v.get_meta("name", null)
 		var dfs := desc.get_theme_font_size("normal_font_size") if desc != null else 0
-		if desc != null and dfs > UI.fs(11):
+		if desc != null and dfs > mini(UI.fs(11), 15):
 			for k in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
 				desc.add_theme_font_size_override(k, dfs - 1)
 			_fit_card.call_deferred(b, v, width)
@@ -130,7 +143,7 @@ static func _fit_card(b: Button, v: VBoxContainer, width: int) -> void:
 			_fit_card.call_deferred(b, v, width)
 			return
 		var nfs := nm.get_theme_font_size("font_size") if nm != null else 0
-		if nm != null and nfs > UI.fs(13):
+		if nm != null and nfs > mini(UI.fs(13), 17):
 			nm.add_theme_font_size_override("font_size", nfs - 1)
 			_fit_card.call_deferred(b, v, width)
 			return

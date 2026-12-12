@@ -113,7 +113,7 @@ func _chapter_button(id: String, text: String, icon: String) -> Button:
 	b.add_theme_stylebox_override("hover_pressed", UI.sbox("menu/secondary_hover", Color.WHITE, Vector4(46, 0, 8, 0)))
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 	b.add_theme_font_override("font", UI.title_font())
-	b.add_theme_font_size_override("font_size", UI.fs(16))
+	b.add_theme_font_size_override("font_size", UI.fs_cap(16, 1.3))
 	b.add_theme_color_override("font_color", LIGHT)
 	b.add_theme_color_override("font_pressed_color", UI.GOLD)
 	b.add_theme_color_override("font_hover_pressed_color", UI.GOLD)
@@ -206,6 +206,7 @@ func _card(art: Variant, name: String, name_color: Color, tags: String, desc: St
 	nl.add_theme_constant_override("outline_size", 5)
 	nl.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
 	nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UI.keep_words(nl)
 	nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(nl)
 	if locked:

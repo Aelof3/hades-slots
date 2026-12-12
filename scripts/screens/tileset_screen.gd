@@ -47,6 +47,9 @@ func setup(args: Dictionary) -> void:
 	build_grimoire("Play the Odds", "Try out builds: the machine, the handle, the tiles your wheels are dealt from and the upgrades the Fates may offer.", CHAPTERS)
 	_summary = UI.rich("", 14)
 	_summary.fit_content = true
+	# The index column is fixed height: the summary grows only so far.
+	for k in ["normal_font_size", "bold_font_size", "italics_font_size"]:
+		_summary.add_theme_font_size_override(k, UI.fs_cap(14, 1.25))
 	_index_box.add_child(UI.divider())
 	_index_box.add_child(_summary)
 	var spacer := Control.new()

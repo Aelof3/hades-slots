@@ -22,6 +22,7 @@ const SCREENS := {
 var current: Control = null
 var current_name := ""
 var _toast_box: VBoxContainer
+const TOAST_W := 560.0
 var _ach_queue: Array = []
 var _ach_busy := false
 
@@ -30,10 +31,11 @@ func _ready() -> void:
 	_toast_box = VBoxContainer.new()
 	_toast_box.anchor_left = 0.5
 	_toast_box.anchor_right = 0.5
-	_toast_box.offset_left = -220
-	_toast_box.offset_right = 220
+	_toast_box.offset_left = -310
+	_toast_box.offset_right = 310
 	_toast_box.offset_top = 60
-	_toast_box.custom_minimum_size = Vector2(440, 0)
+	_toast_box.custom_minimum_size = Vector2(620, 0)
+	_toast_box.add_theme_constant_override("separation", 6)
 	_toast_box.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_toast_box)
 	add_child(FocusAura.new())
@@ -80,6 +82,40 @@ func show_screen(name: String, args: Dictionary = {}) -> void:
 		current.call("setup", args)
 	ControlFeedback.reveal(current)
 
+## Like show_screen, but the old screen burns away through drifting smoke
+## (the cutscene dissolve, with a ghostly violet edge) revealing the new one.
+## Reduced motion: a plain cross-fade.
+func transition_to(name: String, args: Dictionary = {}, dur: float = 1.1) -> void:
+	if DisplayServer.get_name() == "headless":
+		show_screen(name, args)
+		return
+	await RenderingServer.frame_post_draw
+	var snap := ImageTexture.create_from_image(get_viewport().get_texture().get_image())
+	show_screen(name, args)
+	var veil := TextureRect.new()
+	veil.texture = snap
+	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	veil.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	veil.stretch_mode = TextureRect.STRETCH_SCALE
+	veil.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var layer := CanvasLayer.new()
+	layer.layer = 50
+	layer.add_child(veil)
+	add_child(layer)
+	var tw := create_tween()
+	if bool(Persist.settings.get("reduced_motion", false)):
+		tw.tween_property(veil, "modulate:a", 0.0, dur * 0.5)
+	else:
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://shaders/smoke_dissolve.gdshader")
+		m.set_shader_parameter("edge_color", Color(0.72, 0.5, 1.0))
+		m.set_shader_parameter("seed", randf() * 50.0)
+		m.set_shader_parameter("progress", 1.0)
+		veil.material = m
+		tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 1.0, 0.0, dur) \
+			.set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tw.tween_callback(layer.queue_free)
+
 ## Routes to the right screen for the current run phase.
 func go_to_run() -> void:
 	if Game.run == null:
@@ -94,7 +130,21 @@ func go_to_run() -> void:
 			show_screen("game")
 
 func show_toast(text: String) -> void:
-	var p := UI.skinned(UI.label(text, 15, UI.TEXT), "panel_square")
+	# Sized to its text (wrapping past TOAST_W), padded inside its frame and
+	# centred, so short toasts stay compact and long ones never leave the screen.
+	var l := UI.label(text, 15, UI.TEXT)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	var w := l.get_theme_font("font").get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, l.get_theme_font_size("font_size")).x
+	l.custom_minimum_size.x = minf(ceilf(w) + 2.0, TOAST_W)
+	var pad := MarginContainer.new()
+	for side in ["left", "right"]:
+		pad.add_theme_constant_override("margin_" + side, 18)
+	for side in ["top", "bottom"]:
+		pad.add_theme_constant_override("margin_" + side, 10)
+	pad.add_child(l)
+	var p := UI.skinned(pad, "panel_square")
+	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	p.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_toast_box.add_child(p)
 	var tw := create_tween()

@@ -14,6 +14,8 @@ func _fill_page(_id: String) -> void:
 	_page_title.text = "THREADS OF FATE"
 	var cur := Persist.current_slot()
 	var head := UI.label("Following: %s" % Persist.profile.get("name", Persist.default_name(cur)), 17, UI.GOLD, true)
+	UI.fit_width(head, 260.0)
+	UI.fit_width(_page_title, 380.0)
 	_filters.add_child(head)
 	_grid.columns = Persist.SLOTS
 	_grid.add_theme_constant_override("h_separation", 10)
@@ -102,6 +104,8 @@ func _thread_card(n: int, cur: int) -> Button:
 		t = "\n".join(lines)
 	var rt := UI.rich(t, 14)
 	rt.fit_content = true
+	for k in ["normal_font_size", "bold_font_size", "italics_font_size"]:
+		rt.add_theme_font_size_override(k, UI.fs_cap(14, 1.3))
 	rt.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	plaque.add_child(rt)
 	col.add_child(plaque)
@@ -146,6 +150,8 @@ func _center(c: Control) -> Control:
 func _small(text: String, cb: Callable, w: int) -> Button:
 	var b := UI.button(text, cb, w)
 	_plate_button(b, "setup/back_button", 14)
+	# Five cards share the width: the buttons must not widen them.
+	UI.fit_width(b, float(w) - 16.0)
 	b.custom_minimum_size = Vector2(w, 34)
 	return b
 

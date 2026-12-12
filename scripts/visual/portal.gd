@@ -64,11 +64,14 @@ func setup(p_dest: String) -> void:
 	add_child(_frame_layer)
 	# The nameplate carries the destination emblems at both ends.
 	_name_label = UI.label(dest.to_upper(), 15, UI.DEST_COLORS[dest], true)
+	# The nameplate has a fixed height: the name grows only a little.
+	_name_label.add_theme_font_size_override("font_size", UI.fs_cap(15, 1.15))
 	_name_label.clip_text = true
 	_name_label.add_theme_color_override("font_outline_color", Color("#0a0614"))
 	_name_label.add_theme_constant_override("outline_size", 5)
 	add_child(_name_label)
 	_count_label = UI.number("0", 16, Color.WHITE, 6)
+	_count_label.add_theme_font_size_override("font_size", UI.fs_cap(16, 1.15))
 	_count_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	_count_label.add_theme_color_override("font_outline_color", Color.BLACK)
 	_count_label.add_theme_constant_override("outline_size", 6)
@@ -89,6 +92,7 @@ func _layout() -> void:
 	_name_label.size = Vector2(size.x - inner * 2 - 66, 24)
 	if caption == "-":
 		_name_label.size.x = size.x - inner * 2
+	UI.fit_width(_name_label, _name_label.size.x)
 	_arch = _arch_points(_scene)
 	if _frame_layer != null:
 		_frame_layer.queue_redraw()

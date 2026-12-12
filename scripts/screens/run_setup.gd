@@ -52,7 +52,9 @@ func setup(_args: Dictionary) -> void:
 	sizer.add_child(canvas)
 
 	# Title banner + subtitle.
-	var banner := _plate("setup/title_banner", UI.heading("Prepare the Judgment", 34), Vector4(30, -2, 30, 0))
+	var title := UI.heading("Prepare the Judgment", 34)
+	title.add_theme_font_size_override("font_size", UI.fs_cap(34, 1.1))
+	var banner := _plate("setup/title_banner", title, Vector4(30, -2, 30, 0))
 	banner.position = Vector2(340, 6)
 	banner.size = Vector2(600, 58)
 	canvas.add_child(banner)
@@ -168,6 +170,7 @@ func setup(_args: Dictionary) -> void:
 	_begin.add_theme_stylebox_override("pressed", UI.sbox("setup/start_button", UI.PRESS_MOD))
 	_begin.add_theme_stylebox_override("hover_pressed", UI.sbox("setup/start_button", UI.PRESS_MOD))
 	_text_style(_begin, 24, Color("#ffe9b0"))
+	UI.fit_width(_begin, 404.0 - 64.0)
 	_begin.position = Vector2(812, 536)
 	_begin.size = Vector2(404, 62)
 	canvas.add_child(_begin)
@@ -234,6 +237,11 @@ var _brief_spin_ic: Control
 
 ## Keeps the spins figure clear of the souls figure (large text widens it).
 func _place_brief_spins() -> void:
+	# Large text: the two figures share the panel's width.
+	UI.fit_width(_brief_souls, 270.0)
+	UI.fit_width(_brief_spins, 170.0)
+	UI.fit_rich_height(_brief_cond, 28.0)
+	UI.fit_rich_height(_brief_obj, 28.0)
 	var x := maxf(352.0, _brief_souls.position.x + _brief_souls.get_combined_minimum_size().x + 18.0)
 	_brief_sep.position.x = x
 	_brief_spin_ic.position.x = x + 26.0
@@ -376,7 +384,9 @@ func _refresh() -> void:
 		var art := UI.icon_rect(UI.stex("setup/sealed_pact"), 170)
 		art.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 		_pact_box.add_child(art)
-		_pact_box.add_child(UI.heading("No Pacts Unlocked", 21, LIGHT))
+		var none := UI.heading("No Pacts Unlocked", 21, LIGHT)
+		UI.fit_width(none, 330.0)
+		_pact_box.add_child(none)
 		var t := UI.label("Unlock pacts in the Underworld with Legacy.", 17, Color("#d8cdee"))
 		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 		t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -437,6 +447,7 @@ func _switch(text: String) -> Button:
 	sw.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(sw)
 	var l := UI.label(text, 14, Color("#d8cdee"))
+	UI.fit_width(l, 390.0 - 80.0)
 	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	h.add_child(l)

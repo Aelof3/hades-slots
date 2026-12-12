@@ -15,6 +15,8 @@ func _dir() -> String:
 
 func snap(name: String) -> void:
 	await RenderingServer.frame_post_draw
+	if OS.get_cmdline_user_args().has("--overflow"):
+		OverflowCheck.run(get_tree().root, name)
 	get_viewport().get_texture().get_image().save_png(_dir() + "/" + name + ".png")
 
 func wait(s: float) -> void:
@@ -29,9 +31,32 @@ func _run() -> void:
 	Prefs.apply_all()
 	await wait(2.6)
 	await snap("splash")
+	if OS.get_cmdline_user_args().has("--transition"):
+		main.transition_to("menu")
+		for k in 4:
+			await wait(0.27)
+			await snap("transition_%d" % k)
+		get_tree().quit()
+		return
 	main.show_screen("menu")
 	await wait(1.5)
 	await snap("menu")
+	if OS.get_cmdline_user_args().has("--dialogs"):
+		# Toasts and the confirmation / naming dialogs the smoke tour skips.
+		main.show_toast("Laurel awakens: Hymn")
+		main.show_toast("Saved to Thread II. Your Legacy, unlocks and Chronicle follow this thread from now on.")
+		await wait(0.5)
+		await snap("dlg_toast")
+		await wait(3.5)
+		for step: Array in [["menu", "_descent", []], ["saves", "_rename", [1]], ["saves", "_confirm_delete", [1]],
+				["underworld", "_confirm_reset", []], ["tileset", "_confirm_delete", [0]], ["chronicle", "_confirm_abandon", [false]]]:
+			main.show_screen(String(step[0]), {"back": "menu"})
+			await wait(0.5)
+			main.current.callv(String(step[1]), step[2])
+			await wait(0.6)
+			await snap("dlg_%s%s" % [step[0], step[1]])
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--backdrops"):
 		# Each backdrop behind Hades with its animated atmosphere.
 		Game.new_run("judgment", "mortal", "none", 2024, true)
