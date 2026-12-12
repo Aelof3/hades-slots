@@ -55,6 +55,12 @@ func setup(_args: Dictionary) -> void:
 		var ins := Inspector.new()
 		add_child(ins)
 		ins.open(Game.run), 110))
+	# The run is saved after every Forge action; Continue on the main menu
+	# brings the player straight back here.
+	if not Game.run.is_tutorial():
+		var menu_btn := UI.button("Menu", func() -> void: main.show_screen("menu"), 100)
+		menu_btn.tooltip_text = "Save and return to the main menu. Continue there brings you back to the Forge."
+		head.add_child(menu_btn)
 	var cont := UI.button("Continue", func() -> void:
 		if _tut_step() == tut_buy_step():
 			if _coach != null:

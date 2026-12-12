@@ -162,6 +162,12 @@ func collect() -> Dictionary:
 	return result
 
 ## Overtime: ends the round now (the target is already met).
+## The player chose to keep spinning in Overtime (shown as OVERTIME SPIN).
+func keep_overtime() -> void:
+	if run != null and run.round != null:
+		run.round.counters["overtime_kept"] = true
+		_save()
+
 func close_round() -> bool:
 	if phase() != P.READY or presenting or run == null:
 		return false
