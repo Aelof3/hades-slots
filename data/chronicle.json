@@ -288,7 +288,7 @@
     "target": 230
    }
   ],
-  "scale": 1.52,
+  "scale": 2.032,
   "spins": 9,
   "card": "res://assets/chronicle/cards/vesuvius.png",
   "background": "res://assets/scene/backgrounds/vesuvius.png",
@@ -364,7 +364,7 @@
     "target": 420
    }
   ],
-  "scale": 1.44,
+  "scale": 2.134,
   "spins": 9,
   "card": "res://assets/chronicle/cards/justinian.png",
   "background": "res://assets/scene/backgrounds/justinian.png",
@@ -440,7 +440,7 @@
     "target": 560
    }
   ],
-  "scale": 1.42,
+  "scale": 2.126,
   "spins": 9,
   "card": "res://assets/chronicle/cards/mongols.png",
   "background": "res://assets/scene/backgrounds/mongols.png",
@@ -516,7 +516,7 @@
     "target": 760
    }
   ],
-  "scale": 1.16,
+  "scale": 2.111,
   "spins": 9,
   "card": "res://assets/chronicle/cards/black_death.png",
   "background": "res://assets/scene/backgrounds/black_death.png",
@@ -596,7 +596,7 @@
     "target": 900
    }
   ],
-  "scale": 1.56,
+  "scale": 2.332,
   "spins": 9,
   "card": "res://assets/chronicle/cards/thirty_years.png",
   "background": "res://assets/scene/backgrounds/thirty_years.png",
@@ -671,7 +671,7 @@
     "target": 1060
    }
   ],
-  "scale": 1.34,
+  "scale": 2.183,
   "spins": 9,
   "card": "res://assets/chronicle/cards/lisbon.png",
   "background": "res://assets/scene/backgrounds/lisbon.png",
@@ -749,7 +749,7 @@
     "target": 1250
    }
   ],
-  "scale": 1.15,
+  "scale": 1.912,
   "spins": 9,
   "card": "res://assets/chronicle/cards/famine.png",
   "background": "res://assets/scene/backgrounds/famine.png",
@@ -827,7 +827,7 @@
     "target": 1500
    }
   ],
-  "scale": 1.04,
+  "scale": 1.755,
   "spins": 9,
   "card": "res://assets/chronicle/cards/krakatoa.png",
   "background": "res://assets/scene/backgrounds/krakatoa.png",
@@ -908,7 +908,7 @@
     "target": 1800
    }
   ],
-  "scale": 1.29,
+  "scale": 2.09,
   "spins": 9,
   "card": "res://assets/chronicle/cards/great_war.png",
   "background": "res://assets/scene/backgrounds/great_war.png",
@@ -988,7 +988,7 @@
     "target": 2200
    }
   ],
-  "scale": 1.22,
+  "scale": 2.05,
   "spins": 9,
   "card": "res://assets/chronicle/cards/influenza.png",
   "background": "res://assets/scene/backgrounds/influenza.png",
