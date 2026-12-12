@@ -63,7 +63,8 @@ var _aura: Control
 var _parts: Array = []
 var _wisps: Array = []      # ghostly aura tendrils rising behind the silhouette
 var _wisp_clock := 0.0
-var _kick := [0.0, 0.0]     # per-hand casting flick (left, right)
+var _kick := [0.0, 0.0]     # per-hand casting flick shown (left, right)
+var _kick_goal := [0.0, 0.0]  # where each flick is heading (set by gesture, then fades)
 var _hand_fire: Array = []  # ColorRects (left, right) running hand_aura.gdshader
 var _body_fire: Array = []  # body + head fire for round won/lost (engulf)
 var engulf := 0.0           # 0..1 strength of the full-body blaze
@@ -218,8 +219,12 @@ func _process(delta: float) -> void:
 	# Hands: drift out of phase; reactions drive lift/spread/drop.
 	var lf := sin(_t * 0.9) * 0.025 + breathe * 0.01
 	var rf := sin(_t * 0.9 + 1.7) * 0.025 + breathe * 0.01
-	_kick[0] = maxf(0.0, float(_kick[0]) - delta * 2.2)
-	_kick[1] = maxf(0.0, float(_kick[1]) - delta * 2.2)
+	# The flick eases up to its goal (~0.1 s) instead of jumping there in one
+	# frame, then follows the goal back down as it fades.
+	var follow := 1.0 - exp(-delta * 22.0)
+	for i in 2:
+		_kick_goal[i] = maxf(0.0, float(_kick_goal[i]) - delta * 2.2)
+		_kick[i] = lerpf(float(_kick[i]), float(_kick_goal[i]), follow)
 	_lh.rotation = lift + lf + float(_kick[0]) * 0.22
 	_rh.rotation = -lift - rf - float(_kick[1]) * 0.22
 	_lh.position = LH_RECT.position + body_off + Vector2(-spread, hand_drop + breathe * 2.0) + jitter
@@ -288,9 +293,9 @@ func set_hand_fire(i: int, power: float, color: Color) -> void:
 ## A casting flick of one hand (or both) with a flash of colour in the palm.
 func gesture(hand: int, color: Color, strength: float = 1.0) -> void:
 	if hand <= 0:
-		_kick[0] = strength
+		_kick_goal[0] = maxf(float(_kick_goal[0]), strength)
 	if hand != 0:
-		_kick[1] = strength
+		_kick_goal[1] = maxf(float(_kick_goal[1]), strength)
 	palm_color = color
 	palm_power = maxf(palm_power, 0.9 * strength * (1.0 if _flashes_ok() else 0.4))
 	if _tween == null or not _tween.is_running():
