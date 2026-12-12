@@ -95,4 +95,7 @@ func go_back() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause"):
 		get_viewport().set_input_as_handled()
+		# Back (Esc, Android Back): close an open dialog first.
+		if UI.close_top_modal(self):
+			return
 		go_back()

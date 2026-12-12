@@ -56,6 +56,8 @@ var _verdict_panel: PanelContainer
 var _coach: Coach = null
 
 func setup(_args: Dictionary) -> void:
+	if not Touch.swiped.is_connected(_on_swipe):
+		Touch.swiped.connect(_on_swipe)
 	stage = Stage.new()
 	add_child(stage)
 	stage.set_backdrop(Scenery.backdrop_for(Game.run), 0.0)
@@ -915,6 +917,24 @@ func _on_wager_pressed() -> void:
 		Game.toast.emit("The Fates take no more wagers this round.")
 		return
 	_do_wager()
+
+## Touch gestures (Touch.swiped): a vertical swipe on a wheel after a spin
+## nudges it (up = the up arrow, down = the down arrow); a downward swipe
+## anywhere else on the machine pulls the lever (spin, collecting first).
+func _on_swipe(start: Vector2, delta: Vector2) -> void:
+	if not is_inside_tree() or _pause_open() or _overlay != null or _busy or stage == null:
+		return
+	if absf(delta.y) < absf(delta.x) * 1.2:
+		return
+	for i in stage.reels.size():
+		var r: Control = stage.reels[i]
+		if r.get_global_rect().has_point(start) and not rs().pending.is_empty() and SpinResolver.nudges_left(run()) > 0:
+			_on_nudge(i, 1 if delta.y < 0.0 else -1)
+			return
+	var m := stage.machine
+	var area := Rect2(m.global_position, m.size * m.get_global_transform().get_scale())
+	if delta.y > 0.0 and area.grow(30).has_point(start):
+		_on_spin_pressed()
 
 func _on_nudge(i: int, dir: int) -> void:
 	if not _can_act() or rs().pending.is_empty() or not _coach_allows("nudge:%d:%d" % [i, dir]):

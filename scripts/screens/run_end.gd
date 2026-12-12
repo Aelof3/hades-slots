@@ -140,3 +140,9 @@ func _build_plain(run: RunState) -> String:
 		ups.append(String(db.upgrade(String(u["id"]))["name"]))
 	s += "Upgrades: %s\n" % ", ".join(ups)
 	return s
+
+## Back (Esc, Android Back): to the main menu.
+func _unhandled_input(event: InputEvent) -> void:
+	if event.is_action_pressed("pause"):
+		get_viewport().set_input_as_handled()
+		main.show_screen("menu")

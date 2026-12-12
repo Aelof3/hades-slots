@@ -450,7 +450,24 @@ static func dim_overlay() -> ColorRect:
 	c.color = Color(0.02, 0.0, 0.06, 0.78)
 	c.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	c.mouse_filter = Control.MOUSE_FILTER_STOP
+	c.set_meta("modal_dim", true)
 	return c
+
+## Back / Esc: closes the top-most dismissable modal among `root`'s children
+## (a node holding a UI.dim_overlay; ones that need an answer set meta
+## "no_back" on that node). Returns true if one was closed.
+static func close_top_modal(root: Node) -> bool:
+	for i in range(root.get_child_count() - 1, -1, -1):
+		var c := root.get_child(i)
+		if not (c is Control) or not (c as Control).visible or c.is_queued_for_deletion():
+			continue
+		for g in c.get_children():
+			if g.has_meta("modal_dim"):
+				if c.has_meta("no_back"):
+					return false
+				c.queue_free()
+				return true
+	return false
 
 ## Full description of an upgrade including scope.
 ## copies > 1: a stacking upgrade the run already owns; amounts read as the
