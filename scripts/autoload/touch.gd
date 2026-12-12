@@ -15,6 +15,10 @@ extends Node
 ##    on nothing else that takes taps) lands on the nearest one, so small
 ##    controls are easier to hit with a finger. Inside an open dialog only the
 ##    dialog's own buttons count.
+##  - Drag to scroll: a finger that moves inside a ScrollContainer scrolls it,
+##    even when it started on a card or button (those would otherwise keep
+##    the drag from ever reaching the list); the press it began is cancelled
+##    so it never also clicks, and the list glides on after a fling.
 ##  - Android's Back button / back gesture acts as the pause / back action.
 
 signal long_pressed(control: Control)
@@ -43,6 +47,11 @@ var _shift := Vector2.ZERO    # tap-assist offset applied until the release
 ## A swipe handler sets this when it acted on the swipe; only then is the
 ## release swallowed (scroll lists and everything else see it normally).
 var swipe_used := false
+var _sc: ScrollContainer = null   # the list under the finger
+var _sc_dragging := false
+var _sc_moved := 0.0
+var _sc_vel := 0.0                # px/s, for the glide after a fling
+var _sc_glide: ScrollContainer = null
 
 func _ready() -> void:
 	enabled = DisplayServer.is_touchscreen_available() or OS.has_feature("mobile") or OS.get_cmdline_user_args().has("--touch")
@@ -55,6 +64,8 @@ var _reposting := false
 
 func _input(event: InputEvent) -> void:
 	if not enabled or _reposting:
+		return
+	if _scroll_input(event):
 		return
 	var left := event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT
 	if left and (event as InputEventMouseButton).pressed:
@@ -106,6 +117,65 @@ func _track(event: InputEvent, left: bool) -> bool:
 			_down = false
 	return false
 
+## Drag-to-scroll. Returns true when the event was used (and swallowed).
+func _scroll_input(event: InputEvent) -> bool:
+	if event is InputEventMouseButton and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+		var mb := event as InputEventMouseButton
+		if mb.pressed:
+			_sc = _scroll_at(mb.position)
+			_sc_dragging = false
+			_sc_moved = 0.0
+			_sc_glide = null
+			return false
+		if _sc_dragging:
+			# The drag ends: glide on, and the release clicks nothing.
+			_sc_glide = _sc
+			_sc_dragging = false
+			_sc = null
+			_down = false
+			get_viewport().set_input_as_handled()
+			return true
+		_sc = null
+		return false
+	if event is InputEventMouseMotion and _sc != null and is_instance_valid(_sc):
+		var mm := event as InputEventMouseMotion
+		if not _sc_dragging:
+			_sc_moved += absf(mm.relative.y)
+			if _sc_moved <= SLOP:
+				return false
+			_sc_dragging = true
+			_down = false
+			_fired = false
+			_hide_bubble()
+			# Cancel the press the drag began on (a release far away
+			# clicks nothing), so a scroll never also presses a button.
+			var cancel := InputEventMouseButton.new()
+			cancel.button_index = MOUSE_BUTTON_LEFT
+			cancel.pressed = false
+			cancel.position = Vector2(-10000, -10000)
+			cancel.global_position = cancel.position
+			_reposting = true
+			get_viewport().push_input(cancel, true)
+			_reposting = false
+		_sc.scroll_vertical -= int(roundf(mm.relative.y))
+		var dt := maxf(get_process_delta_time(), 0.001)
+		_sc_vel = lerpf(_sc_vel, -mm.relative.y / dt, 0.4)
+		get_viewport().set_input_as_handled()
+		return true
+	return false
+
+## The innermost visible ScrollContainer (that can scroll) under a point.
+func _scroll_at(at: Vector2) -> ScrollContainer:
+	var found: ScrollContainer = null
+	for n in get_tree().root.find_children("*", "ScrollContainer", true, false):
+		var sc := n as ScrollContainer
+		if sc.is_visible_in_tree() and sc.get_global_rect().has_point(at) \
+				and sc.get_v_scroll_bar().max_value > sc.get_v_scroll_bar().page + 1.0:
+			if sc.get_v_scroll_bar().is_visible_in_tree() and sc.get_v_scroll_bar().get_global_rect().has_point(at):
+				return null   # on the bar itself: let it work as a scroll bar
+			found = sc
+	return found
+
 ## The nudge that moves a tap at `at` onto the nearest button it just missed,
 ## or zero when it hit something that takes taps (or nothing is near).
 func _assist(at: Vector2) -> Vector2:
@@ -115,6 +185,9 @@ func _assist(at: Vector2) -> Vector2:
 		scope = modal
 	var best := ASSIST
 	var shift := Vector2.ZERO
+	for sb in get_tree().root.find_children("*", "ScrollBar", true, false):
+		if (sb as Control).is_visible_in_tree() and (sb as Control).get_global_rect().grow(6.0).has_point(at):
+			return Vector2.ZERO   # a scroll bar: leave the touch where it is
 	for c: Control in _targets(scope, []):
 		var r := c.get_global_rect()
 		if r.has_point(at):
@@ -182,6 +255,12 @@ func _top_modal(root: Node) -> Node:
 	return found
 
 func _process(delta: float) -> void:
+	if _sc_glide != null and is_instance_valid(_sc_glide) and absf(_sc_vel) > 20.0:
+		_sc_glide.scroll_vertical += int(roundf(_sc_vel * delta))
+		_sc_vel *= pow(0.04, delta)   # eases to a stop in about a second
+	elif _sc_glide != null:
+		_sc_glide = null
+		_sc_vel = 0.0
 	if not _down or _fired:
 		return
 	_t += delta
