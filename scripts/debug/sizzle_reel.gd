@@ -237,7 +237,16 @@ func _all_cells() -> Array:
 ## Captions: "whisper" (soft fade, drifting), "slam" (punches in from big),
 ## "title" (huge slam). Removed after `hold` seconds.
 func _caption(text: String, style: String, hold: float, color: Color = Color("#f1e6ff"), y: float = 560.0, size: int = 56) -> void:
+	# Never stack: a new caption clears any still showing at the same height.
+	for c in _overlay.get_children():
+		if c is Label and c.has_meta("cap_y") and absf(float(c.get_meta("cap_y")) - y) < 80.0 and not c.is_queued_for_deletion():
+			var old := c as Label
+			old.remove_meta("cap_y")
+			var otw := old.create_tween()
+			otw.tween_property(old, "modulate:a", 0.0, 0.1)
+			otw.tween_callback(old.queue_free)
 	var l := Label.new()
+	l.set_meta("cap_y", y)
 	l.text = text
 	l.add_theme_font_override("font", UI.title_font() if style != "whisper" else UI.body_italic())
 	var fs: int = {"whisper": 40, "slam": size, "title": 92}.get(style, size)
@@ -245,8 +254,10 @@ func _caption(text: String, style: String, hold: float, color: Color = Color("#f
 	l.add_theme_color_override("font_color", color)
 	l.add_theme_constant_override("outline_size", 14 if style != "whisper" else 8)
 	l.add_theme_color_override("font_outline_color", Color(0.03, 0.0, 0.06, 0.95))
-	l.add_theme_color_override("font_shadow_color", Color(color, 0.45))
-	l.add_theme_constant_override("shadow_outline_size", 26)
+	# No soft glow: a translucent shadow is drawn per letter, so where
+	# neighbours overlap it stacks into blotches. The opaque outline stays.
+	if style != "whisper":
+		UI.use_display(l)   # carved letters for the big captions
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	l.size = Vector2(1280, fs * 1.6)
@@ -380,9 +391,10 @@ func _build_timeline() -> void:
 		_move(_eyes() + Vector2(0, 160), 1.3, -2.0, 0.0, 1.8)
 		stage.hades.round_won()
 		stage.hand_fx.flare(-1, VIO, 1.6))
-	at(10.3, func() -> void: _caption("BUT HADES GOT", "slam", 0.55, Color("#f1e6ff"), 540, 52))
-	at(11.05, func() -> void: _caption("BORED.", "title", 0.4, GOLD, 600))
-	at(11.62, func() -> void: _fade_black(1.0, 0.06))
+	# Two lines that stand together until the fade (85 px apart, so neither clears the other).
+	at(10.05, func() -> void: _caption("WHY JUDGE...", "slam", 1.45, Color("#f1e6ff"), 515, 52))
+	at(10.55, func() -> void: _caption("WHEN YOU CAN TEST THE FATES?", "slam", 0.95, GOLD, 600, 58))
+	at(11.72, func() -> void: _fade_black(1.0, 0.06))
 
 	# 12.05 DROP: the machine.
 	at(12.05, func() -> void:
