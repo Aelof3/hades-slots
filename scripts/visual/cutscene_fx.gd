@@ -382,9 +382,9 @@ func _process(delta: float) -> void:
 			if _next_shock <= 0.0:
 				m.set_shader_parameter("shock_t", _t)
 				m.set_shader_parameter("shock_c", _shock_centre())
-				_next_shock = _rng.randf_range(2.6, 4.2)
-				_aberr = 1.0
-				_shake = maxf(_shake, 0.6)
+				_next_shock = _rng.randf_range(3.4, 5.5)
+				_aberr = 0.45
+				_shake = maxf(_shake, 0.3)
 		if kinds.has("aberration"):
 			_aberr = maxf(0.0, _aberr - delta * 1.6)
 			m.set_shader_parameter("aberr", (0.0 if _calm else 0.12 + 0.9 * maxf(_aberr, _shake)))
