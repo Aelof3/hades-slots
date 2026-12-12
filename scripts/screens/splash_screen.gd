@@ -100,7 +100,7 @@ func _first_launch() -> void:
 	v.custom_minimum_size = Vector2(460, 0)
 	v.add_child(UI.banner("Before the judgment begins", 20))
 	v.add_child(_slider_row("Master volume", "master", 0.0, 1.0, 0.05))
-	v.add_child(_slider_row("Text size", "text_scale", 0.85, 1.4, 0.05))
+	v.add_child(_slider_row("Text size", "text_scale", 0.85, 1.7, 0.05))
 	v.add_child(_check_row("Reduced motion", "reduced_motion"))
 	v.add_child(_check_row("Reduced flashing", "reduced_flashes"))
 	var b := UI.button("Enter the Underworld", func() -> void:

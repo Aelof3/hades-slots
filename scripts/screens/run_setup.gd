@@ -98,12 +98,14 @@ func setup(_args: Dictionary) -> void:
 	_brief_souls.position = Vector2(92, 60)
 	brief.add_child(_brief_souls)
 	var sep := ColorRect.new()
+	_brief_sep = sep
 	sep.color = Color(UI.VIOLET, 0.5)
 	sep.position = Vector2(352, 58)
 	sep.size = Vector2(2, 40)
 	brief.add_child(sep)
 	var spin_ic := UI.icon_rect(UI.stex("hud/controls_tray"), 60)
 	spin_ic.position = Vector2(378, 54)
+	_brief_spin_ic = spin_ic
 	brief.add_child(spin_ic)
 	_brief_spins = _stat_label()
 	_brief_spins.position = Vector2(452, 60)
@@ -227,6 +229,44 @@ func _section(canvas: Control, title: String, box: VBoxContainer, r: Rect2) -> v
 
 ## One choice: a framed button (gold when selected, greyed with a padlock
 ## when locked). big: the selected machine's tall card with its art.
+var _brief_sep: ColorRect
+var _brief_spin_ic: Control
+
+## Keeps the spins figure clear of the souls figure (large text widens it).
+func _place_brief_spins() -> void:
+	var x := maxf(352.0, _brief_souls.position.x + _brief_souls.get_combined_minimum_size().x + 18.0)
+	_brief_sep.position.x = x
+	_brief_spin_ic.position.x = x + 26.0
+	_brief_spins.position.x = x + 100.0
+
+func _fit_later(h: Control, v: Control, nm: Label, d: Label) -> void:
+	# After layout has given the labels their real width.
+	await get_tree().process_frame
+	await get_tree().process_frame
+	if is_instance_valid(h) and is_instance_valid(v):
+		_fit_choice(h, v, nm, d)
+
+## Shrinks a choice card's text until it fits the card (large text sizes).
+func _fit_choice(h: Control, v: Control, nm: Label, d: Label) -> void:
+	var n_size := nm.get_theme_font_size("font_size")
+	var d_size := d.get_theme_font_size("font_size") if d != null else 0
+	var guard := 0
+	# The card itself (the row is anchored inside it and grows with its text).
+	var room := (h.get_parent() as Control).size.y - h.offset_top + h.offset_bottom
+	while v.get_combined_minimum_size().y > room and guard < 16:
+		guard += 1
+		if d != null and d_size > 11:
+			d_size -= 1
+			d.add_theme_font_size_override("font_size", d_size)
+		elif n_size > 13:
+			n_size -= 1
+			nm.add_theme_font_size_override("font_size", n_size)
+		else:
+			break
+		if guard % 2 == 0 and n_size > 14:
+			n_size -= 1
+			nm.add_theme_font_size_override("font_size", n_size)
+
 func _choice(box: VBoxContainer, id: String, title: String, desc: String, art: String, unlocked: bool, selected: bool, cb: Callable, lock_hint: String, tall: float) -> Button:
 	var b := Button.new()
 	b.toggle_mode = true
@@ -270,11 +310,13 @@ func _choice(box: VBoxContainer, id: String, title: String, desc: String, art: S
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT if tall > 50 else HORIZONTAL_ALIGNMENT_CENTER
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(nm)
+	var d: Label = null
 	if tall > 50:
-		var d := UI.label(desc, 14 if tall >= 90 else 13, Color("#d8cdee") if unlocked else Color("#8d82a8"))
+		d = UI.label(desc, 14 if tall >= 90 else 13, Color("#d8cdee") if unlocked else Color("#8d82a8"))
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(d)
 	h.add_child(v)
+	_fit_later(h, v, nm, d)
 	if not unlocked:
 		var lock := UI.icon_rect(UI.stex("setup/padlock"), 22)
 		lock.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -353,8 +395,9 @@ func _refresh() -> void:
 	var preview := RunFlow.new_run(seed_value, machine, difficulty, pact, Persist.unlocked(), false, ptiles)
 	var rs := preview.round
 	var cond: Dictionary = db.conditions[rs.conditions[0]]
-	_brief_title.text = "ROUND I — %s" % db.round_name(0).to_upper()
+	_brief_title.text = "ROUND 1 — %s" % db.round_name(0).to_upper()
 	_brief_souls.text = "%d SOULS TO SAVE" % rs.target
+	_place_brief_spins.call_deferred()
 	_brief_spins.text = "%d SPINS" % rs.spins_total
 	_brief_cond.text = "[b]%s[/b] [color=#c8bde6]— %s[/color]" % [cond["name"], cond["desc"]]
 	_brief_obj.text = "[i][color=#c8bde6]Optional objective: %s[/color][/i]" % rs.objective.get("desc", "-")

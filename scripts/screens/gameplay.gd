@@ -207,6 +207,9 @@ func _tool_tile(id: String, caption: String, piece: String, tip: String, color: 
 	v.add_child(ic)
 	var cap := UI.label(caption, 12, Color("#e8dcff"), true)
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	# Three tiles share the column: captions stop growing past 1.2x text so
+	# the tray stays inside the sidebar (the counts still scale).
+	cap.add_theme_font_size_override("font_size", mini(UI.fs(12), 14))
 	v.add_child(cap)
 	var l := UI.number("", 20, color.lightened(0.3), 5)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -314,6 +317,7 @@ func _build_score_panel() -> void:
 	v.add_child(_total_plate(_total_lbl))
 	_breakdown = UI.rich(UI.tap("[color=#9d90bd]Spin the wheels. After a spin, click a wheel to hold it.[/color]"), 14)
 	_breakdown.fit_content = false
+	_breakdown.clip_contents = true
 	_breakdown.scroll_active = true
 	_breakdown.scroll_following = true
 	_breakdown.custom_minimum_size = Vector2(SIDE_W - 20, 96)
@@ -333,6 +337,9 @@ func _build_score_panel() -> void:
 	_agency.add_theme_font_size_override("normal_font_size", UI.fs(15))
 	_agency_panel = _panel_at(tv, Vector2(8, 0), Vector2(SIDE_W, 0), "hud/objective_panel")
 	_stack_side.call_deferred()
+	# Re-stack whenever the objective or tools change height (text, tags).
+	for p: PanelContainer in [_info_panel, _agency_panel]:
+		p.minimum_size_changed.connect(_queue_stack)
 
 func _build_buttons() -> void:
 	_spin_btn = Button.new()
@@ -598,6 +605,15 @@ func _collect_interrupts(round: RoundState) -> bool:
 	var crossed := mini(steps - 1, (after * steps) / round.target)
 	return crossed > round.cards_given
 
+var _stack_queued := false
+
+func _queue_stack() -> void:
+	if not _stack_queued:
+		_stack_queued = true
+		(func() -> void:
+			_stack_queued = false
+			_stack_side()).call_deferred()
+
 ## Stacks the three sidebar panels tightly under one another.
 func _stack_side() -> void:
 	if _info_panel == null or _verdict_panel == null or _agency_panel == null:
@@ -612,7 +628,13 @@ func _stack_side() -> void:
 	_info_panel.position = Vector2(8, top)
 	_agency_panel.position = Vector2(8, bottom - _agency_panel.size.y)
 	var vy := top + _info_panel.size.y + 8.0
-	var vh := maxf(_verdict_panel.get_combined_minimum_size().y, _agency_panel.position.y - 8.0 - vy)
+	# The score log scrolls, so it gives up height first when large text
+	# makes the column crowded.
+	var room := _agency_panel.position.y - 8.0 - vy
+	_breakdown.custom_minimum_size.y = 96.0
+	var rest := _verdict_panel.get_combined_minimum_size().y - 96.0
+	_breakdown.custom_minimum_size.y = clampf(room - rest, 30.0, 96.0)
+	var vh := maxf(_verdict_panel.get_combined_minimum_size().y, room)
 	_verdict_panel.position = Vector2(8, vy)
 	_verdict_panel.size = Vector2(SIDE_W, vh)
 
