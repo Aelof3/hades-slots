@@ -13,11 +13,11 @@ func _dir() -> String:
 			return a.substr(8)
 	return "/tmp"
 
-func snap(name: String) -> void:
+func snap(p_name: String) -> void:
 	await RenderingServer.frame_post_draw
 	if OS.get_cmdline_user_args().has("--overflow"):
-		OverflowCheck.run(get_tree().root, name)
-	get_viewport().get_texture().get_image().save_png(_dir() + "/" + name + ".png")
+		OverflowCheck.run(get_tree().root, p_name)
+	get_viewport().get_texture().get_image().save_png(_dir() + "/" + p_name + ".png")
 
 func wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
@@ -93,7 +93,7 @@ func _run() -> void:
 		Game.begin_round()
 		main.current.call("_sync_phase")
 		await wait(1.2)
-		var st: Stage = main.current.get("stage")
+		var stg: Stage = main.current.get("stage")
 		var sc := get_viewport().get_final_transform().get_scale()
 		var hold := func(at: Vector2) -> void:
 			var mv := InputEventMouseMotion.new()
@@ -113,7 +113,7 @@ func _run() -> void:
 			up.position = at * sc
 			up.global_position = at * sc
 			get_viewport().push_input(up)
-		var reel_at: Vector2 = st.reels[1].get_global_rect().get_center()
+		var reel_at: Vector2 = stg.reels[1].get_global_rect().get_center()
 		hold.call(reel_at)
 		await wait(0.7)
 		lift.call(reel_at)
@@ -140,13 +140,13 @@ func _run() -> void:
 			lift.call(to)
 		# Swipe down on the machine's crest: the lever pulls.
 		var spins0 := Game.run.round.spins_used
-		var mc: Vector2 = st.machine_center() + Vector2(0, -150)
+		var mc: Vector2 = stg.machine_center() + Vector2(0, -150)
 		await flick.call(mc, mc + Vector2(0, 160))
 		await wait(4.5)
 		print("TOUCHDBG swipe-down spin: spins %d -> %d" % [spins0, Game.run.round.spins_used])
 		# Swipe up on a wheel with a result pending: it nudges.
 		var n0 := SpinResolver.nudges_left(Game.run)
-		var r0: Vector2 = st.reels[0].get_global_rect().get_center()
+		var r0: Vector2 = stg.reels[0].get_global_rect().get_center()
 		await flick.call(r0 + Vector2(0, 40), r0 + Vector2(0, -60))
 		await wait(1.5)
 		print("TOUCHDBG swipe-up nudge: nudges %d -> %d" % [n0, SpinResolver.nudges_left(Game.run)])
@@ -190,16 +190,17 @@ func _run() -> void:
 		for scr: String in ["tileset", "codex"]:
 			main.show_screen(scr, {"back": "menu"})
 			await wait(0.8)
-			var g: Node = main.current
-			g.call("_open", "machine" if scr == "tileset" else "tiles")
+			var gp: Node = main.current
+			gp.call("_open", "machine" if scr == "tileset" else "tiles")
 			await wait(0.4)
-			var sc: ScrollContainer = g.get("_scroll")
+			var sc: ScrollContainer = gp.get("_scroll")
 			var at := sc.get_global_rect().get_center()
 			var mv := InputEventMouseMotion.new()
 			mv.position = at
 			mv.global_position = at
 			get_viewport().push_input(mv)
 			await get_tree().process_frame
+			@warning_ignore("incompatible_ternary")
 			print("WHEELDBG %s hovered=%s path=%s" % [scr, get_viewport().gui_get_hovered_control(), get_viewport().gui_get_hovered_control().get_path() if get_viewport().gui_get_hovered_control() else ""])
 			for k in 3:
 				for pressed in [true, false]:
@@ -218,13 +219,13 @@ func _run() -> void:
 		for scr: String in ["tileset", "codex", "underworld", "achievements"]:
 			main.show_screen(scr, {"back": "menu"})
 			await wait(0.6)
-			var g: Node = main.current
-			for ch: Array in g.get("chapters"):
-				g.call("_open", String(ch[0]))
+			var gp: Node = main.current
+			for ch: Array in gp.get("chapters"):
+				gp.call("_open", String(ch[0]))
 				await wait(0.4)
-				var sc: ScrollContainer = g.get("_scroll")
+				var sc: ScrollContainer = gp.get("_scroll")
 				var bar := sc.get_v_scroll_bar()
-				var grid: Control = g.get("_grid")
+				var grid: Control = gp.get("_grid")
 				print("SCROLLDBG %s/%s scroll=%s grid=%s parent_ok=%s max=%d page=%d visible=%s" % [scr, ch[0], sc.size, grid.size, grid.get_parent() == sc, bar.max_value, bar.page, bar.visible])
 		get_tree().quit()
 		return
@@ -553,6 +554,7 @@ func _run() -> void:
 			for st in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed", "normal_mirrored", "hover_mirrored", "pressed_mirrored", "disabled_mirrored", "hover_pressed_mirrored"]:
 				print("CARDDBG ", st, " ", cd0.get_theme_stylebox(st))
 			for ch in cd0.get_children():
+				@warning_ignore("incompatible_ternary")
 				print("CARDDBG child ", ch.get_class(), " ", ch.get_script().resource_path if ch.get_script() else "", " ", (ch as Control).get_global_rect() if ch is Control else "")
 			var par := cd0.get_parent() as Control
 			while par != null:

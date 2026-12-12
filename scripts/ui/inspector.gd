@@ -35,9 +35,9 @@ func open(run: RunState, focus_wheel: int = -1) -> void:
 	UI.center_in(self, v)
 	close.grab_focus.call_deferred()
 
-func _scroll(content: Control, name: String) -> ScrollContainer:
+func _scroll(content: Control, p_name: String) -> ScrollContainer:
 	var s := ScrollContainer.new()
-	s.name = name
+	s.name = p_name
 	s.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	content.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	s.add_child(content)
@@ -151,7 +151,7 @@ func _effects_tab(run: RunState) -> Control:
 		v.add_child(UI.label("Holds left %d   Nudges left %d   Wager odds %d%% (x%d)" % [SpinResolver.holds_left(run), SpinResolver.nudges_left(run), SpinResolver.wager_odds(run), SpinResolver.wager_multiplier(run)], 14, UI.DIM))
 	return _scroll(v, "Active effects")
 
-func _effect_row(def: Dictionary, targets: Dictionary, scope: String) -> Control:
+func _effect_row(def: Dictionary, targets: Dictionary, _scope: String) -> Control:
 	var h := UI.hbox(8)
 	h.add_child(UI.icon_rect(UI.upgrade_tex(def), 32))
 	var wt := ""

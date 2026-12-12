@@ -158,6 +158,7 @@ static func all_of_type(wheel: Array, type: String) -> bool:
 ## Inserts `count` tiles spread evenly through the wheel (deterministic positions).
 static func add_tiles(wheel: Array, type: String, count: int, uid_source: Callable) -> void:
 	for i in count:
+		@warning_ignore("integer_division")
 		var pos := int(((i + 1) * (wheel.size() + 1)) / (count + 1))
 		pos = clampi(pos, 0, wheel.size())
 		wheel.insert(pos, make_tile(int(uid_source.call()), type))

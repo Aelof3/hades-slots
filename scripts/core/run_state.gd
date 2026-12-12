@@ -40,6 +40,7 @@ var charges: Dictionary = {}
 
 var phase: int = Phase.BRIEFING
 var status: String = "active"           # active | defeat | victory
+@warning_ignore("shadowed_global_identifier")
 var round: RoundState = null
 var history: Array = []                 # round summaries
 var best_spin: int = 0
@@ -88,6 +89,9 @@ func owns(id: String) -> bool:
 	return false
 
 func to_dict() -> Dictionary:
+	var round_dict: Variant = null
+	if round != null:
+		round_dict = round.to_dict()
 	return {
 		"version": VERSION, "seed": seed_value, "machine": machine, "difficulty": difficulty, "pact": pact,
 		"practice": practice, "mode": mode, "chapter": chapter, "endless": endless, "vows": vows, "unlocked": Array(unlocked), "tileset": tileset, "pool": pool, "handle": handle, "round_index": round_index, "plan": plan,
@@ -95,7 +99,7 @@ func to_dict() -> Dictionary:
 		"grace_earned": grace_earned, "grace_spent": grace_spent, "score": score,
 		"pending_boons": pending_boons, "boon_offer": boon_offer,
 		"shop": shop, "charges": charges, "phase": phase, "status": status,
-		"round": round.to_dict() if round != null else null, "history": history, "best_spin": best_spin,
+		"round": round_dict, "history": history, "best_spin": best_spin,
 		"effect_totals": effect_totals, "legacy_awarded": legacy_awarded,
 		# RNG state stored as strings: 64-bit values must not pass through floats.
 		"reel_rng": [str(reel_rng.seed), str(reel_rng.state)],

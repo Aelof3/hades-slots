@@ -54,12 +54,12 @@ func _ready() -> void:
 	get_window().mouse_exited.connect(func() -> void: _inside = false)
 	_show("normal")
 
-func _show(name: String) -> void:
-	if name == _arrow or not _tex.has(name):
+func _show(p_name: String) -> void:
+	if p_name == _arrow or not _tex.has(p_name):
 		return
-	_arrow = name
-	_sprite.texture = _tex[name]
-	_sprite.size = (_tex[name] as Texture2D).get_size()
+	_arrow = p_name
+	_sprite.texture = _tex[p_name]
+	_sprite.size = (_tex[p_name] as Texture2D).get_size()
 
 func _want() -> String:
 	var over := get_viewport().gui_get_hovered_control()

@@ -101,9 +101,11 @@ func setup(_args: Dictionary) -> void:
 		var g: Array = grid[i]
 		var b := _secondary(String(g[0]), String(g[1]), g[2])
 		b.tooltip_text = String(g[3])
+		@warning_ignore("integer_division")
 		b.position = Vector2(4 + (i % 2) * 268, y + (i / 2) * 60)
 		col.add_child(b)
 		grid_btns.append(b)
+	@warning_ignore("integer_division")
 	y += ((grid.size() + 1) / 2) * 60 + 16
 	var foot := UI.hbox(14)
 	foot.alignment = BoxContainer.ALIGNMENT_CENTER
@@ -198,9 +200,9 @@ func _wire_nav(cont: Button, begin: Button, grid: Array[Button], credits: Button
 			b.focus_neighbor_left = b.get_path_to(left)
 			b.focus_neighbor_right = b.get_path_to(right)
 
-func _style_text(b: Button, size: int, color: Color) -> void:
+func _style_text(b: Button, p_size: int, color: Color) -> void:
 	UI.use_display(b)
-	b.add_theme_font_size_override("font_size", UI.fs_cap(size))
+	b.add_theme_font_size_override("font_size", UI.fs_cap(p_size))
 	b.add_theme_color_override("font_color", color)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_focus_color", Color.WHITE)
@@ -243,22 +245,26 @@ func _secondary(text: String, icon: String, cb: Callable) -> Button:
 	b.clip_text = true
 	b.size = Vector2(250, 48)
 	b.custom_minimum_size = b.size
-	var fit := func() -> void:
-		if not b.is_inside_tree() or b.custom_minimum_size.x == float(b.get_meta("fit_w", -1.0)):
-			return
-		var w := b.custom_minimum_size.x
-		b.set_meta("fit_w", w)
-		b.clip_text = false
-		var fs := UI.fs(17)
-		b.add_theme_font_size_override("font_size", fs)
-		while fs > 11 and b.get_combined_minimum_size().x > w:
-			fs -= 1
-			b.add_theme_font_size_override("font_size", fs)
-		b.clip_text = true
-		b.size.x = w
-	b.ready.connect(fit)
-	b.resized.connect(fit.call_deferred)
+	# A method, not a lambda: the deferred call is dropped if the menu (and
+	# the button) are freed first, e.g. on a screen change.
+	b.ready.connect(_fit_button.bind(b))
+	b.resized.connect(_fit_button.bind(b), CONNECT_DEFERRED)
 	return b
+
+## Shrinks a menu button's text until it fits its width.
+func _fit_button(b: Button) -> void:
+	if not is_instance_valid(b) or not b.is_inside_tree() or b.custom_minimum_size.x == float(b.get_meta("fit_w", -1.0)):
+		return
+	var w := b.custom_minimum_size.x
+	b.set_meta("fit_w", w)
+	b.clip_text = false
+	var fs := UI.fs(17)
+	b.add_theme_font_size_override("font_size", fs)
+	while fs > 11 and b.get_combined_minimum_size().x > w:
+		fs -= 1
+		b.add_theme_font_size_override("font_size", fs)
+	b.clip_text = true
+	b.size.x = w
 
 func _footer(text: String, cb: Callable) -> Button:
 	var b := UI.button(text.to_upper(), cb)

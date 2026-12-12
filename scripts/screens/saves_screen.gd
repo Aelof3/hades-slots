@@ -94,8 +94,10 @@ func _thread_card(n: int, cur: int) -> Button:
 		var played := ""
 		if int(info.get("played", 0)) > 0:
 			played = Time.get_datetime_string_from_unix_time(int(info["played"])).left(10)
+		@warning_ignore("static_called_on_instance")
+		var played_for: String = Persist.playtime_text(float(info.get("playtime", 0.0)))
 		var lines: Array[String] = [
-			"[color=#9d90bd]Time played[/color]  [b]%s[/b]" % Persist.playtime_text(float(info.get("playtime", 0.0))),
+			"[color=#9d90bd]Time played[/color]  [b]%s[/b]" % played_for,
 			"[color=#9d90bd]Chronicle[/color]  [b]%d / %d[/b]" % [int(info.get("chapters", 0)), ContentDB.db().chapter_order.size()],
 			"[color=#9d90bd]Achievements[/color]  [b]%d / %d[/b]" % [int(info.get("achievements", 0)), ContentDB.db().achievement_order.size()],
 			"[color=#9d90bd]Runs won[/color]  [b]%d / %d[/b]" % [int(info.get("wins", 0)), int(info.get("runs", 0))],
@@ -165,14 +167,14 @@ func _load(n: int) -> void:
 	main.show_toast("Now following: %s" % Persist.profile.get("name", Persist.default_name(n)))
 	main.show_screen("menu")
 
-func _modal(title: String, body: Control, ok_text: String, ok: Callable) -> void:
+func _modal(title: String, p_body: Control, ok_text: String, ok: Callable) -> void:
 	var o := Control.new()
 	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(o)
 	o.add_child(UI.dim_overlay())
 	var v := UI.vbox(10)
 	v.add_child(UI.banner(title, 20))
-	v.add_child(body)
+	v.add_child(p_body)
 	var h := UI.hbox(10)
 	var cancel := UI.button("Cancel", func() -> void: o.queue_free(), 160)
 	h.add_child(cancel)
@@ -195,11 +197,11 @@ func _rename(n: int) -> void:
 	e.grab_focus.call_deferred()
 
 func _confirm_delete(n: int) -> void:
-	var name := String(Persist.slot_info(n).get("name", Persist.default_name(n)))
+	var nm := String(Persist.slot_info(n).get("name", Persist.default_name(n)))
 	var more := ""
 	if n == Persist.current_slot():
 		more = "\nYou are following this thread: you will follow the next one left, or a fresh Thread I."
-	var l := UI.label("Atropos will sever \"%s\": its progress, Legacy, tilesets and run in progress will be gone for good.%s" % [name, more], 15)
+	var l := UI.label("Atropos will sever \"%s\": its progress, Legacy, tilesets and run in progress will be gone for good.%s" % [nm, more], 15)
 	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	l.custom_minimum_size = Vector2(460, 0)
 	_modal("Sever this thread?", l, "Sever", func() -> void:

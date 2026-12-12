@@ -477,6 +477,7 @@ func _toggle_hold(i: int) -> void:
 		stage.reel_impact(i, UI.CYAN, false)
 		var r := stage.reels[i]
 		stage.cast("orb", r.position + r.size * 0.5, UI.CYAN, 2, 0.4)
+		@warning_ignore("integer_division")
 		stage.cam_kick(0.012, -0.6 if i < stage.reels.size() / 2 else 0.6)
 	for k in stage.reels.size():
 		stage.reels[k].held = held.has(k)
@@ -488,46 +489,46 @@ func _refresh() -> void:
 	if Game.run == null or rs() == null:
 		return
 	var r := run()
-	var round := rs()
+	var rnd := rs()
 	var db := ContentDB.db()
 	stage.set_backdrop(Scenery.backdrop_for(r))
 	var title := "WAVE" if r.is_story() else "ROUND"
-	_round_lbl.text = "%s %s / %s" % [title, str(round.index + 1), str(r.round_total())]
+	_round_lbl.text = "%s %s / %s" % [title, str(rnd.index + 1), str(r.round_total())]
 	if r.is_dive():
 		var best := int(Persist.profile.get("abyss_best", 0))
-		_round_lbl.text = "DEPTH %d%s" % [round.index + 1, ("  ·  BEST %d" % best) if best > 0 else ""]
+		_round_lbl.text = "DEPTH %d%s" % [rnd.index + 1, ("  ·  BEST %d" % best) if best > 0 else ""]
 	if r.is_dive():
 		pass
-	elif r.endless and round.index >= ContentDB.db().round_count():
-		_round_lbl.text = "THE ABYSS \u00b7 DEPTH %d" % (round.index - ContentDB.db().round_count() + 1)
+	elif r.endless and rnd.index >= ContentDB.db().round_count():
+		_round_lbl.text = "THE ABYSS \u00b7 DEPTH %d" % (rnd.index - ContentDB.db().round_count() + 1)
 	elif r.endless:
 		_round_lbl.text += "  \u00b7 ENDLESS"
 	_spins_lbl.text = "SPINS %d / %d" % [SpinResolver.spins_left(r), SpinResolver.spins_total(r)]
 	_grace_lbl.text = "SOUL POINTS %d" % r.grace
 	_score_lbl.text = "SAVED %s" % UI.big(r.score)
-	var pend := int(round.pending.get("score", 0)) if not round.pending.is_empty() else 0
-	_bar.set_state(round.souls, round.target, round.cards_given, pend)
-	(stage.portals["elysium"] as Portal).set_count(round.souls, round.target)
-	(stage.portals["asphodel"] as Portal).set_count(int(round.stats.get("asphodel_souls", 0)))
-	(stage.portals["tartarus"] as Portal).set_count(int(round.stats.get("claimed", 0)))
+	var pend := int(rnd.pending.get("score", 0)) if not rnd.pending.is_empty() else 0
+	_bar.set_state(rnd.souls, rnd.target, rnd.cards_given, pend)
+	(stage.portals["elysium"] as Portal).set_count(rnd.souls, rnd.target)
+	(stage.portals["asphodel"] as Portal).set_count(int(rnd.stats.get("asphodel_souls", 0)))
+	(stage.portals["tartarus"] as Portal).set_count(int(rnd.stats.get("claimed", 0)))
 	stage.stream.intensity = clampf(float(SpinResolver.spins_left(r)) / maxf(1.0, SpinResolver.spins_total(r)), 0.1, 1.0)
 	_info.text = "[color=#7fe6ff]%s[/color]" % db.chapter(r.chapter).get("title", "") if r.is_story() else ""
 	_info.visible = r.is_story()
-	_round_title.text = "\u2726 %s \u2726" % r.round_title(round.index).to_upper()
-	(_chips["wheels"] as Label).text = str(round.wheels.size())
+	_round_title.text = "\u2726 %s \u2726" % r.round_title(rnd.index).to_upper()
+	(_chips["wheels"] as Label).text = str(rnd.wheels.size())
 	(_chips["rows"] as Label).text = str(SpinResolver.rows(r))
 	(_chips["lines"] as Label).text = str(SpinResolver.line_count(r))
 	for ch2 in _tags.get_children():
 		ch2.queue_free()
-	for cid in round.conditions:
+	for cid in rnd.conditions:
 		var cd: Dictionary = db.conditions[cid]
 		if cid == "still_waters":
 			continue
 		var mark := ""
 		if String(cd["desc"]).contains("marked"):
-			mark = " - wheel %d" % (int(round.cond_params.get("marked_wheel", 0)) + 1)
+			mark = " - wheel %d" % (int(rnd.cond_params.get("marked_wheel", 0)) + 1)
 		_tags.add_child(_tag("%s[b]%s[/b]%s" % [UI.condition_img(String(cid), 22), cd["name"], mark], "%s\n%s" % [cd["desc"], cd["decision"]], UI.CYAN))
-	var o := round.objective
+	var o := rnd.objective
 	if not o.is_empty():
 		var st: String = {"active": "[color=#b79cf2]Goal[/color]", "done": "[color=#8be38b]Done[/color]", "failed": "[color=#e0473f]Missed[/color]"}[String(o["status"])]
 		_tags.add_child(_tag("%s  %s  [color=#ffe08a]+%d[/color]" % [st, o["desc"], int(o["reward"])], "Optional objective: %s (+%d Soul Points)" % [o["desc"], int(o["reward"])], Color("#c8bde6")))
@@ -548,12 +549,12 @@ func _refresh() -> void:
 	_update_music()
 
 ## Two spins or fewer from the end with the target out of reach: the
-## running-out-of-time song takes over until the round resolves.
+## running-out-of-time song takes over until the rnd resolves.
 func _update_music() -> void:
-	var round := rs()
-	if round.finished or Game.phase() != P.READY:
+	var rnd := rs()
+	if rnd.finished or Game.phase() != P.READY:
 		return
-	var urgent := SpinResolver.spins_left(run()) <= 2 and round.souls < round.target
+	var urgent := SpinResolver.spins_left(run()) <= 2 and rnd.souls < rnd.target
 	if urgent and Sfx.current_track() == "gameplay":
 		Sfx.track("urgent")
 	elif not urgent and Sfx.current_track() == "urgent":
@@ -563,27 +564,27 @@ func _refresh_buttons() -> void:
 	if Game.run == null or rs() == null:
 		return
 	var r := run()
-	var round := rs()
-	var pending := not round.pending.is_empty()
-	var can_act := Game.phase() == P.READY and not _busy and not round.finished and _overlay == null
+	var rnd := rs()
+	var pending := not rnd.pending.is_empty()
+	var can_act := Game.phase() == P.READY and not _busy and not rnd.finished and _overlay == null
 	var left := SpinResolver.spins_left(r)
 	if pending:
 		# Only promise a spin when one will follow: collecting can end the
-		# round (target reached) or stop for a boon card.
-		var spins_after := left > 0 and not _collect_interrupts(round)
+		# rnd (target reached) or stop for a boon card.
+		var spins_after := left > 0 and not _collect_interrupts(rnd)
 		_spin_btn.text = "COLLECT & SPIN" if spins_after else "COLLECT"
 		_fit_spin(22 if spins_after else 28)
 	else:
-		_spin_btn.text = "OVERTIME SPIN" if bool(round.counters.get("overtime", false)) else "SPIN"
-		_fit_spin(24 if bool(round.counters.get("overtime", false)) else 30)
+		_spin_btn.text = "OVERTIME SPIN" if bool(rnd.counters.get("overtime", false)) else "SPIN"
+		_fit_spin(24 if bool(rnd.counters.get("overtime", false)) else 30)
 	_spin_btn.tooltip_text = "Spin the wheels [%s]. A pending result is collected first." % Prefs.key_label("spin")
 	_spin_btn.disabled = not can_act or (not pending and left <= 0)
-	var score := int(round.pending.get("score", 0)) if pending else 0
+	var score := int(rnd.pending.get("score", 0)) if pending else 0
 	# While the coin is in the air the buttons keep showing the pre-wager
 	# odds and amount, so nothing gives the result away early.
 	if not _wager_freeze.is_empty():
 		score = int(_wager_freeze["score"])
-	var overtime_idle := not pending and bool(round.counters.get("overtime", false))
+	var overtime_idle := not pending and bool(rnd.counters.get("overtime", false))
 	_collect_btn.visible = pending or overtime_idle
 	_collect_btn.disabled = not can_act
 	_collect_btn.text = "COLLECT  +%s" % UI.big(score) if score >= 0 else "ACCEPT  %s" % UI.big(score)
@@ -600,8 +601,8 @@ func _refresh_buttons() -> void:
 		UI.fit_width(sb2, 192.0 - 30.0)
 		sb2.size.x = 192.0
 	_wager_btn.tooltip_text = ("Double or nothing against the Fates [%s]: win and the result is multiplied, lose and it is gone. Every lost wager this round lowers the odds by 5%%." % Prefs.key_label("wager")) if odds > 0 else "You have lost too often: the Fates take no more wagers this round."
-	var can_nudge := pending and can_act and SpinResolver.nudges_left(r) > 0 and int(round.pending.get("wagers", 0)) == 0
-	var chained: Array = (round.pending.get("ev", {}) as Dictionary).get("chained", []) if pending else []
+	var can_nudge := pending and can_act and SpinResolver.nudges_left(r) > 0 and int(rnd.pending.get("wagers", 0)) == 0
+	var chained: Array = (rnd.pending.get("ev", {}) as Dictionary).get("chained", []) if pending else []
 	for pi in _nudge_btns.size():
 		for b: Button in _nudge_btns[pi]:
 			b.visible = can_nudge and not chained.has(pi)
@@ -615,19 +616,20 @@ func _refresh_buttons() -> void:
 		(_chips["wager"] as Label).text = "%d%%" % odds
 	_agency.text = "[color=#9d90bd]%s[/color]" % UI.tap("Nudge, wager, or collect." if pending else ("Click a wheel to hold it." if holds > 0 and SpinResolver.can_hold_yet(run()) else "Spin the wheels."))
 
-## True when banking the pending result stops play: the round's target is
+## True when banking the pending result stops play: the rnd's target is
 ## reached, or a boon card is earned (mirrors SpinResolver.collect).
-func _collect_interrupts(round: RoundState) -> bool:
-	if round.target <= 0:
+func _collect_interrupts(rnd: RoundState) -> bool:
+	if rnd.target <= 0:
 		return false
-	var after := maxi(0, round.souls + int(round.pending.get("score", 0)))
-	if bool(round.counters.get("overtime", false)):
+	var after := maxi(0, rnd.souls + int(rnd.pending.get("score", 0)))
+	if bool(rnd.counters.get("overtime", false)):
 		return false   # already in Overtime: spins simply continue
-	if after >= round.target:
+	if after >= rnd.target:
 		return true
 	var steps := int(ContentDB.db().rules["card_steps"])
-	var crossed := mini(steps - 1, (after * steps) / round.target)
-	return crossed > round.cards_given
+	@warning_ignore("integer_division")
+	var crossed := mini(steps - 1, (after * steps) / rnd.target)
+	return crossed > rnd.cards_given
 
 var _stack_queued := false
 var _verdict_head: Control
@@ -810,7 +812,7 @@ func _show_briefing() -> void:
 	_clear_score()
 	_sync_machine()
 	var db := ContentDB.db()
-	var round := rs()
+	var rnd := rs()
 	var o := Control.new()
 	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	o.add_child(UI.dim_overlay())
@@ -820,29 +822,29 @@ func _show_briefing() -> void:
 	if story:
 		var ch := db.chapter(run().chapter)
 		v.add_child(UI.label("%s  -  %s, %s" % [String(ch["title"]).to_upper(), ch["era"], ch["place"]], 15, UI.CYAN, true))
-		if round.index == 0:
+		if rnd.index == 0:
 			var intro := UI.rich("[i]%s[/i]" % ch["summary"], 15)
 			intro.custom_minimum_size.x = 620
 			v.add_child(intro)
-		v.add_child(UI.banner("WAVE %s - %s" % [str(round.index + 1), run().round_title(round.index).to_upper()], 22))
-		var wt := UI.rich("[color=#c8bde6]%s[/color]" % String((run().plan[round.index] as Dictionary).get("text", "")), 15)
+		v.add_child(UI.banner("WAVE %s - %s" % [str(rnd.index + 1), run().round_title(rnd.index).to_upper()], 22))
+		var wt := UI.rich("[color=#c8bde6]%s[/color]" % String((run().plan[rnd.index] as Dictionary).get("text", "")), 15)
 		wt.custom_minimum_size.x = 620
 		v.add_child(wt)
 	else:
-		v.add_child(UI.banner(("THE ABYSS - DEPTH %d" % (round.index + 1)) if run().is_dive() else "ROUND %s - %s" % [str(round.index + 1), run().round_title(round.index).to_upper()], 22))
+		v.add_child(UI.banner(("THE ABYSS - DEPTH %d" % (rnd.index + 1)) if run().is_dive() else "ROUND %s - %s" % [str(rnd.index + 1), run().round_title(rnd.index).to_upper()], 22))
 	v.add_child(UI.divider())
-	v.add_child(UI.rich("Souls to save: [color=#f4c95d][b]%s[/b][/color]      Spins: [color=#7fe6ff][b]%d[/b][/color]\n[color=#9d90bd]Every 20%% of the target earns a boon card for this round.[/color]" % [UI.big(round.target), SpinResolver.spins_total(run())], 18))
-	for cid in round.conditions:
+	v.add_child(UI.rich("Souls to save: [color=#f4c95d][b]%s[/b][/color]      Spins: [color=#7fe6ff][b]%d[/b][/color]\n[color=#9d90bd]Every 20%% of the target earns a boon card for this round.[/color]" % [UI.big(rnd.target), SpinResolver.spins_total(run())], 18))
+	for cid in rnd.conditions:
 		var cd: Dictionary = db.conditions[cid]
 		var wnote := ""
 		if String(cd["desc"]).contains("marked"):
-			wnote = " Marked wheel: %d." % (int(round.cond_params.get("marked_wheel", 0)) + 1)
+			wnote = " Marked wheel: %d." % (int(rnd.cond_params.get("marked_wheel", 0)) + 1)
 		v.add_child(UI.rich("%sCondition: [b]%s[/b]\n[color=#c8bde6]%s%s[/color]\n[color=#9d90bd]%s[/color]" % [UI.condition_img(String(cid), 34), cd["name"], cd["desc"], wnote, cd["decision"]], 15))
-	if not round.objective.is_empty():
-		v.add_child(UI.rich("Optional objective: [color=#b79cf2]%s[/color] (+%d Soul Points)" % [round.objective["desc"], int(round.objective["reward"])], 15))
+	if not rnd.objective.is_empty():
+		v.add_child(UI.rich("Optional objective: [color=#b79cf2]%s[/color] (+%d Soul Points)" % [rnd.objective["desc"], int(rnd.objective["reward"])], 15))
 	if run().pending_boons > 0:
 		v.add_child(UI.label("A deferred boon awaits you at the start of this round.", 14, UI.CYAN))
-	if round.index == 0 and not story:
+	if rnd.index == 0 and not story:
 		v.add_child(UI.rich(UI.tap("[color=#9d90bd]Lines of 3+ matching symbols in a row pay, anywhere along a payline. Click a wheel to [color=#7fe6ff]hold[/color] it; after a spin, [color=#7fe6ff]nudge[/color] a wheel with its arrows, [color=#f4c95d]wager[/color] the result against the Fates, or collect it.[/color]"), 13))
 	var h := UI.hbox(10)
 	var go := UI.button("Enter the wave" if story else "Enter the round", func() -> void:
@@ -907,9 +909,9 @@ func _show_round_victory() -> void:
 	var top: Array = s.get("top_effects", [])
 	if not top.is_empty():
 		lines.append("Most active effects: %s" % ", ".join(PackedStringArray(top)))
-	var exp: Array = s.get("expiring", [])
-	if not exp.is_empty():
-		lines.append("[color=#b79cf2]Boons now expiring: %s[/color]" % ", ".join(PackedStringArray(exp)))
+	var expiring_boons: Array = s.get("expiring", [])
+	if not expiring_boons.is_empty():
+		lines.append("[color=#b79cf2]Boons now expiring: %s[/color]" % ", ".join(PackedStringArray(expiring_boons)))
 	v.add_child(UI.rich("\n".join(lines), 15))
 	var next_idx := run().round_index
 	if next_idx < run().plan.size():
@@ -1710,12 +1712,12 @@ func _coach_update() -> void:
 				main.show_screen("tileset", {"tour": true, "back": "menu"}))
 	var step: Dictionary = LESSON[_coach_step()]
 	var want := String(step["do"])
-	var ready := not _busy and not _pause_open()
+	var is_ready := not _busy and not _pause_open()
 	if want == "boon":
-		ready = ready and _overlay is BoonModal
+		is_ready = is_ready and _overlay is BoonModal
 	else:
-		ready = ready and _overlay == null and Game.phase() == P.READY and want != "forge"
-	if not ready:
+		is_ready = is_ready and _overlay == null and Game.phase() == P.READY and want != "forge"
+	if not is_ready:
 		_coach.hide_task()
 		return
 	if _coach.is_showing() and _coach.get_meta("step", -1) == _coach_step():

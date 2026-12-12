@@ -39,10 +39,10 @@ func cast(kind: String, from: Vector2, to: Vector2, color: Color, duration: floa
 	s["c2"] = to - Vector2(toward * span * _rng.randf_range(0.45, 0.6), _rng.randf_range(-10.0, 10.0))
 	spells.append(s)
 
-func _mote(p: Vector2, v: Vector2, c: Color, life: float, size: float, g: float = 0.0, fume: bool = false) -> void:
+func _mote(p: Vector2, v: Vector2, c: Color, life: float, p_size: float, g: float = 0.0, fume: bool = false) -> void:
 	if motes.size() >= MAX_MOTES:
 		return
-	motes.append({"p": p, "v": v, "c": c, "life": life, "max": life, "s": size, "g": g, "fume": fume})
+	motes.append({"p": p, "v": v, "c": c, "life": life, "max": life, "s": p_size, "g": g, "fume": fume})
 
 ## Breaks a finished spell into soft smoke puffs along its path: bigger and
 ## denser near the hand, drifting up and apart, fading over a second or so.

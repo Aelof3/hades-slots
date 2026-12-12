@@ -151,6 +151,7 @@ func _tile_weight(wi: int, tile: Dictionary) -> float:
 ## row anchors the weighting.
 func _sample(held: Array) -> Array:
 	var out := rs.stops.duplicate()
+	@warning_ignore("integer_division")
 	var anchor := rows(run, effects) / 2
 	for c in rs.wheels.size():
 		if held.has(c):
@@ -322,6 +323,7 @@ func wager() -> Dictionary:
 		rs.stats["wagers_lost"] = int(rs.stats["wagers_lost"]) + 1
 		if Effects.has_kind(effects, "wager_safety") and not bool(rs.counters.get("hedge_used", false)):
 			rs.counters["hedge_used"] = true
+			@warning_ignore("integer_division")
 			score = score / 2
 			saved_half = true
 		else:
@@ -385,6 +387,7 @@ func collect() -> Dictionary:
 	# Boon cards are earned while the round is still being played: the spin
 	# that clears the round pays in spare spins instead.
 	if rs.target > 0 and rs.souls < rs.target:
+		@warning_ignore("integer_division")
 		var crossed := mini(int(db.rules["card_steps"]) - 1, (mini(rs.souls, rs.target) * int(db.rules["card_steps"])) / rs.target)
 		cards = maxi(0, crossed - rs.cards_given)
 		rs.cards_given += cards
@@ -678,6 +681,7 @@ func evaluate(stops: Array, ctx: Dictionary) -> Dictionary:
 					trig["Charon's Lantern"] = true
 				elif String(lt2["type"]) == "obsidian":
 					# Abyss tile: +1 Mult per 5 Abyss depths (at least +1).
+					@warning_ignore("integer_division")
 					m += maxf(1.0, float(Abyss.depth(run) / 5))
 					trig["Obsidian Wild"] = true
 			s *= dbl

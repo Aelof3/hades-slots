@@ -330,7 +330,7 @@ func _kinetic(text: String, style: String, hold: float, color: Color, y: float, 
 	k.fire = float(fx.get("fire", 0.0))
 	k.fire_color = Color(String(fx.get("fire_color", "#b07cff")))
 	_cap_seed += 1
-	k.seed = _cap_seed
+	k.cap_seed = _cap_seed
 	k.position = Vector2(640, y)
 	k.set_meta("home", k.position)
 	k.set_meta("cap_y", y)
@@ -710,6 +710,7 @@ func _build_timeline() -> void:
 		_move(_eyes() + Vector2(0, 120), 1.6, 3.0, 0.0, 2.0))
 	var chapters: Array = ContentDB.db().chapter_order
 	for i in mini(8, chapters.size()):
+		@warning_ignore("integer_division")
 		var cid := String(chapters[i * chapters.size() / 8])
 		at(42.65 + i * 0.24, func() -> void:
 			_chapter_flash(cid)

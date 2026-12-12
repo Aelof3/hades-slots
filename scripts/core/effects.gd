@@ -286,7 +286,7 @@ static func apply_edit(def: Dictionary, targets: Dictionary, wheels: Array, uid_
 	return "%s: %d tile(s) changed." % [def.get("name", kind), changed]
 
 ## Heuristic targets for simulations and quick-pick. Deterministic given rng.
-static func auto_targets(def: Dictionary, wheels: Array, rng: RandomNumberGenerator) -> Dictionary:
+static func auto_targets(def: Dictionary, wheels: Array, _rng: RandomNumberGenerator) -> Dictionary:
 	var spec := target_spec(def)
 	var pick := int(spec["pick"])
 	var out := {"wheels": []}

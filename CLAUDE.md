@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-"Gambling Below Rock Bottom: Testing the Fates" (repo name hades-slots; `UI.GAME_NAME`, title lockup `UI.game_title` with a Greek-key `UI.meander` band): a 2D gothic roguelike slot-machine game (Balatro-like scoring on a growing payline grid) in **Godot 4.6, typed GDScript** (`godot` at `/usr/local/bin/godot`, renderer gl_compatibility, base viewport 1280x720, stretch `canvas_items`/`expand`). Design sources: `claude_prompt.md` (implementation spec, wins on conflicts), `flow.md` (player-facing flow), `upgrades.md` (idea catalogue — speed / "reduced consumption" / "free spin" ideas predate the grid redesign; souls are now a score, not a conserved batch).
+"Gambling Below Rock Bottom: Testing the Fates" (repo name hades-slots; `UI.GAME_NAME`, title lockup `UI.game_title` with a Greek-key `UI.meander` band): a 2D gothic roguelike slot-machine game (Balatro-like scoring on a growing payline grid) in **Godot 4.8, typed GDScript** (`godot` at `/usr/local/bin/godot`, renderer gl_compatibility, base viewport 1280x720, stretch `canvas_items`/`expand`). Design sources: `claude_prompt.md` (implementation spec, wins on conflicts), `flow.md` (player-facing flow), `upgrades.md` (idea catalogue — speed / "reduced consumption" / "free spin" ideas predate the grid redesign; souls are now a score, not a conserved batch).
 
 ## Branches
 
@@ -47,7 +47,7 @@ godot --path . -- --smoke --shots=/abs/dir --size=1280x720      # same, windowed
 
 To run a single test, temporarily trim the `tests` array in `tests/test_runner.gd::_init` (tests are plain methods named `test_*`). `--check-only -s file.gd` reports false "Identifier not found: Game/Persist/Prefs/Sfx" errors because autoloads aren't loaded in that mode — use the smoke tour to catch UI script errors instead. GDScript is strict about `:=` inferring from Variant (Dictionary/Array access): annotate the type explicitly. Use `set_anchors_and_offsets_preset`, not `set_anchors_preset`, to make a code-built Control fill its parent.
 
-Headless runs still play sound unless started with `--audio-driver Dummy`: use it for every automated run (smoke, previews, perf, sims) unless the audio itself is being tested; then keep master volume at 10% (the smoke driver already does). Add `--overflow [--text=1.4]` to the smoke tour or a `--screens` preview to report text that spills, clips or leaves the screen (`scripts/debug/overflow_check.gd`).
+Script warnings: the project loads with none (they only print under a debugger: `godot --headless --audio-driver Dummy --debug --path . -- --smoke < /dev/null`, likewise the tests and `--screens`). Keep it that way: intentional integer division gets `@warning_ignore("integer_division")`, never name locals/params after Node/Control properties (`name`, `size`, `scale`) or built-ins (`round`, `exp`, `tan`), and connect deferred signal handlers to methods (`CONNECT_DEFERRED`) rather than lambdas capturing nodes (a freed capture crashes; a freed method target is skipped). Headless runs still play sound unless started with `--audio-driver Dummy`: use it for every automated run (smoke, previews, perf, sims) unless the audio itself is being tested; then keep master volume at 10% (the smoke driver already does). Add `--overflow [--text=1.4]` to the smoke tour or a `--screens` preview to report text that spills, clips or leaves the screen (`scripts/debug/overflow_check.gd`).
 
 ## Architecture
 

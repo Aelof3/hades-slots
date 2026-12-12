@@ -44,9 +44,9 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	var calm := bool(Persist.settings.get("reduced_motion", false)) or bool(Persist.settings.get("reduced_flashes", false))
 	_clock += delta * (0.35 if calm else 1.0)
-	var show := _target != null and is_instance_valid(_target) and _target.is_visible_in_tree() and _target.has_focus() \
+	var shown := _target != null and is_instance_valid(_target) and _target.is_visible_in_tree() and _target.has_focus() \
 		and not _target.has_meta("card")
-	if not show:
+	if not shown:
 		_a = 0.0
 		visible = false
 		return

@@ -40,8 +40,8 @@ static func _normals(path: PackedVector2Array) -> PackedVector2Array:
 	var n := path.size()
 	var out := PackedVector2Array()
 	for i in n:
-		var tan := (path[mini(n - 1, i + 1)] - path[maxi(0, i - 1)])
-		out.append(tan.normalized().orthogonal() if tan.length() > 0.001 else Vector2.UP)
+		var tng := (path[mini(n - 1, i + 1)] - path[maxi(0, i - 1)])
+		out.append(tng.normalized().orthogonal() if tng.length() > 0.001 else Vector2.UP)
 	return out
 
 static func _hash(i: int) -> float:
@@ -167,6 +167,7 @@ static func lightning(ci: CanvasItem, path: PackedVector2Array, clock: float, co
 	var r := RandomNumberGenerator.new()
 	r.seed = seed_v + int(clock * 22.0)
 	var pts := PackedVector2Array()
+	@warning_ignore("integer_division")
 	var step := maxi(1, n / 12)
 	var idx: Array[int] = []
 	for i in range(0, n, step):

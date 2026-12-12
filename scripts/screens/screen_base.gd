@@ -69,14 +69,14 @@ func design_w() -> float:
 	return clampf(floorf(get_viewport_rect().size.x), 1280.0, MAX_W)
 
 ## Skins a button with one of the screen-sheet plates.
-func plate_button(b: Button, piece: String, size: int) -> void:
+func plate_button(b: Button, piece: String, p_size: int) -> void:
 	b.add_theme_stylebox_override("normal", UI.sbox(piece))
 	b.add_theme_stylebox_override("hover", UI.sbox(piece, UI.HOVER_MOD))
 	b.add_theme_stylebox_override("pressed", UI.sbox(piece, UI.PRESS_MOD))
 	b.add_theme_stylebox_override("hover_pressed", UI.sbox(piece, UI.PRESS_MOD))
 	b.add_theme_stylebox_override("focus", UI.sbox(piece, UI.HOVER_MOD))
 	b.add_theme_font_override("font", UI.title_font())
-	b.add_theme_font_size_override("font_size", UI.fs(size))
+	b.add_theme_font_size_override("font_size", UI.fs(p_size))
 	b.add_theme_color_override("font_color", Color("#e8dcff"))
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_focus_color", Color.WHITE)

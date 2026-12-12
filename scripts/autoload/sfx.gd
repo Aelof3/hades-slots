@@ -114,13 +114,13 @@ func _load_recorded() -> void:
 ## Switches the music to a named playlist ("menu", "gameplay", "upgrades",
 ## "round_won", "round_failed", "urgent"); falls back to the gameplay songs,
 ## then to the synthesised drone.
-func track(name: String) -> void:
-	if name == _track and _music.playing:
+func track(p_name: String) -> void:
+	if p_name == _track and _music.playing:
 		return
-	_track = name
+	_track = p_name
 	# "chapter-N-": a Chronicle chapter's own tracks (see run_track).
-	_songs = _list(name if name.begins_with("chapter-") else String(PREFIXES.get(name, "-none-")))
-	if name == "menu":
+	_songs = _list(p_name if p_name.begins_with("chapter-") else String(PREFIXES.get(p_name, "-none-")))
+	if p_name == "menu":
 		_songs = [MENU_SONG] if ResourceLoader.exists(MUSIC_DIR + MENU_SONG) else []
 	if _songs.is_empty():
 		_songs = _list(String(PREFIXES["gameplay"]))
@@ -134,9 +134,9 @@ func run_track(run: RunState) -> String:
 	if run == null:
 		return "gameplay"
 	if run.is_story():
-		var name := chapter_track(run.chapter)
-		if name != "":
-			return name
+		var nm := chapter_track(run.chapter)
+		if nm != "":
+			return nm
 	if run.is_dive() or Abyss.depth(run) > 0:
 		if not _list(String(PREFIXES["abyss"])).is_empty():
 			return "abyss"
@@ -147,8 +147,8 @@ func chapter_track(chapter: String) -> String:
 	var i := ContentDB.db().chapter_order.find(chapter)
 	if i < 0:
 		return ""
-	var name := "chapter-%d-" % (i + 1)
-	return name if not _list(name).is_empty() else ""
+	var nm := "chapter-%d-" % (i + 1)
+	return nm if not _list(nm).is_empty() else ""
 
 func current_track() -> String:
 	return _track
@@ -198,9 +198,9 @@ func reel_stop(fade: float = 0.25) -> void:
 
 ## One tile passing the window.
 func reel_tick(pitch: float = 1.0) -> void:
-	var name := "tick-" + reel_preset()
-	if _variants.has(name):
-		play(name, pitch)
+	var nm := "tick-" + reel_preset()
+	if _variants.has(nm):
+		play(nm, pitch)
 	elif reel_preset() == "classic":
 		play("tick", pitch)
 
@@ -214,23 +214,23 @@ func song_title() -> String:
 ## Per-sound loudness trims for recorded sounds that would otherwise dominate.
 const TRIM_DB := {"card_hover": -12.0, "tick": -6.0, "ui": -5.0}
 
-func play(name: String, pitch: float = 1.0) -> void:
-	if not _streams.has(name) and not _variants.has(name):
+func play(p_name: String, pitch: float = 1.0) -> void:
+	if not _streams.has(p_name) and not _variants.has(p_name):
 		return
 	var now := Time.get_ticks_msec()
-	var minimum := 55 if name.ends_with("hover") or name.begins_with("tick") else 20
-	if now - int(_last_play.get(name, -1000)) < minimum:
+	var minimum := 55 if p_name.ends_with("hover") or p_name.begins_with("tick") else 20
+	if now - int(_last_play.get(p_name, -1000)) < minimum:
 		return
-	_last_play[name] = now
+	_last_play[p_name] = now
 	for p in _players:
 		if not p.playing:
-			if _variants.has(name):
-				var v: Array = _variants[name]
+			if _variants.has(p_name):
+				var v: Array = _variants[p_name]
 				p.stream = v[randi() % v.size()]
 			else:
-				p.stream = _streams[name]
+				p.stream = _streams[p_name]
 			p.pitch_scale = pitch
-			p.volume_db = float(TRIM_DB.get(name, 0.0))
+			p.volume_db = float(TRIM_DB.get(p_name, 0.0))
 			p.play()
 			return
 

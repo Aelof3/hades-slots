@@ -198,9 +198,9 @@ func _stat_label() -> Label:
 	l.size = Vector2(250, 36)
 	return l
 
-func _text_style(b: Button, size: int, color: Color) -> void:
+func _text_style(b: Button, p_size: int, color: Color) -> void:
 	b.add_theme_font_override("font", UI.title_font())
-	b.add_theme_font_size_override("font_size", UI.fs(size))
+	b.add_theme_font_size_override("font_size", UI.fs(p_size))
 	b.add_theme_color_override("font_color", color)
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_focus_color", Color.WHITE)
