@@ -72,7 +72,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 1 | Athens in golden light: the Parthenon gleaming on the Acropolis, the Long Walls stretching to the harbour of Piraeus.<br>`assets/chronicle/cutscenes/athens/shot_1.webp` | Athens is at war with Sparta. Pericles brings the whole countryside inside the Long Walls. | godrays, dust, bloom |
 | 2 | Crowded tent camps packed between the walls in summer heat, refugees shoulder to shoulder, smoke from cooking fires.<br>`assets/chronicle/cutscenes/athens/shot_2.webp` | The city swells with refugees, crammed together in the summer heat. | smoke, dust |
 | 3 | A dim courtyard turned sick ward: fevered patients on straw, a helpless physician, a temple doorway behind.<br>`assets/chronicle/cutscenes/athens/shot_3.webp` | A fever arrives from the harbour. Physicians die tending the sick, and no remedy works. | flicker, dust, fever |
-| 4 | Night: funeral pyres burning along the walls, mourners in dark cloaks, sparks rising toward the stars.<br>`assets/chronicle/cutscenes/athens/shot_4.webp` | The dead are burned on any pyre that can be found. Even the temples fill with bodies. | embers, smoke, fireglow, heat, firelight |
+| 4 | Night: funeral pyres burning along the walls, mourners in dark cloaks, sparks rising toward the stars.<br>`assets/chronicle/cutscenes/athens/shot_4.webp` | The dead are burned on any pyre that can be found. Even the temples fill with bodies. | smoke, fireglow, heat, firelight |
 | 5 | A darkened room: Pericles on his deathbed, the Acropolis glimpsed through a window at dusk.<br>`assets/chronicle/cutscenes/athens/shot_5.webp` | Pericles himself is taken. Athens never quite recovers its glory. | flicker, dust, ghost |
 
 **The toll:** "Perhaps a quarter of Athens died: estimates run from 75,000 to 100,000." Then the counter: **445 souls** await your judgment.
@@ -89,7 +89,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | A glowing pyroclastic surge racing down the slope toward Herculaneum's shore at night, boats on the beach.<br>`assets/chronicle/cutscenes/vesuvius/shot_4.webp` | Then searing clouds of gas and ash roll down the mountain faster than anyone can run. | embers, fireglow, smoke, heat, smoke_drift |
 | 5 | The buried town under grey ash at dawn, the bay beyond, ghostly figures standing among the ruins.<br>`assets/chronicle/cutscenes/vesuvius/shot_5.webp` | Two towns vanish in a single day, sealed beneath the ash for seventeen centuries. | ash, souls, mist, ghost |
 
-**The toll:** "Estimates run to several thousand dead across Pompeii and Herculaneum." Then the counter: **669 souls** await your judgment.
+**The toll:** "Estimates run to several thousand dead across Pompeii and Herculaneum." Then the counter: **893 souls** await your judgment.
 
 ### VI. The Plague of Justinian
 
@@ -103,7 +103,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | Workers carrying shrouded bodies into the towers of the city walls at dusk.<br>`assets/chronicle/cutscenes/justinian/shot_4.webp` | The graves run out. The dead are stacked inside the towers of the city walls. | smoke, mist |
 | 5 | An old map of the Mediterranean, darkness spreading along the trade routes from port to port.<br>`assets/chronicle/cutscenes/justinian/shot_5.webp` | From Constantinople it follows the trade routes around the sea, returning again and again for two centuries. | dust, mist |
 
-**The toll:** "Estimates range from millions to tens of millions over the pandemic's long course." Then the counter: **1,383 souls** await your judgment.
+**The toll:** "Estimates range from millions to tens of millions over the pandemic's long course." Then the counter: **2,049 souls** await your judgment.
 
 ### VII. The Mongol Conquests
 
@@ -117,7 +117,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | Smoke over a ruined city: an empty market, broken minarets, birds circling.<br>`assets/chronicle/cutscenes/mongols/shot_4.webp` | From China to Persia to the Danube, whole regions are depopulated. | smoke, ash, smoke_drift, grief |
 | 5 | Horsemen silhouetted on a ridge before a burning horizon at dusk.<br>`assets/chronicle/cutscenes/mongols/shot_5.webp` | The largest land empire the world has seen is built within a single lifetime. | embers, fireglow, smoke, heat, bloom |
 
-**The toll:** "Estimates of the dead run to tens of millions, perhaps 40 million or more." Then the counter: **1,832 souls** await your judgment.
+**The toll:** "Estimates of the dead run to tens of millions, perhaps 40 million or more." Then the counter: **2,743 souls** await your judgment.
 
 ### VIII. The Black Death
 
@@ -131,7 +131,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | A churchyard at night, lit by candles, rows of shrouded bodies beside a long open trench.<br>`assets/chronicle/cutscenes/black_death/shot_4.webp` | Churchyards overflow. In some towns, half the people are gone. | flicker, mist, souls, firelight, ghost |
 | 5 | An abandoned village in winter fog: empty fields, a silent church, smoke from no chimneys.<br>`assets/chronicle/cutscenes/black_death/shot_5.webp` | In four years perhaps a third of Europe dies, and the world that follows is a different one. | snow, mist, grief |
 
-**The toll:** "25 to 50 million dead in Europe alone; perhaps 75 to 200 million across the world." Then the counter: **1,996 souls** await your judgment.
+**The toll:** "25 to 50 million dead in Europe alone; perhaps 75 to 200 million across the world." Then the counter: **3,631 souls** await your judgment.
 
 ### IX. The Thirty Years' War
 
@@ -145,7 +145,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | The burning of Magdeburg: a walled city in flames under a black sky, the river reflecting the fire.<br>`assets/chronicle/cutscenes/thirty_years/shot_4.webp` | Magdeburg burns. Some twenty thousand die in a single day. | embers, fireglow, smoke, heat, smoke_drift |
 | 5 | Starving refugees on a frozen road past an empty church, a plague cart in the distance.<br>`assets/chronicle/cutscenes/thirty_years/shot_5.webp` | Hunger and plague follow the armies. Whole regions are left empty for a generation. | snow, mist, grief |
 
-**The toll:** "Estimates run from 4.5 to 8 million dead." Then the counter: **3,276 souls** await your judgment.
+**The toll:** "Estimates run from 4.5 to 8 million dead." Then the counter: **4,897 souls** await your judgment.
 
 ### X. The Lisbon Earthquake
 
@@ -159,7 +159,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | A great wave crashing over the quay and the ships, people running from it.<br>`assets/chronicle/cutscenes/lisbon/shot_4.webp` | Then the wave comes in. | spray, quake |
 | 5 | Night: fires burning across the ruined city for days, a red sky reflected in the river.<br>`assets/chronicle/cutscenes/lisbon/shot_5.webp` | Candles toppled in the churches become fires that burn for days. | embers, fireglow, smoke, heat, firelight |
 
-**The toll:** "Estimates for Lisbon range from 30,000 to 50,000 dead." Then the counter: **3,310 souls** await your judgment.
+**The toll:** "Estimates for Lisbon range from 30,000 to 50,000 dead." Then the counter: **5,392 souls** await your judgment.
 
 ### XI. The Great Hunger
 
@@ -173,7 +173,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | Rain over a soup-kitchen queue; a family evicted, their cottage being torn down behind them.<br>`assets/chronicle/cutscenes/famine/shot_4.webp` | Families are evicted, workhouses overflow, and fever follows hunger. | rain, lens_rain |
 | 5 | An emigrant ship leaving at dusk, abandoned cottages on the hillside behind.<br>`assets/chronicle/cutscenes/famine/shot_5.webp` | A million die. A million more leave on crowded ships, and Ireland is changed forever. | mist, water, souls, grief |
 
-**The toll:** "About one million dead, and another million who left Ireland forever." Then the counter: **3,335 souls** await your judgment.
+**The toll:** "About one million dead, and another million who left Ireland forever." Then the counter: **5,544 souls** await your judgment.
 
 ### XII. The Voice of Krakatoa
 
@@ -187,7 +187,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | Rafts of grey pumice drifting on a dark sea, a steamship stranded far inland in the jungle.<br>`assets/chronicle/cutscenes/krakatoa/shot_4.webp` | Ships are carried inland, and rafts of pumice drift across the ocean. | mist, water |
 | 5 | Months later: a blood-red sunset over a European city's rooftops, people staring at the sky.<br>`assets/chronicle/cutscenes/krakatoa/shot_5.webp` | For months, ash in the sky turns sunsets red around the world. | redsky, dust, bloom, lightshafts |
 
-**The toll:** "More than 36,000 dead, most of them taken by the waves." Then the counter: **3,588 souls** await your judgment.
+**The toll:** "More than 36,000 dead, most of them taken by the waves." Then the counter: **6,054 souls** await your judgment.
 
 ### XIII. The Great War
 
@@ -201,7 +201,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | A yellow-green gas cloud drifting over the trenches, soldiers in gas masks.<br>`assets/chronicle/cutscenes/great_war/shot_4.webp` | Gas drifts across the mud. A few miles of ground become the deadliest on Earth. | gas, mist, film |
 | 5 | Endless rows of white crosses across a field of red poppies under a pale sky.<br>`assets/chronicle/cutscenes/great_war/shot_5.webp` | Four years later, the guns fall silent over a continent of graves. | petals, dust, grief, film |
 
-**The toll:** "Roughly 15 to 22 million dead, soldiers and civilians." Then the counter: **5,354 souls** await your judgment.
+**The toll:** "Roughly 15 to 22 million dead, soldiers and civilians." Then the counter: **8,674 souls** await your judgment.
 
 ### XIV. The Influenza of 1918
 
@@ -215,4 +215,4 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 4 | An overwhelmed hospital corridor, masked nurses, coffins stacked by the door.<br>`assets/chronicle/cutscenes/influenza/shot_4.webp` | It kills the young and healthy most of all. Coffins run short. | flicker, dust, fever, film |
 | 5 | A quiet, empty street at dawn in 1920, a single figure walking, a world map ghosted in the sky behind.<br>`assets/chronicle/cutscenes/influenza/shot_5.webp` | In three waves it circles the globe, killing more people than the war itself. | mist, dust, souls, ghost, film |
 
-**The toll:** "Estimates range from 17 to 50 million dead, and some as high as 100 million." Then the counter: **6,137 souls** await your judgment.
+**The toll:** "Estimates range from 17 to 50 million dead, and some as high as 100 million." Then the counter: **10,311 souls** await your judgment.

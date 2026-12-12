@@ -80,6 +80,16 @@
     "fx": [
      "mist",
      "dust"
+    ],
+    "fires": [
+     [
+      0.572,
+      0.612
+     ],
+     [
+      0.962,
+      0.598
+     ]
     ]
    },
    {
@@ -135,6 +145,10 @@
      "heat",
      "shockwave",
      "aberration"
+    ],
+    "focus": [
+     0.68,
+     0.43
     ]
    },
    {
@@ -191,11 +205,37 @@
     "shot": "Night: funeral pyres burning along the walls, mourners in dark cloaks, sparks rising toward the stars.",
     "text": "The dead are burned on any pyre that can be found. Even the temples fill with bodies.",
     "fx": [
-     "embers",
      "smoke",
      "fireglow",
      "heat",
      "firelight"
+    ],
+    "fires": [
+     [
+      0.805,
+      0.47,
+      1.5
+     ],
+     [
+      0.565,
+      0.535,
+      0.9
+     ],
+     [
+      0.452,
+      0.565,
+      0.65
+     ],
+     [
+      0.37,
+      0.578,
+      0.5
+     ],
+     [
+      0.33,
+      0.59,
+      0.4
+     ]
     ]
    },
    {
@@ -229,6 +269,10 @@
      "smoke",
      "heat",
      "shockwave"
+    ],
+    "focus": [
+     0.56,
+     0.38
     ]
    },
    {
@@ -487,6 +531,10 @@
      "quake",
      "shockwave",
      "aberration"
+    ],
+    "focus": [
+     0.55,
+     0.5
     ]
    },
    {
@@ -587,6 +635,10 @@
      "heat",
      "shockwave",
      "aberration"
+    ],
+    "focus": [
+     0.57,
+     0.5
     ]
    },
    {
@@ -650,6 +702,16 @@
      "smoke_drift",
      "film",
      "aberration"
+    ],
+    "focus": [
+     [
+      0.21,
+      0.23
+     ],
+     [
+      0.67,
+      0.36
+     ]
     ]
    },
    {
