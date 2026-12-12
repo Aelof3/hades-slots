@@ -10,3 +10,6 @@ sizzle/frames/
 
 # Platform builds (APK, AAB, Xcode projects)
 build/
+
+# Original cutscene PNGs (the game uses the WebP copies in assets/chronicle/cutscenes)
+assets/chronicle/cutscenes_png/
