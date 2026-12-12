@@ -75,7 +75,7 @@ func setup(_args: Dictionary) -> void:
 	_build_score_panel()
 	_build_buttons()
 	Game.state_changed.connect(_on_state_changed)
-	Sfx.track("gameplay")
+	Sfx.track(Sfx.run_track(Game.run))
 	if Game.run == null:
 		main.show_screen("menu")
 		return
@@ -552,7 +552,7 @@ func _update_music() -> void:
 	if urgent and Sfx.current_track() == "gameplay":
 		Sfx.track("urgent")
 	elif not urgent and Sfx.current_track() == "urgent":
-		Sfx.track("gameplay")
+		Sfx.track(Sfx.run_track(Game.run))
 
 func _refresh_buttons() -> void:
 	if Game.run == null or rs() == null:
@@ -791,7 +791,7 @@ func _clear_overlay() -> void:
 
 func _show_briefing() -> void:
 	stage.hades.rest()
-	Sfx.track("gameplay")
+	Sfx.track(Sfx.run_track(Game.run))
 	_outcome_played = ""
 	held.clear()
 	stage.lines.clear()

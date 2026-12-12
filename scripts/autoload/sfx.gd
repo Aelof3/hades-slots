@@ -26,6 +26,7 @@ const PREFIXES := {
 	"round_won": "round-completed-song-",
 	"round_failed": "round-failed-song-",
 	"urgent": "running-out-of-time-song-",
+	"abyss": "abyss-track-",
 }
 const MENU_SONG := "song-2_The_Final_Gate_Awaits.mp3"
 var _songs: Array = []          # current playlist (file names)
@@ -117,13 +118,37 @@ func track(name: String) -> void:
 	if name == _track and _music.playing:
 		return
 	_track = name
-	_songs = _list(String(PREFIXES.get(name, "-none-")))
+	# "chapter-N-": a Chronicle chapter's own tracks (see run_track).
+	_songs = _list(name if name.begins_with("chapter-") else String(PREFIXES.get(name, "-none-")))
 	if name == "menu":
 		_songs = [MENU_SONG] if ResourceLoader.exists(MUSIC_DIR + MENU_SONG) else []
 	if _songs.is_empty():
 		_songs = _list(String(PREFIXES["gameplay"]))
 	_song = -1
 	_next_song()
+
+## The playlist for a run's ordinary play: a Chronicle chapter's own music
+## ("chapter-N-", N = its place in the Chronicle) when it has some, the
+## Abyss tracks deep in a Dive or an endless run, else the gameplay songs.
+func run_track(run: RunState) -> String:
+	if run == null:
+		return "gameplay"
+	if run.is_story():
+		var name := chapter_track(run.chapter)
+		if name != "":
+			return name
+	if run.is_dive() or Abyss.depth(run) > 0:
+		if not _list(String(PREFIXES["abyss"])).is_empty():
+			return "abyss"
+	return "gameplay"
+
+## "chapter-N-" for a chapter that has its own music, else "".
+func chapter_track(chapter: String) -> String:
+	var i := ContentDB.db().chapter_order.find(chapter)
+	if i < 0:
+		return ""
+	var name := "chapter-%d-" % (i + 1)
+	return name if not _list(name).is_empty() else ""
 
 func current_track() -> String:
 	return _track

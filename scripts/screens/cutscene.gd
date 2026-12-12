@@ -59,6 +59,11 @@ static func shot_path(chapter_id: String, n: int) -> String:
 func setup(args: Dictionary) -> void:
 	_chapter = String(args.get("chapter", ""))
 	_then = String(args.get("then", "run"))
+	# The chapter's own music starts with its opening and carries on into
+	# its run (the same playlist keeps playing across screens).
+	var ct := Sfx.chapter_track(_chapter)
+	if ct != "":
+		Sfx.track(ct)
 	var d: Dictionary = _data().get(_chapter, {})
 	_slides = d.get("slides", [])
 	_toll_text = String(d.get("toll", ""))
