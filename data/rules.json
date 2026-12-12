@@ -95,52 +95,52 @@
  "rounds": [
   {
    "spins": 9,
-   "target": 25,
+   "target": 18,
    "purpose": "Learn lines, holds and nudges."
   },
   {
    "spins": 9,
-   "target": 50,
+   "target": 34,
    "purpose": "Buy a first row or a wheel."
   },
   {
    "spins": 9,
-   "target": 110,
+   "target": 72,
    "purpose": "Introduce a meaningful round condition."
   },
   {
    "spins": 9,
-   "target": 200,
+   "target": 160,
    "purpose": "Lines and the Chorus should start to multiply."
   },
   {
    "spins": 9,
-   "target": 380,
+   "target": 340,
    "purpose": "Midpoint trial."
   },
   {
    "spins": 9,
-   "target": 700,
+   "target": 660,
    "purpose": "Specialise: families and duets."
   },
   {
    "spins": 9,
-   "target": 1250,
+   "target": 1300,
    "purpose": "Test recovery and reliability."
   },
   {
    "spins": 9,
-   "target": 2200,
+   "target": 2700,
    "purpose": "Demand strong combinations."
   },
   {
    "spins": 9,
-   "target": 3700,
+   "target": 4700,
    "purpose": "Final preparation and a difficult pairing."
   },
   {
    "spins": 9,
-   "target": 6000,
+   "target": 8800,
    "purpose": "Final judgment: the completed machine proves itself."
   }
  ],

@@ -137,6 +137,8 @@ func _save() -> void:
 
 func _fill_page(id: String) -> void:
 	_counts.clear()
+	_overview = null
+	_ov_cells.clear()
 	_pool_btns.clear()
 	_tour_did.call_deferred("open:" + id)
 	match id:
@@ -168,6 +170,8 @@ func _update_summary() -> void:
 		"[color=#8fe9a0]Ready to play.[/color]" if ok else "[color=#ff8a7a]Not playable yet: the run uses the Engine's preset.[/color]"]
 	for t: String in _counts:
 		(_counts[t] as Label).text = "%d" % int(tiles.get(t, 0))
+	if _overview != null and is_instance_valid(_overview):
+		_fill_overview()
 
 func _small(text: String, cb: Callable, w: int = 0) -> Button:
 	var b := UI.button(text, cb, w)
@@ -353,6 +357,7 @@ func _page_tiles() -> void:
 		var gap := Loadout.size() - Loadout.count(tiles)
 		tiles["asphodel"] = clampi(int(tiles.get("asphodel", 0)) + gap, 0, Loadout.cap(p, "asphodel"))
 		_save(), 0))
+	_tile_overview()
 	var rt: Dictionary = Loadout.rules()["tiles"]
 	for group: Array in [["Symbols", false], ["Special tiles", true]]:
 		_section(String(group[0]))
@@ -381,6 +386,148 @@ func _page_tiles() -> void:
 		_card(UI.tile_icon({"type": h}, 52), String(hd["name"]), Color(String(hd.get("color", "#e0473f"))), "Hazard: from round conditions and bargains", String(hd["desc"]))
 
 ## − count + for one tile type (shift-click moves 5).
+## The whole tileset at a glance: one icon per tile (60 slots, empty ones
+## outlined). Hovering an icon shows a red remove badge in its corner; clicking
+## the icon opens a modal with its description and REMOVE / Cancel.
+var _overview: GridContainer = null
+var _ov_cells: Array = []   # [cell, badge]
+const OV_CELL := 40.0
+
+func _tile_overview() -> void:
+	_section("Your %d tiles" % Loadout.size())
+	# The panel spans both grid columns: it sits in a first-column holder and
+	# overflows across the second (a pad of the same height), so the columns
+	# keep their card width.
+	var rows := ceili(float(Loadout.size()) / 20.0)
+	var hgt := rows * OV_CELL + (rows - 1) * 3.0 + 18.0
+	var gap := 10.0   # breathing room above the next section heading
+	var holder := Control.new()
+	holder.custom_minimum_size = Vector2(card_w, hgt + gap)
+	var box := PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UI.sbox("setup/seed_field", Color(0.75, 0.7, 0.85), Vector4(10, 8, 10, 8)))
+	box.position = Vector2.ZERO
+	box.size = Vector2(card_w * 2.0 + 12.0, hgt)
+	holder.add_child(box)
+	_overview = GridContainer.new()
+	_overview.columns = 20
+	_overview.add_theme_constant_override("h_separation", 3)
+	_overview.add_theme_constant_override("v_separation", 3)
+	box.add_child(_overview)
+	holder.set_meta("section", true)
+	_grid.add_child(holder)
+	var pad := Control.new()
+	pad.custom_minimum_size = Vector2(0, hgt + gap)
+	pad.set_meta("section", true)
+	_grid.add_child(pad)
+	_fill_overview()
+
+func _fill_overview() -> void:
+	for c in _overview.get_children():
+		_overview.remove_child(c)
+		c.queue_free()
+	_ov_cells.clear()
+	var tiles: Dictionary = _tileset()["tiles"]
+	var order: Array = []
+	for t: String in Loadout.rules()["tiles"]:
+		for k in int(tiles.get(t, 0)):
+			order.append(t)
+	for i in Loadout.size():
+		var cell := Control.new()
+		cell.custom_minimum_size = Vector2(OV_CELL, OV_CELL)
+		if i >= order.size():
+			var empty := Panel.new()
+			var sb := StyleBoxFlat.new()
+			sb.bg_color = Color(0.1, 0.05, 0.16, 0.5)
+			sb.border_color = Color(0.55, 0.45, 0.7, 0.45)
+			sb.set_border_width_all(1)
+			sb.set_corner_radius_all(4)
+			empty.add_theme_stylebox_override("panel", sb)
+			empty.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			empty.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			empty.tooltip_text = "An empty slot: add tiles below."
+			cell.add_child(empty)
+			_overview.add_child(cell)
+			continue
+		var t := String(order[i])
+		var b := Button.new()
+		b.flat = true
+		b.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+		b.tooltip_text = String(ContentDB.db().tiles[t]["name"])
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		b.pressed.connect(func() -> void: _tile_modal(t))
+		cell.add_child(b)
+		var ic := UI.tile_icon({"type": t}, int(OV_CELL) - 4)
+		ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		ic.position = Vector2(2, 2)
+		cell.add_child(ic)
+		# The remove badge: a white "-" in a solid red circle with a white border.
+		var badge := RemoveBadge.new()
+		badge.tooltip_text = "Remove one %s" % ContentDB.db().tiles[t]["name"]
+		badge.position = Vector2(OV_CELL - 16, -4)
+		badge.visible = false
+		badge.clicked.connect(func() -> void: _remove_tile(t))
+		cell.add_child(badge)
+		_overview.add_child(cell)
+		_ov_cells.append([cell, badge])
+
+func _process(_delta: float) -> void:
+	# The remove badge shows while the mouse is over its icon (or the badge).
+	if _ov_cells.is_empty() or _overview == null or not is_instance_valid(_overview):
+		return
+	for pair: Array in _ov_cells:
+		var cell: Control = pair[0]
+		var badge: Control = pair[1]
+		if is_instance_valid(cell):
+			var m := cell.get_local_mouse_position()
+			badge.visible = Rect2(Vector2(0, -4), cell.size + Vector2(4, 4)).has_point(m)
+
+func _remove_tile(t: String) -> void:
+	var tiles: Dictionary = _tileset()["tiles"]
+	if int(tiles.get(t, 0)) <= 0:
+		return
+	tiles[t] = int(tiles[t]) - 1
+	Sfx.play("ui", 0.8)
+	_save()
+
+func _tile_modal(t: String) -> void:
+	var td: Dictionary = ContentDB.db().tiles[t]
+	var o := Control.new()
+	o.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(o)
+	# A click outside the modal (on the dimmed backdrop) closes it.
+	var dim := UI.dim_overlay()
+	dim.gui_input.connect(func(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed:
+			o.queue_free())
+	o.add_child(dim)
+	var v := UI.vbox(10)
+	v.custom_minimum_size = Vector2(440, 0)
+	v.add_child(UI.banner(String(td["name"]).to_upper(), 20))
+	var ic := UI.tile_icon({"type": t}, 96)
+	var ch := CenterContainer.new()
+	ch.add_child(ic)
+	v.add_child(ch)
+	var count := int((_tileset()["tiles"] as Dictionary).get(t, 0))
+	var meta := UI.label("In this tileset: %d   ·   Cost %d each   ·   max %d" % [count, Loadout.cost_of(t), Loadout.cap(_profile(), t)], 14, Color("#c9a8ff"), true)
+	meta.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(meta)
+	var d := UI.rich("[center]%s[/center]" % td["desc"], 15)
+	d.custom_minimum_size = Vector2(420, 0)
+	v.add_child(d)
+	var h := UI.hbox(10)
+	h.alignment = BoxContainer.ALIGNMENT_CENTER
+	var cancel := UI.button("Cancel", func() -> void: o.queue_free(), 170)
+	h.add_child(cancel)
+	var rm := UI.button("REMOVE", func() -> void:
+		_remove_tile(t)
+		o.queue_free(), 170)
+	rm.add_theme_color_override("font_color", Color("#ff8a7a"))
+	h.add_child(rm)
+	v.add_child(h)
+	UI.center_in(o, UI.skinned(v, "modal_frame"))
+	cancel.grab_focus.call_deferred()
+
 func _stepper(t: String) -> Control:
 	var h := UI.hbox(4)
 	var tiles: Dictionary = _tileset()["tiles"]
@@ -479,3 +626,31 @@ func _pool_toggle(id: String) -> Button:
 	paint.call()
 	_pool_btns[id] = b
 	return b
+
+## A round remove badge, drawn (a Button grows to its font's height).
+class RemoveBadge extends Control:
+	signal clicked
+	var hot := false
+
+	func _init() -> void:
+		size = Vector2(18, 18)
+		custom_minimum_size = size
+		mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		mouse_entered.connect(func() -> void:
+			hot = true
+			queue_redraw())
+		mouse_exited.connect(func() -> void:
+			hot = false
+			queue_redraw())
+
+	func _gui_input(e: InputEvent) -> void:
+		if e is InputEventMouseButton and (e as InputEventMouseButton).pressed and (e as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			accept_event()
+			clicked.emit()
+
+	func _draw() -> void:
+		var c := size * 0.5
+		var r := minf(size.x, size.y) * 0.5
+		draw_circle(c, r, Color.WHITE, true, -1.0, true)
+		draw_circle(c, r - 2.0, Color("#ff3b3b") if hot else Color("#d22a2a"), true, -1.0, true)
+		draw_line(c - Vector2(r * 0.45, 0), c + Vector2(r * 0.45, 0), Color.WHITE, 2.0, true)

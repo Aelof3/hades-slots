@@ -133,6 +133,23 @@ func _run() -> void:
 		main.show_screen("tileset", {"page": pg})
 		await wait(0.6)
 		await snap("tileset_" + pg)
+		if pg == "tiles":
+			# Hover the first icon of the overview: its remove badge shows.
+			var cells: Array = main.current.get("_ov_cells")
+			if not cells.is_empty():
+				var c: Control = cells[0][0]
+				var at := c.get_global_rect().get_center()
+				var sc := get_viewport().get_final_transform().get_scale()
+				Input.warp_mouse(at * sc)
+				var mm := InputEventMouseMotion.new()
+				mm.position = at * sc
+				mm.global_position = at * sc
+				get_viewport().push_input(mm)
+				await wait(0.3)
+				await snap("tileset_tiles_hover")
+				main.current.call("_tile_modal", String((Loadout.selected(Persist.profile)["tiles"] as Dictionary).keys()[0]))
+				await wait(0.4)
+				await snap("tileset_tiles_modal")
 	main.show_screen("saves")
 	await wait(0.6)
 	await snap("threads")
