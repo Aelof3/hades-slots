@@ -41,7 +41,7 @@ func _thread_card(n: int, cur: int) -> Button:
 	col.custom_minimum_size = Vector2(CARD_W, 0)
 	var gate := Portal.new()
 	gate.setup("tartarus" if damaged else ("elysium" if n == cur else "asphodel"))
-	gate.custom_minimum_size = Vector2(CARD_W, 222)
+	gate.custom_minimum_size = Vector2(CARD_W, 206)
 	gate.set_title(String(info.get("name", Persist.default_name(n))) if not empty else Persist.default_name(n))
 	if empty:
 		gate.modulate = Color(0.62, 0.6, 0.72)
@@ -55,7 +55,7 @@ func _thread_card(n: int, cur: int) -> Button:
 	# Progress inside the arch.
 	var inside := UI.vbox(0)
 	inside.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	inside.position = Vector2(28, 138)
+	inside.position = Vector2(28, 122)
 	inside.size = Vector2(CARD_W - 56, 76)
 	inside.alignment = BoxContainer.ALIGNMENT_END
 	gate.add_child(inside)
