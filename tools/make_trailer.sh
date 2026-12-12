@@ -21,16 +21,8 @@ trap 'rm -f override.cfg' EXIT
 # frames in skip_frames.txt; they're cut here so the video stays continuous.
 godot --audio-driver Dummy --always-on-top --path . --write-movie "$PWD/$OUT/trailer_raw.avi" --fixed-fps "$FPS" -- --smoke --trailer $EXTRA
 rm -f override.cfg
-VF="null"
-if [ -s "$OUT/skip_frames.txt" ]; then
-	echo "Dropping $(wc -l < "$OUT/skip_frames.txt" | tr -d ' ') frames drawn while the window was hidden."
-	EXPR=$(awk 'NR==1{a=$1;b=$1;next} $1==b+1{b=$1;next} {printf "+between(n,%d,%d)",a,b; a=$1;b=$1} END{printf "+between(n,%d,%d)",a,b}' "$OUT/skip_frames.txt")
-	VF="select='not(${EXPR#+})',setpts=N/FRAME_RATE/TB"
-fi
-ffmpeg -y -loglevel error -i "$OUT/trailer_raw.avi" -i "$TRACK" \
-	-vf "$VF" -map 0:v -map 1:a -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -c:a aac -b:a 256k \
-	-shortest -movflags +faststart "$OUT/gambling-below-rock-bottom-trailer.mp4"
-rm -f "$OUT/trailer_raw.avi" "$OUT/trailer_raw.wav" "$OUT/skip_frames.txt"
+tools/mux_reel.sh "$OUT/trailer_raw.avi" "$TRACK" "$OUT/gambling-below-rock-bottom-trailer.mp4" "$FPS"
+rm -f "$OUT/trailer_raw.avi"
 echo "Wrote $OUT/gambling-below-rock-bottom-trailer.mp4"
 # Catch a glitched render: no shot in the trailer holds still for 3 s.
 FREEZES=$(ffmpeg -hide_banner -i "$OUT/gambling-below-rock-bottom-trailer.mp4" -vf "freezedetect=n=0.0005:d=3" -map 0:v -f null - 2>&1 | grep -c "freeze_start" || true)

@@ -45,8 +45,13 @@ func _ready() -> void:
 	_start.call_deferred()
 
 func _start() -> void:
-	# Silence the game: the reel's audio is the track, muxed afterwards.
-	Persist.settings["master"] = 0.0
+	# The track is muxed afterwards. While Movie Maker records, audio goes only
+	# into the file (never the speakers), so keep the sound effects at full
+	# volume for the mix and mute the game's own music; otherwise stay silent.
+	var recording := Engine.get_write_movie_path() != ""
+	Persist.settings["master"] = 0.5 if recording else 0.0   # 0.5: headroom, never clips
+	Persist.settings["music"] = 0.0
+	Persist.settings["sfx"] = 1.0
 	Persist.settings["reduced_motion"] = false
 	Persist.settings["reduced_flashes"] = false
 	Persist.settings["screen_shake"] = true
@@ -236,15 +241,38 @@ func _all_cells() -> Array:
 
 ## Captions: "whisper" (soft fade, drifting), "slam" (punches in from big),
 ## "title" (huge slam). Removed after `hold` seconds.
+## Per-line treatments for the kinetic captions: ghost-fire (strength,
+## colour), word stamps (`gaps`: seconds between words landing) and weight.
+const CAPTION_FX := {
+	# Lines land whole and clean (the scene supplies fire and light); only
+	# the weight of the landing (thud, dust, jolt) differs.
+	"DAMNATION": {"weight": 1.3},
+	"WINS.": {"weight": 1.5},
+	"GO?": {"weight": 1.5},
+	"WHEN YOU CAN TEST THE FATES?": {"weight": 1.3},
+	"SO HE BUILT A MACHINE.": {"weight": 1.3},
+	"C O M I N G   S O O N": {"weight": 0.5},
+}
+
+## A kinetic caption that LANDS at time `t` (its swoop starts just before).
+func _cap(t: float, text: String, style: String, hold: float, color: Color = Color("#f1e6ff"), y: float = 560.0, size: int = 56) -> void:
+	at(t - KineticCaption.SWOOP, func() -> void: _caption(text, style, hold, color, y, size))
+
 func _caption(text: String, style: String, hold: float, color: Color = Color("#f1e6ff"), y: float = 560.0, size: int = 56) -> void:
 	# Never stack: a new caption clears any still showing at the same height.
 	for c in _overlay.get_children():
-		if c is Label and c.has_meta("cap_y") and absf(float(c.get_meta("cap_y")) - y) < 80.0 and not c.is_queued_for_deletion():
+		if c is KineticCaption and c.has_meta("cap_y") and absf(float(c.get_meta("cap_y")) - y) < 80.0:
+			c.remove_meta("cap_y")
+			(c as KineticCaption).dismiss()
+		elif c is Label and c.has_meta("cap_y") and absf(float(c.get_meta("cap_y")) - y) < 80.0 and not c.is_queued_for_deletion():
 			var old := c as Label
 			old.remove_meta("cap_y")
 			var otw := old.create_tween()
 			otw.tween_property(old, "modulate:a", 0.0, 0.1)
 			otw.tween_callback(old.queue_free)
+	if style != "whisper":
+		_kinetic(text, style, hold, color, y, size)
+		return
 	var l := Label.new()
 	l.set_meta("cap_y", y)
 	l.text = text
@@ -283,6 +311,52 @@ func _caption(text: String, style: String, hold: float, color: Color = Color("#f
 		tw.chain().tween_property(l, "scale", Vector2.ONE * 1.05, hold).set_trans(Tween.TRANS_SINE)
 		tw.chain().tween_property(l, "modulate:a", 0.0, 0.18)
 	tw.chain().tween_callback(l.queue_free)
+
+var _cap_seed := 0
+
+func _kinetic(text: String, style: String, hold: float, color: Color, y: float, size: int) -> void:
+	var fx: Dictionary = CAPTION_FX.get(text, {})
+	var k := KineticCaption.new()
+	k.stage = stage
+	k.text = text
+	k.color = color
+	k.font_size = 92 if style == "title" else size
+	var words := text.split(" ", false).size()
+	k.gaps = fx.get("gaps", [])
+	# Long enough to read: half a second plus 0.3 s a word, never under 1.2 s
+	# (a newer caption at the same height still replaces it).
+	k.hold = maxf(hold, maxf(1.2, 0.5 + 0.3 * words))
+	k.weight = float(fx.get("weight", 1.4 if style == "title" else 1.0))
+	k.fire = float(fx.get("fire", 0.0))
+	k.fire_color = Color(String(fx.get("fire_color", "#b07cff")))
+	_cap_seed += 1
+	k.seed = _cap_seed
+	k.position = Vector2(640, y)
+	k.set_meta("home", k.position)
+	k.set_meta("cap_y", y)
+	_overlay.add_child(k)
+
+var _chapter_pic: TextureRect
+## One flash of the Chronicle montage: a chapter's cutscene picture fills the
+## frame (under the captions), replacing the previous one. No text of its own.
+func _chapter_flash(chapter: String) -> void:
+	if _chapter_pic and is_instance_valid(_chapter_pic):
+		_chapter_pic.queue_free()
+	var path := "res://assets/chronicle/cutscenes/%s/shot_1.webp" % chapter
+	if not ResourceLoader.exists(path):
+		return
+	var r := TextureRect.new()
+	r.texture = UI.tex(path)
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	r.size = Vector2(1280, 720)
+	r.pivot_offset = r.size * 0.5
+	r.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_overlay.add_child(r)
+	_overlay.move_child(r, 0)
+	r.scale = Vector2.ONE * 1.08
+	r.create_tween().tween_property(r, "scale", Vector2.ONE, 0.3).set_trans(Tween.TRANS_SINE)
+	_chapter_pic = r
 
 var _chapter_label: Label
 ## One flash of the Chronicle montage: replaces the previous title.
@@ -365,24 +439,24 @@ func _build_timeline() -> void:
 	at(2.1, func() -> void: _caption("Every soul that has ever lived", "whisper", 1.6, Color("#d9c8ff"), 590))
 	at(4.0, func() -> void: _caption("must be judged.", "whisper", 1.5, Color("#d9c8ff"), 590))
 	# 5.9 - 9.9: the three fates, cut on the bar.
+	_cap(5.95, "PARADISE", "slam", 1.05, GOLD, 600, 64)
 	at(5.95, func() -> void:
 		_cut(_portal("elysium") + Vector2(-30, 10), 2.5, 5.0, 0.04)
 		_move(_portal("elysium"), 2.2, 2.0, 0.0, 1.3)
 		stage.flow.send("elysium", 0, 0.9, 14)
-		(stage.portals["elysium"] as Portal).flash()
-		_caption("PARADISE", "slam", 1.05, GOLD, 600, 64))
+		(stage.portals["elysium"] as Portal).flash())
+	_cap(7.25, "OBLIVION", "slam", 1.05, Color("#c9a8ff"), 600, 64)
 	at(7.25, func() -> void:
 		_cut(_portal("asphodel") + Vector2(-30, 0), 2.5, -5.0, -0.04)
 		_move(_portal("asphodel"), 2.2, -2.0, 0.0, 1.3)
 		stage.flow.send("asphodel", 0, 0.9, 10)
-		(stage.portals["asphodel"] as Portal).flash()
-		_caption("OBLIVION", "slam", 1.05, Color("#c9a8ff"), 600, 64))
+		(stage.portals["asphodel"] as Portal).flash())
+	_cap(8.55, "DAMNATION", "slam", 1.05, RED, 600, 64)
 	at(8.55, func() -> void:
 		_cut(_portal("tartarus") + Vector2(-30, -10), 2.6, 6.0, 0.05)
 		_move(_portal("tartarus"), 2.3, 3.0, 0.0, 1.2)
 		stage.flow.send("tartarus", 0, 0.9, 14)
-		stage.damnation(13)
-		_caption("DAMNATION", "slam", 1.05, RED, 600, 64))
+		stage.damnation(13))
 	# 9.9 - 11.6: Hades rises. Then the joke.
 	at(9.85, func() -> void:
 		stage.tension(false)
@@ -392,11 +466,12 @@ func _build_timeline() -> void:
 		stage.hades.round_won()
 		stage.hand_fx.flare(-1, VIO, 1.6))
 	# Two lines that stand together until the fade (85 px apart, so neither clears the other).
-	at(10.05, func() -> void: _caption("WHY JUDGE...", "slam", 1.45, Color("#f1e6ff"), 515, 52))
-	at(10.55, func() -> void: _caption("WHEN YOU CAN TEST THE FATES?", "slam", 0.95, GOLD, 600, 58))
+	_cap(10.05, "WHY JUDGE...", "slam", 1.45, Color("#f1e6ff"), 515, 52)
+	_cap(10.55, "WHEN YOU CAN TEST THE FATES?", "slam", 0.95, GOLD, 600, 58)
 	at(11.72, func() -> void: _fade_black(1.0, 0.06))
 
 	# 12.05 DROP: the machine.
+	_cap(12.05, "SO HE BUILT A MACHINE.", "slam", 1.6, GOLD, 600, 58)
 	at(12.05, func() -> void:
 		stage.hades.engulf_in(VIO, CYAN, false)
 		stage.hades.rest(0.4)
@@ -406,8 +481,7 @@ func _build_timeline() -> void:
 		_move(stage.lever_point() + Vector2(60, 70), 2.3, 2.0, 0.0, 0.5)
 		stage.charge(1)
 		stage.cam_kick(0.08, 5.0)
-		stage.shake(10.0)
-		_caption("SO HE BUILT A MACHINE.", "slam", 1.6, GOLD, 600, 58))
+		stage.shake(10.0))
 	at(12.55, func() -> void:
 		stage.cast("beam", M.call(), GOLD, -1, 0.7)
 		_spin_land(_grid(3, "elysium"), 2.2, true))
@@ -432,13 +506,13 @@ func _build_timeline() -> void:
 			stage.impact.burst(M.call(), VIO, 1.6)
 			stage.cam_kick(0.05, _rng.randf_range(-3.0, 3.0))
 			_cut(M.call(), 1.12 - int(g[1]) * 0.012, _rng.randf_range(-3.0, 3.0), 0.0))
-	at(16.05, func() -> void: _caption("MORE WHEELS", "slam", 0.9, Color("#e8dcff"), 650, 50))
-	at(18.05, func() -> void: _caption("MORE ROWS", "slam", 0.9, Color("#e8dcff"), 650, 50))
+	_cap(16.05, "MORE WHEELS", "slam", 0.9, Color("#e8dcff"), 650, 50)
+	_cap(18.05, "MORE ROWS", "slam", 0.9, Color("#e8dcff"), 650, 50)
+	_cap(20.05, "MORE WAYS TO WIN", "slam", 0.9, GOLD, 650, 50)
 	at(20.05, func() -> void:
 		var pats: Array = []
 		pats.append_array(Grid.PATTERN_ORDER)
 		stage.lines.show_lines(Grid.lines(10, 5, pats), 2.2)
-		_caption("MORE WAYS TO WIN", "slam", 0.9, GOLD, 650, 50)
 		_cut(M.call() + Vector2(-260, 0), 1.35, -5.0, 0.04)
 		_move(M.call() + Vector2(260, 0), 1.35, 5.0, -0.04, 1.4))
 	at(21.05, func() -> void:
@@ -470,6 +544,7 @@ func _build_timeline() -> void:
 		_cut(M.call(), 1.3, 0.0, 0.0))
 	at(23.3, func() -> void: _move(M.call() - Vector2(0, 40), 0.95, -2.0, 0.0, 0.8))
 	# 24.05 - 26.9: boons fanned out, the legendary flares and claims the screen.
+	_cap(24.0, "CHOOSE YOUR BOONS", "slam", 1.3, Color("#e8dcff"), 92, 44)
 	at(24.0, func() -> void:
 		stage.lines.clear()
 		stage.hades.engulf_in(VIO, CYAN, false)
@@ -479,8 +554,7 @@ func _build_timeline() -> void:
 		dim.name = "dim"
 		dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		_overlay.add_child(dim)
-		dim.create_tween().tween_property(dim, "color:a", 0.6, 0.3)
-		_caption("CHOOSE YOUR BOONS", "slam", 1.3, Color("#e8dcff"), 92, 44))
+		dim.create_tween().tween_property(dim, "color:a", 0.6, 0.3))
 	var picks := _card_picks()
 	_card(picks[0], Vector2(310, 390), -0.16, 24.05)
 	_card(picks[1], Vector2(520, 360), -0.06, 24.55)
@@ -501,6 +575,7 @@ func _build_timeline() -> void:
 			stage.flash(GOLD, 0.4)
 			_caption("LEGENDARY", "title", 0.65, GOLD, 640))
 	# 27.05 - 29.6: the wager, in slow motion.
+	_cap(27.0, "DOUBLE", "slam", 1.0, GOLD, 120, 60)
 	at(27.0, func() -> void:
 		_clear_cards(0.25)
 		var dim := _overlay.get_node_or_null("dim")
@@ -512,14 +587,14 @@ func _build_timeline() -> void:
 		_coin.size = Vector2(420, 460)
 		_coin.position = Vector2(640, 360) - _coin.size * 0.5
 		_overlay.add_child(_coin)
-		_coin.toss(true, 4, 2.4)
-		_caption("DOUBLE", "slam", 1.0, GOLD, 120, 60))
-	at(28.3, func() -> void: _caption("OR NOTHING", "slam", 1.1, Color("#ff8a7a"), 610, 60))
+		_coin.toss(true, 4, 2.4))
+	_cap(28.3, "OR NOTHING", "slam", 1.1, Color("#ff8a7a"), 610, 60)
 	at(29.45, func() -> void:
 		if _coin:
 			_coin.glow = 1.0
 			stage.impact.ray_burst(Vector2(640, 360), GOLD, 1.4))
 	# 29.70 HIT: Tartarus answers.
+	_cap(29.7, "THE FATES DENY YOU", "slam", 1.2, RED, 610, 56)
 	at(29.7, func() -> void:
 		if _coin:
 			_coin.queue_free()
@@ -532,16 +607,15 @@ func _build_timeline() -> void:
 		stage.hades.round_lost()
 		_cut(_eyes() + Vector2(0, 120), 1.6, 9.0, 0.08)
 		_move(_eyes() + Vector2(0, 80), 2.0, 3.0, 0.0, 1.2)
-		stage.cast("fire", M.call(), RED, -1, 0.8)
-		_caption("THE FATES DENY YOU", "slam", 1.2, RED, 610, 56))
+		stage.cast("fire", M.call(), RED, -1, 0.8))
 	# 31.0 - 33.0: the dead flood in.
+	_cap(31.0, "JUDGE THE DEAD", "slam", 1.6, Color("#e8dcff"), 610, 56)
 	at(31.0, func() -> void:
 		stage.hades.engulf_in(RED, RED, false)
 		_cut(_portal("elysium") + Vector2(-120, 60), 1.6, -4.0, 0.0)
 		_move(_portal("tartarus") + Vector2(-120, -40), 1.6, 4.0, 0.0, 2.0)
 		for k in ["elysium", "asphodel", "tartarus"]:
-			stage.flow.send(k, 0, 1.2, 40)
-		_caption("JUDGE THE DEAD", "slam", 1.6, Color("#e8dcff"), 610, 56))
+			stage.flow.send(k, 0, 1.2, 40))
 	# 33.05 - 37.0: the swell. A storm of spells, closing on Hades.
 	at(33.05, func() -> void:
 		stage.tension(true)
@@ -549,10 +623,11 @@ func _build_timeline() -> void:
 		_move(_eyes() + Vector2(0, 140), 1.5, 6.0, 0.0, 3.8)
 		stage.hades.engulf_in(VIO, CYAN, true))
 	_spell_storm([GOLD, VIO, CYAN, RED, GOLD, CYAN], 8, 0.48, 33.1)
-	at(34.55, func() -> void: _caption("HOW LOW", "slam", 0.8, Color("#e8dcff"), 610, 58))
-	at(35.55, func() -> void: _caption("CAN YOU", "slam", 0.8, Color("#e8dcff"), 610, 58))
-	at(36.55, func() -> void: _caption("GO?", "title", 0.45, GOLD, 610))
+	_cap(34.55, "HOW LOW", "slam", 0.8, Color("#e8dcff"), 610, 58)
+	_cap(35.55, "CAN YOU", "slam", 0.8, Color("#e8dcff"), 610, 58)
+	_cap(36.55, "GO?", "title", 0.45, GOLD, 610)
 	# 37.05 HIT
+	_cap(37.05, "GAMBLE WITH THE SOULS OF THE DEAD", "slam", 1.15, Color("#f1e6ff"), 620, 46)
 	at(37.05, func() -> void:
 		stage.tension(false)
 		stage.hades.engulf_in(VIO, CYAN, false)
@@ -567,9 +642,9 @@ func _build_timeline() -> void:
 			reel.set_index(0)
 		_trace_rows(5, GOLD, 0.03)
 		stage.slam(3, _all_cells())
-		stage.cam_kick(0.1, 4.0)
-		_caption("GAMBLE WITH THE SOULS OF THE DEAD", "slam", 1.15, Color("#f1e6ff"), 620, 46))
+		stage.cam_kick(0.1, 4.0))
 	# 38.05 - 49.7: montage, cut on the beat.
+	_cap(38.55, "FORGE YOUR MACHINE", "slam", 1.3, GOLD, 100, 46)
 	at(38.55, func() -> void:
 		stage.lines.clear()
 		_set_wheels(5, 3)
@@ -579,8 +654,7 @@ func _build_timeline() -> void:
 		dim.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		dim.name = "dim2"
 		dim.mouse_filter = Control.MOUSE_FILTER_IGNORE
-		_overlay.add_child(dim)
-		_caption("FORGE YOUR MACHINE", "slam", 1.3, GOLD, 100, 46))
+		_overlay.add_child(dim))
 	var shop := _shop_picks()
 	_card(shop[0], Vector2(420, 390), -0.05, 38.6)
 	_card(shop[1], Vector2(640, 380), 0.0, 38.85)
@@ -602,18 +676,19 @@ func _build_timeline() -> void:
 		_cut(mid, 2.1, 5.0, 0.03)
 		stage.impact.caption("COMBO: SANCTUM", mid - Vector2(0, 120), Color("#c9a8ff"), true)
 		stage.flash(Color("#c9a8ff"), 0.4))
+	_cap(41.05, "HOLD", "slam", 0.5, CYAN, 620, 60)
 	at(41.05, func() -> void:
 		stage.lines.clear()
 		var r1: ReelView = stage.reels[2]
 		r1.held = true
-		_cut(_reel_c(2), 2.3, -4.0, 0.0)
-		_caption("HOLD", "slam", 0.5, CYAN, 620, 60))
+		_cut(_reel_c(2), 2.3, -4.0, 0.0))
+	_cap(41.55, "NUDGE", "slam", 0.5, CYAN, 620, 60)
 	at(41.55, func() -> void:
 		var r2: ReelView = stage.reels[3]
 		r2.spin_to(int(r2.offset) + 1, 0.35, 0)
 		_cut(_reel_c(3), 2.3, 4.0, 0.0)
-		stage.cast("bolt", _reel_c(3), CYAN, 1, 0.3)
-		_caption("NUDGE", "slam", 0.5, CYAN, 620, 60))
+		stage.cast("bolt", _reel_c(3), CYAN, 1, 0.3))
+	_cap(42.05, "WAGER", "slam", 0.45, GOLD, 620, 60)
 	at(42.05, func() -> void:
 		(stage.reels[2] as ReelView).held = false
 		_coin = SpinningCoin.new()
@@ -623,28 +698,27 @@ func _build_timeline() -> void:
 		_coin.position = Vector2(640, 330) - _coin.size * 0.5
 		_overlay.add_child(_coin)
 		_coin.toss(false, 2, 0.45)
-		_cut(M.call(), 1.25, -3.0, 0.0)
-		_caption("WAGER", "slam", 0.45, GOLD, 620, 60))
+		_cut(M.call(), 1.25, -3.0, 0.0))
 	# 42.55 - 44.55: the Chronicle, history flashing past.
+	_cap(42.6, "JUDGE HISTORY'S GREATEST CATASTROPHES", "slam", 1.8, GOLD, 600, 40)
 	at(42.55, func() -> void:
 		if _coin:
 			_coin.queue_free()
 			_coin = null
 		stage.tension(true)
 		_cut(_eyes() + Vector2(0, 200), 1.25, -3.0, 0.0)
-		_move(_eyes() + Vector2(0, 120), 1.6, 3.0, 0.0, 2.0)
-		_caption("JUDGE HISTORY'S GREATEST CATASTROPHES", "slam", 2.0, GOLD, 110, 34))
+		_move(_eyes() + Vector2(0, 120), 1.6, 3.0, 0.0, 2.0))
 	var chapters: Array = ContentDB.db().chapter_order
 	for i in mini(8, chapters.size()):
-		var ch: Dictionary = ContentDB.db().chapter(String(chapters[i * chapters.size() / 8]))
+		var cid := String(chapters[i * chapters.size() / 8])
 		at(42.65 + i * 0.24, func() -> void:
-			_chapter_card(String(ch.get("title", "")), String(ch.get("era", "")))
+			_chapter_flash(cid)
 			stage.flash([RED, VIO, GOLD][i % 3], 0.25)
 			stage.cam_kick(0.03, (-2.0 if i % 2 == 0 else 2.0)))
 	# 44.55 - 46.05: the mega spin.
 	at(44.55, func() -> void:
-		if _chapter_label and is_instance_valid(_chapter_label):
-			_chapter_label.queue_free()
+		if _chapter_pic and is_instance_valid(_chapter_pic):
+			_chapter_pic.queue_free()
 		stage.tension(false)
 		_set_wheels(10, 5)
 		_cut(M.call() + Vector2(0, 40), 1.6, -8.0, 0.06)
@@ -660,12 +734,12 @@ func _build_timeline() -> void:
 		stage.impact.number(98000, "SOULS SAVED", M.call() - Vector2(0, 40), GOLD, true)
 		stage.impact.shower(GOLD, 200)
 		stage.cam_kick(0.12, 5.0))
+	_cap(46.55, "BECOME THE HOUSE", "slam", 1.0, Color("#bff6ff"), 610, 58)
 	at(46.55, func() -> void:
 		stage.lines.clear()
 		stage.hades.round_won()
 		_cut(_eyes() + Vector2(0, 60), 2.4, 4.0, 0.0)
-		_move(_eyes() + Vector2(0, 40), 2.8, 0.0, 0.0, 1.0)
-		_caption("BECOME THE HOUSE", "slam", 1.0, Color("#bff6ff"), 610, 58))
+		_move(_eyes() + Vector2(0, 40), 2.8, 0.0, 0.0, 1.0))
 	# 47.55 - 49.6: rapid cuts.
 	var rapid := [[47.55, "elysium", GOLD], [47.95, "asphodel", Color("#c9a8ff")], [48.35, "tartarus", RED]]
 	for rr: Array in rapid:
@@ -692,9 +766,9 @@ func _build_timeline() -> void:
 		cap.tween_property(stage.hades, "engulf", 0.5, 0.6)
 		_cut(_eyes() + Vector2(0, 30), 2.8, 3.0, 0.0)
 		_move(_eyes() + Vector2(0, 50), 2.0, 0.0, 0.0, 3.4))
-	at(51.05, func() -> void: _caption("THE HOUSE", "slam", 0.8, Color("#ffb3a8"), 610, 60))
-	at(52.05, func() -> void: _caption("ALWAYS", "slam", 0.8, Color("#ffb3a8"), 610, 60))
-	at(53.05, func() -> void: _caption("WINS.", "title", 0.7, RED, 610))
+	_cap(51.05, "THE HOUSE", "slam", 0.8, Color("#ffb3a8"), 610, 60)
+	_cap(52.05, "ALWAYS", "slam", 0.8, Color("#ffb3a8"), 610, 60)
+	_cap(53.05, "WINS.", "title", 0.7, RED, 610)
 	# Climax hits.
 	at(53.85, func() -> void:
 		stage.hades.engulf_in(RED, RED, false)
@@ -754,7 +828,7 @@ func _build_timeline() -> void:
 		stage.impact.shower(GOLD, 160)
 		stage.shake(12.0))
 	at(59.3, func() -> void: _caption("Technically, he can't hit rock bottom. He lives below it.", "whisper", 2.6, Color("#d9c8ff"), 560))
-	at(61.0, func() -> void: _caption("C O M I N G   S O O N", "slam", 2.4, GOLD, 640, 30))
+	_cap(61.0, "C O M I N G   S O O N", "slam", 2.4, GOLD, 640, 30)
 	at(63.2, func() -> void: _fade_black(1.0, 1.8))
 
 func _strip_of(ty: String, rows: int) -> Array:
