@@ -100,7 +100,10 @@ func _init() -> void:
 						# stay in 0.62-1.0 (bevels still shade them) and only the thin
 						# carved outline (the darkest pixels) stays dark.
 						var l := clampf(c.get_luminance() / maxf(0.01, lum_hi), 0.0, 1.0)
-						var m := l * 2.2 if l < 0.16 else 0.62 + 0.38 * pow((l - 0.16) / 0.84, 0.7)
+						# The outline and deep accents sit at 40-60%: multiplied by the
+						# label's colour they become a darker shade OF that colour (deep
+						# amber under gold, deep teal under cyan), not grey or black.
+						var m := 0.4 + l * 1.3 if l < 0.16 else 0.66 + 0.34 * pow((l - 0.16) / 0.84, 0.7)
 						part.set_pixel(x, y, Color(m, m, m, c.a))
 			var w := maxi(1, int(round(b.size.x * sc * NARROW)))
 			var h := maxi(1, int(round(b.size.y * sc)))
