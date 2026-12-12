@@ -9,7 +9,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 - **Snapshots**: each image slowly pushes in and drifts (a Ken Burns move, a different direction per shot). The next image burns in through drifting smoke with a thin glowing ember edge, rather than a plain fade.
 - **Text**: a dark band across the bottom carries the narration. The outgoing line sinks and fades; the new line types on letter by letter with a soft glow, centred, in the body font. A small roman numeral (I to V) marks the shot.
 - **Title**: over the first shot, the chapter title, era and place fade in at the top left.
-- **Effects**: each shot has animated atmosphere drawn over the image (the `fx` list in `data/cutscenes.json`, drawn by `scripts/visual/cutscene_fx.gd`): rain, rain_light, lightning, lightning_far, mist, dust, godrays, bubbles, souls, embers, smoke, fireglow, torchglow, flicker, ash, quake (camera shake), water, sparks, flash, snow, spray, gas, petals, redsky. They fade in with the shot and out with it; reduced motion / flashing tones them down.
+- **Effects**: each shot has animated atmosphere drawn over the image (the `fx` list in `data/cutscenes.json`, drawn by `scripts/visual/cutscene_fx.gd`): rain, rain_light, lightning, lightning_far, mist, dust, godrays, bubbles, souls, embers, smoke, fireglow, torchglow, flicker, ash, quake (camera shake), water, sparks, flash, snow, spray, gas, petals, redsky, heat (heat-haze distortion on the fires and eruptions). They fade in with the shot and out with it; reduced motion / flashing tones them down.
 - **The toll**: the screen sinks to black with rising embers, *THE TOLL* in the title font, the historical line beneath it, then the souls you must judge count up quickly from zero, with ticking, to the chapter's total. Then **Begin the judgment**.
 
 ## Asset spec
@@ -44,7 +44,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 1 | Bronze Age Troy at sunset: massive sloping walls and towers above the plain, a thousand Greek ships beached along the shore below.<br>`assets/chronicle/cutscenes/troy/shot_1.webp` | For ten years the Greeks camped beneath the walls of Ilion, and the walls held. | dust, godrays |
 | 2 | Night inside the city gates: a colossal wooden horse, Trojans celebrating around it with torches, garlands and wine.<br>`assets/chronicle/cutscenes/troy/shot_2.webp` | Then the besiegers sailed away, leaving a gift. Troy dragged it inside and celebrated. | torchglow, embers |
 | 3 | Moonlight: armoured warriors slipping down a rope from a hatch in the horse's belly; others hauling open the great gates to a waiting army.<br>`assets/chronicle/cutscenes/troy/shot_3.webp` | In the dark, the horse opened. The gates followed. | mist, dust |
-| 4 | Troy in flames: towers collapsing, silhouettes fleeing through burning streets, embers filling the sky.<br>`assets/chronicle/cutscenes/troy/shot_4.webp` | By dawn Ilion burned. Heroes and townsfolk fell side by side in the streets. | embers, smoke, fireglow |
+| 4 | Troy in flames: towers collapsing, silhouettes fleeing through burning streets, embers filling the sky.<br>`assets/chronicle/cutscenes/troy/shot_4.webp` | By dawn Ilion burned. Heroes and townsfolk fell side by side in the streets. | embers, smoke, fireglow, heat |
 | 5 | Grey dawn over the smoking ruined citadel; a line of pale shades walking down toward a misty river.<br>`assets/chronicle/cutscenes/troy/shot_5.webp` | The heroes arrive proud and bloodied. The townsfolk arrive with nothing at all. | smoke, souls, mist |
 
 **The toll:** "Legend gives no count. Ilion was never rebuilt as it had been." Then the counter: **237 souls** await your judgment.
@@ -57,7 +57,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 |---|---|---|---|
 | 1 | A rich Bronze Age harbour town on a volcanic island: painted houses, frescoes, fishing boats, a thin plume of smoke above the mountain.<br>`assets/chronicle/cutscenes/thera/shot_1.webp` | On an island in the Aegean, a rich harbour town lived beneath a sleeping mountain. | dust, godrays |
 | 2 | An earthquake cracking whitewashed streets; families carrying bundles down to boats in the harbour.<br>`assets/chronicle/cutscenes/thera/shot_2.webp` | The ground shook in warning, and many fled by sea. | quake, dust |
-| 3 | A colossal eruption column tearing the island apart, lightning flickering inside the black ash cloud.<br>`assets/chronicle/cutscenes/thera/shot_3.webp` | Then the mountain tore itself open in one of the greatest eruptions humanity has ever seen. | ash, lightning, fireglow |
+| 3 | A colossal eruption column tearing the island apart, lightning flickering inside the black ash cloud.<br>`assets/chronicle/cutscenes/thera/shot_3.webp` | Then the mountain tore itself open in one of the greatest eruptions humanity has ever seen. | ash, lightning, fireglow, heat |
 | 4 | Towering waves rolling across a dark sea toward a distant coastline of palaces, ash falling like snow.<br>`assets/chronicle/cutscenes/thera/shot_4.webp` | Ash fell across the sea, and great waves raced toward every shore of the Aegean. | ash, mist |
 | 5 | Dusk over a drowned caldera: a broken ring of cliffs around a flooded crater, faint souls rising from the water like mist.<br>`assets/chronicle/cutscenes/thera/shot_5.webp` | An island became a ring of cliffs around the sea. Its people came down to you on the tide. | ash, souls, mist |
 
@@ -72,7 +72,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 1 | Athens in golden light: the Parthenon gleaming on the Acropolis, the Long Walls stretching to the harbour of Piraeus.<br>`assets/chronicle/cutscenes/athens/shot_1.webp` | Athens is at war with Sparta. Pericles brings the whole countryside inside the Long Walls. | godrays, dust |
 | 2 | Crowded tent camps packed between the walls in summer heat, refugees shoulder to shoulder, smoke from cooking fires.<br>`assets/chronicle/cutscenes/athens/shot_2.webp` | The city swells with refugees, crammed together in the summer heat. | smoke, dust |
 | 3 | A dim courtyard turned sick ward: fevered patients on straw, a helpless physician, a temple doorway behind.<br>`assets/chronicle/cutscenes/athens/shot_3.webp` | A fever arrives from the harbour. Physicians die tending the sick, and no remedy works. | flicker, dust |
-| 4 | Night: funeral pyres burning along the walls, mourners in dark cloaks, sparks rising toward the stars.<br>`assets/chronicle/cutscenes/athens/shot_4.webp` | The dead are burned on any pyre that can be found. Even the temples fill with bodies. | embers, smoke, fireglow |
+| 4 | Night: funeral pyres burning along the walls, mourners in dark cloaks, sparks rising toward the stars.<br>`assets/chronicle/cutscenes/athens/shot_4.webp` | The dead are burned on any pyre that can be found. Even the temples fill with bodies. | embers, smoke, fireglow, heat |
 | 5 | A darkened room: Pericles on his deathbed, the Acropolis glimpsed through a window at dusk.<br>`assets/chronicle/cutscenes/athens/shot_5.webp` | Pericles himself is taken. Athens never quite recovers its glory. | flicker, dust |
 
 **The toll:** "Perhaps a quarter of Athens died: estimates run from 75,000 to 100,000." Then the counter: **445 souls** await your judgment.
@@ -84,9 +84,9 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
 | 1 | Pompeii on a bright morning: forum, temples, market stalls, and Vesuvius green and quiet behind the town.<br>`assets/chronicle/cutscenes/vesuvius/shot_1.webp` | Pompeii, on the Bay of Naples: a prosperous town in the shadow of a quiet green mountain. | godrays, dust |
-| 2 | A towering pine-shaped eruption column above Vesuvius, ash darkening the sky over the rooftops.<br>`assets/chronicle/cutscenes/vesuvius/shot_2.webp` | At midday the mountain splits. A column of ash climbs miles into the sky. | ash, smoke |
+| 2 | A towering pine-shaped eruption column above Vesuvius, ash darkening the sky over the rooftops.<br>`assets/chronicle/cutscenes/vesuvius/shot_2.webp` | At midday the mountain splits. A column of ash climbs miles into the sky. | ash, smoke, heat |
 | 3 | Pumice and ash raining on narrow streets, people sheltering under cushions, a roof giving way.<br>`assets/chronicle/cutscenes/vesuvius/shot_3.webp` | Stones and ash rain on the town for hours. Roofs give way under the weight. | ash, quake |
-| 4 | A glowing pyroclastic surge racing down the slope toward Herculaneum's shore at night, boats on the beach.<br>`assets/chronicle/cutscenes/vesuvius/shot_4.webp` | Then searing clouds of gas and ash roll down the mountain faster than anyone can run. | embers, fireglow, smoke |
+| 4 | A glowing pyroclastic surge racing down the slope toward Herculaneum's shore at night, boats on the beach.<br>`assets/chronicle/cutscenes/vesuvius/shot_4.webp` | Then searing clouds of gas and ash roll down the mountain faster than anyone can run. | embers, fireglow, smoke, heat |
 | 5 | The buried town under grey ash at dawn, the bay beyond, ghostly figures standing among the ruins.<br>`assets/chronicle/cutscenes/vesuvius/shot_5.webp` | Two towns vanish in a single day, sealed beneath the ash for seventeen centuries. | ash, souls, mist |
 
 **The toll:** "Estimates run to several thousand dead across Pompeii and Herculaneum." Then the counter: **669 souls** await your judgment.
@@ -113,9 +113,9 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 |---|---|---|---|
 | 1 | The endless steppe under an enormous sky: a sea of horsemen and round felt tents gathered around a great banner.<br>`assets/chronicle/cutscenes/mongols/shot_1.webp` | On the steppe, the tribes unite under one khan: Genghis. | dust, godrays |
 | 2 | Horse archers sweeping across a plain at full gallop, banners streaming, dust rising.<br>`assets/chronicle/cutscenes/mongols/shot_2.webp` | His riders move faster than any army before them. | dust, smoke |
-| 3 | A walled Central Asian city under siege: catapults, fire arrows, smoke over the ramparts.<br>`assets/chronicle/cutscenes/mongols/shot_3.webp` | Cities that open their gates may be spared. Cities that resist are emptied. | embers, smoke, fireglow |
+| 3 | A walled Central Asian city under siege: catapults, fire arrows, smoke over the ramparts.<br>`assets/chronicle/cutscenes/mongols/shot_3.webp` | Cities that open their gates may be spared. Cities that resist are emptied. | embers, smoke, fireglow, heat |
 | 4 | Smoke over a ruined city: an empty market, broken minarets, birds circling.<br>`assets/chronicle/cutscenes/mongols/shot_4.webp` | From China to Persia to the Danube, whole regions are depopulated. | smoke, ash |
-| 5 | Horsemen silhouetted on a ridge before a burning horizon at dusk.<br>`assets/chronicle/cutscenes/mongols/shot_5.webp` | The largest land empire the world has seen is built within a single lifetime. | embers, fireglow, smoke |
+| 5 | Horsemen silhouetted on a ridge before a burning horizon at dusk.<br>`assets/chronicle/cutscenes/mongols/shot_5.webp` | The largest land empire the world has seen is built within a single lifetime. | embers, fireglow, smoke, heat |
 
 **The toll:** "Estimates of the dead run to tens of millions, perhaps 40 million or more." Then the counter: **1,832 souls** await your judgment.
 
@@ -141,8 +141,8 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 |---|---|---|---|
 | 1 | Prague Castle, 1618: two officials thrown from a high window, an angry crowd of nobles inside the hall.<br>`assets/chronicle/cutscenes/thirty_years/shot_1.webp` | 1618. In Prague, two imperial officials are thrown from a castle window, and a war begins. | dust, flicker |
 | 2 | Pike and musket formations clashing on a misty field, cannon smoke rolling over the ranks.<br>`assets/chronicle/cutscenes/thirty_years/shot_2.webp` | Catholic and Protestant crowns drag all of central Europe into a war of faith and power. | smoke, sparks, mist |
-| 3 | Mercenaries looting a burning village, peasants fleeing with what they can carry.<br>`assets/chronicle/cutscenes/thirty_years/shot_3.webp` | Armies of mercenaries live off the land, plundering town after town. | embers, smoke, fireglow |
-| 4 | The burning of Magdeburg: a walled city in flames under a black sky, the river reflecting the fire.<br>`assets/chronicle/cutscenes/thirty_years/shot_4.webp` | Magdeburg burns. Some twenty thousand die in a single day. | embers, fireglow, smoke |
+| 3 | Mercenaries looting a burning village, peasants fleeing with what they can carry.<br>`assets/chronicle/cutscenes/thirty_years/shot_3.webp` | Armies of mercenaries live off the land, plundering town after town. | embers, smoke, fireglow, heat |
+| 4 | The burning of Magdeburg: a walled city in flames under a black sky, the river reflecting the fire.<br>`assets/chronicle/cutscenes/thirty_years/shot_4.webp` | Magdeburg burns. Some twenty thousand die in a single day. | embers, fireglow, smoke, heat |
 | 5 | Starving refugees on a frozen road past an empty church, a plague cart in the distance.<br>`assets/chronicle/cutscenes/thirty_years/shot_5.webp` | Hunger and plague follow the armies. Whole regions are left empty for a generation. | snow, mist |
 
 **The toll:** "Estimates run from 4.5 to 8 million dead." Then the counter: **3,276 souls** await your judgment.
@@ -157,7 +157,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | 2 | Inside a cathedral as the vaults crack and fall, dust pouring through shafts of light.<br>`assets/chronicle/cutscenes/lisbon/shot_2.webp` | At half past nine the earth heaves. Churches and palaces fall on the faithful. | dust, quake |
 | 3 | Survivors crowding the riverbank, the harbour floor exposed as the sea draws back, ships tilted in the mud.<br>`assets/chronicle/cutscenes/lisbon/shot_3.webp` | Survivors flee to the open waterfront, and watch the sea draw back from the harbour. | mist, water |
 | 4 | A great wave crashing over the quay and the ships, people running from it.<br>`assets/chronicle/cutscenes/lisbon/shot_4.webp` | Then the wave comes in. | spray, quake |
-| 5 | Night: fires burning across the ruined city for days, a red sky reflected in the river.<br>`assets/chronicle/cutscenes/lisbon/shot_5.webp` | Candles toppled in the churches become fires that burn for days. | embers, fireglow, smoke |
+| 5 | Night: fires burning across the ruined city for days, a red sky reflected in the river.<br>`assets/chronicle/cutscenes/lisbon/shot_5.webp` | Candles toppled in the churches become fires that burn for days. | embers, fireglow, smoke, heat |
 
 **The toll:** "Estimates for Lisbon range from 30,000 to 50,000 dead." Then the counter: **3,310 souls** await your judgment.
 
@@ -182,7 +182,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
 | 1 | The tropical Sunda Strait: palm-fringed coasts of Java, sailing ships, and Krakatoa island smoking offshore.<br>`assets/chronicle/cutscenes/krakatoa/shot_1.webp` | 1883. In the strait between Java and Sumatra, the island of Krakatoa begins to smoke. | smoke, godrays |
-| 2 | A cataclysmic explosion, shock-wave rings rippling through the clouds over the sea.<br>`assets/chronicle/cutscenes/krakatoa/shot_2.webp` | On 27 August it destroys itself with the loudest sound in recorded history. | flash, quake, ash |
+| 2 | A cataclysmic explosion, shock-wave rings rippling through the clouds over the sea.<br>`assets/chronicle/cutscenes/krakatoa/shot_2.webp` | On 27 August it destroys itself with the loudest sound in recorded history. | flash, quake, ash, heat |
 | 3 | A towering tsunami sweeping into a coastal town of stilt houses, a lighthouse and palm trees.<br>`assets/chronicle/cutscenes/krakatoa/shot_3.webp` | Waves up to thirty metres high sweep the coasts of Java and Sumatra. | spray, quake |
 | 4 | Rafts of grey pumice drifting on a dark sea, a steamship stranded far inland in the jungle.<br>`assets/chronicle/cutscenes/krakatoa/shot_4.webp` | Ships are carried inland, and rafts of pumice drift across the ocean. | mist, water |
 | 5 | Months later: a blood-red sunset over a European city's rooftops, people staring at the sky.<br>`assets/chronicle/cutscenes/krakatoa/shot_5.webp` | For months, ash in the sky turns sunsets red around the world. | redsky, dust |
