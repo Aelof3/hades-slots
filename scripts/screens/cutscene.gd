@@ -269,6 +269,7 @@ func _make_shot(n: int, got: Array) -> Dictionary:
 		kb.tween_property(img, "position", (mv[1] as Vector2) * vs, life).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
 	# The shot's atmosphere lives inside its own render.
 	var fx := CutsceneFX.new()
+	fx.ray_picture = img   # sunbeams follow the sun through crop and Ken Burns
 	holder.add_child(fx)
 	fx.size = vs
 	fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, holder, got[0])
