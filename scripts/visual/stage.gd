@@ -244,7 +244,7 @@ func cast(kind: String, target: Vector2, color: Color, hand: int = 2, duration: 
 	if hand == 2:
 		hand = 0 if target.x < DESIGN.x * 0.5 else 1
 	hades.gesture(hand, color)
-	hand_fx.flare(hand, color, 1.0)
+	hand_fx.flare(hand, color, 1.0, duration)
 	var hands: Array = [true, false] if hand < 0 else [hand == 0]
 	for left: bool in hands:
 		spells.cast(kind, hand_fx.crest(left), target, color, duration)
