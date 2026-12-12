@@ -601,8 +601,12 @@
     "text": "1 November 1755. All Saints' Day. Lisbon's churches are full and their candles lit.",
     "fx": [
      "godrays",
-     "dust",
-     "bloom"
+     "dust"
+    ],
+    "sun": [
+     0.17,
+     0.02,
+     0.3
     ]
    },
    {
@@ -612,7 +616,10 @@
      "dust",
      "quake",
      "shockwave",
-     "aberration"
+     "aberration",
+     "sandhaze",
+     "dust_heavy",
+     "dusthaze"
     ],
     "focus": [
      0.55,
@@ -632,7 +639,8 @@
     "text": "Then the wave comes in.",
     "fx": [
      "spray",
-     "quake"
+     "quake",
+     "rain_light"
     ]
    },
    {
@@ -656,7 +664,8 @@
     "text": "Ireland, 1845. For millions, the potato is almost the only food.",
     "fx": [
      "mist",
-     "dust"
+     "dust",
+     "dusthaze"
     ]
    },
    {
@@ -673,7 +682,8 @@
     "text": "Food is still shipped away while the people who grew it go hungry.",
     "fx": [
      "mist",
-     "dust"
+     "dust",
+     "dusthaze"
     ]
    },
    {
