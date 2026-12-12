@@ -324,6 +324,7 @@ func _abyss_relic_offer() -> void:
 	if run == null or Abyss.offer(run).is_empty():
 		return
 	_relic_layer = Control.new()
+	_relic_layer.set_meta("no_back", true)
 	_relic_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(_relic_layer)
 	_relic_layer.add_child(UI.dim_overlay())

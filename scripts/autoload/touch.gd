@@ -7,9 +7,17 @@ extends Node
 ##    if it has one (a reel opens its inspector), else shows its tooltip in a
 ##    bubble by the finger. The release that follows is swallowed, so a long
 ##    press never also taps.
-##  - Android's Back button acts as the pause / back action.
+##  - Swipes (a quick flick of SWIPE_MIN px within SWIPE_TIME s) are reported
+##    with `swiped(start, delta)`; screens use them as gestures (gameplay:
+##    swipe a reel up/down to nudge it, swipe down on the machine to pull the
+##    lever). The release of a swipe is swallowed so it never also taps.
+##  - Android's Back button / back gesture acts as the pause / back action.
 
 signal long_pressed(control: Control)
+signal swiped(start: Vector2, delta: Vector2)
+
+const SWIPE_MIN := 60.0
+const SWIPE_TIME := 0.6
 
 const LONG_PRESS := 0.45
 const SLOP := 14.0            # px a finger may drift and still count as held
@@ -19,6 +27,8 @@ var _down := false
 var _t := 0.0
 var _at := Vector2.ZERO
 var _fired := false
+var _start := Vector2.ZERO
+var _start_ms := 0
 var _bubble: PanelContainer
 var _bubble_label: Label
 var _layer: CanvasLayer
@@ -41,9 +51,17 @@ func _input(event: InputEvent) -> void:
 			_fired = false
 			_t = 0.0
 			_at = mb.position
+			_start = mb.position
+			_start_ms = Time.get_ticks_msec()
 			_hide_bubble()
 		else:
 			_down = false
+			var d := mb.position - _start
+			if not _fired and d.length() >= SWIPE_MIN and Time.get_ticks_msec() - _start_ms <= int(SWIPE_TIME * 1000.0):
+				# A swipe: report it, and do not let the release tap.
+				get_viewport().set_input_as_handled()
+				swiped.emit(_start, d)
+				return
 			if _fired:
 				# The long press already acted: no tap on release.
 				get_viewport().set_input_as_handled()

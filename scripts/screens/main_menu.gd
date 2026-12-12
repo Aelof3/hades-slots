@@ -425,3 +425,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("pause") and _confirm != null and is_instance_valid(_confirm):
 		_confirm.queue_free()
 		get_viewport().set_input_as_handled()
+	elif event.is_action_pressed("pause") and OS.has_feature("android"):
+		# Back at the root leaves the app, as Android players expect.
+		get_viewport().set_input_as_handled()
+		Persist.save_profile()
+		get_tree().quit()
