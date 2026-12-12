@@ -1,6 +1,7 @@
 extends GrimoireScreen
-## Achievements in the grimoire layout: one page of icon cards (earned ones in
-## gold with their flavour line, locked ones dimmed with a padlock), with
+## Achievements in the grimoire layout: one page of icon cards (earned ones
+## framed in gold on dark gold with their flavour line, locked ones in grey
+## with a greyed icon and a padlock), with
 ## All / Earned / Locked filters and a progress count.
 
 func setup(_args: Dictionary) -> void:
@@ -25,5 +26,46 @@ func _fill_page(_id: String) -> void:
 		if done:
 			desc += "\n[i][color=#c8bde6]%s[/color][/i]" % a.get("flavor", "")
 		var icon := UI.tex(db.icon_path(String(a.get("icon", "tiles/elysium"))))
-		var c := _card(icon, String(a["name"]), UI.GOLD if done else Color("#b9b3c9"), ("Earned · " if done else "") + tags, desc, not done, "")
+		# Tag line in the card's own palette (muted gold / grey, not purple).
+		var tag_line := "[color=%s]%s[/color]" % ["#d2b26a" if done else "#8e8b94", ("Earned · " if done else "") + tags]
+		var c := _card(icon, String(a["name"]), UI.GOLD if done else Color("#a8a6ad"), tag_line, desc, not done, "")
 		c.set_meta("filter", "earned" if done else "locked")
+		c.set_meta("search", ("%s %s %s" % [a["name"], tags, a["desc"]]).to_lower())   # without the colour tags
+		_recolor(c, done)
+
+const RAMP := preload("res://shaders/tint_ramp.gdshader")
+var _ramps := {}
+
+## A shared ramp material: gold frames on dark gold, grey frames, grey icons.
+func _ramp(kind: String) -> ShaderMaterial:
+	if not _ramps.has(kind):
+		var m := ShaderMaterial.new()
+		m.shader = RAMP
+		var cols: Array = {"gold": [Color("#241803"), Color("#f2cd6a"), 1.9, 2.2],
+			"grey": [Color("#151417"), Color("#9c99a3"), 1.9, 2.2],
+			"icon": [Color("#0c0c0e"), Color("#b4b2b8"), 1.3, 1.0]}[kind]
+		m.set_shader_parameter("dark", cols[0])
+		m.set_shader_parameter("light", cols[1])
+		m.set_shader_parameter("gain", cols[2])
+		m.set_shader_parameter("curve", cols[3])
+		_ramps[kind] = m
+	return _ramps[kind]
+
+## Earned: the card and its icon frame turn gold on dark gold. Locked: grey
+## frames, a greyed icon and neutral (not purple) dimming.
+func _recolor(c: PanelContainer, done: bool) -> void:
+	var frame_mat := _ramp("gold" if done else "grey")
+	c.material = frame_mat
+	var row := c.get_child(0) as HBoxContainer
+	var frame := row.get_child(0) as PanelContainer
+	frame.material = frame_mat
+	if not done:
+		c.modulate = Color(0.82, 0.82, 0.82)
+		var icon := frame.get_child(0).get_child(0) as CanvasItem
+		if icon != null:
+			icon.material = _ramp("icon")
+		# The padlock (last in the name row) greys out too.
+		var head := (row.get_child(1) as VBoxContainer).get_child(0) as HBoxContainer
+		var lock := head.get_child(head.get_child_count() - 1) as TextureRect
+		if lock != null:
+			lock.material = _ramp("icon")
