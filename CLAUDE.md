@@ -130,7 +130,7 @@ The cost is CPU draw submission, not GPU: keep canvas draws batched. Consecutive
 
 ## Trailer
 
-`tools/make_trailer.sh [fps] [WxH]` renders the full three-minute trailer (`scripts/debug/trailer.gd`, `--smoke --trailer`, extends the sizzle reel) to `sizzle/gambling-below-rock-bottom-trailer.mp4` over `sizzle-reel-long-version-track-song-1_The_Great_Unwinding.mp3` (100 BPM, beat grid `B(n)` = 0.9 + 0.6n s; drop 23.7, breakdown 96.3, second drop 120.3, title 170.27). Besides the stage it drops in real screens (`_screen`: Play the Odds, Underworld, Achievements, Threads) and live cutscene shots (`_cutscene`), runs on `Persist.test_profile()` (in memory), traces varied paylines (`_trace_mix`) and never stacks captions. Draft at 30 fps 960x540 (~2 min); final at 60 fps 1080p.
+`tools/make_trailer.sh [fps] [WxH]` renders the full three-minute trailer (`scripts/debug/trailer.gd`, `--smoke --trailer`, extends the sizzle reel) to `sizzle/gambling-below-rock-bottom-trailer.mp4` over `sizzle-reel-long-version-track-song-1_The_Great_Unwinding.mp3` (100 BPM, beat grid `B(n)` = 0.9 + 0.6n s; drop 23.7, breakdown 96.3, second drop 120.3, title 170.27). Besides the stage it drops in real screens (`_screen`: Play the Odds, Underworld, Achievements, Threads) and live cutscene shots (`_cutscene`), runs on `Persist.test_profile()` (in memory), traces varied paylines (`_trace_mix`) and never stacks captions. Draft at 30 fps 960x540 (~2 min); final at 60 fps 1080p. If the render window is hidden (macOS stops drawing it and Movie Maker would repeat the last frame), the reel pauses and lists those frames in `sizzle/skip_frames.txt`, which the script cuts (`--fake-hide=A-B` simulates it); a freeze check runs after encoding.
 
 ## Balance
 
