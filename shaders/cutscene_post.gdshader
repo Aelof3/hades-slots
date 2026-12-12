@@ -123,8 +123,9 @@ void fragment() {
 			float d = length(dv);
 			float r = age * 1.1;
 			float ring = exp(-pow((d - r) * 14.0, 2.0)) * (1.0 - age / 1.4);
-			off += normalize(dv + 1e-4) / vec2(aspect, 1.0) * ring * 0.028 * shock;
-			hi += ring * 0.12 * shock;
+			// Subtle: a faint ripple through the air, not a bright ring.
+			off += normalize(dv + 1e-4) / vec2(aspect, 1.0) * ring * 0.009 * shock;
+			hi += ring * 0.03 * shock;
 		}
 	}
 	if (film > 0.0) {
