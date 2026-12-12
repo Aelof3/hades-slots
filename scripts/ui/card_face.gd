@@ -17,33 +17,50 @@ const PATTERNS := 20
 const TOP_BAND := 0.215      # of the art height
 const BOTTOM_BAND := 0.215
 const PATTERN_INSET := 0.085  # of the art width
-const CONTENT_INSET := 0.13   # of the art width (left/right)
+# Content insets, as fractions of the card width, measured on the five
+# borders (deepest emblem / ornament / inner rail) plus a small margin.
+const INSET_TOP := 0.185
+const INSET_BOTTOM := 0.145
+const INSET_SIDE := 0.16
+# Family-less cards (structure: rows, wheels, payline shapes) wear the Fate
+# frame in a cool steel tint.
+const STRUCTURE_FRAME := "fate"
+const STRUCTURE_TINT := Color(0.78, 0.86, 1.0)
 
-var family := ""
-var pattern := 1
+@export var family := ""
+@export var pattern := 1
 var _border: Texture2D
 var _pattern: Texture2D
 
-static func has_face(def: Dictionary) -> bool:
-	return FAMILIES.has(String(def.get("family", "")))
+## Every card has a face now (family-less ones use the structure frame).
+static func has_face(_def: Dictionary) -> bool:
+	return true
 
 ## Pattern 1-20 for an upgrade id: stable, so a card always looks the same.
 static func pattern_for(id: String) -> int:
 	return int(abs(id.hash()) % PATTERNS) + 1
 
-static func content_inset(width: float) -> float:
-	return width * CONTENT_INSET
+## Content insets for a card `width` wide: [side, top, bottom].
+static func insets(width: float) -> Array:
+	return [width * INSET_SIDE, width * INSET_TOP, width * INSET_BOTTOM]
 
 func setup(def: Dictionary) -> void:
 	family = String(def.get("family", ""))
 	pattern = pattern_for(String(def.get("id", "")))
-	_border = UI.tex(DIR + "border_%s.png" % family)
+	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+## Loads in _ready so a duplicated card (the pick showcase) keeps its face.
+func _ready() -> void:
+	var frame := family if FAMILIES.has(family) else STRUCTURE_FRAME
+	_border = UI.tex(DIR + "border_%s.png" % frame)
 	_pattern = UI.tex(DIR + "pattern_%02d.png" % pattern)
+	self_modulate = Color.WHITE if FAMILIES.has(family) else STRUCTURE_TINT
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
-	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	show_behind_parent = true
-	resized.connect(queue_redraw)
+	if not resized.is_connected(queue_redraw):
+		resized.connect(queue_redraw)
+	queue_redraw()
 
 func _draw() -> void:
 	if _border == null:

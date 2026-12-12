@@ -59,29 +59,32 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 		b.add_child(crest)
 	var v := UI.vbox(3 if compact else 6)
 	v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	var side := CardFace.content_inset(width) if face_on else 18.0
-	v.offset_left = side
-	v.offset_right = -side
-	v.offset_top = (width * (0.12 if compact else 0.15) if face_on else 36.0)
-	v.offset_bottom = -(width * (0.075 if compact else 0.11) if face_on else 16.0)
+	var ins: Array = CardFace.insets(width) if face_on else [18.0, 36.0, 16.0]
+	v.offset_left = float(ins[0])
+	v.offset_right = -float(ins[0])
+	v.offset_top = float(ins[1])
+	v.offset_bottom = -float(ins[2])
 	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var rar := UI.label(String(def["rarity"]).to_upper(), 13, rc, true)
 	rar.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(rar)
-	var ic := UI.icon_rect(UI.upgrade_tex(def), (52 if face_on else 64) if compact else (72 if face_on else 88))
+	var ic := UI.icon_rect(UI.upgrade_tex(def), (56 if face_on else 64) if compact else (76 if face_on else 88))
 	v.add_child(ic)
+	v.set_meta("icon", ic)
 	var nm := UI.label(String(def["name"]).to_upper(), 16 if compact else 18, Color("#f0e6ff"), true)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(nm)
+	v.set_meta("name", nm)
 	v.add_child(UI.divider(int(width * 0.6)))
 	if hint != "":
 		# Combination progress: family resonance count and duets this would complete.
 		var hl := UI.rich("[center]%s[/center]" % hint, 12)
 		v.add_child(hl)
-	var desc := UI.rich("[center]%s[/center]" % UI.upgrade_desc(def, scope, copies), 14 if width >= 200 and String(def.get("desc", "")).length() < (100 if face_on else 140) and not (face_on and compact) else 12)
+	var desc := UI.rich("[center]%s[/center]" % UI.upgrade_desc(def, scope, copies), 14 if width >= 200 and String(def.get("desc", "")).length() < 140 else 12)
 	desc.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	v.add_child(desc)
+	v.set_meta("desc", desc)
 	if Effects.needs_targets(def) and not compact:
 		var tl := UI.label("Choose targets after selecting", 12, UI.CYAN)
 		tl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -97,17 +100,43 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 	v.resized.connect(func() -> void: _fit_card.call_deferred(b, v, width))
 	return b
 
+## Fits the card's content inside its frame once the text has wrapped at the
+## real width: first shrink the description font, then the icon, then the
+## name; only if it still does not fit does the card grow taller.
 static func _fit_card(b: Button, v: VBoxContainer, width: int) -> void:
-	# Text only wraps correctly once the card has its real width.
-	if not is_instance_valid(b) or v.size.x < (width - 36) * 0.9:
+	if not is_instance_valid(b) or not b.is_inside_tree():
+		return
+	var inner := float(width) + v.offset_right - v.offset_left
+	if v.size.x < inner * 0.9:
 		return
 	for c in v.get_children():
 		if c is RichTextLabel and (c as Control).size.x < v.size.x * 0.9:
 			return
+	var room := b.size.y - v.offset_top + v.offset_bottom
+	var need := v.get_combined_minimum_size().y
+	if need > room + 0.5:
+		var desc: RichTextLabel = v.get_meta("desc", null)
+		var ic: Control = v.get_meta("icon", null)
+		var nm: Label = v.get_meta("name", null)
+		var dfs := desc.get_theme_font_size("normal_font_size") if desc != null else 0
+		if desc != null and dfs > UI.fs(11):
+			for k in ["normal_font_size", "bold_font_size", "italics_font_size", "bold_italics_font_size"]:
+				desc.add_theme_font_size_override(k, dfs - 1)
+			_fit_card.call_deferred(b, v, width)
+			return
+		if ic != null and ic.custom_minimum_size.y > 44:
+			ic.custom_minimum_size = ic.custom_minimum_size - Vector2(6, 6)
+			_fit_card.call_deferred(b, v, width)
+			return
+		var nfs := nm.get_theme_font_size("font_size") if nm != null else 0
+		if nm != null and nfs > UI.fs(13):
+			nm.add_theme_font_size_override("font_size", nfs - 1)
+			_fit_card.call_deferred(b, v, width)
+			return
+	# Last resort: grow (cards of a fixed height keep it where set).
 	if not b.has_meta("base_h"):
 		b.set_meta("base_h", b.custom_minimum_size.y)
-	var need := v.get_combined_minimum_size().y + v.offset_top - v.offset_bottom
-	var h := maxf(float(b.get_meta("base_h")), need)
+	var h := maxf(float(b.get_meta("base_h")), need + v.offset_top - v.offset_bottom)
 	if absf(h - b.custom_minimum_size.y) > 0.5:
 		b.custom_minimum_size.y = h
 

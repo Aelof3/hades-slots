@@ -218,6 +218,8 @@ func _run() -> void:
 	if OS.get_cmdline_user_args().has("--showcase"):
 		# A picked card in the spotlight: rays centred on it, running off-screen.
 		RunFlow.make_boon_offer(Game.run)
+		if OS.get_cmdline_user_args().has("--structure"):
+			Game.run.boon_offer = ["wider_window", "momentum", "infernal_pact"]
 		# Own one copy of each offer: the cards show level 2 totals.
 		for oid: Variant in Game.run.boon_offer:
 			Game.run.upgrades.append({"id": String(oid), "targets": {}, "source": "forge"})

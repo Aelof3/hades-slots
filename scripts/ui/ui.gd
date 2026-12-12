@@ -503,6 +503,20 @@ static func showcase_card(card: Control, host: Control, color: Color, others: Ar
 	var g := card.get_global_rect()
 	# Copy without scripts (the hover-feedback helper must not run on the ghost).
 	var ghost := card.duplicate(Node.DUPLICATE_GROUPS) as Control
+	# ...but the card's face (family border and pattern) is drawn by a script:
+	# swap the bare copy for a real CardFace.
+	for i in card.get_child_count():
+		var src := card.get_child(i)
+		if src is CardFace and i < ghost.get_child_count():
+			var bare := ghost.get_child(i)
+			var face := CardFace.new()
+			face.family = (src as CardFace).family
+			face.pattern = (src as CardFace).pattern
+			face.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			ghost.add_child(face)
+			ghost.move_child(face, i)
+			ghost.remove_child(bare)
+			bare.queue_free()
 	ghost.top_level = true
 	ghost.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	for c in ghost.find_children("*", "Control", true, false):
