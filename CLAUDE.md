@@ -30,7 +30,16 @@ xcrun simctl boot "iPhone 15 Pro"; xcrun simctl install booted dd/Build/Products
 xcrun simctl launch booted com.aelof3.gamblingbelowrockbottom
 ```
 
-Real iPhones and the App Store need the Apple Developer Team ID in the iOS preset (`application/app_store_team_id`, now a placeholder); Play Store releases need a release keystore.
+Real iPhones/iPads: the iOS preset carries the Team ID (`D9Q5QC4S4G`); after the export, build for a device with automatic signing and install with devicectl:
+
+```sh
+cd build/ios && xcodebuild -project GamblingBelowRockBottom.xcodeproj -scheme GamblingBelowRockBottom -configuration Debug \
+  -destination 'generic/platform=iOS' -derivedDataPath dd -allowProvisioningUpdates DEVELOPMENT_TEAM=D9Q5QC4S4G CODE_SIGN_STYLE=Automatic build
+xcrun devicectl list devices      # find the device identifier
+xcrun devicectl device install app --device <identifier> dd/Build/Products/Debug-iphoneos/GamblingBelowRockBottom.app
+```
+
+Play Store releases need a release keystore.
 
 ## Commands
 
