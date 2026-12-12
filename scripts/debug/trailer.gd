@@ -86,25 +86,6 @@ func _era(title: String, era: String) -> void:
 
 ## Captions never stack: a new one first clears any still showing near the
 ## same height (a quick fade), then appears.
-func _caption(text: String, style: String, hold: float, color: Color = Color("#f1e6ff"), y: float = 560.0, size: int = 56) -> void:
-	for c in _overlay.get_children():
-		if c is Label and c.has_meta("cap_y") and absf(float(c.get_meta("cap_y")) - y) < 80.0 and not c.is_queued_for_deletion():
-			var old := c as Label
-			old.remove_meta("cap_y")
-			var tw := old.create_tween()
-			tw.tween_property(old, "modulate:a", 0.0, 0.1)
-			tw.tween_callback(old.queue_free)
-	super._caption(text, style, hold, color, y, size)
-	var newest := _overlay.get_child(_overlay.get_child_count() - 1)
-	if newest is Label:
-		newest.set_meta("cap_y", y)
-		# No soft glow: a translucent shadow is drawn per letter, so where
-		# neighbours overlap it stacks into blotches. The opaque outline stays.
-		newest.add_theme_constant_override("shadow_outline_size", 0)
-		newest.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0))
-		if style != "whisper":
-			UI.use_display(newest)   # carved letters for the big captions
-
 ## A big win's lines: a couple of straight rows plus every special pattern
 ## the machine can show (serpent, valley, crown, ...), each its own shade.
 func _trace_mix(color: Color, stagger: float = 0.07) -> void:
