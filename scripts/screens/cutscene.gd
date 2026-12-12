@@ -84,10 +84,10 @@ func _calm() -> bool:
 func _build() -> void:
 	var black := ColorRect.new()
 	black.color = Color.BLACK
-	black.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(black)
 	add_child(black)
 	_stage = Control.new()
-	_stage.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(_stage)
 	_stage.clip_contents = true
 	_stage.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_stage)
@@ -103,7 +103,7 @@ func _build() -> void:
 	gt.fill_to = Vector2(1.15, 0.45)
 	vig.texture = gt
 	vig.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
-	vig.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(vig)
 	vig.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(vig)
 	_band = Control.new()
@@ -219,6 +219,7 @@ func _next() -> void:
 	if _i > 0:
 		var dur := DISSOLVE * (0.5 if _calm() else 1.0)
 		_burn_end = Time.get_ticks_msec() + int(dur * 1000.0)
+		Sfx.play("whoosh", randf_range(0.9, 1.05))
 		var tw := view.create_tween()
 		tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 0.0, 1.0, dur)
 		tw.tween_callback(_drop_covered.bind(shot))
@@ -332,7 +333,7 @@ func _set_caption(text: String, n: int) -> void:
 		ot.tween_property(old, "position:y", old.position.y + 18.0, 0.5).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 		ot.tween_property(old, "modulate:a", 0.0, 0.4)
 		ot.chain().tween_callback(old.queue_free)
-	var vs := get_viewport_rect().size
+	var vs := size if Touch.enabled else get_viewport_rect().size
 	_caption = UI.rich("[center]%s[/center]" % text, 22)
 	_caption.add_theme_color_override("default_color", Color("#f0e6ff"))
 	_caption.add_theme_constant_override("outline_size", 6)
@@ -481,7 +482,7 @@ static func _hash(n: int, salt: float) -> float:
 	return v - floorf(v)
 
 func _draw_embers() -> void:
-	var vs := get_viewport_rect().size
+	var vs := size if Touch.enabled else get_viewport_rect().size
 	for k in 70:
 		# Independent random speed, timing and size per ember, and a new
 		# column every time it rises again (no shared sequence, no stripes).

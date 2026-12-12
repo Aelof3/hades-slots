@@ -189,7 +189,7 @@ func _update_summary() -> void:
 func _small(text: String, cb: Callable, w: int = 0) -> Button:
 	var b := UI.button(text, cb, w)
 	_plate_button(b, "setup/back_button", 14)
-	b.custom_minimum_size = Vector2(maxf(w, 36), 34)
+	b.custom_minimum_size = Vector2(maxf(w, 56), 56) if Touch.enabled else Vector2(maxf(w, 36), 34)
 	return b
 
 # ---------------------------------------------------------------- tilesets ---
@@ -440,10 +440,11 @@ func _tile_overview() -> void:
 	box.add_child(_overview)
 	holder.set_meta("section", true)
 	_grid.add_child(holder)
-	var pad := Control.new()
-	pad.custom_minimum_size = Vector2(0, hgt + gap)
-	pad.set_meta("section", true)
-	_grid.add_child(pad)
+	if _grid.columns == 2:
+		var pad := Control.new()
+		pad.custom_minimum_size = Vector2(0, hgt + gap)
+		pad.set_meta("section", true)
+		_grid.add_child(pad)
 	_fill_overview()
 
 func _fill_overview() -> void:

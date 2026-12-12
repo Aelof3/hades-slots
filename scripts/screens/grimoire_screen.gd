@@ -35,13 +35,21 @@ func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_sea
 		# Wider with larger text (phones), so chapter names fit.
 		var iw := floorf(250.0 * maxf(1.0, 0.45 + 0.55 * UI.text_scale()))
 		index.position = Vector2(30, 112)
-		index.size = Vector2(iw, 584)
+		index.size = Vector2(iw, design_h() - 136)
 		_index_box = UI.vbox(8)
 		for ch: Array in chapters:
 			var b := _chapter_button(String(ch[0]), String(ch[1]), String(ch[2]))
 			_index_box.add_child(b)
 			_index_btns[ch[0]] = b
-		index.add_child(_index_box)
+		if Touch.enabled:
+			var nav := ScrollContainer.new()
+			nav.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+			nav.follow_focus = true
+			_index_box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			nav.add_child(_index_box)
+			index.add_child(nav)
+		else:
+			index.add_child(_index_box)
 		_canvas.add_child(index)
 		var ih := _heading_plate("Chapters")
 		ih.position = Vector2(30 + (iw - 200) * 0.5, 96)
@@ -50,7 +58,7 @@ func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_sea
 	var page := PanelContainer.new()
 	page.add_theme_stylebox_override("panel", UI.sbox("setup/briefing_panel", Color.WHITE, Vector4(14, 26, 10, 10)))
 	page.position = Vector2(page_x, 112)
-	page.size = Vector2(w - 30 - page_x, 584)
+	page.size = Vector2(w - 30 - page_x, design_h() - 136)
 	# Two columns filling the page (446 / 593 at 1280 wide).
 	card_w = floorf((page.size.x - 58.0) * 0.5) if not chapters.is_empty() else floorf((page.size.x - 34.0) * 0.5)
 	var pv := UI.vbox(8)
@@ -60,10 +68,11 @@ func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_sea
 	_page_title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	top.add_child(_page_title)
 	_filters = UI.hbox(6)
-	top.add_child(_filters)
+	if not Touch.enabled:
+		top.add_child(_filters)
 	_search = LineEdit.new()
 	_search.placeholder_text = "Search..."
-	_search.custom_minimum_size = Vector2(220, 34)
+	_search.custom_minimum_size = Vector2(220, 56 if Touch.enabled else 34)
 	_search.add_theme_stylebox_override("normal", UI.sbox("setup/seed_field", Color.WHITE, Vector4(8, 0, 8, 0)))
 	_search.add_theme_stylebox_override("focus", UI.sbox("setup/seed_field", Color(1.2, 1.15, 1.3), Vector4(8, 0, 8, 0)))
 	_search.add_theme_font_size_override("font_size", UI.fs(16))
@@ -71,12 +80,14 @@ func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_sea
 	_search.visible = with_search
 	top.add_child(_search)
 	pv.add_child(top)
+	if Touch.enabled:
+		pv.add_child(_filters)
 	pv.add_child(UI.divider())
 	_scroll = ScrollContainer.new()
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	_grid = GridContainer.new()
-	_grid.columns = 2
+	_grid.columns = 1 if Touch.phone else 2
 	_grid.add_theme_constant_override("h_separation", 12)
 	_grid.add_theme_constant_override("v_separation", 10)
 	_grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -120,9 +131,9 @@ func _chapter_button(id: String, text: String, icon: String) -> Button:
 	b.add_theme_constant_override("outline_size", 5)
 	b.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
 	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
-	b.custom_minimum_size = Vector2(0, 50)
+	b.custom_minimum_size = Vector2(0, 66 if Touch.enabled else 50)
 	var ic := UI.icon_rect(_icon_tex(icon), 30)
-	ic.position = Vector2(14, 10)
+	ic.position = Vector2(14, 18 if Touch.enabled else 10)
 	ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	b.add_child(ic)
 	return b
@@ -131,6 +142,8 @@ func _chapter_button(id: String, text: String, icon: String) -> Button:
 
 ## Shows a chapter (or the single page when there are no chapters).
 func _open(id: String) -> void:
+	if _chapter != "" and _chapter != id:
+		Sfx.play("page", randf_range(0.95, 1.1))
 	_chapter = id
 	for k: String in _index_btns:
 		(_index_btns[k] as Button).set_pressed_no_signal(k == id)
@@ -150,7 +163,7 @@ func _open(id: String) -> void:
 		if ch[0] == id:
 			title = String(ch[1])
 	_page_title.text = title.to_upper()
-	_grid.columns = 2
+	_grid.columns = 1 if Touch.phone else 2
 	# Fill the grid detached from the tree: layout runs once, not per card.
 	_scroll.remove_child(_grid)
 	_fill_page(id)
@@ -218,7 +231,7 @@ func _filter_buttons(options: Array) -> void:
 		b.button_pressed = String(o[0]) == _filter_val
 		_plate_button(b, "setup/back_button", 13)
 		b.add_theme_color_override("font_color", o[2] as Color)
-		b.custom_minimum_size = Vector2(0, 32)
+		b.custom_minimum_size = Vector2(0, 52 if Touch.enabled else 32)
 		var val := String(o[0])
 		b.pressed.connect(func() -> void:
 			Sfx.play("ui")
@@ -234,7 +247,7 @@ func _filter_buttons(options: Array) -> void:
 func _card(art: Variant, p_name: String, name_color: Color, tags: String, desc: String, locked: bool = false, lock_note: String = "", p_wide: bool = false, action: Control = null) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UI.sbox("setup/choice_normal", Color.WHITE, Vector4(4, 2, 4, 2)))
-	p.custom_minimum_size = Vector2(card_w * 2.0 + 12.0 if p_wide else card_w, 0)
+	p.custom_minimum_size = Vector2(card_w * 2.0 + 12.0 if p_wide or _grid.columns == 1 else card_w, 0)
 	var h := UI.hbox(12)
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", UI.sbox("setup/seed_field", Color(0.8, 0.75, 0.9), Vector4(-4, 4, -4, 4)))

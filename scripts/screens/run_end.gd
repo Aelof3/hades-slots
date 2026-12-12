@@ -12,7 +12,7 @@ func setup(_args: Dictionary) -> void:
 	var won := run.status == "victory"
 	var bgr := TextureRect.new()
 	bgr.texture = UI.tex("res://assets/source/background.png")
-	bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(bgr)
 	bgr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bgr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bgr.modulate = Color(1.0, 0.95, 0.8) if won else Color(0.55, 0.35, 0.45)

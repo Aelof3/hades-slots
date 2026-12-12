@@ -12,7 +12,7 @@ var body: VBoxContainer
 func chrome(title: String, subtitle: String = "") -> Control:
 	var bgr := TextureRect.new()
 	bgr.texture = UI.tex("res://assets/source/background.png")
-	bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(bgr)
 	bgr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bgr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bgr.modulate = Color(0.5, 0.45, 0.66)
@@ -23,7 +23,7 @@ func chrome(title: String, subtitle: String = "") -> Control:
 	add_child(holder)
 	var canvas := Control.new()
 	var w := design_w()
-	canvas.custom_minimum_size = Vector2(w, 720)
+	canvas.custom_minimum_size = Vector2(w, design_h())
 	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	holder.add_child(canvas)
 	# Title banner, centred (long titles widen it both ways).
@@ -51,7 +51,7 @@ func chrome(title: String, subtitle: String = "") -> Control:
 	var back := UI.button("BACK", go_back)
 	plate_button(back, "setup/back_button", 17)
 	back.position = Vector2(30, 16)
-	back.size = Vector2(150, 38)
+	back.size = Vector2(175, 60) if Touch.enabled else Vector2(150, 38)
 	canvas.add_child(back)
 	back.set_meta("back", true)
 	_back_btn = back
@@ -61,12 +61,16 @@ var _back_btn: Button
 ## Wide screens (the grimoires) stretch their canvas across wider-than-16:9
 ## displays (phones), up to MAX_W, instead of staying 1280 wide.
 var wide := false
+var fixed_body := false
 const MAX_W := 1680.0
+
+func design_h() -> float:
+	return maxf(720.0, floorf(size.y)) if Touch.enabled else 720.0
 
 func design_w() -> float:
 	if not wide:
 		return 1280.0
-	return clampf(floorf(get_viewport_rect().size.x), 1280.0, MAX_W)
+	return clampf(floorf(size.x), 1280.0, MAX_W)
 
 ## Skins a button with one of the screen-sheet plates.
 func plate_button(b: Button, piece: String, p_size: int) -> void:
@@ -85,11 +89,14 @@ func plate_button(b: Button, piece: String, p_size: int) -> void:
 ## A menu window: the shared chrome plus one scrolling panel (`body`) of the
 ## given width filling the rest of the canvas.
 func build(title: String, width: int = 1000, subtitle: String = "") -> void:
+	wide = Touch.enabled
 	var canvas := chrome(title, subtitle)
+	if Touch.enabled:
+		width = mini(int(design_w()) - 60, width + 220)
 	var page := PanelContainer.new()
 	page.add_theme_stylebox_override("panel", UI.sbox("setup/briefing_panel", Color.WHITE, Vector4(16, 22, 12, 12)))
 	page.position = Vector2((design_w() - width) * 0.5, 112)
-	page.size = Vector2(width, 584)
+	page.size = Vector2(width, design_h() - 136)
 	var scroll := ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	body = UI.vbox(8)
@@ -98,7 +105,8 @@ func build(title: String, width: int = 1000, subtitle: String = "") -> void:
 	scroll.add_child(body)
 	page.add_child(scroll)
 	canvas.add_child(page)
-	_pad_scroll_end.call_deferred()
+	if not (Touch.enabled and fixed_body):
+		_pad_scroll_end.call_deferred()
 	_back_btn.grab_focus.call_deferred()
 
 ## Room after the last item of a scrolling page, so it can scroll clear of

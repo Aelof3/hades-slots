@@ -6,19 +6,41 @@ extends ScreenBase
 var _list: VBoxContainer
 var _detail: VBoxContainer
 var _selected := ""
+var _detail_scroll: ScrollContainer
 
 func setup(args: Dictionary) -> void:
+	fixed_body = true
 	build("The Chronicle of the Dead", 1180, "Flood, war, famine and plague: judge history's dead, age by age. Each catastrophe is larger than the last.")
 	var db := ContentDB.db()
 	var cols := UI.hbox(14)
 	cols.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_list = UI.vbox(4)
 	_list.custom_minimum_size.x = 380
-	cols.add_child(_list)
+	if Touch.enabled:
+		# Keep the chapter picker in reach when reading a long chapter.
+		var nav := ScrollContainer.new()
+		nav.custom_minimum_size.x = 402
+		nav.follow_focus = true
+		nav.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_list.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nav.add_child(_list)
+		cols.add_child(nav)
+	else:
+		cols.add_child(_list)
 	_detail = UI.vbox(6)
 	_detail.custom_minimum_size.x = 720
 	_detail.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	cols.add_child(UI.skinned(_detail, "panel_square"))
+	if Touch.enabled:
+		_detail_scroll = ScrollContainer.new()
+		_detail_scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		_detail_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_detail_scroll.follow_focus = true
+		var panel := UI.skinned(_detail, "panel_square")
+		panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		_detail_scroll.add_child(panel)
+		cols.add_child(_detail_scroll)
+	else:
+		cols.add_child(UI.skinned(_detail, "panel_square"))
 	body.add_child(cols)
 	_selected = String(args.get("select", ""))
 	if _selected == "" or not Chronicle.is_unlocked(Persist.profile, _selected):
@@ -41,6 +63,9 @@ func _refresh() -> void:
 		var open := Chronicle.is_unlocked(prof, id)
 		var done := Chronicle.is_cleared(prof, id)
 		var b := Button.new()
+		if Touch.enabled:
+			b.custom_minimum_size.y = 64
+			b.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		b.toggle_mode = true
 		b.button_pressed = id == _selected
 		b.alignment = HORIZONTAL_ALIGNMENT_LEFT
@@ -58,6 +83,8 @@ func _refresh() -> void:
 	_show_detail()
 
 func _show_detail() -> void:
+	if _detail_scroll != null:
+		_detail_scroll.scroll_vertical = 0
 	for c in _detail.get_children():
 		c.queue_free()
 	if _selected == "":
@@ -77,6 +104,7 @@ func _show_detail() -> void:
 		head.add_child(art)
 	var hv := UI.vbox(4)
 	hv.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	hv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	hv.add_child(UI.label("%s  -  %s" % [c["era"], c["place"]], 15, UI.CYAN, true))
 	var sm := UI.rich("[i]%s[/i]" % c["summary"], 15)
 	sm.custom_minimum_size.x = 516
@@ -120,7 +148,7 @@ func _show_detail() -> void:
 	_detail.add_child(kl)
 	if Chronicle.is_cleared(Persist.profile, _selected):
 		_detail.add_child(UI.label("Cleared. Best salvation: %d souls." % Chronicle.best(Persist.profile, _selected), 14, Color("#8be38b"), true))
-	var h := UI.hbox(10)
+	var h: BoxContainer = (UI.vbox(8) as BoxContainer) if Touch.enabled else (UI.hbox(10) as BoxContainer)
 	var begin := UI.button("Begin this chapter" if not Chronicle.is_cleared(Persist.profile, _selected) else "Replay this chapter", _start.bind(false), 260)
 	begin.icon = UI.ui_tex("btn_play")
 	begin.add_theme_stylebox_override("normal", UI.skin("btn_danger"))
