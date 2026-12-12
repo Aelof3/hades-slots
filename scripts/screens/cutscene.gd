@@ -489,6 +489,20 @@ func _unhandled_input(event: InputEvent) -> void:
 			_finish()
 		else:
 			_to_toll()
-	elif not _in_toll and (event.is_action_pressed("ui_accept") or (event is InputEventMouseButton and (event as InputEventMouseButton).pressed and (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT)):
+	elif not _in_toll and event.is_action_pressed("ui_accept"):
 		get_viewport().set_input_as_handled()
 		_advance()
+
+## Clicks and taps are caught before the GUI (the shot layers would
+## otherwise swallow them, so a tap on a phone never advanced). Presses on
+## the Skip button are left to it.
+func _input(event: InputEvent) -> void:
+	if _in_toll or not (event is InputEventMouseButton):
+		return
+	var mb := event as InputEventMouseButton
+	if not mb.pressed or mb.button_index != MOUSE_BUTTON_LEFT:
+		return
+	if _skip != null and _skip.visible and _skip.get_global_rect().has_point(mb.position):
+		return
+	get_viewport().set_input_as_handled()
+	_advance()
