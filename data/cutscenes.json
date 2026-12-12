@@ -4,23 +4,45 @@
   "slides": [
    {
     "shot": "An ancient river valley at dusk: reed huts, terraced fields, cattle pens, a wall of black storm clouds massing on the horizon.",
-    "text": "Before the first cities had names, the rains came, and did not stop."
+    "text": "Before the first cities had names, the rains came, and did not stop.",
+    "fx": [
+     "mist",
+     "lightning_far"
+    ]
    },
    {
     "shot": "Torrential rain over a river bursting its banks; villagers dragging livestock and children up a muddy hillside, lightning overhead.",
-    "text": "Rivers left their beds. The sea crept inland. Every people that survived would remember this."
+    "text": "Rivers left their beds. The sea crept inland. Every people that survived would remember this.",
+    "fx": [
+     "rain",
+     "lightning"
+    ]
    },
    {
     "shot": "A lone reed boat on a vast grey sea, rooftops and treetops barely breaking the surface, lightning splitting the sky.",
-    "text": "Whole valleys vanished beneath the water. Those on the hilltops watched the world go under."
+    "text": "Whole valleys vanished beneath the water. Those on the hilltops watched the world go under.",
+    "fx": [
+     "rain",
+     "lightning",
+     "mist"
+    ]
    },
    {
     "shot": "Underwater: silhouettes of the drowned drifting slowly down through murky green water toward a faint violet glow far below.",
-    "text": "One by one, the drowned sank past the light, down and down, to the gates of the Underworld."
+    "text": "One by one, the drowned sank past the light, down and down, to the gates of the Underworld.",
+    "fx": [
+     "bubbles",
+     "godrays"
+    ]
    },
    {
     "shot": "The Underworld shore: a long procession of soaked, bewildered souls lit by violet torches, a brand-new gothic slot-machine cabinet waiting at the river's edge.",
-    "text": "The first great procession. Your Judgment Engine was new, Lord Hades. So were they."
+    "text": "The first great procession. Your Judgment Engine was new, Lord Hades. So were they.",
+    "fx": [
+     "souls",
+     "mist",
+     "torchglow"
+    ]
    }
   ]
  },
@@ -29,23 +51,45 @@
   "slides": [
    {
     "shot": "Bronze Age Troy at sunset: massive sloping walls and towers above the plain, a thousand Greek ships beached along the shore below.",
-    "text": "For ten years the Greeks camped beneath the walls of Ilion, and the walls held."
+    "text": "For ten years the Greeks camped beneath the walls of Ilion, and the walls held.",
+    "fx": [
+     "dust",
+     "godrays"
+    ]
    },
    {
     "shot": "Night inside the city gates: a colossal wooden horse, Trojans celebrating around it with torches, garlands and wine.",
-    "text": "Then the besiegers sailed away, leaving a gift. Troy dragged it inside and celebrated."
+    "text": "Then the besiegers sailed away, leaving a gift. Troy dragged it inside and celebrated.",
+    "fx": [
+     "torchglow",
+     "embers"
+    ]
    },
    {
     "shot": "Moonlight: armoured warriors slipping down a rope from a hatch in the horse's belly; others hauling open the great gates to a waiting army.",
-    "text": "In the dark, the horse opened. The gates followed."
+    "text": "In the dark, the horse opened. The gates followed.",
+    "fx": [
+     "mist",
+     "dust"
+    ]
    },
    {
     "shot": "Troy in flames: towers collapsing, silhouettes fleeing through burning streets, embers filling the sky.",
-    "text": "By dawn Ilion burned. Heroes and townsfolk fell side by side in the streets."
+    "text": "By dawn Ilion burned. Heroes and townsfolk fell side by side in the streets.",
+    "fx": [
+     "embers",
+     "smoke",
+     "fireglow"
+    ]
    },
    {
     "shot": "Grey dawn over the smoking ruined citadel; a line of pale shades walking down toward a misty river.",
-    "text": "The heroes arrive proud and bloodied. The townsfolk arrive with nothing at all."
+    "text": "The heroes arrive proud and bloodied. The townsfolk arrive with nothing at all.",
+    "fx": [
+     "smoke",
+     "souls",
+     "mist"
+    ]
    }
   ]
  },
@@ -54,23 +98,45 @@
   "slides": [
    {
     "shot": "A rich Bronze Age harbour town on a volcanic island: painted houses, frescoes, fishing boats, a thin plume of smoke above the mountain.",
-    "text": "On an island in the Aegean, a rich harbour town lived beneath a sleeping mountain."
+    "text": "On an island in the Aegean, a rich harbour town lived beneath a sleeping mountain.",
+    "fx": [
+     "dust",
+     "godrays"
+    ]
    },
    {
     "shot": "An earthquake cracking whitewashed streets; families carrying bundles down to boats in the harbour.",
-    "text": "The ground shook in warning, and many fled by sea."
+    "text": "The ground shook in warning, and many fled by sea.",
+    "fx": [
+     "quake",
+     "dust"
+    ]
    },
    {
     "shot": "A colossal eruption column tearing the island apart, lightning flickering inside the black ash cloud.",
-    "text": "Then the mountain tore itself open in one of the greatest eruptions humanity has ever seen."
+    "text": "Then the mountain tore itself open in one of the greatest eruptions humanity has ever seen.",
+    "fx": [
+     "ash",
+     "lightning",
+     "fireglow"
+    ]
    },
    {
     "shot": "Towering waves rolling across a dark sea toward a distant coastline of palaces, ash falling like snow.",
-    "text": "Ash fell across the sea, and great waves raced toward every shore of the Aegean."
+    "text": "Ash fell across the sea, and great waves raced toward every shore of the Aegean.",
+    "fx": [
+     "ash",
+     "mist"
+    ]
    },
    {
     "shot": "Dusk over a drowned caldera: a broken ring of cliffs around a flooded crater, faint souls rising from the water like mist.",
-    "text": "An island became a ring of cliffs around the sea. Its people came down to you on the tide."
+    "text": "An island became a ring of cliffs around the sea. Its people came down to you on the tide.",
+    "fx": [
+     "ash",
+     "souls",
+     "mist"
+    ]
    }
   ]
  },
@@ -79,23 +145,44 @@
   "slides": [
    {
     "shot": "Athens in golden light: the Parthenon gleaming on the Acropolis, the Long Walls stretching to the harbour of Piraeus.",
-    "text": "Athens is at war with Sparta. Pericles brings the whole countryside inside the Long Walls."
+    "text": "Athens is at war with Sparta. Pericles brings the whole countryside inside the Long Walls.",
+    "fx": [
+     "godrays",
+     "dust"
+    ]
    },
    {
     "shot": "Crowded tent camps packed between the walls in summer heat, refugees shoulder to shoulder, smoke from cooking fires.",
-    "text": "The city swells with refugees, crammed together in the summer heat."
+    "text": "The city swells with refugees, crammed together in the summer heat.",
+    "fx": [
+     "smoke",
+     "dust"
+    ]
    },
    {
     "shot": "A dim courtyard turned sick ward: fevered patients on straw, a helpless physician, a temple doorway behind.",
-    "text": "A fever arrives from the harbour. Physicians die tending the sick, and no remedy works."
+    "text": "A fever arrives from the harbour. Physicians die tending the sick, and no remedy works.",
+    "fx": [
+     "flicker",
+     "dust"
+    ]
    },
    {
     "shot": "Night: funeral pyres burning along the walls, mourners in dark cloaks, sparks rising toward the stars.",
-    "text": "The dead are burned on any pyre that can be found. Even the temples fill with bodies."
+    "text": "The dead are burned on any pyre that can be found. Even the temples fill with bodies.",
+    "fx": [
+     "embers",
+     "smoke",
+     "fireglow"
+    ]
    },
    {
     "shot": "A darkened room: Pericles on his deathbed, the Acropolis glimpsed through a window at dusk.",
-    "text": "Pericles himself is taken. Athens never quite recovers its glory."
+    "text": "Pericles himself is taken. Athens never quite recovers its glory.",
+    "fx": [
+     "flicker",
+     "dust"
+    ]
    }
   ]
  },
@@ -104,23 +191,45 @@
   "slides": [
    {
     "shot": "Pompeii on a bright morning: forum, temples, market stalls, and Vesuvius green and quiet behind the town.",
-    "text": "Pompeii, on the Bay of Naples: a prosperous town in the shadow of a quiet green mountain."
+    "text": "Pompeii, on the Bay of Naples: a prosperous town in the shadow of a quiet green mountain.",
+    "fx": [
+     "godrays",
+     "dust"
+    ]
    },
    {
     "shot": "A towering pine-shaped eruption column above Vesuvius, ash darkening the sky over the rooftops.",
-    "text": "At midday the mountain splits. A column of ash climbs miles into the sky."
+    "text": "At midday the mountain splits. A column of ash climbs miles into the sky.",
+    "fx": [
+     "ash",
+     "smoke"
+    ]
    },
    {
     "shot": "Pumice and ash raining on narrow streets, people sheltering under cushions, a roof giving way.",
-    "text": "Stones and ash rain on the town for hours. Roofs give way under the weight."
+    "text": "Stones and ash rain on the town for hours. Roofs give way under the weight.",
+    "fx": [
+     "ash",
+     "quake"
+    ]
    },
    {
     "shot": "A glowing pyroclastic surge racing down the slope toward Herculaneum's shore at night, boats on the beach.",
-    "text": "Then searing clouds of gas and ash roll down the mountain faster than anyone can run."
+    "text": "Then searing clouds of gas and ash roll down the mountain faster than anyone can run.",
+    "fx": [
+     "embers",
+     "fireglow",
+     "smoke"
+    ]
    },
    {
     "shot": "The buried town under grey ash at dawn, the bay beyond, ghostly figures standing among the ruins.",
-    "text": "Two towns vanish in a single day, sealed beneath the ash for seventeen centuries."
+    "text": "Two towns vanish in a single day, sealed beneath the ash for seventeen centuries.",
+    "fx": [
+     "ash",
+     "souls",
+     "mist"
+    ]
    }
   ]
  },
@@ -129,23 +238,44 @@
   "slides": [
    {
     "shot": "Constantinople's harbour crowded with grain ships from Egypt, the great dome of Hagia Sophia rising behind.",
-    "text": "541 CE. Grain ships from Egypt crowd the harbours of Constantinople, the greatest city of the age."
+    "text": "541 CE. Grain ships from Egypt crowd the harbours of Constantinople, the greatest city of the age.",
+    "fx": [
+     "godrays",
+     "water",
+     "dust"
+    ]
    },
    {
     "shot": "The dark hold of a ship: rats scurrying over sacks of grain in lantern light.",
-    "text": "In their holds ride rats, and on the rats ride fleas carrying a new plague."
+    "text": "In their holds ride rats, and on the rats ride fleas carrying a new plague.",
+    "fx": [
+     "flicker",
+     "dust"
+    ]
    },
    {
     "shot": "A colonnaded street with the sick lying in doorways, a physician in Byzantine robes, incense smoke.",
-    "text": "At its height, thousands die each day. The Emperor himself falls ill, and survives."
+    "text": "At its height, thousands die each day. The Emperor himself falls ill, and survives.",
+    "fx": [
+     "smoke",
+     "dust"
+    ]
    },
    {
     "shot": "Workers carrying shrouded bodies into the towers of the city walls at dusk.",
-    "text": "The graves run out. The dead are stacked inside the towers of the city walls."
+    "text": "The graves run out. The dead are stacked inside the towers of the city walls.",
+    "fx": [
+     "smoke",
+     "mist"
+    ]
    },
    {
     "shot": "An old map of the Mediterranean, darkness spreading along the trade routes from port to port.",
-    "text": "From Constantinople it follows the trade routes around the sea, returning again and again for two centuries."
+    "text": "From Constantinople it follows the trade routes around the sea, returning again and again for two centuries.",
+    "fx": [
+     "dust",
+     "mist"
+    ]
    }
   ]
  },
@@ -154,23 +284,45 @@
   "slides": [
    {
     "shot": "The endless steppe under an enormous sky: a sea of horsemen and round felt tents gathered around a great banner.",
-    "text": "On the steppe, the tribes unite under one khan: Genghis."
+    "text": "On the steppe, the tribes unite under one khan: Genghis.",
+    "fx": [
+     "dust",
+     "godrays"
+    ]
    },
    {
     "shot": "Horse archers sweeping across a plain at full gallop, banners streaming, dust rising.",
-    "text": "His riders move faster than any army before them."
+    "text": "His riders move faster than any army before them.",
+    "fx": [
+     "dust",
+     "smoke"
+    ]
    },
    {
     "shot": "A walled Central Asian city under siege: catapults, fire arrows, smoke over the ramparts.",
-    "text": "Cities that open their gates may be spared. Cities that resist are emptied."
+    "text": "Cities that open their gates may be spared. Cities that resist are emptied.",
+    "fx": [
+     "embers",
+     "smoke",
+     "fireglow"
+    ]
    },
    {
     "shot": "Smoke over a ruined city: an empty market, broken minarets, birds circling.",
-    "text": "From China to Persia to the Danube, whole regions are depopulated."
+    "text": "From China to Persia to the Danube, whole regions are depopulated.",
+    "fx": [
+     "smoke",
+     "ash"
+    ]
    },
    {
     "shot": "Horsemen silhouetted on a ridge before a burning horizon at dusk.",
-    "text": "The largest land empire the world has seen is built within a single lifetime."
+    "text": "The largest land empire the world has seen is built within a single lifetime.",
+    "fx": [
+     "embers",
+     "fireglow",
+     "smoke"
+    ]
    }
   ]
  },
@@ -179,23 +331,44 @@
   "slides": [
    {
     "shot": "A Mediterranean port at dusk: trading galleys at the quay, sailors unloading, rats running along the mooring ropes.",
-    "text": "1347. Trading galleys reach the ports of the Mediterranean carrying something deadlier than cargo."
+    "text": "1347. Trading galleys reach the ports of the Mediterranean carrying something deadlier than cargo.",
+    "fx": [
+     "godrays",
+     "water"
+    ]
    },
    {
     "shot": "A medieval street: doors marked with painted crosses, a bell-ringer and a cart collecting the dead.",
-    "text": "The plague spreads along every road and river. Doors are marked, and carts collect the dead."
+    "text": "The plague spreads along every road and river. Doors are marked, and carts collect the dead.",
+    "fx": [
+     "mist",
+     "flicker"
+    ]
    },
    {
     "shot": "A procession of penitents through a town square, banners and smoke, crowds kneeling.",
-    "text": "Some see God's punishment. Processions of penitents march from town to town."
+    "text": "Some see God's punishment. Processions of penitents march from town to town.",
+    "fx": [
+     "smoke",
+     "flicker"
+    ]
    },
    {
     "shot": "A churchyard at night, lit by candles, rows of shrouded bodies beside a long open trench.",
-    "text": "Churchyards overflow. In some towns, half the people are gone."
+    "text": "Churchyards overflow. In some towns, half the people are gone.",
+    "fx": [
+     "flicker",
+     "mist",
+     "souls"
+    ]
    },
    {
     "shot": "An abandoned village in winter fog: empty fields, a silent church, smoke from no chimneys.",
-    "text": "In four years perhaps a third of Europe dies, and the world that follows is a different one."
+    "text": "In four years perhaps a third of Europe dies, and the world that follows is a different one.",
+    "fx": [
+     "snow",
+     "mist"
+    ]
    }
   ]
  },
@@ -204,23 +377,46 @@
   "slides": [
    {
     "shot": "Prague Castle, 1618: two officials thrown from a high window, an angry crowd of nobles inside the hall.",
-    "text": "1618. In Prague, two imperial officials are thrown from a castle window, and a war begins."
+    "text": "1618. In Prague, two imperial officials are thrown from a castle window, and a war begins.",
+    "fx": [
+     "dust",
+     "flicker"
+    ]
    },
    {
     "shot": "Pike and musket formations clashing on a misty field, cannon smoke rolling over the ranks.",
-    "text": "Catholic and Protestant crowns drag all of central Europe into a war of faith and power."
+    "text": "Catholic and Protestant crowns drag all of central Europe into a war of faith and power.",
+    "fx": [
+     "smoke",
+     "sparks",
+     "mist"
+    ]
    },
    {
     "shot": "Mercenaries looting a burning village, peasants fleeing with what they can carry.",
-    "text": "Armies of mercenaries live off the land, plundering town after town."
+    "text": "Armies of mercenaries live off the land, plundering town after town.",
+    "fx": [
+     "embers",
+     "smoke",
+     "fireglow"
+    ]
    },
    {
     "shot": "The burning of Magdeburg: a walled city in flames under a black sky, the river reflecting the fire.",
-    "text": "Magdeburg burns. Some twenty thousand die in a single day."
+    "text": "Magdeburg burns. Some twenty thousand die in a single day.",
+    "fx": [
+     "embers",
+     "fireglow",
+     "smoke"
+    ]
    },
    {
     "shot": "Starving refugees on a frozen road past an empty church, a plague cart in the distance.",
-    "text": "Hunger and plague follow the armies. Whole regions are left empty for a generation."
+    "text": "Hunger and plague follow the armies. Whole regions are left empty for a generation.",
+    "fx": [
+     "snow",
+     "mist"
+    ]
    }
   ]
  },
@@ -229,23 +425,44 @@
   "slides": [
    {
     "shot": "Lisbon's grand waterfront on a bright morning, palaces and churches, crowds in their best clothes heading to Mass.",
-    "text": "1 November 1755. All Saints' Day. Lisbon's churches are full and their candles lit."
+    "text": "1 November 1755. All Saints' Day. Lisbon's churches are full and their candles lit.",
+    "fx": [
+     "godrays",
+     "dust"
+    ]
    },
    {
     "shot": "Inside a cathedral as the vaults crack and fall, dust pouring through shafts of light.",
-    "text": "At half past nine the earth heaves. Churches and palaces fall on the faithful."
+    "text": "At half past nine the earth heaves. Churches and palaces fall on the faithful.",
+    "fx": [
+     "dust",
+     "quake"
+    ]
    },
    {
     "shot": "Survivors crowding the riverbank, the harbour floor exposed as the sea draws back, ships tilted in the mud.",
-    "text": "Survivors flee to the open waterfront, and watch the sea draw back from the harbour."
+    "text": "Survivors flee to the open waterfront, and watch the sea draw back from the harbour.",
+    "fx": [
+     "mist",
+     "water"
+    ]
    },
    {
     "shot": "A great wave crashing over the quay and the ships, people running from it.",
-    "text": "Then the wave comes in."
+    "text": "Then the wave comes in.",
+    "fx": [
+     "spray",
+     "quake"
+    ]
    },
    {
     "shot": "Night: fires burning across the ruined city for days, a red sky reflected in the river.",
-    "text": "Candles toppled in the churches become fires that burn for days."
+    "text": "Candles toppled in the churches become fires that burn for days.",
+    "fx": [
+     "embers",
+     "fireglow",
+     "smoke"
+    ]
    }
   ]
  },
@@ -254,23 +471,43 @@
   "slides": [
    {
     "shot": "Green Irish fields of potato plants around small stone cottages under a soft grey sky.",
-    "text": "Ireland, 1845. For millions, the potato is almost the only food."
+    "text": "Ireland, 1845. For millions, the potato is almost the only food.",
+    "fx": [
+     "mist",
+     "dust"
+    ]
    },
    {
     "shot": "Blackened, rotting potato plants; a farmer kneeling in the field, holding a ruined tuber.",
-    "text": "A blight turns the fields black overnight, and it returns year after year."
+    "text": "A blight turns the fields black overnight, and it returns year after year.",
+    "fx": [
+     "mist",
+     "rain_light"
+    ]
    },
    {
     "shot": "A harbour where ships are loaded with sacks of grain while a hungry crowd watches from behind a line of soldiers.",
-    "text": "Food is still shipped away while the people who grew it go hungry."
+    "text": "Food is still shipped away while the people who grew it go hungry.",
+    "fx": [
+     "mist",
+     "dust"
+    ]
    },
    {
     "shot": "Rain over a soup-kitchen queue; a family evicted, their cottage being torn down behind them.",
-    "text": "Families are evicted, workhouses overflow, and fever follows hunger."
+    "text": "Families are evicted, workhouses overflow, and fever follows hunger.",
+    "fx": [
+     "rain"
+    ]
    },
    {
     "shot": "An emigrant ship leaving at dusk, abandoned cottages on the hillside behind.",
-    "text": "A million die. A million more leave on crowded ships, and Ireland is changed forever."
+    "text": "A million die. A million more leave on crowded ships, and Ireland is changed forever.",
+    "fx": [
+     "mist",
+     "water",
+     "souls"
+    ]
    }
   ]
  },
@@ -279,23 +516,44 @@
   "slides": [
    {
     "shot": "The tropical Sunda Strait: palm-fringed coasts of Java, sailing ships, and Krakatoa island smoking offshore.",
-    "text": "1883. In the strait between Java and Sumatra, the island of Krakatoa begins to smoke."
+    "text": "1883. In the strait between Java and Sumatra, the island of Krakatoa begins to smoke.",
+    "fx": [
+     "smoke",
+     "godrays"
+    ]
    },
    {
     "shot": "A cataclysmic explosion, shock-wave rings rippling through the clouds over the sea.",
-    "text": "On 27 August it destroys itself with the loudest sound in recorded history."
+    "text": "On 27 August it destroys itself with the loudest sound in recorded history.",
+    "fx": [
+     "flash",
+     "quake",
+     "ash"
+    ]
    },
    {
     "shot": "A towering tsunami sweeping into a coastal town of stilt houses, a lighthouse and palm trees.",
-    "text": "Waves up to thirty metres high sweep the coasts of Java and Sumatra."
+    "text": "Waves up to thirty metres high sweep the coasts of Java and Sumatra.",
+    "fx": [
+     "spray",
+     "quake"
+    ]
    },
    {
     "shot": "Rafts of grey pumice drifting on a dark sea, a steamship stranded far inland in the jungle.",
-    "text": "Ships are carried inland, and rafts of pumice drift across the ocean."
+    "text": "Ships are carried inland, and rafts of pumice drift across the ocean.",
+    "fx": [
+     "mist",
+     "water"
+    ]
    },
    {
     "shot": "Months later: a blood-red sunset over a European city's rooftops, people staring at the sky.",
-    "text": "For months, ash in the sky turns sunsets red around the world."
+    "text": "For months, ash in the sky turns sunsets red around the world.",
+    "fx": [
+     "redsky",
+     "dust"
+    ]
    }
   ]
  },
@@ -304,23 +562,44 @@
   "slides": [
    {
     "shot": "A railway station in 1914: crowds cheering soldiers onto a train, flags and flowers.",
-    "text": "1914. Crowds cheer the soldiers off. Everyone says it will be over by Christmas."
+    "text": "1914. Crowds cheer the soldiers off. Everyone says it will be over by Christmas.",
+    "fx": [
+     "smoke",
+     "dust"
+    ]
    },
    {
     "shot": "Trench lines across a cratered no man's land, barbed wire, rain and mud.",
-    "text": "The armies dig in. A line of trenches runs from the sea to the Alps."
+    "text": "The armies dig in. A line of trenches runs from the sea to the Alps.",
+    "fx": [
+     "rain",
+     "mist"
+    ]
    },
    {
     "shot": "Soldiers climbing over the top into artillery smoke and flashes.",
-    "text": "Machine guns and artillery turn every advance into slaughter."
+    "text": "Machine guns and artillery turn every advance into slaughter.",
+    "fx": [
+     "sparks",
+     "smoke",
+     "flash"
+    ]
    },
    {
     "shot": "A yellow-green gas cloud drifting over the trenches, soldiers in gas masks.",
-    "text": "Gas drifts across the mud. A few miles of ground become the deadliest on Earth."
+    "text": "Gas drifts across the mud. A few miles of ground become the deadliest on Earth.",
+    "fx": [
+     "gas",
+     "mist"
+    ]
    },
    {
     "shot": "Endless rows of white crosses across a field of red poppies under a pale sky.",
-    "text": "Four years later, the guns fall silent over a continent of graves."
+    "text": "Four years later, the guns fall silent over a continent of graves.",
+    "fx": [
+     "petals",
+     "dust"
+    ]
    }
   ]
  },
@@ -329,23 +608,44 @@
   "slides": [
    {
     "shot": "A 1918 army camp hospital: long rows of beds, nurses in white, windows open to the cold.",
-    "text": "1918. The war is ending, and a new influenza moves through the crowded army camps."
+    "text": "1918. The war is ending, and a new influenza moves through the crowded army camps.",
+    "fx": [
+     "dust",
+     "godrays"
+    ]
    },
    {
     "shot": "Troop ships and steam trains carrying soldiers home through a grey port.",
-    "text": "Troop ships and trains carry it home to every continent."
+    "text": "Troop ships and trains carry it home to every continent.",
+    "fx": [
+     "smoke",
+     "mist"
+    ]
    },
    {
     "shot": "A city street with people in cloth masks, a theatre's doors chained shut, a 'closed' sign.",
-    "text": "Cities close their schools and theatres. People wear masks in the streets."
+    "text": "Cities close their schools and theatres. People wear masks in the streets.",
+    "fx": [
+     "mist",
+     "dust"
+    ]
    },
    {
     "shot": "An overwhelmed hospital corridor, masked nurses, coffins stacked by the door.",
-    "text": "It kills the young and healthy most of all. Coffins run short."
+    "text": "It kills the young and healthy most of all. Coffins run short.",
+    "fx": [
+     "flicker",
+     "dust"
+    ]
    },
    {
     "shot": "A quiet, empty street at dawn in 1920, a single figure walking, a world map ghosted in the sky behind.",
-    "text": "In three waves it circles the globe, killing more people than the war itself."
+    "text": "In three waves it circles the globe, killing more people than the war itself.",
+    "fx": [
+     "mist",
+     "dust",
+     "souls"
+    ]
    }
   ]
  }
