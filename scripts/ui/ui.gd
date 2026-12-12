@@ -94,7 +94,14 @@ static func body_italic() -> Font:
 		_body_italic = _variant("res://assets/fonts/CrimsonPro-Italic.ttf", 450)
 	return _body_italic
 
+## Text size is fixed at 1.0 for now (the setting is hidden; larger sizes
+## need layout work). fs()/fs_cap()/fit_width() still route through here,
+## so returning the setting again re-enables it.
+const TEXT_SCALE_ENABLED := false
+
 static func text_scale() -> float:
+	if not TEXT_SCALE_ENABLED:
+		return 1.0
 	return float(Persist.settings.get("text_scale", 1.0))
 
 static func fs(size: int) -> int:
