@@ -243,7 +243,7 @@ func _next() -> void:
 		_fx.vanish(DISSOLVE * 0.8)
 	_fx = CutsceneFX.new()
 	_stage.add_child(_fx)   # in the tree first: particles spread over the real screen size
-	_fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, _stage)
+	_fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, _stage, got[0])
 	_fx.appear(DISSOLVE if _i > 0 else 1.2)
 	_set_caption(String(_slides[_i]["text"]), n)
 	if _i == 1:
