@@ -277,6 +277,7 @@ static func start_round(run: RunState, idx: int) -> void:
 					var t := WheelOps.make_tile(uid, "wild")
 					t["temp"] = true
 					var wheel: Array = rs.wheels[marked]
+					@warning_ignore("integer_division")
 					wheel.insert(wheel.size() / 2, t)
 					rs.cond_params["star_uid"] = uid
 					rs.cond_params["star_wheel"] = marked
@@ -314,10 +315,12 @@ static func choose_objective(run: RunState) -> Dictionary:
 		cands.append({"id": "brave_wager", "n": 1})
 	var pick: Dictionary = cands[run.meta_rng.randi_range(0, cands.size() - 1)]
 	var def: Dictionary = db.objectives[pick["id"]]
+	@warning_ignore("integer_division")
+	var later_bonus := rs.index / 2   # whole souls: +1 reward every two rounds
 	return {
 		"id": pick["id"], "n": pick["n"], "name": def["name"],
 		"desc": String(def["desc"]).format({"n": pick["n"]}),
-		"reward": int(def["reward"]) + rs.index / 2, "status": "active",
+		"reward": int(def["reward"]) + later_bonus, "status": "active",
 	}
 
 ## Called once the round is finished. Returns the round summary.
@@ -342,6 +345,7 @@ static func endless_round(run: RunState, idx: int) -> Dictionary:
 	var past := maxi(0, idx - db.round_count())
 	var growth := float(r.get("endless_growth", 1.5)) + float(r.get("endless_growth_step", 0.0)) * past
 	var target := int(ceil(float(last["target"]) * growth))
+	@warning_ignore("integer_division")
 	var count := mini(3, 2 + depth / 4)
 	var used: Dictionary = {}
 	for i in run.plan.size():
@@ -373,6 +377,7 @@ static func complete_round(run: RunState) -> Dictionary:
 			rewards.append(["%d spare spin%s" % [spare, "" if spare == 1 else "s"], spare * (int(rr["per_spare_spin"]) + int(Effects.sum_param(effs, "spare_spin_points", "points")))])
 		for e: Dictionary in effs:
 			if e["kind"] == "interest":
+				@warning_ignore("integer_division")
 				var gain := mini(int(e["params"]["cap"]), run.grace / maxi(1, int(e["params"]["per"])))
 				if gain > 0:
 					rewards.append([String(e["name"]), gain])

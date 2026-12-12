@@ -8,9 +8,9 @@ extends RefCounted
 const RATE := 48000
 
 ## A whoosh `dur` seconds long that peaks at its end (the landing).
-static func swoop(dur: float, weight: float = 1.0, seed: int = 0) -> AudioStreamWAV:
+static func swoop(dur: float, weight: float = 1.0, take: int = 0) -> AudioStreamWAV:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = seed
+	rng.seed = take
 	var n := int(dur * RATE) + int(0.12 * RATE)
 	var data := PackedByteArray()
 	data.resize(n * 4)
@@ -43,9 +43,9 @@ static func swoop(dur: float, weight: float = 1.0, seed: int = 0) -> AudioStream
 	return _wav(data)
 
 ## A heavy landing. `weight` 0.5 (word stamp) .. 1.5 (title slam).
-static func thud(weight: float = 1.0, seed: int = 0) -> AudioStreamWAV:
+static func thud(weight: float = 1.0, take: int = 0) -> AudioStreamWAV:
 	var rng := RandomNumberGenerator.new()
-	rng.seed = seed + 7
+	rng.seed = take + 7
 	var dur := 0.55 + 0.5 * weight
 	var n := int(dur * RATE)
 	var data := PackedByteArray()

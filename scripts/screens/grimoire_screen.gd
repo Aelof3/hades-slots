@@ -87,8 +87,8 @@ func build_grimoire(title: String, subtitle: String, p_chapters: Array, with_sea
 
 # ------------------------------------------------------------- chrome ---
 
-func _plate_button(b: Button, piece: String, size: int) -> void:
-	plate_button(b, piece, size)
+func _plate_button(b: Button, piece: String, p_size: int) -> void:
+	plate_button(b, piece, p_size)
 
 func _heading_plate(text: String) -> PanelContainer:
 	var p := PanelContainer.new()
@@ -191,10 +191,10 @@ func _filter_buttons(options: Array) -> void:
 
 ## One entry card. art: Texture2D or a Control (diagram). tags: small line
 ## under the name. locked: dimmed with a padlock and `lock_note`.
-func _card(art: Variant, name: String, name_color: Color, tags: String, desc: String, locked: bool = false, lock_note: String = "", wide: bool = false, action: Control = null) -> PanelContainer:
+func _card(art: Variant, p_name: String, name_color: Color, tags: String, desc: String, locked: bool = false, lock_note: String = "", p_wide: bool = false, action: Control = null) -> PanelContainer:
 	var p := PanelContainer.new()
 	p.add_theme_stylebox_override("panel", UI.sbox("setup/choice_normal", Color.WHITE, Vector4(4, 2, 4, 2)))
-	p.custom_minimum_size = Vector2(card_w * 2.0 + 12.0 if wide else card_w, 0)
+	p.custom_minimum_size = Vector2(card_w * 2.0 + 12.0 if p_wide else card_w, 0)
 	var h := UI.hbox(12)
 	var frame := PanelContainer.new()
 	frame.add_theme_stylebox_override("panel", UI.sbox("setup/seed_field", Color(0.8, 0.75, 0.9), Vector4(-4, 4, -4, 4)))
@@ -210,7 +210,7 @@ func _card(art: Variant, name: String, name_color: Color, tags: String, desc: St
 	var v := UI.vbox(1)
 	v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	var head := UI.hbox(6)
-	var nl := UI.label(name.to_upper(), 17, name_color, true)
+	var nl := UI.label(p_name.to_upper(), 17, name_color, true)
 	nl.add_theme_constant_override("outline_size", 5)
 	nl.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
 	nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
@@ -239,7 +239,7 @@ func _card(art: Variant, name: String, name_color: Color, tags: String, desc: St
 	p.add_child(h)
 	if locked:
 		p.modulate = Color(0.72, 0.68, 0.8)
-	p.set_meta("search", ("%s %s %s" % [name, tags, desc]).to_lower())
+	p.set_meta("search", ("%s %s %s" % [p_name, tags, desc]).to_lower())
 	_grid.add_child(p)
 	return p
 

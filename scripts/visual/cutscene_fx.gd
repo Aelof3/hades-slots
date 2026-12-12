@@ -58,6 +58,7 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 		for f: Array in fires:
 			var fs := float(f[2]) if f.size() > 2 else 1.0
 			amount += 16.0 * fs * fs
+		@warning_ignore("integer_division")
 		for i in maxi(1, int(amount)) / (2 if _calm else 1):
 			var d := _spawn("fire_embers", false)
 			d["age"] = _rng.randf() * float(d["life"])
@@ -75,6 +76,7 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 		if COUNTS.has(k):
 			var arr: Array = []
 			var mult := 3.0 if (k == "dust" and kinds.has("dust_heavy")) or (k == "gas" and kinds.has("gas_heavy")) else 1.0
+			@warning_ignore("integer_division")
 			for i in int(int(COUNTS[k]) * density * mult) / (2 if _calm else 1):
 				arr.append(_spawn(k, true))
 			_parts[k] = arr

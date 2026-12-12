@@ -935,6 +935,7 @@ func test_tileset_building() -> void:
 	var tot := 0
 	for p: Dictionary in piles:
 		tot += Loadout.count(p)
+		@warning_ignore("integer_division")
 		check(Loadout.count(p) == Loadout.size() / Grid.MAX_WHEELS, "every wheel's pile is the same size")
 		check(int(p.get("elysium", 0)) == 3 and int(p.get("asphodel", 0)) == 2, "each pile carries the tileset's proportions")
 	check(tot == Loadout.size(), "the whole tileset is dealt")
@@ -942,12 +943,10 @@ func test_tileset_building() -> void:
 	var empty: Array[String] = []
 	var run := RunFlow.new_run(77, "judgment", "mortal", "none", empty, false, tiles, Loadout.pool(all, {}))
 	check(run.wheels.size() == 3, "three starting wheels")
-	var lanterns := 0
 	for wi in run.wheels.size():
 		var w: Array = run.wheels[wi]
 		check(WheelOps.count_type(w, "tartarus") == 1, "the engine adds Tartarus to wheel %d" % wi)
 		check(WheelOps.count_type(w, "void") == (1 if wi == 2 else 0), "a Void on every third wheel")
-		lanterns += WheelOps.count_type(w, "lantern")
 	var four := Effects.apply_edit(db.upgrade("new_wheel"), {}, run.wheels, run.uid_source(), RunFlow.next_wheel(run, db.upgrade("new_wheel"), run.wheels))
 	check(four != "" and run.wheels.size() == 4 and WheelOps.count_type(run.wheels[3], "elysium") == 3, "a forged wheel is dealt from the tileset")
 	run.round_index = 7

@@ -9,7 +9,6 @@ var value := 0.0             # displayed (animated) souls
 var pending := 0             # uncollected spin score (may be negative)
 var cards := 0               # cards earned this round (0..4)
 var steps := 5
-var _shown_value := 0.0
 var _flash := 0.0
 var _clock := 0.0
 var _tween: Tween
