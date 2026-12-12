@@ -4,7 +4,7 @@ func setup(_args: Dictionary) -> void:
 	build("Credits", 800, "Those who built the Underworld's newest game of chance.")
 	for line in [
 		[UI.GAME_NAME, "A roguelike where you, Hades, gamble with the souls of the dead. Not a gambling game: no real money, nothing to buy."],
-		["Project lead", "Aelof3: vision, design, direction and every playtest."],
+		["Project lead", "Richard Folea: vision, design, direction and every playtest."],
 		["Development", "Claude, by Anthropic: code, systems, effects and balance."],
 		["Image generation", "ChatGPT, by OpenAI: the art, from the machines and Hades to the Chronicle's cutscenes."],
 		["Music", "Gemini, by Google: the soundtrack."],
