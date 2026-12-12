@@ -52,6 +52,8 @@ func _ready() -> void:
 			drv = "res://scripts/debug/fx_preview.gd"
 		elif args.has("--sizzle"):
 			drv = "res://scripts/debug/sizzle_reel.gd"
+		elif args.has("--trailer"):
+			drv = "res://scripts/debug/trailer.gd"
 		elif args.has("--perf"):
 			drv = "res://scripts/debug/perf_probe.gd"
 		elif args.has("--wager-probe"):
