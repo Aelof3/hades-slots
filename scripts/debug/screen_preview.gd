@@ -235,6 +235,28 @@ func _run() -> void:
 		print("MUSICDBG abyss -> %s" % [Sfx.call("_list", "abyss-track-")])
 		get_tree().quit()
 		return
+	if OS.get_cmdline_user_args().has("--handfire"):
+		# A hand tilted hard: its fire must still rise straight up.
+		Game.new_run("judgment", "mortal", "none", 2024, true)
+		main.go_to_run()
+		await wait(1.4)
+		Game.begin_round()
+		main.current.call("_sync_phase")
+		await wait(0.6)
+		var st4: Stage = main.current.get("stage")
+		var hud: Variant = main.current.get("hud")
+		if hud is CanvasItem:
+			(hud as CanvasItem).visible = false
+		var rig := st4.hades
+		var lh: Control = rig.get("_lh")
+		st4.cam_to(lh.get_global_rect().get_center(), 2.2, 0.0, 0.0, 0.01)
+		for k in 2:
+			st4.hand_fx.flare(-1, Color("#7fe6ff"), 1.4, 5.0)
+			rig.set("lift", 0.0 if k == 0 else 0.6)
+			await wait(1.2)
+			await snap("handfire_%d" % k)
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--toll"):
 		main.show_screen("cutscene", {"chapter": "troy", "then": "chronicle"})
 		await wait(0.5)

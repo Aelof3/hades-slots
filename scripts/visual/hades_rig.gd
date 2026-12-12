@@ -289,6 +289,10 @@ func set_hand_fire(i: int, power: float, color: Color) -> void:
 	if not rect.visible:
 		return
 	var m := rect.material as ShaderMaterial
+	# Flames rise straight up on screen: screen-up in the rect's rotated space
+	# (hand flicks, reactions and camera tilt all included).
+	m.set_shader_parameter("up_px", Vector2(0, -1).rotated(-rect.get_global_transform().get_rotation()))
+	m.set_shader_parameter("rect_size", rect.size)
 	m.set_shader_parameter("strength", power * (0.6 if not _flashes_ok() else 1.0))
 	m.set_shader_parameter("flame_color", color)
 	m.set_shader_parameter("core_color", color.lightened(0.7))
