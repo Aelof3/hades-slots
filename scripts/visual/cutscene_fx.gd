@@ -30,7 +30,7 @@ var _calm := false
 var density := 1.0
 
 const COUNTS := {"rain": 320, "rain_light": 150, "dust": 70, "bubbles": 45, "souls": 16, "embers": 120,
-	"smoke": 16, "ash": 150, "snow": 110, "spray": 70, "petals": 40, "sparks": 60, "mist": 12, "gas": 12, "water": 45}
+	"smoke": 16, "dusthaze": 12, "sandhaze": 22, "grit": 340, "ash": 150, "snow": 110, "spray": 70, "petals": 40, "sparks": 60, "mist": 12, "gas": 12, "water": 45}
 
 ## Post kinds -> their uniform in cutscene_post.gdshader.
 const POST := {"heat": "heat", "caustics": "caustics", "lens_rain": "lens_rain", "shockwave": "shock",
@@ -52,15 +52,28 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 		_home = shake_target.position
 	if not fires.is_empty():
 		var fe: Array = []
-		for i in 16 * fires.size() / (2 if _calm else 1):
+		# Embers scale with the fire: a big pyre throws plenty, a little
+		# torch only the odd spark (size is the fire's third value).
+		var amount := 0.0
+		for f: Array in fires:
+			var fs := float(f[2]) if f.size() > 2 else 1.0
+			amount += 16.0 * fs * fs
+		for i in maxi(1, int(amount)) / (2 if _calm else 1):
 			var d := _spawn("fire_embers", false)
 			d["age"] = _rng.randf() * float(d["life"])
 			fe.append(d)
 		_parts["fire_embers"] = fe
+	# A dust storm is sandy haze banks plus blowing grit; dust_heavy is three
+	# times the floating motes.
+	if kinds.has("duststorm"):
+		kinds = kinds + ["sandhaze", "grit"]
+	if kinds.has("dust_heavy") and not kinds.has("dust"):
+		kinds = kinds + ["dust"]
 	for k: String in kinds:
 		if COUNTS.has(k):
 			var arr: Array = []
-			for i in int(int(COUNTS[k]) * density) / (2 if _calm else 1):
+			var mult := 3.0 if k == "dust" and kinds.has("dust_heavy") else 1.0
+			for i in int(int(COUNTS[k]) * density * mult) / (2 if _calm else 1):
 				arr.append(_spawn(k, true))
 			_parts[k] = arr
 	_next_strike = _rng.randf_range(0.8, 2.5)
@@ -194,19 +207,22 @@ func _shock_centre() -> Vector2:
 		return _pic_local(_ray_uv) / _vs()
 	return Vector2(_rng.randf_range(0.4, 0.6), _rng.randf_range(0.35, 0.5))
 
-## A fire to spawn an ember from: bigger fires (third value, default 1)
-## throw proportionally more.
-func _fire_point() -> Vector2:
+## A fire to spawn an ember from, as [position, size]: bigger fires (third
+## value, default 1) throw more (weighted by size squared).
+func _fire_pick() -> Array:
 	var total := 0.0
 	for f: Array in fires:
-		total += float(f[2]) if f.size() > 2 else 1.0
+		var s := float(f[2]) if f.size() > 2 else 1.0
+		total += s * s
 	var pick := _rng.randf() * total
+	var chosen: Array = fires[fires.size() - 1]
 	for f: Array in fires:
-		pick -= float(f[2]) if f.size() > 2 else 1.0
+		var s := float(f[2]) if f.size() > 2 else 1.0
+		pick -= s * s
 		if pick <= 0.0:
-			return _pic_local(Vector2(float(f[0]), float(f[1])))
-	var last: Array = fires[fires.size() - 1]
-	return _pic_local(Vector2(float(last[0]), float(last[1])))
+			chosen = f
+			break
+	return [_pic_local(Vector2(float(chosen[0]), float(chosen[1]))), float(chosen[2]) if chosen.size() > 2 else 1.0]
 
 func _pic_local(uv0: Vector2) -> Vector2:
 	var pic := ray_picture
@@ -262,11 +278,12 @@ func _spawn(k: String, anywhere: bool) -> Dictionary:
 			d["v"] = Vector2(_rng.randf_range(-12, 12), -_rng.randf_range(18, 40))
 			if not anywhere: d["p"] = Vector2(_rng.randf() * vs.x, vs.y + 20)
 		"fire_embers":
-			var at := _fire_point()
-			d["p"] = at + Vector2(_rng.randf_range(-10, 10), _rng.randf_range(-6, 4))
-			d["v"] = Vector2(_rng.randf_range(-12, 12), -_rng.randf_range(35, 80))
-			d["life"] = _rng.randf_range(0.9, 2.2)
-			d["s"] = _rng.randf_range(0.5, 0.9)
+			var pick := _fire_pick()
+			var fs: float = pick[1]
+			d["p"] = (pick[0] as Vector2) + Vector2(_rng.randf_range(-10, 10), _rng.randf_range(-6, 4)) * fs
+			d["v"] = Vector2(_rng.randf_range(-12, 12), -_rng.randf_range(35, 80)) * (0.5 + 0.5 * fs)
+			d["life"] = _rng.randf_range(0.9, 2.2) * (0.5 + 0.5 * fs)
+			d["s"] = _rng.randf_range(0.5, 0.9) * clampf(fs, 0.35, 1.3)
 		"embers", "sparks":
 			var up := 1.0 if k == "embers" else 2.6
 			d["v"] = Vector2(_rng.randf_range(-20, 20), -_rng.randf_range(40, 110) * up)
@@ -285,6 +302,13 @@ func _spawn(k: String, anywhere: bool) -> Dictionary:
 		"petals":
 			d["v"] = Vector2(_rng.randf_range(10, 40), _rng.randf_range(30, 60))
 			if not anywhere: d["p"] = Vector2(_rng.randf() * vs.x - 60, -10)
+		"sandhaze", "dusthaze":
+			d["p"] = Vector2(_rng.randf() * vs.x if anywhere else -340.0, vs.y * _rng.randf_range(0.25, 0.95))
+			d["v"] = Vector2(_rng.randf_range(45, 95), _rng.randf_range(-4, 4)) * (0.3 if k == "dusthaze" else 1.0)
+			d["r"] = _rng.randf_range(180, 360)
+		"grit":
+			d["p"] = Vector2(_rng.randf() * vs.x if anywhere else -20.0, _rng.randf() * vs.y)
+			d["v"] = Vector2(_rng.randf_range(170, 360), _rng.randf_range(-18, 18))
 		"mist", "gas":
 			d["p"] = Vector2(_rng.randf() * vs.x, vs.y * _rng.randf_range(0.55, 0.95))
 			d["v"] = Vector2(_rng.randf_range(8, 22) * (1.0 if _rng.randf() < 0.5 else -1.0), 0)
@@ -410,10 +434,10 @@ func _draw() -> void:
 			"godrays": pass   # drawn by the post pass (rays from the picture's light)
 			"fireglow", "torchglow", "redsky", "flicker": _draw_glow(k, vs)
 	# Soft layers first (glows), then streaks and points, so draws batch.
-	for k: String in ["mist", "gas", "smoke"]:
+	for k: String in ["mist", "gas", "smoke", "sandhaze", "dusthaze"]:
 		if _parts.has(k):
 			for d: Dictionary in _parts[k]:
-				var c := Color(0.66, 0.6, 0.8, 0.11) if k == "mist" else (Color(0.62, 0.72, 0.22, 0.2) if k == "gas" else Color(0.07, 0.05, 0.09, 0.24))
+				var c := Color(0.66, 0.6, 0.8, 0.11) if k == "mist" else (Color(0.62, 0.72, 0.22, 0.2) if k == "gas" else (Color(0.8, 0.64, 0.44, 0.3) if k == "sandhaze" else (Color(0.82, 0.7, 0.55, 0.16) if k == "dusthaze" else Color(0.07, 0.05, 0.09, 0.24))))
 				var r := float(d["r"]) * (1.0 + 0.08 * sin(_t * 0.6 + float(d["ph"])))
 				SoulArt.glow(self, d["p"], r, c)
 	if _parts.has("souls"):
@@ -443,10 +467,16 @@ func _draw() -> void:
 				var c := Color(1.0, 0.9, 0.6, a) if k == "sparks" else Color(1.0, 0.55 + 0.3 * sin(float(d["ph"])), 0.2, 0.85 * a)
 				SoulArt.glow(self, d["p"], (7.0 if k == "sparks" else 11.0) * float(d["s"]), Color(c, c.a * 0.65))
 				draw_rect(Rect2(d["p"], Vector2(3, 3) * float(d["s"])), c)
+	if _parts.has("grit"):
+		for d: Dictionary in _parts["grit"]:
+			var v: Vector2 = d["v"]
+			draw_line(d["p"], (d["p"] as Vector2) - v * 0.018, Color(0.92, 0.8, 0.62, 0.45 * float(d["s"])), 1.0)
 	if _parts.has("dust"):
 		for d: Dictionary in _parts["dust"]:
 			var tw := 0.5 + 0.5 * sin(_t * 1.7 + float(d["ph"]))
-			draw_rect(Rect2(d["p"], Vector2(1.6, 1.6) * float(d["s"])), Color(1.0, 0.92, 0.75, 0.35 * tw))
+			# A visible mote with a soft halo catching the light.
+			SoulArt.glow(self, d["p"], 5.0 * float(d["s"]), Color(1.0, 0.9, 0.72, 0.12 * tw))
+			draw_rect(Rect2(d["p"], Vector2(2.2, 2.2) * float(d["s"])), Color(1.0, 0.92, 0.75, 0.42 * tw))
 	if _parts.has("bubbles"):
 		for d: Dictionary in _parts["bubbles"]:
 			draw_arc(d["p"], 2.5 + 3.0 * float(d["s"]), 0, TAU, 10, Color(0.75, 0.9, 1.0, 0.45), 1.0)

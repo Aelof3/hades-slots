@@ -112,7 +112,7 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
 | 1 | The endless steppe under an enormous sky: a sea of horsemen and round felt tents gathered around a great banner.<br>`assets/chronicle/cutscenes/mongols/shot_1.webp` | On the steppe, the tribes unite under one khan: Genghis. | dust, godrays, lightshafts |
-| 2 | Horse archers sweeping across a plain at full gallop, banners streaming, dust rising.<br>`assets/chronicle/cutscenes/mongols/shot_2.webp` | His riders move faster than any army before them. | dust, smoke |
+| 2 | Horse archers sweeping across a plain at full gallop, banners streaming, dust rising.<br>`assets/chronicle/cutscenes/mongols/shot_2.webp` | His riders move faster than any army before them. | dust, smoke, duststorm |
 | 3 | A walled Central Asian city under siege: catapults, fire arrows, smoke over the ramparts.<br>`assets/chronicle/cutscenes/mongols/shot_3.webp` | Cities that open their gates may be spared. Cities that resist are emptied. | embers, smoke, fireglow, heat |
 | 4 | Smoke over a ruined city: an empty market, broken minarets, birds circling.<br>`assets/chronicle/cutscenes/mongols/shot_4.webp` | From China to Persia to the Danube, whole regions are depopulated. | smoke, ash, smoke_drift, grief |
 | 5 | Horsemen silhouetted on a ridge before a burning horizon at dusk.<br>`assets/chronicle/cutscenes/mongols/shot_5.webp` | The largest land empire the world has seen is built within a single lifetime. | embers, fireglow, smoke, heat, bloom |
@@ -125,9 +125,9 @@ The script lives in `data/cutscenes.json`; this file is generated from it by `py
 
 | Shot | Snapshot (image) | Narration (text on screen) | Effects |
 |---|---|---|---|
-| 1 | A Mediterranean port at dusk: trading galleys at the quay, sailors unloading, rats running along the mooring ropes.<br>`assets/chronicle/cutscenes/black_death/shot_1.webp` | 1347. Trading galleys reach the ports of the Mediterranean carrying something deadlier than cargo. | godrays, water, lightshafts |
+| 1 | A Mediterranean port at dusk: trading galleys at the quay, sailors unloading, rats running along the mooring ropes.<br>`assets/chronicle/cutscenes/black_death/shot_1.webp` | 1347. Trading galleys reach the ports of the Mediterranean carrying something deadlier than cargo. | godrays, water, lightshafts, dust_heavy, dusthaze |
 | 2 | A medieval street: doors marked with painted crosses, a bell-ringer and a cart collecting the dead.<br>`assets/chronicle/cutscenes/black_death/shot_2.webp` | The plague spreads along every road and river. Doors are marked, and carts collect the dead. | mist, flicker, fever |
-| 3 | A procession of penitents through a town square, banners and smoke, crowds kneeling.<br>`assets/chronicle/cutscenes/black_death/shot_3.webp` | Some see God's punishment. Processions of penitents march from town to town. | smoke, flicker |
+| 3 | A procession of penitents through a town square, banners and smoke, crowds kneeling.<br>`assets/chronicle/cutscenes/black_death/shot_3.webp` | Some see God's punishment. Processions of penitents march from town to town. | smoke, flicker, dust, dusthaze |
 | 4 | A churchyard at night, lit by candles, rows of shrouded bodies beside a long open trench.<br>`assets/chronicle/cutscenes/black_death/shot_4.webp` | Churchyards overflow. In some towns, half the people are gone. | flicker, mist, souls, firelight, ghost |
 | 5 | An abandoned village in winter fog: empty fields, a silent church, smoke from no chimneys.<br>`assets/chronicle/cutscenes/black_death/shot_5.webp` | In four years perhaps a third of Europe dies, and the world that follows is a different one. | snow, mist, grief |
 
