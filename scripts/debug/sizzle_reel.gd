@@ -42,7 +42,23 @@ func _ready() -> void:
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--reel-end="):
 			_end = float(a.substr(11))
+		elif a.begins_with("--end-text="):
+			_end_text = a.substr(11)
 	_start.call_deferred()
+
+## The end card's last line, spaced out letter by letter (`--end-text=`,
+## e.g. GAMEPLAY for a demo thumbnail).
+var _end_text := "COMING SOON"
+
+## "COMING SOON" -> "C O M I N G   S O O N".
+func _spaced(t: String) -> String:
+	var words: PackedStringArray = []
+	for w in t.split(" ", false):
+		var letters: PackedStringArray = []
+		for i in w.length():
+			letters.append(w[i])
+		words.append(" ".join(letters))
+	return "   ".join(words)
 
 func _start() -> void:
 	# The track is muxed afterwards. While Movie Maker records, audio goes only
@@ -829,7 +845,7 @@ func _build_timeline() -> void:
 		stage.impact.shower(GOLD, 160)
 		stage.shake(12.0))
 	at(59.3, func() -> void: _caption("Technically, he can't hit rock bottom. He lives below it.", "whisper", 2.6, Color("#d9c8ff"), 560))
-	_cap(61.0, "C O M I N G   S O O N", "slam", 2.4, GOLD, 640, 30)
+	_cap(61.0, _spaced(_end_text), "slam", 2.4, GOLD, 640, 30)
 	at(63.2, func() -> void: _fade_black(1.0, 1.8))
 
 func _strip_of(ty: String, rows: int) -> Array:
