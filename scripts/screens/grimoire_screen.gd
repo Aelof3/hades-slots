@@ -214,6 +214,7 @@ func _card(art: Variant, name: String, name_color: Color, tags: String, desc: St
 	nl.add_theme_constant_override("outline_size", 5)
 	nl.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
 	nl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	UI.use_display(nl)
 	UI.keep_words(nl)
 	nl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	head.add_child(nl)

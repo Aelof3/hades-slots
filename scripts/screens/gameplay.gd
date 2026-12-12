@@ -228,6 +228,7 @@ func _build_info_panel() -> void:
 	_info.custom_minimum_size = Vector2(SIDE_W - 20, 0)
 	v.add_child(_info)
 	_round_title = UI.label("", 14, UI.GOLD, true)
+	_round_title.add_theme_font_size_override("font_size", UI.fs_cap(14, 1.2))
 	_round_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_round_title.add_theme_constant_override("outline_size", 5)
 	_round_title.add_theme_color_override("font_outline_color", Color(0.04, 0.01, 0.08, 0.95))
@@ -253,6 +254,9 @@ func _build_info_panel() -> void:
 ## A compact one-line tag (condition / objective), full text on hover.
 func _tag(text: String, tip: String, color: Color) -> Control:
 	var l := UI.rich("[center][color=%s]%s[/color][/center]" % [color.to_html(false), text], 14)
+	# The sidebar is a fixed column: its lines grow only so far with the text size.
+	for k in ["normal_font_size", "bold_font_size", "italics_font_size"]:
+		l.add_theme_font_size_override(k, UI.fs_cap(14, 1.2))
 	l.custom_minimum_size = Vector2(SIDE_W - 20, 0)
 	_tip(l, tip)
 	return l
@@ -296,6 +300,7 @@ func _build_score_panel() -> void:
 	head.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	head.custom_minimum_size = Vector2(178, 32)
 	v.add_child(head)
+	_verdict_head = head
 	var row := UI.hbox(2)
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
 	_souls_gauge = VerdictGauge.new().setup("SOULS", UI.CYAN, null, UI.stex("hud/souls_counter"))
@@ -345,7 +350,7 @@ func _build_buttons() -> void:
 	_spin_btn = Button.new()
 	_spin_btn.text = "SPIN"
 	ControlFeedback.attach(_spin_btn)
-	_spin_btn.add_theme_font_override("font", UI.title_font())
+	UI.use_display(_spin_btn)
 	_spin_btn.add_theme_font_size_override("font_size", UI.fs_cap(30))
 	_spin_btn.add_theme_stylebox_override("normal", UI.sbox("hud/spin_normal"))
 	_spin_btn.add_theme_stylebox_override("hover", UI.sbox("hud/spin_hover"))
@@ -625,6 +630,7 @@ func _collect_interrupts(round: RoundState) -> bool:
 	return crossed > round.cards_given
 
 var _stack_queued := false
+var _verdict_head: Control
 
 func _queue_stack() -> void:
 	if not _stack_queued:
@@ -651,6 +657,12 @@ func _stack_side() -> void:
 	# makes the column crowded.
 	var room := _agency_panel.position.y - 8.0 - vy
 	_breakdown.custom_minimum_size.y = 96.0
+	# Too tight even without the score log (a tall round panel at large
+	# text): the decorative heading goes first, so the gauges and total fit.
+	if _verdict_head != null:
+		_verdict_head.visible = true
+		if _verdict_panel.get_combined_minimum_size().y - 96.0 > room:
+			_verdict_head.visible = false
 	var rest := _verdict_panel.get_combined_minimum_size().y - 96.0
 	# Whole lines only (no half-cut line peeking out), hidden if none fit.
 	var lh := float(UI.fs(14)) * 1.35

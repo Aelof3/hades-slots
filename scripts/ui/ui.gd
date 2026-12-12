@@ -36,6 +36,30 @@ static func _variant(path: String, weight: int) -> Font:
 	f.variation_opentype = {TextServerManager.get_primary_interface().name_to_tag("wght"): weight}
 	return f
 
+static var _display: Font = null
+
+## The carved underworld display font (tools/bake_underworld_font.gd): neutral
+## shaded metal glyphs that take each label's font colour; capitals, digits
+## and small-capital lowercase, other characters from Cinzel.
+static func display_font() -> Font:
+	if _display == null:
+		var src: FontFile = load("res://assets/fonts/underworld_font.fnt")
+		if src == null:
+			return title_font()
+		var f: FontFile = src.duplicate()
+		f.fixed_size_scale_mode = TextServer.FIXED_SIZE_SCALE_ENABLED
+		f.generate_mipmaps = true
+		f.fallbacks = [title_font()]
+		_display = f
+	return _display
+
+## Puts a Label / Button in the display font: smooth scaling (the project
+## default filter is nearest) and no outline (the glyphs carry their own).
+static func use_display(c: Control) -> void:
+	c.add_theme_font_override("font", display_font())
+	c.add_theme_constant_override("outline_size", 0)
+	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+
 static func title_font() -> Font:
 	if _title_font == null:
 		_title_font = _variant("res://assets/fonts/Cinzel.ttf", 600)
@@ -257,8 +281,7 @@ static func banner(text: String, size: int = 20, color: Color = GOLD) -> PanelCo
 	p.add_theme_stylebox_override("panel", skin("banner"))
 	var l := label(text, size, color, true)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_color_override("font_outline_color", Color("#0a0614"))
-	l.add_theme_constant_override("outline_size", 5)
+	use_display(l)
 	p.add_child(l)
 	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	return p
@@ -850,8 +873,7 @@ static func title_logo(width: float) -> TextureRect:
 ## Heading text in engraved capitals with a dark outline.
 static func heading(text: String, size: int, color: Color = GOLD) -> Label:
 	var l := label(text.to_upper(), size, color, true)
-	l.add_theme_constant_override("outline_size", maxi(4, size / 4))
-	l.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
+	use_display(l)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return l

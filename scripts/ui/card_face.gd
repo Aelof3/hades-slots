@@ -77,7 +77,8 @@ func _draw() -> void:
 		var scale := maxf(area.size.x / ps.x, area.size.y / ps.y)
 		var src_size := area.size / scale
 		var src := Rect2((ps - src_size) * 0.5, src_size)
-		draw_texture_rect_region(_pattern, area, src)
+		# The pattern art is dark (~30% bright): lift it so its motifs read.
+		draw_texture_rect_region(_pattern, area, src, Color(1.75, 1.7, 1.85))
 	# Border: top band, stretched middle band, bottom band.
 	var top := bh * TOP_BAND
 	var bottom := bh * BOTTOM_BAND
