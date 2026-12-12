@@ -58,8 +58,15 @@ func setup(args: Dictionary) -> void:
 	if Persist.is_unlocked("cosmetic_gold_crown"):
 		_check("Gilded Crown cosmetic", "cosmetic_gold_crown")
 	# Key bindings need a keyboard (not on phones and tablets).
-	if OS.has_feature("mobile"):
-		return
+	if not OS.has_feature("mobile"):
+		_controls()
+	# Everything back to how the game ships (last, on every platform).
+	_h("Defaults")
+	var rd := UI.button("Reset to defaults", _confirm_defaults, 240)
+	rd.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	body.add_child(rd)
+
+func _controls() -> void:
 	_h("Controls")
 	body.add_child(UI.label("Select an action, then press the new key. Escape cancels.", 13, UI.DIM))
 	for action: String in Prefs.ACTION_ORDER:
@@ -74,6 +81,42 @@ func setup(args: Dictionary) -> void:
 	body.add_child(UI.button("Reset controls", func() -> void:
 		Prefs.reset_bindings()
 		_relabel(), 200))
+
+## Settings that are progress or bookkeeping, not preferences: kept.
+const KEEP := ["slot", "first_launch_done", "tutorial_done", "test_slot_made"]
+
+func _confirm_defaults() -> void:
+	var layer := Control.new()
+	layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(layer)
+	layer.add_child(UI.dim_overlay())
+	var v := UI.vbox(10)
+	v.add_child(UI.label("Reset every setting?", 22, UI.GOLD, true))
+	var t := UI.label("Sound, display, accessibility, presentation and controls go back to their defaults. Your Threads of Fate are not touched.", 15)
+	t.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	t.custom_minimum_size.x = 460
+	v.add_child(t)
+	var h := UI.hbox(10)
+	var keep := UI.button("Keep them", func() -> void: layer.queue_free(), 180)
+	h.add_child(keep)
+	h.add_child(UI.button("Reset", func() -> void:
+		var kept := {}
+		for k: String in KEEP:
+			if Persist.settings.has(k):
+				kept[k] = Persist.settings[k]
+		Persist.settings = Persist.DEFAULT_SETTINGS.duplicate(true)
+		if OS.has_feature("mobile"):
+			Persist.settings["text_scale"] = 1.4
+		for k: String in kept:
+			Persist.settings[k] = kept[k]
+		Persist.save_settings()
+		Prefs.apply_all()
+		Sfx.play("ui")
+		main.show_screen("settings", {"back": back_target})
+		main.show_toast("Settings restored to their defaults."), 180))
+	v.add_child(h)
+	UI.center_in(layer, UI.skinned(v, "modal_frame"))
+	keep.grab_focus.call_deferred()
 
 ## Plays the chosen reel sound like a short spin: whir, ticks, then a clunk.
 func _preview_reel() -> void:

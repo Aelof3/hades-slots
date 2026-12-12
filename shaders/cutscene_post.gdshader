@@ -6,6 +6,7 @@ shader_type canvas_item;
 //   heat       rising heat-haze ripples (fires, eruptions)
 //   caustics   underwater wobble and dancing light
 //   lens_rain  drops on the lens that refract and slide down
+//   rainfall   slanted rain streaks in three depths, refracting the picture
 //   shock      an expanding shockwave ring (shock_t = when, shock_c = where)
 //   firelight  warm, irregular firelight flicker
 //   smoke      smoke creeping in: blurred, darkened edges
@@ -22,6 +23,7 @@ uniform float fade = 1.0;
 uniform float heat = 0.0;
 uniform float caustics = 0.0;
 uniform float lens_rain = 0.0;
+uniform float rainfall = 0.0;
 uniform float shock = 0.0;
 uniform float shock_t = -100.0;
 uniform vec2 shock_c = vec2(0.5, 0.45);
@@ -90,6 +92,29 @@ void fragment() {
 			hi += (1.0 - smoothstep(0.0, rad * 0.25, length(q - vec2(-rad * 0.35, -rad * 0.4)))) * present * 0.18 * lens_rain;
 		}
 	}
+	float streaks = 0.0;   // rain streak light
+	if (rainfall > 0.0) {
+		// Three layers (far, mid, near): thin slanted streaks falling at
+		// different speeds; each cell may hold one streak at its own x.
+		for (int layer = 0; layer < 3; layer++) {
+			float fl = float(layer);
+			float cols = 150.0 - fl * 40.0;
+			float rows = 9.0 - fl * 2.0;
+			float speed = 7.0 + fl * 3.0;
+			float slant = 0.16 + fl * 0.03;
+			vec2 st = vec2((lu.x + lu.y * slant) * cols, lu.y * rows - t * speed);
+			vec2 id = floor(st);
+			vec2 f = fract(st);
+			float h = hash(id + vec2(fl * 31.0, 0.0));
+			float on = step(0.55, h);
+			float cx = 0.2 + 0.6 * hash(id + vec2(7.0, fl));
+			float w = 0.07 + fl * 0.05;
+			float line = (1.0 - smoothstep(0.0, w, abs(f.x - cx))) * smoothstep(0.0, 0.25, f.y) * (1.0 - smoothstep(0.45 + 0.3 * h, 1.0, f.y)) * on;
+			streaks += line * (0.32 + fl * 0.22);
+			off += vec2(line * 0.0006 * (1.0 + fl), 0.0);
+		}
+		streaks *= rainfall;
+	}
 	if (shock > 0.0) {
 		float age = clock - shock_t;
 		if (age >= 0.0 && age < 1.4) {
@@ -151,6 +176,11 @@ void fragment() {
 		col *= 1.0 - fever * edge * (0.3 + 0.25 * pulse);
 	}
 	col += hi * vec3(0.85, 0.95, 1.0);
+	if (rainfall > 0.0) {
+		// Wet, cool air, with the streaks catching a little light.
+		col = mix(col, col * vec3(0.9, 0.95, 1.06), 0.3 * rainfall);
+		col += streaks * vec3(0.55, 0.6, 0.72) * 0.175;
+	}
 	col *= 1.0 - rim * 0.2;
 	if (grief > 0.0) {
 		float l = dot(col, vec3(0.299, 0.587, 0.114));
