@@ -15,9 +15,9 @@ dest_files=["res://.godot/imported/abyss_02.png-d676e7f3d70451b314c8f305ded7e1a0
 
 [params]
 
-compress/mode=0
+compress/mode=1
 compress/high_quality=false
-compress/lossy_quality=0.7
+compress/lossy_quality=0.9
 compress/uastc_level=0
 compress/rdo_quality_loss=0.0
 compress/hdr_compression=1
