@@ -173,6 +173,14 @@ func _run() -> void:
 		print("TOUCHDBG back again: now on %s" % main.current_name)
 		get_tree().quit()
 		return
+	if OS.get_cmdline_user_args().has("--toll"):
+		main.show_screen("cutscene", {"chapter": "troy", "then": "chronicle"})
+		await wait(0.5)
+		main.current.call("_to_toll")
+		await wait(8.0)
+		await snap("toll_embers")
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--burnseq"):
 		# Troy shot 1 settling, then a dense run of frames across 1 -> 2.
 		main.show_screen("cutscene", {"chapter": "troy", "then": "chronicle"})

@@ -270,6 +270,12 @@ func _make_shot(n: int, got: Array) -> Dictionary:
 	# The shot's atmosphere lives inside its own render.
 	var fx := CutsceneFX.new()
 	fx.ray_picture = img   # sunbeams follow the sun through crop and Ken Burns
+	var slide: Dictionary = _slides[_i]
+	if slide.has("focus"):
+		# One point [u, v], or several [[u, v], ...] (each wave picks one).
+		var fc: Array = slide["focus"]
+		fx.focus_points = fc if fc[0] is Array else [fc]
+	fx.fires = slide.get("fires", [])
 	holder.add_child(fx)
 	fx.size = vs
 	fx.setup(_slides[_i].get("fx", []), hash(_chapter) + n, holder, got[0])
@@ -457,13 +463,20 @@ func _process(delta: float) -> void:
 		_ember_t += delta
 		_embers.queue_redraw()
 
+static func _hash(n: int, salt: float) -> float:
+	var v := sin(float(n) * 127.1 + salt * 311.7) * 43758.5453
+	return v - floorf(v)
+
 func _draw_embers() -> void:
 	var vs := get_viewport_rect().size
 	for k in 70:
-		var h1 := fmod(float(k) * 0.618 + 0.13, 1.0)
-		var h2 := fmod(float(k) * 0.414 + 0.71, 1.0)
-		var life := fmod(_ember_t * (0.05 + 0.06 * h2) + h1, 1.0)
-		var p := Vector2(h1 * vs.x + sin(_ember_t * 0.8 + k) * 24.0, vs.y * (1.05 - life * 1.1))
+		# Independent random speed, timing and size per ember, and a new
+		# column every time it rises again (no shared sequence, no stripes).
+		var h2 := _hash(k, 1.7)
+		var cyc := _ember_t * (0.05 + 0.06 * h2) + _hash(k, 9.3)
+		var life := fmod(cyc, 1.0)
+		var x := _hash(k * 31 + int(floorf(cyc)), 4.1)
+		var p := Vector2(x * vs.x + sin(_ember_t * (0.5 + 0.6 * _hash(k, 2.2)) + k) * 24.0, vs.y * (1.05 - life * 1.1))
 		var a := sin(PI * life) * clampf(_ember_t * 0.6, 0.0, 1.0)
 		SoulArt.glow(_embers, p, 6.0 + 6.0 * h2, Color(1.0, 0.55 + 0.3 * h2, 0.25, 0.5 * a))
 
