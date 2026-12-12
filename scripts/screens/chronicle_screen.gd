@@ -148,7 +148,7 @@ func _show_detail() -> void:
 	_detail.add_child(kl)
 	if Chronicle.is_cleared(Persist.profile, _selected):
 		_detail.add_child(UI.label("Cleared. Best salvation: %d souls." % Chronicle.best(Persist.profile, _selected), 14, Color("#8be38b"), true))
-	var h: BoxContainer = UI.vbox(8) if Touch.enabled else UI.hbox(10)
+	var h: BoxContainer = (UI.vbox(8) as BoxContainer) if Touch.enabled else (UI.hbox(10) as BoxContainer)
 	var begin := UI.button("Begin this chapter" if not Chronicle.is_cleared(Persist.profile, _selected) else "Replay this chapter", _start.bind(false), 260)
 	begin.icon = UI.ui_tex("btn_play")
 	begin.add_theme_stylebox_override("normal", UI.skin("btn_danger"))

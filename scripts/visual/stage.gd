@@ -245,6 +245,7 @@ func cast(kind: String, target: Vector2, color: Color, hand: int = 2, duration: 
 		hand = 0 if target.x < DESIGN.x * 0.5 else 1
 	hades.gesture(hand, color)
 	hand_fx.flare(hand, color, 1.0, duration)
+	Sfx.play("spell_" + kind, randf_range(0.93, 1.07))
 	var hands: Array = [true, false] if hand < 0 else [hand == 0]
 	for left: bool in hands:
 		spells.cast(kind, hand_fx.crest(left), target, color, duration)

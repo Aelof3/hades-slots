@@ -35,6 +35,37 @@ MAP = {
     "flip":      (["dice-shake-1.ogg", "dice-shake-2.ogg"], None),
     "laugh":     (["Evil Laugh.wav"], 3.0),
     "combo":     (["Something Mysterious Unlock.wav"], 2.5),
+    # Holds latch a wheel; releasing clicks it free; refusals clank.
+    "hold":      (["metalLatch.ogg"], None),
+    "release":   (["metalClick.ogg"], None),
+    "deny":      (["Signal Negative Metal Fence A.wav", "Signal Negative Metal Fence B.wav"], 0.8),
+    "chains":    (["Heavy Chains 001.wav", "Heavy Chains 002.wav"], 1.4),
+    "nudge":     (["Medium Lever.wav", "Gun Gear Click.wav"], 0.6),
+    # Tile mechanics (gameplay._present_tile_effects, the cursed coin).
+    "bomb":      (["Combustion.wav", "Pot Explosion.wav", "Fiery Burst Long Tail A.wav"], 2.0),
+    "plague":    (["Nightshade Curse.wav", "Necrotic Touch.wav"], 2.5),
+    "shatter":   (["Window Break 002.wav", "Soul Shatter.wav"], 1.6),
+    "cursed":    (["Dread Wave.wav", "Horrify.wav"], 2.5),
+    "hourglass": (["Wind Up A.wav", "Wind Up B.wav", "Steampunk Clockworks A.wav"], 2.2),
+    # Target reached; Overtime chosen.
+    "overtime":  (["Orchestral Stage Complete.wav"], 3.5),
+    "horn":      (["Warhorn B.wav", "Warhorn D.wav"], 3.0),
+    # Hades' spells, one per Stage.cast kind ("spell_<kind>").
+    "spell_bolt":   (["Shadow Bolt Cast A.wav", "Shadow Bolt Cast B.wav", "Shadow Bolt Cast C.wav"], 1.3),
+    "spell_orb":    (["Frozen Echo.wav", "Light Bolt Cast A.wav", "Light Bolt Cast B.wav"], 1.3),
+    "spell_spiral": (["Soul Siphon.wav", "Mistform.wav"], 2.2),
+    "spell_beam":   (["Heavenly Flame.wav", "Moon Beam.wav"], 2.0),
+    "spell_fire":   (["Fire Cast and Tail A.wav", "Fire Cast and Tail B.wav"], 1.8),
+    # Cards, the Forge, menus.
+    "pack":      (["cards-pack-open-1.ogg", "cards-pack-open-2.ogg"], None),
+    "shuffle":   (["card-shuffle.ogg"], 1.2),
+    "anvil":     (["Black Smith Hammer A.wav", "Black Smith Hammer B.wav", "Black Smith Hammer C.wav"], None),
+    "page":      (["bookFlip1.ogg", "bookFlip2.ogg", "bookFlip3.ogg"], None),
+    "equip":     (["Equip Amulet A.wav", "Equip Charm C.wav"], 1.6),
+    "abyss":     (["Abyssal Pulse.wav"], 3.0),
+    "achievement": (["Bells Discover.wav"], 3.0),
+    "gong":      (["Steampunk Mecha Gong A.wav", "Steampunk Mecha Gong B.wav"], 3.5),
+    "whoosh":    (["Whoosh Long Airy A.wav", "Whoosh Long Airy B.wav"], 2.0),
 }
 # Reel-spin sound presets (Settings > Reel sound): a loop that runs while the
 # wheels turn ("reel_<preset>", played looping) and an optional per-tile tick.
@@ -63,6 +94,11 @@ def convert(src, dst, limit=None, q="4"):
     cmd += ["-c:a", "libvorbis", "-q:a", q, dst]
     subprocess.run(cmd, check=True)
 
+# `import_audio.py name ...` converts only those sounds (others stay untouched).
+ONLY = sys.argv[1:]
+if ONLY:
+    MAP = {k: v for k, v in MAP.items() if k in ONLY}
+    REEL = {}
 os.makedirs(os.path.join(DST, "sfx"), exist_ok=True)
 os.makedirs(os.path.join(DST, "music"), exist_ok=True)
 for name, (files, limit) in MAP.items():

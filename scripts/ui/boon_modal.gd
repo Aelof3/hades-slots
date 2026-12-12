@@ -199,7 +199,7 @@ func open(p_run: RunState) -> void:
 	UI.center_in(self, v)
 	if not _cards.is_empty():
 		_cards[0].grab_focus.call_deferred()
-	Sfx.play("card")
+	Sfx.play("pack")
 
 func _pick(i: int) -> void:
 	if _picker != null or _choosing or i >= run.boon_offer.size():

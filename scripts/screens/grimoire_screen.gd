@@ -142,6 +142,8 @@ func _chapter_button(id: String, text: String, icon: String) -> Button:
 
 ## Shows a chapter (or the single page when there are no chapters).
 func _open(id: String) -> void:
+	if _chapter != "" and _chapter != id:
+		Sfx.play("page", randf_range(0.95, 1.1))
 	_chapter = id
 	for k: String in _index_btns:
 		(_index_btns[k] as Button).set_pressed_no_signal(k == id)

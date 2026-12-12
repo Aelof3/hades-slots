@@ -219,6 +219,7 @@ func _next() -> void:
 	if _i > 0:
 		var dur := DISSOLVE * (0.5 if _calm() else 1.0)
 		_burn_end = Time.get_ticks_msec() + int(dur * 1000.0)
+		Sfx.play("whoosh", randf_range(0.9, 1.05))
 		var tw := view.create_tween()
 		tw.tween_method(func(v: float) -> void: m.set_shader_parameter("progress", v), 0.0, 1.0, dur)
 		tw.tween_callback(_drop_covered.bind(shot))

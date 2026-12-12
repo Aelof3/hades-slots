@@ -48,7 +48,7 @@ func setup(_args: Dictionary) -> void:
 	head.add_child(sp)
 	_reroll_btn = UI.button("Reroll", func() -> void:
 		if Game.reroll_shop():
-			Sfx.play("card")
+			Sfx.play("shuffle")
 		_refresh(), 0)
 	head.add_child(_reroll_btn)
 	head.add_child(UI.button("Inspect", func() -> void:
@@ -334,6 +334,7 @@ func _finish_buy(i: int, targets: Dictionary) -> void:
 		main.show_toast(err)
 	else:
 		Sfx.play("coin")
+		Sfx.play("anvil", randf_range(0.95, 1.05))
 		if _tut_step() == tut_buy_step():
 			Game.run.charges["tut_step"] = tut_buy_step() + 1
 			_coach_show.call_deferred()
@@ -386,7 +387,7 @@ func _take_relic(i: int) -> void:
 	if err != "":
 		main.show_toast(err)
 	elif i >= 0:
-		Sfx.play("jackpot", 0.8)
+		Sfx.play("abyss")
 		main.show_toast("The Abyss marks you. Its curse lands on your wheels.")
 	if _relic_layer != null:
 		_relic_layer.queue_free()

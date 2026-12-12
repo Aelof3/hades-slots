@@ -67,8 +67,8 @@ static func _load_display(path: String) -> Font:
 ## Text at 22 px and under gets the small bake (crisp, solid strokes); call
 ## it after setting the font size.
 static func use_display(c: Control) -> void:
-	var fs := c.get_theme_font_size("font_size") if c.has_theme_font_size_override("font_size") else 0
-	c.add_theme_font_override("font", display_font(fs > 0 and fs <= 22))
+	var px := c.get_theme_font_size("font_size") if c.has_theme_font_size_override("font_size") else 0
+	c.add_theme_font_override("font", display_font(px > 0 and px <= 22))
 	c.add_theme_constant_override("outline_size", 0)
 	c.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 

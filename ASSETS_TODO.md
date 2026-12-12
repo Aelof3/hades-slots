@@ -145,13 +145,13 @@ These are currently drawn in code (`ReelView._draw_tile_state`). Painted overlay
 
 These currently reuse existing sounds. Put them in `assets/audio/sfx/` as `<name>_<n>.ogg` (several variants are picked at random). The importer is `tools/import_audio.py`.
 
-- [ ] **Soul Bomb explosion**: `bomb`. *(uses the slam boom)*
-- [ ] **Plague spreading**: `plague`. *(uses the Tartarus sound)*
-- [ ] **Cracked tile shattering, glass**: `shatter`. *(uses the reel stop)*
-- [ ] **Chains rattle**, when a hold is refused: `chains`. *(uses the UI click)*
-- [ ] **Cursed coin dropping onto a wheel**: `cursed`. *(uses the laugh)*
-- [ ] **Hourglass turning**: `hourglass`. *(uses the refund sound)*
-- [ ] **Overtime sting**, when the target is reached: `overtime`.
+- [x] **Soul Bomb explosion**: `bomb`.
+- [x] **Plague spreading**: `plague`.
+- [x] **Cracked tile shattering, glass**: `shatter`.
+- [x] **Chains rattle**, when a hold is refused: `chains`.
+- [x] **Cursed coin dropping onto a wheel**: `cursed`.
+- [x] **Hourglass turning**: `hourglass`.
+- [x] **Overtime sting**, when the target is reached: `overtime`.
 
 ---
 

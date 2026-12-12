@@ -297,4 +297,3 @@ func _first_focusable(n: Node) -> Control:
 		if deeper != null:
 			return deeper
 	return null
-

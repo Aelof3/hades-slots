@@ -479,24 +479,26 @@ func _toggle_hold(i: int) -> void:
 		return
 	if held.has(i):
 		held.erase(i)
-		Sfx.play("commit", 0.8)
+		Sfx.play("release")
 	elif not SpinResolver.can_hold_yet(run()):
 		main.show_toast("Spin first: a hold keeps a wheel from your last spin.")
-		Sfx.play("ui", 0.6)
+		Sfx.play("deny")
 		return
 	elif SpinResolver.chained_wheels(run()).has(i):
 		main.show_toast("Chains of Tartarus bind that wheel: it cannot be held.")
-		Sfx.play("ui", 0.6)
+		Sfx.play("chains")
 		return
 	else:
 		if held.size() >= SpinResolver.holds_left(run()):
 			main.show_toast("No holds left this round." if SpinResolver.holds_left(run()) == 0 else "You can hold %d wheel(s) this round." % SpinResolver.holds_left(run()))
+			Sfx.play("deny")
 			return
 		if held.size() + 1 >= rs().wheels.size():
 			main.show_toast("At least one wheel must spin.")
+			Sfx.play("deny")
 			return
 		held.append(i)
-		Sfx.play("commit", 1.2)
+		Sfx.play("hold")
 		stage.reel_impact(i, UI.CYAN, false)
 		var r := stage.reels[i]
 		stage.cast("orb", r.position + r.size * 0.5, UI.CYAN, 2, 0.4)
@@ -840,9 +842,14 @@ func _clear_overlay() -> void:
 	_overlay = null
 	_refresh_buttons()
 
+var _gonged: RoundState = null   # the round whose briefing already rang the gong
+
 func _show_briefing() -> void:
 	stage.hades.rest()
 	Sfx.track(Sfx.run_track(Game.run))
+	if _gonged != rs():
+		_gonged = rs()
+		Sfx.play("gong", randf_range(0.95, 1.05))
 	_outcome_played = ""
 	held.clear()
 	stage.lines.clear()
@@ -1337,7 +1344,7 @@ func _do_nudge(i: int, dir: int) -> void:
 	var n := reel.tiles.size()
 	var from := reel.offset
 	var to := from + float(dir)
-	Sfx.play("tick", 1.3)
+	Sfx.play("nudge", randf_range(0.95, 1.1))
 	tw.tween_property(reel, "offset", to, T(0.28)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await tw.finished
 	reel.set_index(target if n > 0 else 0)
@@ -1424,6 +1431,7 @@ func _do_wager() -> void:
 		_resync_reels()
 		stage.reel_impact(cw, Color("#8fe07a"), true)
 		stage.impact.caption("A CURSED COIN FALLS", stage.machine_center() - Vector2(0, 110), Color("#8fe07a"), true)
+		Sfx.play("cursed")
 		Sfx.play("laugh", 1.2)
 		await _wait(0.5)
 	stage.cam_reset(0.7)
@@ -1501,6 +1509,7 @@ func _do_collect() -> bool:
 ## may keep judging for an Overkill bonus or close it.
 func _announce_overtime() -> void:
 	stage.slam(2, [])
+	Sfx.play("overtime")
 	stage.impact.caption("TARGET REACHED", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
 
 ## Asks whether to close the won round now or keep spinning in Overtime.
@@ -1527,6 +1536,7 @@ func _ask_overtime() -> void:
 	h.add_child(UI.button("Keep spinning", func() -> void:
 		_clear_overlay()
 		stage.impact.caption("OVERTIME", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
+		Sfx.play("horn")
 		_spin_btn.grab_focus.call_deferred(), 250))
 	v.add_child(h)
 	UI.center_in(o, UI.skinned(v, "modal_frame"))
@@ -1552,23 +1562,23 @@ func _present_tile_effects(fx: Dictionary, p: Dictionary) -> void:
 		stage.impact.ring_at(at, Color(1, 0.45, 0.1), 90)
 		stage.shake(9.0)
 		stage.cam_kick(0.05, 3.0)
-		Sfx.play("boom", 1.2)
+		Sfx.play("bomb", randf_range(0.95, 1.05))
 		stage.impact.caption("SOUL BOMB!", at - Vector2(0, 50), Color(1, 0.6, 0.2), true)
 		any = true
 	if not (fx.get("infected", []) as Array).is_empty():
 		stage.impact.caption("THE PLAGUE SPREADS", stage.machine_center() - Vector2(0, 90), Color("#8fe07a"), true)
-		Sfx.play("tartarus", 1.3)
+		Sfx.play("plague")
 		any = true
 	for uid2: int in fx.get("shattered", []):
 		var at2: Vector2 = spots.get(uid2, stage.machine_center())
 		stage.impact.burst(at2, Color("#e8dcff"), 1.4)
 		stage.impact.caption("SHATTERED", at2 - Vector2(0, 40), Color("#e8dcff"))
-		Sfx.play("stop", 0.7)
+		Sfx.play("shatter", randf_range(0.95, 1.1))
 		any = true
 	if bool(fx.get("hourglass", false)):
 		stage.impact.caption("THE HOURGLASS TURNS: +1 SPIN", stage.machine_center() - Vector2(0, 130), UI.CYAN, true)
 		stage.cast("spiral", stage.machine_center(), UI.CYAN, 2, 0.8)
-		Sfx.play("refund")
+		Sfx.play("hourglass")
 		any = true
 	_resync_reels()
 	if any:
