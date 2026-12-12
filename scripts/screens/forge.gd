@@ -168,6 +168,23 @@ func _process(_delta: float) -> void:
 	if _guide_on and _guide != null:
 		_guide.queue_redraw()
 
+## The offer cards all take the tallest card's height once they have fitted
+## their text (each grows to fit on its own, which left the row ragged).
+func _equalize_cards() -> void:
+	for k in 6:
+		if not is_inside_tree():
+			return
+		await get_tree().process_frame
+	if not is_inside_tree():
+		return
+	var tallest := 0.0
+	for c: Variant in _cards:
+		if is_instance_valid(c):
+			tallest = maxf(tallest, (c as Control).size.y)
+	for c: Variant in _cards:
+		if is_instance_valid(c):
+			(c as Control).custom_minimum_size.y = tallest
+
 func _scroll_panel(content: Control, sz: Vector2) -> PanelContainer:
 	var sc := ScrollContainer.new()
 	sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -233,6 +250,7 @@ func _refresh() -> void:
 			col.add_child(hl)
 		_offers_row.add_child(col)
 	_update_guide(run, offers)
+	_equalize_cards()
 	var rl := RunFlow.reroll_limit(run) - int(run.shop.get("rerolls", 0))
 	# Rerolls come from the Loaded Dice unlock in the Underworld.
 	_reroll_btn.visible = RunFlow.reroll_limit(run) > 0

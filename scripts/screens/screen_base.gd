@@ -80,8 +80,7 @@ func plate_button(b: Button, piece: String, size: int) -> void:
 	b.add_theme_color_override("font_color", Color("#e8dcff"))
 	b.add_theme_color_override("font_hover_color", Color.WHITE)
 	b.add_theme_color_override("font_focus_color", Color.WHITE)
-	b.add_theme_constant_override("outline_size", 5)
-	b.add_theme_color_override("font_outline_color", Color(0.05, 0.01, 0.09, 0.95))
+	UI.use_display(b)
 
 ## A menu window: the shared chrome plus one scrolling panel (`body`) of the
 ## given width filling the rest of the canvas.

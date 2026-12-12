@@ -73,6 +73,7 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 	v.add_child(ic)
 	v.set_meta("icon", ic)
 	var nm := UI.label(String(def["name"]).to_upper(), 16 if compact else 18, Color("#f0e6ff"), true)
+	UI.use_display(nm)
 	nm.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	nm.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	v.add_child(nm)

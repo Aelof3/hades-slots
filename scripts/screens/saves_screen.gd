@@ -14,8 +14,12 @@ func _fill_page(_id: String) -> void:
 	_page_title.text = "THREADS OF FATE"
 	var cur := Persist.current_slot()
 	var head := UI.label("Following: %s" % Persist.profile.get("name", Persist.default_name(cur)), 17, UI.GOLD, true)
-	UI.fit_width(head, 260.0)
-	UI.fit_width(_page_title, 380.0)
+	UI.fit_width(head, 230.0)
+	# Never wider than its slot (long thread names shrink into it).
+	head.clip_text = true
+	head.custom_minimum_size.x = 230.0
+	head.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	UI.fit_width(_page_title, 340.0)
 	_filters.add_child(head)
 	_grid.columns = Persist.SLOTS
 	_grid.add_theme_constant_override("h_separation", 10)
