@@ -36,6 +36,9 @@ const STONE := Color("#3b2a5c")
 const STONE_HI := Color("#7d5fb4")
 const STONE_LO := Color("#140b24")
 
+var _frame_layer: Control
+var _frame_pulse := -1.0
+
 func setup(p_dest: String) -> void:
 	dest = p_dest
 	mouse_filter = Control.MOUSE_FILTER_PASS
@@ -49,6 +52,16 @@ func setup(p_dest: String) -> void:
 	_tex = UI.tex("res://assets/scene/portal_%s.png" % dest)
 	_banner = UI.sbox("hud/%s_nameplate" % dest)
 	_plaque = UI.skin("field")
+	# The stone frame and nameplate are static: drawn on their own layer
+	# (above the scene, under the labels) and redrawn only while pulsing.
+	_frame_layer = Control.new()
+	_frame_layer.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_frame_layer.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	_frame_layer.draw.connect(func() -> void:
+		var fl := pulse if not bool(Persist.settings.get("reduced_flashes", false)) else pulse * 0.3
+		_draw_frame(_frame_layer, ACCENT[dest], fl)
+		_frame_layer.draw_style_box(_banner, Rect2(Vector2(2, 0), Vector2(size.x - 4, 36))))
+	add_child(_frame_layer)
 	# The nameplate carries the destination emblems at both ends.
 	_name_label = UI.label(dest.to_upper(), 15, UI.DEST_COLORS[dest], true)
 	_name_label.clip_text = true
@@ -77,6 +90,8 @@ func _layout() -> void:
 	if caption == "-":
 		_name_label.size.x = size.x - inner * 2
 	_arch = _arch_points(_scene)
+	if _frame_layer != null:
+		_frame_layer.queue_redraw()
 	if _tex == null:
 		return
 	var ts := Vector2(_tex.get_size())
@@ -202,6 +217,7 @@ func _process(delta: float) -> void:
 			"ember": p += Vector2(sin(_t * 3.0 + float(f["ph"])) * 10.0, -30.0 * s) * delta * sp
 			"smoke": p += Vector2(4.0, -8.0 * s) * delta * sp
 		f["p"] = p
+		f["in"] = _inside(p)
 		var out := p.y < r.position.y - 6 or p.x > r.end.x + 70 or p.y > r.end.y + 8
 		if String(f["k"]) == "lily" or String(f["k"]) == "wisp":
 			out = false
@@ -221,9 +237,13 @@ func _process(delta: float) -> void:
 				v = v.lerp(Vector2(18.0, 120.0), delta * 1.4)
 		a["v"] = v
 		a["p"] = (a["p"] as Vector2) + v * delta
+		a["in"] = _inside(a["p"])
 		if float(a["age"]) < float(a["life"]):
 			keep.append(a)
 	_arrivals = keep
+	if pulse != _frame_pulse:
+		_frame_pulse = pulse
+		_frame_layer.queue_redraw()
 	queue_redraw()
 
 func _arch_points(r: Rect2) -> PackedVector2Array:
@@ -268,13 +288,11 @@ func _draw() -> void:
 		var alpha := clampf(age * 4.0, 0.0, 1.0) * clampf((life - age) / 0.8, 0.0, 1.0)
 		var c: Color = {"elysium": Color("#fff4cc"), "asphodel": Color("#e6dcff"), "tartarus": Color("#ff9a80").lerp(Color("#ff3a20"), clampf(age / life, 0, 1))}[dest]
 		var sz := 5.0 * (1.0 - 0.45 * age / life) if dest != "tartarus" else 5.0
-		if _inside(a["p"]):
+		if a.get("in", false):
 			SoulArt.draw_soul(self, a["p"], a["v"], sz, c, _t * 1.3 + float(a["ph"]), alpha)
 	if pl > 0.0:
 		draw_colored_polygon(_arch, Color(accent, pl * 0.22))
-	_draw_frame(accent, pl)
-	# Header banner (UI sheet) carrying icon, name and count.
-	draw_style_box(_banner, Rect2(Vector2(2, 0), Vector2(size.x - 4, 36)))
+	# The frame and header banner live on _frame_layer.
 
 func _draw_elysium(pl: float) -> void:
 	# God-rays fanning down from the temple.
@@ -298,12 +316,12 @@ func _draw_elysium(pl: float) -> void:
 	# Glows first, then hard specks and petals, so each pass batches.
 	for f: Dictionary in _fx:
 		var p: Vector2 = f["p"]
-		if f["k"] == "mote" and _inside(p):
+		if f["k"] == "mote" and bool(f.get("in", false)):
 			var tw := 0.5 + 0.5 * sin(_t * 3.0 + float(f["ph"]))
 			SoulArt.glow(self, p, 4.0 * float(f["s"]) + 2.0, Color(1, 0.86, 0.45, 0.35 + 0.4 * tw))
 	for f: Dictionary in _fx:
 		var p: Vector2 = f["p"]
-		if not _inside(p):
+		if not bool(f.get("in", false)):
 			continue
 		var tw := 0.5 + 0.5 * sin(_t * 3.0 + float(f["ph"]))
 		if f["k"] == "mote":
@@ -323,14 +341,14 @@ func _draw_asphodel(pl: float) -> void:
 				var r := Rect2(p - Vector2(w, 12), Vector2(w * 2, 24))
 				draw_texture_rect(SoulArt.glow_tex(), r, false, Color(0.82, 0.74, 1.0, 0.16 + 0.06 * sin(_t + float(f["ph"]))))
 			"lily":
-				if _inside(p):
+				if bool(f.get("in", false)):
 					var tw := pow(0.5 + 0.5 * sin(_t * 1.7 + float(f["ph"]) * 3.0), 3.0)
 					SoulArt.glow(self, p, 4.0 + 5.0 * tw, Color(1.0, 0.8, 1.0, 0.18 + 0.5 * tw + 0.3 * pl))
 			"wisp":
-				if _inside(p):
+				if bool(f.get("in", false)):
 					SoulArt.glow(self, p, 5.0, Color(0.85, 0.85, 1.0, 0.35 + 0.2 * sin(_t * 2 + float(f["ph"]))))
 	for f: Dictionary in _fx:
-		if String(f["k"]) == "wisp" and _inside(f["p"]):
+		if String(f["k"]) == "wisp" and bool(f.get("in", false)):
 			draw_rect(Rect2(f["p"], Vector2(1.5, 1.5)), Color(1, 1, 1, 0.7))
 	# Low ground fog hugging the meadow.
 	var fog := Rect2(Vector2(_scene.position.x, _scene.end.y - 26), Vector2(_scene.size.x, 26))
@@ -343,7 +361,7 @@ func _draw_tartarus(pl: float) -> void:
 	SoulArt.glow(self, base + Vector2(0, -10), 38, Color(1.0, 0.75, 0.3, 0.25 + 0.2 * throb))
 	for f: Dictionary in _fx:
 		var p: Vector2 = f["p"]
-		if not _inside(p):
+		if not bool(f.get("in", false)):
 			continue
 		if f["k"] == "ember":
 			var life := clampf((p.y - _scene.position.y) / _scene.size.y, 0.0, 1.0)
@@ -356,41 +374,41 @@ func _draw_tartarus(pl: float) -> void:
 func _draw_embers() -> void:
 	for f: Dictionary in _fx:
 		var p: Vector2 = f["p"]
-		if f["k"] == "ember" and _inside(p):
+		if f["k"] == "ember" and bool(f.get("in", false)):
 			var life := clampf((p.y - _scene.position.y) / _scene.size.y, 0.0, 1.0)
 			var tw := 0.6 + 0.4 * sin(_t * 9.0 + float(f["ph"]))
 			draw_rect(Rect2(p, Vector2(1.5, 1.5)), Color(1.0, 0.55 + 0.35 * life, 0.2, (0.3 + 0.6 * life) * tw))
 
-func _draw_frame(accent: Color, pl: float) -> void:
+func _draw_frame(ci: CanvasItem, accent: Color, pl: float) -> void:
 	var closed := _arch.duplicate()
 	closed.append(_arch[0])
 	# Thick stone arch band.
-	draw_polyline(closed, STONE_LO, 11)
-	draw_polyline(closed, STONE, 8)
-	draw_polyline(closed, STONE_HI, 2)
+	ci.draw_polyline(closed, STONE_LO, 11)
+	ci.draw_polyline(closed, STONE, 8)
+	ci.draw_polyline(closed, STONE_HI, 2)
 	var inner := PackedVector2Array()
 	var c := _scene.get_center()
 	for p in _arch:
 		inner.append(p + (c - p).normalized() * 4.0)
-	draw_polyline(inner, Color(accent, 0.35 + 0.5 * pl), 1.5)
+	ci.draw_polyline(inner, Color(accent, 0.35 + 0.5 * pl), 1.5)
 	# Pillars with capitals, plinths and spires.
 	for x in [_scene.position.x - 12, _scene.end.x + 1]:
 		var top := _scene.position.y + _scene.size.y * 0.3
-		draw_rect(Rect2(x, top, 11, size.y - top), STONE_LO)
-		draw_rect(Rect2(x + 1, top + 2, 9, size.y - top - 2), STONE)
-		draw_rect(Rect2(x + 2, top + 4, 2, size.y - top - 6), STONE_HI)
-		draw_rect(Rect2(x - 2, top - 4, 15, 6), STONE_HI.darkened(0.2))
-		draw_rect(Rect2(x - 2, size.y - 8, 15, 8), STONE_LO)
-		draw_colored_polygon(PackedVector2Array([Vector2(x - 1, top - 4), Vector2(x + 5.5, top - 26), Vector2(x + 12, top - 4)]), STONE)
-		draw_line(Vector2(x + 5.5, top - 26), Vector2(x + 5.5, top - 4), STONE_HI, 1)
-		SoulArt.glow(self, Vector2(x + 5.5, top - 26), 5 + 4 * pl, Color(accent, 0.5))
+		ci.draw_rect(Rect2(x, top, 11, size.y - top), STONE_LO)
+		ci.draw_rect(Rect2(x + 1, top + 2, 9, size.y - top - 2), STONE)
+		ci.draw_rect(Rect2(x + 2, top + 4, 2, size.y - top - 6), STONE_HI)
+		ci.draw_rect(Rect2(x - 2, top - 4, 15, 6), STONE_HI.darkened(0.2))
+		ci.draw_rect(Rect2(x - 2, size.y - 8, 15, 8), STONE_LO)
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(x - 1, top - 4), Vector2(x + 5.5, top - 26), Vector2(x + 12, top - 4)]), STONE)
+		ci.draw_line(Vector2(x + 5.5, top - 26), Vector2(x + 5.5, top - 4), STONE_HI, 1)
+		SoulArt.glow(ci, Vector2(x + 5.5, top - 26), 5 + 4 * pl, Color(accent, 0.5))
 	# Keystone gem at the apex.
 	var apex := Vector2(_scene.get_center().x, _scene.position.y)
 	var g := 6.0
-	draw_colored_polygon(PackedVector2Array([apex + Vector2(0, -g - 2), apex + Vector2(g + 2, 0), apex + Vector2(0, g + 2), apex + Vector2(-g - 2, 0)]), STONE_LO)
-	draw_colored_polygon(PackedVector2Array([apex + Vector2(0, -g), apex + Vector2(g, 0), apex + Vector2(0, g), apex + Vector2(-g, 0)]), accent.darkened(0.2))
-	draw_colored_polygon(PackedVector2Array([apex + Vector2(0, -g), apex + Vector2(g * 0.5, -g * 0.1), apex + Vector2(-g * 0.4, -g * 0.1)]), accent.lightened(0.4))
-	SoulArt.glow(self, apex, 12 + 10 * pl, Color(accent, 0.35 + 0.4 * pl))
+	ci.draw_colored_polygon(PackedVector2Array([apex + Vector2(0, -g - 2), apex + Vector2(g + 2, 0), apex + Vector2(0, g + 2), apex + Vector2(-g - 2, 0)]), STONE_LO)
+	ci.draw_colored_polygon(PackedVector2Array([apex + Vector2(0, -g), apex + Vector2(g, 0), apex + Vector2(0, g), apex + Vector2(-g, 0)]), accent.darkened(0.2))
+	ci.draw_colored_polygon(PackedVector2Array([apex + Vector2(0, -g), apex + Vector2(g * 0.5, -g * 0.1), apex + Vector2(-g * 0.4, -g * 0.1)]), accent.lightened(0.4))
+	SoulArt.glow(ci, apex, 12 + 10 * pl, Color(accent, 0.35 + 0.4 * pl))
 	# Threshold step.
-	draw_rect(Rect2(_scene.position.x - 14, size.y - 6, _scene.size.x + 28, 6), STONE_LO)
-	draw_rect(Rect2(_scene.position.x - 12, size.y - 5, _scene.size.x + 24, 2), STONE_HI.darkened(0.3))
+	ci.draw_rect(Rect2(_scene.position.x - 14, size.y - 6, _scene.size.x + 28, 6), STONE_LO)
+	ci.draw_rect(Rect2(_scene.position.x - 12, size.y - 5, _scene.size.x + 24, 2), STONE_HI.darkened(0.3))

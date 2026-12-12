@@ -65,8 +65,28 @@ func _run() -> void:
 	main.show_screen("menu")
 	await wait(1.0)
 	await sample("menu")
+	var tb := Time.get_ticks_usec()
 	main.show_screen("codex", {"back": "menu"})
+	print("PERF build codex screen: %.1fms" % ((Time.get_ticks_usec() - tb) / 1000.0))
 	await wait(0.5)
+	tb = Time.get_ticks_usec()
+	main.current.call("_open", "upgrades")
+	print("PERF open codex upgrades page: %.1fms" % ((Time.get_ticks_usec() - tb) / 1000.0))
+	await RenderingServer.frame_post_draw
+	print("PERF   ...until drawn: %.1fms" % ((Time.get_ticks_usec() - tb) / 1000.0))
+	for pg: String in ["rules", "tiles", "machines"]:
+		tb = Time.get_ticks_usec()
+		main.current.call("_open", pg)
+		await RenderingServer.frame_post_draw
+		print("PERF open codex %s until drawn: %.1fms" % [pg, (Time.get_ticks_usec() - tb) / 1000.0])
+	main.show_screen("underworld", {"back": "menu"})
+	await wait(0.3)
+	tb = Time.get_ticks_usec()
+	main.show_screen("tileset", {"back": "menu"})
+	await RenderingServer.frame_post_draw
+	print("PERF open play the odds until drawn: %.1fms" % ((Time.get_ticks_usec() - tb) / 1000.0))
+	main.show_screen("codex", {"back": "menu"})
+	await wait(0.3)
 	main.current.call("_open", "upgrades")
 	await sample("codex upgrades")
 	main.show_screen("setup")

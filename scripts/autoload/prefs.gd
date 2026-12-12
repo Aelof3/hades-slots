@@ -45,6 +45,10 @@ func apply_all() -> void:
 		if want_fs != is_fs:
 			DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN if want_fs else DisplayServer.WINDOW_MODE_WINDOWED)
 	get_tree().root.content_scale_factor = float(s("ui_scale"))
+	if OS.has_feature("mobile"):
+		# 120 Hz phones would draw every animation twice as often for little
+		# gain; 60 fps keeps them cooler and saves battery.
+		Engine.max_fps = 60
 	_apply_bindings()
 	changed.emit()
 
