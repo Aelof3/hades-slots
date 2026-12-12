@@ -42,7 +42,7 @@ func setup(_args: Dictionary) -> void:
 	_sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_sub.modulate.a = 0.0
 	v.add_child(_sub)
-	_hint = UI.label("Press any key", 17, Color("#cbbde6"))
+	_hint = UI.label("Tap to begin" if Touch.enabled else "Press any key", 17, Color("#cbbde6"))
 	add_child(_hint)
 	_hint.anchor_left = 0.5
 	_hint.anchor_right = 0.5
