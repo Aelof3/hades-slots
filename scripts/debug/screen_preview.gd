@@ -113,13 +113,13 @@ func _run() -> void:
 		return
 	if OS.get_cmdline_user_args().has("--cutscenefx"):
 		# One shot per effect family, settled for a few seconds.
-		for pair: Array in [["deluge", 2], ["troy", 4], ["vesuvius", 2], ["deluge", 4], ["great_war", 4], ["great_war", 5]]:
+		for pair: Array in [["deluge", 2], ["deluge", 4], ["krakatoa", 2], ["athens", 3], ["black_death", 1], ["great_war", 5], ["influenza", 4], ["deluge", 5], ["mongols", 4]]:
 			main.show_screen("cutscene", {"chapter": String(pair[0]), "then": "chronicle"})
 			await wait(0.3)
 			var cs: Node = main.current
 			cs.set("_i", int(pair[1]) - 2)
 			cs.call("_next")
-			await wait(3.2)
+			await wait(5.0)
 			await snap("fx_%s_%d" % [pair[0], pair[1]])
 		get_tree().quit()
 		return

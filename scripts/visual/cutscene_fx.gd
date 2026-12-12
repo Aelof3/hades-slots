@@ -5,8 +5,11 @@ extends Control
 ## data/cutscenes.json ("fx": [...]). Kinds:
 ##   rain, rain_light, lightning, lightning_far, mist, dust, godrays, bubbles,
 ##   souls, embers, smoke, fireglow, torchglow, flicker, ash, quake, water,
-##   sparks, flash, snow, spray, gas, petals, redsky, heat (heat-haze
-##   distortion of the picture: shaders/heat_haze.gdshader)
+##   sparks, flash, snow, spray, gas, petals, redsky
+## and post-processing kinds that rework the picture itself, all in one pass
+## (shaders/cutscene_post.gdshader): heat, caustics, lens_rain, shockwave,
+## firelight, smoke_drift, fever, ghost, grief, film, aberration, bloom,
+## lightshafts (from the snapshot's brightest spot).
 ## `shake_target` (the cutscene stage) is jolted by quake / flash. Fades in with
 ## `appear()` and out with `vanish()`.
 
@@ -26,7 +29,16 @@ var _calm := false
 const COUNTS := {"rain": 180, "rain_light": 80, "dust": 70, "bubbles": 45, "souls": 16, "embers": 120,
 	"smoke": 16, "ash": 150, "snow": 110, "spray": 70, "petals": 40, "sparks": 60, "mist": 12, "gas": 12, "water": 45}
 
-func setup(p_kinds: Array, seed_value: int, target: Control) -> void:
+## Post kinds -> their uniform in cutscene_post.gdshader.
+const POST := {"heat": "heat", "caustics": "caustics", "lens_rain": "lens_rain", "shockwave": "shock",
+	"firelight": "firelight", "smoke_drift": "smoke", "fever": "fever", "ghost": "ghost", "grief": "grief",
+	"film": "film", "aberration": "aberr", "bloom": "bloom", "lightshafts": "rays"}
+
+var _post: ColorRect = null
+var _next_shock := 0.6
+var _aberr := 0.0
+
+func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D = null) -> void:
 	kinds = p_kinds
 	shake_target = target
 	_rng.seed = seed_value
@@ -42,18 +54,41 @@ func setup(p_kinds: Array, seed_value: int, target: Control) -> void:
 				arr.append(_spawn(k, true))
 			_parts[k] = arr
 	_next_strike = _rng.randf_range(0.8, 2.5)
-	if kinds.has("heat"):
-		# A full-frame ripple of whatever is behind it (the snapshot and the
-		# particles drawn so far), over the picture and under the captions.
-		_heat = ColorRect.new()
-		_heat.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-		_heat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var post_kinds: Array = kinds.filter(func(k: String) -> bool: return POST.has(k))
+	if not post_kinds.is_empty():
+		# One full-frame pass that reworks whatever is behind it (the snapshot
+		# and the particles drawn so far), over the picture, under the captions.
+		_post = ColorRect.new()
+		_post.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_post.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		var m := ShaderMaterial.new()
-		m.shader = preload("res://shaders/heat_haze.gdshader")
-		_heat.material = m
-		add_child(_heat)
+		m.shader = preload("res://shaders/cutscene_post.gdshader")
+		for k: String in post_kinds:
+			m.set_shader_parameter(String(POST[k]), 1.0)
+		if kinds.has("lightshafts") and picture != null:
+			m.set_shader_parameter("ray_c", _brightest(picture))
+		_post.material = m
+		add_child(_post)
 
-var _heat: ColorRect = null
+## Where the light comes from: the brightest spot in the picture's upper part.
+func _brightest(tex: Texture2D) -> Vector2:
+	var img := tex.get_image()
+	if img == null:
+		return Vector2(0.5, 0.2)
+	if img.is_compressed():
+		img.decompress()
+	img.resize(48, 27, Image.INTERPOLATE_BILINEAR)
+	var best := -1.0
+	var at := Vector2(0.5, 0.2)
+	for y in int(27 * 0.75):
+		for x in 48:
+			var l := img.get_pixel(x, y).get_luminance()
+			if l > best:
+				best = l
+				at = Vector2((x + 0.5) / 48.0, (y + 0.5) / 27.0)
+	return at
+
+
 
 func appear(t: float) -> void:
 	modulate.a = 0.0
@@ -151,9 +186,24 @@ func _process(delta: float) -> void:
 		_next_strike -= delta
 		if _next_strike <= 0.0:
 			_strike()
-	if _heat != null:
+	if _post != null:
+		var m := _post.material as ShaderMaterial
 		# Follows the layer's fade (a screen-reading rect ignores modulate).
-		(_heat.material as ShaderMaterial).set_shader_parameter("strength", modulate.a * (0.45 if _calm else 1.0))
+		m.set_shader_parameter("fade", modulate.a * (0.5 if _calm else 1.0))
+		m.set_shader_parameter("clock", _t)
+		m.set_shader_parameter("aspect", vs.x / maxf(1.0, vs.y))
+		m.set_shader_parameter("grief_t", clampf(_t / 9.0, 0.0, 1.0))
+		if kinds.has("shockwave") and not _calm:
+			_next_shock -= delta
+			if _next_shock <= 0.0:
+				m.set_shader_parameter("shock_t", _t)
+				m.set_shader_parameter("shock_c", Vector2(_rng.randf_range(0.3, 0.7), _rng.randf_range(0.3, 0.55)))
+				_next_shock = _rng.randf_range(2.6, 4.2)
+				_aberr = 1.0
+				_shake = maxf(_shake, 0.6)
+		if kinds.has("aberration"):
+			_aberr = maxf(0.0, _aberr - delta * 1.6)
+			m.set_shader_parameter("aberr", (0.0 if _calm else 0.12 + 0.9 * maxf(_aberr, _shake)))
 	_flash = maxf(0.0, _flash - delta * 2.6)
 	_bolt_t = maxf(0.0, _bolt_t - delta)
 	if shake_target != null and is_instance_valid(shake_target):
@@ -170,6 +220,7 @@ func _strike() -> void:
 	if kinds.has("flash") and not kinds.has("lightning") and not kinds.has("lightning_far"):
 		_flash = 0.9
 		_shake = 1.0
+		_aberr = 1.0
 		_next_strike = _rng.randf_range(2.5, 4.5)
 		return
 	_flash = 0.22 if far else 0.55
