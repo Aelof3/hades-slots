@@ -7,3 +7,6 @@ sizzle/*.mp4
 sizzle/*.avi
 sizzle/*.wav
 sizzle/frames/
+
+# Platform builds (APK, AAB, Xcode projects)
+build/
