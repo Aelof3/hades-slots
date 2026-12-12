@@ -11,7 +11,7 @@ func wait(s: float) -> void:
 
 func _run() -> void:
 	Persist.settings["master"] = 0.1
-	Persist.settings["tutorial_done"] = true
+	Persist.profile["tutorial_done"] = true
 	Persist.settings["anim_speed"] = 3.0
 	Prefs.apply_all()
 	for seed_v in [11, 12, 13, 14, 15, 16]:

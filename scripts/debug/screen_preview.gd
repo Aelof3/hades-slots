@@ -24,7 +24,7 @@ func wait(s: float) -> void:
 
 func _run() -> void:
 	Persist.settings["master"] = 0.1
-	Persist.settings["tutorial_done"] = true
+	Persist.profile["tutorial_done"] = true
 	for a in OS.get_cmdline_user_args():
 		if a.begins_with("--text="):
 			Persist.settings["text_scale"] = float(a.substr(7))

@@ -375,7 +375,7 @@ func _descent() -> void:
 func _begin() -> void:
 	if Game.has_continue():
 		_ask_abandon()
-	elif not bool(Persist.settings.get("tutorial_done", false)):
+	elif not Persist.thread_flag("tutorial_done"):
 		_ask_tutorial()
 	else:
 		main.show_screen("setup")
@@ -395,8 +395,7 @@ func _ask_tutorial() -> void:
 		_how_to_play(), 200)
 	h.add_child(yes)
 	h.add_child(UI.button("I know the way", func() -> void:
-		Persist.settings["tutorial_done"] = true
-		Persist.save_settings()
+		Persist.set_thread_flag("tutorial_done")
 		_confirm.queue_free()
 		main.show_screen("setup"), 220))
 	v.add_child(h)
