@@ -1,0 +1,565 @@
+{
+  "spec": "1920x1080 PNG; five shots per chapter; no baked-in narration",
+  "shots": [
+    {
+      "chapter": "deluge",
+      "n": 1,
+      "shot": "An ancient river valley at dusk: reed huts, terraced fields, cattle pens, a wall of black storm clouds massing on the horizon.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: An ancient river valley at dusk: reed huts, terraced fields, cattle pens, a wall of black storm clouds massing on the horizon. Chapter: deluge. Match the reference only for painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, not the architecture in the style reference. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-3ad6c617-8cd7-4c73-91a4-d436ca1909e4.png",
+      "file": "assets/chronicle/cutscenes/deluge/shot_1.png"
+    },
+    {
+      "chapter": "deluge",
+      "n": 2,
+      "shot": "Torrential rain over a river bursting its banks; villagers dragging livestock and children up a muddy hillside, lightning overhead.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Torrential rain over a river bursting its banks; villagers dragging livestock and children up a muddy hillside, lightning overhead. Era and continuity: prehistoric mythic river valley, only reed huts and mudbrick, simple undyed tunics; NO castles, churches, mosques, minarets, tiled roofs or medieval dress. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-68731526-3379-46d8-98e0-aed53b1446db.png",
+      "file": "assets/chronicle/cutscenes/deluge/shot_2.png"
+    },
+    {
+      "chapter": "deluge",
+      "n": 3,
+      "shot": "A lone reed boat on a vast grey sea, rooftops and treetops barely breaking the surface, lightning splitting the sky.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A lone reed boat on a vast grey sea, rooftops and treetops barely breaking the surface, lightning splitting the sky. Era and continuity: prehistoric mythic river valley, only reed huts and mudbrick, simple undyed tunics; NO castles, churches, mosques, minarets, tiled roofs or medieval dress. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-516c9821-6c03-4487-be1a-5700b21b30c8.png",
+      "file": "assets/chronicle/cutscenes/deluge/shot_3.png"
+    },
+    {
+      "chapter": "deluge",
+      "n": 4,
+      "shot": "Underwater: silhouettes of the drowned drifting slowly down through murky green water toward a faint violet glow far below.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Underwater: silhouettes of the drowned drifting slowly down through murky green water toward a faint violet glow far below. Era and continuity: prehistoric mythic river valley, only reed huts and mudbrick, simple undyed tunics; NO castles, churches, mosques, minarets, tiled roofs or medieval dress. Match the reference only for painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, not the architecture in the style reference. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-cdfe7a73-4aa0-48be-aeef-2af5ea00fef1.png",
+      "file": "assets/chronicle/cutscenes/deluge/shot_4.png"
+    },
+    {
+      "chapter": "deluge",
+      "n": 5,
+      "shot": "The Underworld shore: a long procession of soaked, bewildered souls lit by violet torches, a brand-new gothic slot-machine cabinet waiting at the river's edge.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: The Underworld shore: a long procession of soaked, bewildered souls lit by violet torches, a brand-new gothic slot-machine cabinet waiting at the river's edge. Era and continuity: prehistoric mythic river valley, only reed huts and mudbrick, simple undyed tunics; NO castles, churches, mosques, minarets, tiled roofs or medieval dress. Match the reference only for painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, not the architecture in the style reference. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-5e298a1c-d3b1-42b1-bbd5-7e2f5504d72c.png",
+      "file": "assets/chronicle/cutscenes/deluge/shot_5.png"
+    },
+    {
+      "chapter": "troy",
+      "n": 1,
+      "shot": "Bronze Age Troy at sunset: massive sloping walls and towers above the plain, a thousand Greek ships beached along the shore below.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Bronze Age Troy at sunset: massive sloping walls and towers above the plain, a thousand Greek ships beached along the shore below. Era and continuity: Bronze Age Anatolia circa 1180 BCE. Match the reference only for painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, not the architecture in the style reference. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0ca5f165-3848-429b-9ebc-6c2754ee483f.png",
+      "file": "assets/chronicle/cutscenes/troy/shot_1.png"
+    },
+    {
+      "chapter": "troy",
+      "n": 2,
+      "shot": "Night inside the city gates: a colossal wooden horse, Trojans celebrating around it with torches, garlands and wine.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Night inside the city gates: a colossal wooden horse, Trojans celebrating around it with torches, garlands and wine. Era and continuity: Bronze Age Anatolia circa 1180 BCE. Match the reference only for painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, not the architecture in the style reference. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-4cfc1ed4-b728-4fb3-965a-a6592de21821.png",
+      "file": "assets/chronicle/cutscenes/troy/shot_2.png"
+    },
+    {
+      "chapter": "troy",
+      "n": 3,
+      "shot": "Moonlight: armoured warriors slipping down a rope from a hatch in the horse's belly; others hauling open the great gates to a waiting army.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Moonlight: armoured warriors slipping down a rope from a hatch in the horse's belly; others hauling open the great gates to a waiting army. Era and continuity: Bronze Age Anatolia circa 1180 BCE. Match the reference only for painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, not the architecture in the style reference. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0e3ff127-36a1-4523-b897-ffe58a99e957.png",
+      "file": "assets/chronicle/cutscenes/troy/shot_3.png"
+    },
+    {
+      "chapter": "troy",
+      "n": 4,
+      "shot": "Troy in flames: towers collapsing, silhouettes fleeing through burning streets, embers filling the sky.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Troy in flames: towers collapsing, silhouettes fleeing through burning streets, embers filling the sky. Era and continuity: Bronze Age Anatolia circa 1180 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-64c520a7-df1f-4f88-ae7d-9b3f4dfdc2fd.png",
+      "file": "assets/chronicle/cutscenes/troy/shot_4.png"
+    },
+    {
+      "chapter": "troy",
+      "n": 5,
+      "shot": "Grey dawn over the smoking ruined citadel; a line of pale shades walking down toward a misty river.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Grey dawn over the smoking ruined citadel; a line of pale shades walking down toward a misty river. Era and continuity: Bronze Age Anatolia circa 1180 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-1925f6c6-64b5-4ab6-a3e5-88818e4a2204.png",
+      "file": "assets/chronicle/cutscenes/troy/shot_5.png"
+    },
+    {
+      "chapter": "thera",
+      "n": 1,
+      "shot": "A rich Bronze Age harbour town on a volcanic island: painted houses, frescoes, fishing boats, a thin plume of smoke above the mountain.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A rich Bronze Age harbour town on a volcanic island: painted houses, frescoes, fishing boats, a thin plume of smoke above the mountain. Era and continuity: Minoan Bronze Age Aegean circa 1600 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-89f2a2ad-d159-4d22-bd19-21453a3d0e1e.png",
+      "file": "assets/chronicle/cutscenes/thera/shot_1.png"
+    },
+    {
+      "chapter": "thera",
+      "n": 2,
+      "shot": "An earthquake cracking whitewashed streets; families carrying bundles down to boats in the harbour.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: An earthquake cracking whitewashed streets; families carrying bundles down to boats in the harbour. Era and continuity: Minoan Bronze Age Aegean circa 1600 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-25873336-7606-4794-adde-3f619b332179.png",
+      "file": "assets/chronicle/cutscenes/thera/shot_2.png"
+    },
+    {
+      "chapter": "thera",
+      "n": 3,
+      "shot": "A colossal eruption column tearing the island apart, lightning flickering inside the black ash cloud.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A colossal eruption column tearing the island apart, lightning flickering inside the black ash cloud. Era and continuity: Minoan Bronze Age Aegean circa 1600 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9b8b0b3f-f70d-4a52-b122-5393288a02f0.png",
+      "file": "assets/chronicle/cutscenes/thera/shot_3.png"
+    },
+    {
+      "chapter": "thera",
+      "n": 4,
+      "shot": "Towering waves rolling across a dark sea toward a distant coastline of palaces, ash falling like snow.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Towering waves rolling across a dark sea toward a distant coastline of palaces, ash falling like snow. Era and continuity: Minoan Bronze Age Aegean circa 1600 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-78d76d7e-eb5d-4bd5-84d6-9d93b6feb6a2.png",
+      "file": "assets/chronicle/cutscenes/thera/shot_4.png"
+    },
+    {
+      "chapter": "thera",
+      "n": 5,
+      "shot": "Dusk over a drowned caldera: a broken ring of cliffs around a flooded crater, faint souls rising from the water like mist.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Dusk over a drowned caldera: a broken ring of cliffs around a flooded crater, faint souls rising from the water like mist. Era and continuity: Minoan Bronze Age Aegean circa 1600 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-57a9a961-2c02-4b53-b6ab-614e9548df74.png",
+      "file": "assets/chronicle/cutscenes/thera/shot_5.png"
+    },
+    {
+      "chapter": "athens",
+      "n": 1,
+      "shot": "Athens in golden light: the Parthenon gleaming on the Acropolis, the Long Walls stretching to the harbour of Piraeus.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Athens in golden light: the Parthenon gleaming on the Acropolis, the Long Walls stretching to the harbour of Piraeus. Era and continuity: Classical Athens 430 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9d39c49a-cb54-48e9-b250-9e45f2e8258b.png",
+      "file": "assets/chronicle/cutscenes/athens/shot_1.png"
+    },
+    {
+      "chapter": "athens",
+      "n": 2,
+      "shot": "Crowded tent camps packed between the walls in summer heat, refugees shoulder to shoulder, smoke from cooking fires.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Crowded tent camps packed between the walls in summer heat, refugees shoulder to shoulder, smoke from cooking fires. Era and continuity: Classical Athens 430 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-2c4931ce-2c70-42d4-bfb1-228dc8bcb227.png",
+      "file": "assets/chronicle/cutscenes/athens/shot_2.png"
+    },
+    {
+      "chapter": "athens",
+      "n": 3,
+      "shot": "A dim courtyard turned sick ward: fevered patients on straw, a helpless physician, a temple doorway behind.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A dim courtyard turned sick ward: fevered patients on straw, a helpless physician, a temple doorway behind. Era and continuity: Classical Athens 430 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-6d38b02d-ba7c-48ed-8741-ed66cf115762.png",
+      "file": "assets/chronicle/cutscenes/athens/shot_3.png"
+    },
+    {
+      "chapter": "athens",
+      "n": 4,
+      "shot": "Night: funeral pyres burning along the walls, mourners in dark cloaks, sparks rising toward the stars.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Night: funeral pyres burning along the walls, mourners in dark cloaks, sparks rising toward the stars. Era and continuity: Classical Athens 430 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-40293df8-dd99-48bd-989e-503ba57cf37b.png",
+      "file": "assets/chronicle/cutscenes/athens/shot_4.png"
+    },
+    {
+      "chapter": "athens",
+      "n": 5,
+      "shot": "A darkened room: Pericles on his deathbed, the Acropolis glimpsed through a window at dusk.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A darkened room: Pericles on his deathbed, the Acropolis glimpsed through a window at dusk. Era and continuity: Classical Athens 430 BCE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-4ce9492c-4c17-451e-b954-8ed4a8b26958.png",
+      "file": "assets/chronicle/cutscenes/athens/shot_5.png"
+    },
+    {
+      "chapter": "vesuvius",
+      "n": 1,
+      "shot": "Pompeii on a bright morning: forum, temples, market stalls, and Vesuvius green and quiet behind the town.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Pompeii on a bright morning: forum, temples, market stalls, and Vesuvius green and quiet behind the town. Era and continuity: Roman Bay of Naples 79 CE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-5f4d4410-856f-4c53-8b0a-9088265a9d61.png",
+      "file": "assets/chronicle/cutscenes/vesuvius/shot_1.png"
+    },
+    {
+      "chapter": "vesuvius",
+      "n": 2,
+      "shot": "A towering pine-shaped eruption column above Vesuvius, ash darkening the sky over the rooftops.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A towering pine-shaped eruption column above Vesuvius, ash darkening the sky over the rooftops. Era and continuity: Roman Bay of Naples 79 CE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-33a79889-4bf5-4779-86c8-8f78ed9a58ac.png",
+      "file": "assets/chronicle/cutscenes/vesuvius/shot_2.png"
+    },
+    {
+      "chapter": "vesuvius",
+      "n": 3,
+      "shot": "Pumice and ash raining on narrow streets, people sheltering under cushions, a roof giving way.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Pumice and ash raining on narrow streets, people sheltering under cushions, a roof giving way. Era and continuity: Roman Bay of Naples 79 CE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-f66e03d6-13e8-4384-bab9-2e6cb4f719c1.png",
+      "file": "assets/chronicle/cutscenes/vesuvius/shot_3.png"
+    },
+    {
+      "chapter": "vesuvius",
+      "n": 4,
+      "shot": "A glowing pyroclastic surge racing down the slope toward Herculaneum's shore at night, boats on the beach.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A glowing pyroclastic surge racing down the slope toward Herculaneum's shore at night, boats on the beach. Era and continuity: Roman Bay of Naples 79 CE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-faa01807-5ef6-48dc-9aba-7a6889e19c26.png",
+      "file": "assets/chronicle/cutscenes/vesuvius/shot_4.png"
+    },
+    {
+      "chapter": "vesuvius",
+      "n": 5,
+      "shot": "The buried town under grey ash at dawn, the bay beyond, ghostly figures standing among the ruins.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: The buried town under grey ash at dawn, the bay beyond, ghostly figures standing among the ruins. Era and continuity: Roman Bay of Naples 79 CE. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-bbe006f0-736f-414d-9616-aa0bf01ef85e.png",
+      "file": "assets/chronicle/cutscenes/vesuvius/shot_5.png"
+    },
+    {
+      "chapter": "justinian",
+      "n": 1,
+      "shot": "Constantinople's harbour crowded with grain ships from Egypt, the great dome of Hagia Sophia rising behind.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Constantinople's harbour crowded with grain ships from Egypt, the great dome of Hagia Sophia rising behind. Era and continuity: Byzantine Constantinople 541 CE, Hagia Sophia without Ottoman minarets. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-1ea3d14b-d6d0-44ed-b9dd-c23bfea37a06.png",
+      "file": "assets/chronicle/cutscenes/justinian/shot_1.png"
+    },
+    {
+      "chapter": "justinian",
+      "n": 2,
+      "shot": "The dark hold of a ship: rats scurrying over sacks of grain in lantern light.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: The dark hold of a ship: rats scurrying over sacks of grain in lantern light. Era and continuity: Byzantine Constantinople 541 CE, Hagia Sophia without Ottoman minarets. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-8c1db056-e63a-4984-94fa-9f6466cb6868.png",
+      "file": "assets/chronicle/cutscenes/justinian/shot_2.png"
+    },
+    {
+      "chapter": "justinian",
+      "n": 3,
+      "shot": "A colonnaded street with the sick lying in doorways, a physician in Byzantine robes, incense smoke.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A colonnaded street with the sick lying in doorways, a physician in Byzantine robes, incense smoke. Era and continuity: Byzantine Constantinople 541 CE, Hagia Sophia without Ottoman minarets. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9e2595b5-b1c6-4cd6-8076-e575c7ae2353.png",
+      "file": "assets/chronicle/cutscenes/justinian/shot_3.png"
+    },
+    {
+      "chapter": "justinian",
+      "n": 4,
+      "shot": "Workers carrying shrouded bodies into the towers of the city walls at dusk.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Workers carrying shrouded bodies into the towers of the city walls at dusk. Era and continuity: Byzantine Constantinople 541 CE, Hagia Sophia without Ottoman minarets. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-b2bcaad7-0ce6-494d-81a2-d6690a9a0caa.png",
+      "file": "assets/chronicle/cutscenes/justinian/shot_4.png"
+    },
+    {
+      "chapter": "justinian",
+      "n": 5,
+      "shot": "An old map of the Mediterranean, darkness spreading along the trade routes from port to port.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: An old map of the Mediterranean, darkness spreading along the trade routes from port to port. Era and continuity: Byzantine Constantinople 541 CE, Hagia Sophia without Ottoman minarets. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn and humane, scale, fear and grief without gore, no visible wounds or graphic corpses. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-686bd2fc-d860-4b94-b867-a9b9a5d4f962.png",
+      "file": "assets/chronicle/cutscenes/justinian/shot_5.png"
+    },
+    {
+      "chapter": "mongols",
+      "n": 1,
+      "shot": "A peaceful establishing panorama of the thirteenth-century Central Asian steppe beneath an enormous sky, distant mounted travellers and round felt yurts gathered around a tall plain banner. Quiet anticipation, no action.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A peaceful establishing panorama of the thirteenth-century Central Asian steppe beneath an enormous sky, distant mounted travellers and round felt yurts gathered around a tall plain banner. Quiet anticipation, no action. Era and continuity: 13th century Central Asian steppe. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-c3c4bf46-a1a0-41d4-8ed3-6ed7d31da933.png",
+      "file": "assets/chronicle/cutscenes/mongols/shot_1.png"
+    },
+    {
+      "chapter": "mongols",
+      "n": 2,
+      "shot": "Horse archers sweeping across a plain at full gallop, banners streaming, dust rising.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Horse archers sweeping across a plain at full gallop, banners streaming, dust rising. Era and continuity: 13th century Central Asian steppe. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-c4bc9f25-0d56-43f2-ae72-4edf998e241a.png",
+      "file": "assets/chronicle/cutscenes/mongols/shot_2.png"
+    },
+    {
+      "chapter": "mongols",
+      "n": 3,
+      "shot": "A walled Central Asian city under siege: catapults, fire arrows, smoke over the ramparts.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A walled Central Asian city under siege: catapults, fire arrows, smoke over the ramparts. Era and continuity: 13th century Central Asian steppe. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-5805d021-a5d1-4bb6-96c1-a4794b464e93.png",
+      "file": "assets/chronicle/cutscenes/mongols/shot_3.png"
+    },
+    {
+      "chapter": "mongols",
+      "n": 4,
+      "shot": "Smoke over a ruined city: an empty market, broken minarets, birds circling.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Smoke over a ruined city: an empty market, broken minarets, birds circling. Era and continuity: 13th century Central Asian steppe. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-c44be1e6-4b76-4f18-80fa-d2a3fc009684.png",
+      "file": "assets/chronicle/cutscenes/mongols/shot_4.png"
+    },
+    {
+      "chapter": "mongols",
+      "n": 5,
+      "shot": "Horsemen silhouetted on a ridge before a burning horizon at dusk.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Horsemen silhouetted on a ridge before a burning horizon at dusk. Era and continuity: 13th century Central Asian steppe. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0666b5b0-15fa-4f6a-a0c6-56cb92002eb4.png",
+      "file": "assets/chronicle/cutscenes/mongols/shot_5.png"
+    },
+    {
+      "chapter": "black_death",
+      "n": 1,
+      "shot": "A Mediterranean port at dusk: trading galleys at the quay, sailors unloading, rats running along the mooring ropes.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A Mediterranean port at dusk: trading galleys at the quay, sailors unloading, rats running along the mooring ropes. Era and continuity: 14th century Europe, no later beaked plague masks. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-3ef174db-35f5-4c95-8805-9565efcab033.png",
+      "file": "assets/chronicle/cutscenes/black_death/shot_1.png"
+    },
+    {
+      "chapter": "black_death",
+      "n": 2,
+      "shot": "A medieval street: doors marked with painted crosses, a bell-ringer and a cart collecting the dead.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A medieval street: doors marked with painted crosses, a bell-ringer and a cart collecting the dead. Era and continuity: 14th century Europe, no later beaked plague masks. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-87dc6b8c-bb02-4502-b713-aadac8d70530.png",
+      "file": "assets/chronicle/cutscenes/black_death/shot_2.png"
+    },
+    {
+      "chapter": "black_death",
+      "n": 3,
+      "shot": "A peaceful religious pilgrimage in a fourteenth-century European town square: fully clothed pilgrims in long wool robes carry plain banners and candles while fully clothed townspeople kneel in prayer. Incense haze, solemn faces, distant figures, no bodily harm or punishment.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A peaceful religious pilgrimage in a fourteenth-century European town square: fully clothed pilgrims in long wool robes carry plain banners and candles while fully clothed townspeople kneel in prayer. Incense haze, solemn faces, distant figures, no bodily harm or punishment. Era and continuity: 14th century Europe, no later beaked plague masks. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-2afdd797-6c83-467e-a8d7-9f4295707898.png",
+      "file": "assets/chronicle/cutscenes/black_death/shot_3.png"
+    },
+    {
+      "chapter": "black_death",
+      "n": 4,
+      "shot": "A churchyard at night, lit by candles, rows of shrouded bodies beside a long open trench.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A churchyard at night, lit by candles, rows of shrouded bodies beside a long open trench. Era and continuity: 14th century Europe, no later beaked plague masks. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-fb58c5b3-46e9-4a61-941e-66c68ab4e471.png",
+      "file": "assets/chronicle/cutscenes/black_death/shot_4.png"
+    },
+    {
+      "chapter": "black_death",
+      "n": 5,
+      "shot": "An abandoned village in winter fog: empty fields, a silent church, smoke from no chimneys.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: An abandoned village in winter fog: empty fields, a silent church, smoke from no chimneys. Era and continuity: 14th century Europe, no later beaked plague masks. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0fa0ebb3-bc55-4f02-bbad-ceef66277f42.png",
+      "file": "assets/chronicle/cutscenes/black_death/shot_5.png"
+    },
+    {
+      "chapter": "thirty_years",
+      "n": 1,
+      "shot": "Prague Castle, 1618: two officials thrown from a high window, an angry crowd of nobles inside the hall.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Prague Castle, 1618: two officials thrown from a high window, an angry crowd of nobles inside the hall. Era and continuity: Central Europe 1618-1648. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a9556827-0fc2-418c-af5d-3cda0f5f5da3.png",
+      "file": "assets/chronicle/cutscenes/thirty_years/shot_1.png"
+    },
+    {
+      "chapter": "thirty_years",
+      "n": 2,
+      "shot": "Pike and musket formations clashing on a misty field, cannon smoke rolling over the ranks.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Pike and musket formations clashing on a misty field, cannon smoke rolling over the ranks. Era and continuity: Central Europe 1618-1648. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-505b127d-04a5-44a9-8f6a-bd3a02acf797.png",
+      "file": "assets/chronicle/cutscenes/thirty_years/shot_2.png"
+    },
+    {
+      "chapter": "thirty_years",
+      "n": 3,
+      "shot": "Mercenaries looting a burning village, peasants fleeing with what they can carry.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Mercenaries looting a burning village, peasants fleeing with what they can carry. Era and continuity: Central Europe 1618-1648. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-474744eb-14cf-42ee-bb00-965b6ccf07f2.png",
+      "file": "assets/chronicle/cutscenes/thirty_years/shot_3.png"
+    },
+    {
+      "chapter": "thirty_years",
+      "n": 4,
+      "shot": "The burning of Magdeburg: a walled city in flames under a black sky, the river reflecting the fire.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: The burning of Magdeburg: a walled city in flames under a black sky, the river reflecting the fire. Era and continuity: Central Europe 1618-1648. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0bc9a7bf-b4b4-428c-a16e-1d81a643ab88.png",
+      "file": "assets/chronicle/cutscenes/thirty_years/shot_4.png"
+    },
+    {
+      "chapter": "thirty_years",
+      "n": 5,
+      "shot": "Starving refugees on a frozen road past an empty church, a plague cart in the distance.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Starving refugees on a frozen road past an empty church, a plague cart in the distance. Era and continuity: Central Europe 1618-1648. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-48a36a04-1e14-47cf-8641-d473e3f2444c.png",
+      "file": "assets/chronicle/cutscenes/thirty_years/shot_5.png"
+    },
+    {
+      "chapter": "lisbon",
+      "n": 1,
+      "shot": "Lisbon's grand waterfront on a bright morning, palaces and churches, crowds in their best clothes heading to Mass.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Lisbon's grand waterfront on a bright morning, palaces and churches, crowds in their best clothes heading to Mass. Era and continuity: Portugal 1755. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-93ecf608-1552-4d54-a040-4bf91eb9936d.png",
+      "file": "assets/chronicle/cutscenes/lisbon/shot_1.png"
+    },
+    {
+      "chapter": "lisbon",
+      "n": 2,
+      "shot": "Inside a cathedral as the vaults crack and fall, dust pouring through shafts of light.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Inside a cathedral as the vaults crack and fall, dust pouring through shafts of light. Era and continuity: Portugal 1755. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-7a35b524-8d47-42c7-a2bb-427dc1269a4d.png",
+      "file": "assets/chronicle/cutscenes/lisbon/shot_2.png"
+    },
+    {
+      "chapter": "lisbon",
+      "n": 3,
+      "shot": "Survivors crowding the riverbank, the harbour floor exposed as the sea draws back, ships tilted in the mud.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Survivors crowding the riverbank, the harbour floor exposed as the sea draws back, ships tilted in the mud. Era and continuity: Portugal 1755. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-ddf594e7-6c7b-4563-b8ef-62f90f215007.png",
+      "file": "assets/chronicle/cutscenes/lisbon/shot_3.png"
+    },
+    {
+      "chapter": "lisbon",
+      "n": 4,
+      "shot": "A great wave crashing over the quay and the ships, people running from it.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A great wave crashing over the quay and the ships, people running from it. Era and continuity: Portugal 1755. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-9bc224d6-3a2e-4246-a98e-b5ef83304d9e.png",
+      "file": "assets/chronicle/cutscenes/lisbon/shot_4.png"
+    },
+    {
+      "chapter": "lisbon",
+      "n": 5,
+      "shot": "Night: fires burning across the ruined city for days, a red sky reflected in the river.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Night: fires burning across the ruined city for days, a red sky reflected in the river. Era and continuity: Portugal 1755. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0be18042-226f-406a-b8f7-43567d32a081.png",
+      "file": "assets/chronicle/cutscenes/lisbon/shot_5.png"
+    },
+    {
+      "chapter": "famine",
+      "n": 1,
+      "shot": "Green Irish fields of potato plants around small stone cottages under a soft grey sky.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Green Irish fields of potato plants around small stone cottages under a soft grey sky. Era and continuity: Ireland 1845-1852. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-cf436a04-5330-484f-bd7c-d2b5ba0d47e0.png",
+      "file": "assets/chronicle/cutscenes/famine/shot_1.png"
+    },
+    {
+      "chapter": "famine",
+      "n": 2,
+      "shot": "Blackened, rotting potato plants; a farmer kneeling in the field, holding a ruined tuber.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Blackened, rotting potato plants; a farmer kneeling in the field, holding a ruined tuber. Era and continuity: Ireland 1845-1852. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-91cc9350-2ce9-438a-8141-541e174c78b6.png",
+      "file": "assets/chronicle/cutscenes/famine/shot_2.png"
+    },
+    {
+      "chapter": "famine",
+      "n": 3,
+      "shot": "A harbour where ships are loaded with sacks of grain while a hungry crowd watches from behind a line of soldiers.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A harbour where ships are loaded with sacks of grain while a hungry crowd watches from behind a line of soldiers. Era and continuity: Ireland 1845-1852. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-b1e56c23-78a2-4ad0-8f8d-63dbcdcda864.png",
+      "file": "assets/chronicle/cutscenes/famine/shot_3.png"
+    },
+    {
+      "chapter": "famine",
+      "n": 4,
+      "shot": "Rain over a soup-kitchen queue; a family evicted, their cottage being torn down behind them.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Rain over a soup-kitchen queue; a family evicted, their cottage being torn down behind them. Era and continuity: Ireland 1845-1852. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-5ec3697a-3786-4a8f-a731-9b6ab3998f9e.png",
+      "file": "assets/chronicle/cutscenes/famine/shot_4.png"
+    },
+    {
+      "chapter": "famine",
+      "n": 5,
+      "shot": "An emigrant ship leaving at dusk, abandoned cottages on the hillside behind.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: An emigrant ship leaving at dusk, abandoned cottages on the hillside behind. Era and continuity: Ireland 1845-1852. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-1555fb10-97e1-4a7d-be7c-f1e66a2d59ce.png",
+      "file": "assets/chronicle/cutscenes/famine/shot_5.png"
+    },
+    {
+      "chapter": "krakatoa",
+      "n": 1,
+      "shot": "The tropical Sunda Strait: palm-fringed coasts of Java, sailing ships, and Krakatoa island smoking offshore.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: The tropical Sunda Strait: palm-fringed coasts of Java, sailing ships, and Krakatoa island smoking offshore. Era and continuity: Sunda Strait 1883. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-3697f199-fb0a-409c-8863-90cb050f1567.png",
+      "file": "assets/chronicle/cutscenes/krakatoa/shot_1.png"
+    },
+    {
+      "chapter": "krakatoa",
+      "n": 2,
+      "shot": "A cataclysmic explosion, shock-wave rings rippling through the clouds over the sea.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A cataclysmic explosion, shock-wave rings rippling through the clouds over the sea. Era and continuity: Sunda Strait 1883. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-4d7f39ed-4280-45bf-adcd-35a40b14edad.png",
+      "file": "assets/chronicle/cutscenes/krakatoa/shot_2.png"
+    },
+    {
+      "chapter": "krakatoa",
+      "n": 3,
+      "shot": "A towering tsunami sweeping into a coastal town of stilt houses, a lighthouse and palm trees.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A towering tsunami sweeping into a coastal town of stilt houses, a lighthouse and palm trees. Era and continuity: Sunda Strait 1883. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-03aa4718-6e70-48f6-8cda-720f1647e446.png",
+      "file": "assets/chronicle/cutscenes/krakatoa/shot_3.png"
+    },
+    {
+      "chapter": "krakatoa",
+      "n": 4,
+      "shot": "Rafts of grey pumice drifting on a dark sea, a steamship stranded far inland in the jungle.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Rafts of grey pumice drifting on a dark sea, a steamship stranded far inland in the jungle. Era and continuity: Sunda Strait 1883. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-3021737e-9666-41ae-8e63-1d512ea8585b.png",
+      "file": "assets/chronicle/cutscenes/krakatoa/shot_4.png"
+    },
+    {
+      "chapter": "krakatoa",
+      "n": 5,
+      "shot": "Months later: a blood-red sunset over a European city's rooftops, people staring at the sky.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Months later: a blood-red sunset over a European city's rooftops, people staring at the sky. Era and continuity: Sunda Strait 1883. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-1f7ddea3-681a-408b-bdd4-32c8494415f3.png",
+      "file": "assets/chronicle/cutscenes/krakatoa/shot_5.png"
+    },
+    {
+      "chapter": "great_war",
+      "n": 1,
+      "shot": "A railway station in 1914: crowds cheering soldiers onto a train, flags and flowers.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A railway station in 1914: crowds cheering soldiers onto a train, flags and flowers. Era and continuity: European First World War 1914-1918. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-063cc64f-514e-4450-80a1-ae569d8ec7ff.png",
+      "file": "assets/chronicle/cutscenes/great_war/shot_1.png"
+    },
+    {
+      "chapter": "great_war",
+      "n": 2,
+      "shot": "Trench lines across a cratered no man's land, barbed wire, rain and mud.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Trench lines across a cratered no man's land, barbed wire, rain and mud. Era and continuity: European First World War 1914-1918. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-0ecedc30-0694-4f34-915e-6ed5695f6499.png",
+      "file": "assets/chronicle/cutscenes/great_war/shot_2.png"
+    },
+    {
+      "chapter": "great_war",
+      "n": 3,
+      "shot": "Soldiers climbing over the top into artillery smoke and flashes.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Soldiers climbing over the top into artillery smoke and flashes. Era and continuity: European First World War 1914-1918. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-edf93775-85cb-419c-b829-0cac3dc53b61.png",
+      "file": "assets/chronicle/cutscenes/great_war/shot_3.png"
+    },
+    {
+      "chapter": "great_war",
+      "n": 4,
+      "shot": "A yellow-green gas cloud drifting over the trenches, soldiers in gas masks.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A yellow-green gas cloud drifting over the trenches, soldiers in gas masks. Era and continuity: European First World War 1914-1918. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-6f144760-2755-4723-815b-5ee388ab355d.png",
+      "file": "assets/chronicle/cutscenes/great_war/shot_4.png"
+    },
+    {
+      "chapter": "great_war",
+      "n": 5,
+      "shot": "Endless rows of white crosses across a field of red poppies under a pale sky.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Endless rows of white crosses across a field of red poppies under a pale sky. Era and continuity: European First World War 1914-1918. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-3404017c-451f-4801-bf46-bd063a8b9058.png",
+      "file": "assets/chronicle/cutscenes/great_war/shot_5.png"
+    },
+    {
+      "chapter": "influenza",
+      "n": 1,
+      "shot": "A 1918 army camp hospital: long rows of beds, nurses in white, windows open to the cold.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A 1918 army camp hospital: long rows of beds, nurses in white, windows open to the cold. Era and continuity: 1918-1920. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-752b6c0c-d33b-4ada-8848-481279b804ea.png",
+      "file": "assets/chronicle/cutscenes/influenza/shot_1.png"
+    },
+    {
+      "chapter": "influenza",
+      "n": 2,
+      "shot": "Troop ships and steam trains carrying soldiers home through a grey port.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: Troop ships and steam trains carrying soldiers home through a grey port. Era and continuity: 1918-1920. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-2081c0b7-975d-4f9b-8633-fa5e42576d9d.png",
+      "file": "assets/chronicle/cutscenes/influenza/shot_2.png"
+    },
+    {
+      "chapter": "influenza",
+      "n": 3,
+      "shot": "A city street with people in cloth masks, a theatre's doors chained shut, a 'closed' sign.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A city street with people in cloth masks, a theatre's doors chained shut, a 'closed' sign. Era and continuity: 1918-1920. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a7ce768c-8a88-41e1-9843-d991c3a22311.png",
+      "file": "assets/chronicle/cutscenes/influenza/shot_3.png"
+    },
+    {
+      "chapter": "influenza",
+      "n": 4,
+      "shot": "An overwhelmed hospital corridor, masked nurses, coffins stacked by the door.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: An overwhelmed hospital corridor, masked nurses, coffins stacked by the door. Era and continuity: 1918-1920. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-2aaaba78-e059-4a7b-b1ca-0121707729fd.png",
+      "file": "assets/chronicle/cutscenes/influenza/shot_4.png"
+    },
+    {
+      "chapter": "influenza",
+      "n": 5,
+      "shot": "A quiet, empty street at dawn in 1920, a single figure walking, a world map ghosted in the sky behind.",
+      "prompt": "Create ONE finished cinematic cutscene background for Gambling Below Rock Bottom: Testing the Fates. 1920x1080 landscape PNG, 16:9 composition. Scene: A quiet, empty street at dawn in 1920, a single figure walking, a world map ghosted in the sky behind. Era and continuity: 1918-1920. Use consistent painted gothic game-art treatment, deep muted violet and navy shadows, dramatic atmospheric light and crisp painterly shapes with subtly pixel-like edges; depict the requested era and place, appropriate architecture for that era. Only include lightning, moon or storm if scene calls for them; vary camera angle to suit this snapshot. Historical setting, believable period clothing and architecture. Solemn historical illustration. Human figures mostly distant and silhouetted. Bottom 25 percent calm, dark, low detail for narration overlay; subject safely within central 80 percent for 10 percent camera zoom. Full bleed opaque image, no lettering, text, captions, logos, UI, borders or panels. If a sign is described, show a blank sign. Do not render narration.",
+      "source": "/Users/richardfolea/.codex/generated_images/01a23bf3-1cf2-7cd3-a836-bf8c9f55835b/exec-a449a22d-0be8-4b07-a3d1-7f31fbfbbc79.png",
+      "file": "assets/chronicle/cutscenes/influenza/shot_5.png"
+    }
+  ]
+}
