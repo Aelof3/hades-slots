@@ -559,6 +559,22 @@ static func big(n: int) -> String:
 		s = s.left(s.length() - 3)
 	return ("-" if neg else "") + s + out
 
+## Short form for big counts: 120, 2.4k, 12.5k, 600k, 1.3m, 66.6m, 1b, 2.5t.
+## One decimal below 100 of a unit (dropped when it is .0).
+static func short(n: int) -> String:
+	var neg := n < 0
+	var v := float(absi(n))
+	var units := [["t", 1e12], ["b", 1e9], ["m", 1e6], ["k", 1e3]]
+	for u: Array in units:
+		var d := float(u[1])
+		if v >= d:
+			var q := v / d
+			var s := ("%.1f" % q) if q < 100.0 else str(int(floor(q)))
+			if s.ends_with(".0"):
+				s = s.trim_suffix(".0")
+			return ("-" if neg else "") + s + String(u[0])
+	return ("-" if neg else "") + str(int(v))
+
 static func roman(n: int) -> String:
 	var vals := [10, 9, 5, 4, 1]
 	var syms := ["X", "IX", "V", "IV", "I"]
