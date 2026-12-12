@@ -337,7 +337,11 @@ static func endless_round(run: RunState, idx: int) -> Dictionary:
 	var r: Dictionary = db.rules
 	var last: Dictionary = run.plan[run.plan.size() - 1]
 	var depth := idx + 1 if run.mode == "dive" else idx - db.round_count() + 1
-	var target := int(ceil(float(last["target"]) * float(r.get("endless_growth", 1.45))))
+	# Growth accelerates with depth past the table, so a strong build still
+	# meets its wall: growth + step x (depths past 10).
+	var past := maxi(0, idx - db.round_count())
+	var growth := float(r.get("endless_growth", 1.5)) + float(r.get("endless_growth_step", 0.0)) * past
+	var target := int(ceil(float(last["target"]) * growth))
 	var count := mini(3, 2 + depth / 4)
 	var used: Dictionary = {}
 	for i in run.plan.size():

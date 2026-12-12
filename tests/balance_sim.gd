@@ -3,6 +3,7 @@ extends SceneTree
 ##   godot --headless --path . -s res://tests/balance_sim.gd -- [runs] [machine]
 ##   ... -- 200 story [meta] [chapter,list]     per-chapter bot win rates
 ##   ... -- 20 campaign                         Chronicle in order with retries
+##   ... -- 200 dive [vow,vow|none]             Dives into the Abyss: depth reached, per-depth pass, relics, shards
 ## A greedy bot plays: it holds promising left-hand wheels, nudges when a nudge
 ## improves the result, wagers only as a last-spin gamble, picks boons and
 ## Forge offers by a Monte Carlo estimate of the score they add. Simulation is
@@ -23,6 +24,11 @@ func _init() -> void:
 		var only := String(args[3]).split(",") if args.size() > 3 else PackedStringArray()
 		_story(runs, _meta_unlocks("all" if opts.contains("meta") else ""), only)
 		quit(0)
+		return
+	if machine == "dive":
+		var vows := String(args[2]).split(",", false) if args.size() > 2 and String(args[2]) != "none" else PackedStringArray()
+		_dives(runs, Array(vows))
+		quit()
 		return
 	if machine == "campaign":
 		_campaign(runs)
@@ -252,6 +258,72 @@ func _full_runs(runs: int, machine: String) -> void:
 			print("  R%-2d reached %4d  pass %5.1f%%  target %7d  souls/target %.2f  best spin %8.0f  spins %.1f  e.g. %s" % [k + 1, n,
 				100.0 * int(round_won[k]) / n, int(ContentDB.db().round_cfg(k)["target"]), float(round_ratio[k]) / n,
 				float(round_best[k]) / n, float(round_spins[k]) / n, shape[k]])
+
+## Dives (endless from depth 1). The bot takes the best-valued Abyss relic on
+## offer (or refuses when none helps), plays like a full run, and stops at
+## depth MAX_DIVE (counted as surviving that deep).
+const MAX_DIVE := 40
+
+func _dives(runs: int, vows: Array) -> void:
+	print("== Dives, vows %s (%d seeds) ==" % [str(vows), runs])
+	var seen := {}
+	var won := {}
+	var ratio := {}
+	var deepest: Array = []
+	var shards := 0
+	var picks := {}
+	for s in runs:
+		var run := RunFlow.new_dive_run(20000 + s, "judgment", [] as Array[String], {}, [], "", vows)
+		while true:
+			_play_round(run)
+			var d := run.round.index + 1
+			seen[d] = int(seen.get(d, 0)) + 1
+			won[d] = int(won.get(d, 0)) + (1 if run.round.outcome == "victory" else 0)
+			ratio[d] = float(ratio.get(d, 0.0)) + minf(3.0, float(run.round.souls) / run.round.target)
+			RunFlow.complete_round(run)
+			if run.phase != P.ROUND_COMPLETE or d >= MAX_DIVE:
+				break
+			if not Abyss.offer(run).is_empty():
+				var o := Abyss.offer(run)
+				var best := -1
+				var best_v := 0.0
+				var view := _shop_view(run)
+				var base := _mean(view)
+				for i in o.size():
+					var v := _value(ContentDB.db().upgrade(String(o[i])), view, false, base)
+					if v > best_v:
+						best_v = v
+						best = i
+				if best >= 0:
+					picks[String(o[best])] = int(picks.get(String(o[best]), 0)) + 1
+				Abyss.choose(run, best)
+			_shop(run)
+		var cleared := 0
+		for h: Dictionary in run.history:
+			if h["outcome"] == "victory":
+				cleared += 1
+		deepest.append(cleared)
+		shards += Abyss.shards_for(run, cleared, {})
+	deepest.sort()
+	var mean := 0.0
+	for x: int in deepest:
+		mean += x
+	mean /= maxf(1, deepest.size())
+	var pct := func(q: float) -> int: return int(deepest[clampi(int(q * deepest.size()), 0, deepest.size() - 1)])
+	print("  depths cleared: mean %.1f  median %d  p25 %d  p75 %d  p90 %d  max %d   shards/dive %.1f" % [mean, pct.call(0.5), pct.call(0.25), pct.call(0.75), pct.call(0.9), deepest.back(), float(shards) / runs])
+	for c in [10, 15, 20, 25, 30]:
+		var n := 0
+		for x: int in deepest:
+			if x >= c:
+				n += 1
+		print("  cleared depth %2d: %5.1f%%" % [c, 100.0 * n / runs])
+	var ks := seen.keys()
+	ks.sort()
+	for d: int in ks:
+		if int(seen[d]) >= 5:
+			var tgt := 0
+			print("  D%-2d reached %4d  pass %5.1f%%  souls/target %.2f" % [d, int(seen[d]), 100.0 * int(won[d]) / int(seen[d]), float(ratio[d]) / int(seen[d])])
+	print("  relics taken: %s" % str(picks))
 
 func _meta_unlocks(kind: String) -> Array[String]:
 	var out: Array[String] = []

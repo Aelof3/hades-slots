@@ -176,7 +176,8 @@
  "overtime": true,
  "overkill_per_100": 10,
  "overkill_cap": 25,
- "endless_growth": 1.45,
+ "endless_growth": 1.5,
+ "endless_growth_step": 0.04,
  "tileset": {
   "size": 60,
   "per_wheel": 6,

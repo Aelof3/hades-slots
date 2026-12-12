@@ -6,18 +6,18 @@
  "tiles": ["obsidian", "abyss_eye", "void_crystal"],
  "shards": {"per_depth": 1, "per_checkpoint": 5},
  "vows": [
-  {"id": "vow_haste", "name": "Vow of Haste", "icon": "vows/vow_haste", "shards_pct": 25,
+  {"id": "vow_haste", "name": "Vow of Haste", "icon": "vows/vow_haste", "shards_pct": 55,
    "desc": "Two fewer spins at every depth.", "effects": [{"kind": "spins_add", "params": {"n": -2}}]},
-  {"id": "vow_silence", "name": "Vow of Silence", "icon": "vows/vow_silence", "shards_pct": 15,
+  {"id": "vow_silence", "name": "Vow of Silence", "icon": "vows/vow_silence", "shards_pct": 25,
    "desc": "No wagers: the Fates will not hear you.", "effects": [{"kind": "no_wager", "params": {}}]},
-  {"id": "vow_stillness", "name": "Vow of Stillness", "icon": "vows/vow_stillness", "shards_pct": 25,
-   "desc": "No holds and no nudges.", "effects": [{"kind": "holds_add", "params": {"n": -99}}, {"kind": "nudges_add", "params": {"n": -99}}]},
-  {"id": "vow_hunger", "name": "Vow of Hunger", "icon": "vows/vow_hunger", "shards_pct": 30,
+  {"id": "vow_stillness", "name": "Vow of Stillness", "icon": "vows/vow_stillness", "shards_pct": 75,
+   "desc": "No nudges: the wheels land where they land.", "effects": [{"kind": "nudges_add", "params": {"n": -99}}]},
+  {"id": "vow_hunger", "name": "Vow of Hunger", "icon": "vows/vow_hunger", "shards_pct": 55,
    "desc": "Every depth asks 30% more souls.", "target_pct": 30, "effects": []},
-  {"id": "vow_ruin", "name": "Vow of Ruin", "icon": "vows/vow_ruin", "shards_pct": 20,
+  {"id": "vow_ruin", "name": "Vow of Ruin", "icon": "vows/vow_ruin", "shards_pct": 30,
    "desc": "A Soul Bomb is wired into a wheel at every depth.", "ruin": "bomb", "effects": []},
-  {"id": "vow_poverty", "name": "Vow of Poverty", "icon": "vows/vow_poverty", "shards_pct": 20,
-   "desc": "Forge prices rise by 50%.", "price_pct": 50, "effects": []}
+  {"id": "vow_poverty", "name": "Vow of Poverty", "icon": "vows/vow_poverty", "shards_pct": 65,
+   "desc": "Forge prices rise by 30%.", "price_pct": 30, "effects": []}
  ],
  "cosmetics": [
   {"id": "glow_machine_ember", "icon": "cosmetics/glow_machine_ember", "slot": "machine_glow", "name": "Ember Cabinet", "color": "#ff7a3c", "cost": 15, "desc": "The machine smoulders with the Abyss' embers."},

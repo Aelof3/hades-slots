@@ -1760,14 +1760,14 @@
   "stack": "unique",
   "kind": "xmult_flat",
   "params": {
-   "x": 2.0
+   "x": 1.75
   },
   "scope": "abyss",
   "curse": {
    "type": "bomb",
    "count": 2
   },
-  "desc": "Abyss relic. x2 on every spin. Curse: 2 Soul Bombs are wired into your wheels."
+  "desc": "Abyss relic. x1.75 on every spin. Curse: 2 Soul Bombs are wired into your wheels."
  },
  {
   "id": "abyss_inversion",
@@ -1782,9 +1782,9 @@
   "scope": "abyss",
   "curse": {
    "type": "tartarus",
-   "count": 3
+   "count": 2
   },
-  "desc": "Abyss relic. Tartarus lines no longer claim: they save souls and count as winning lines. Curse: 3 more Tartarus join your wheels."
+  "desc": "Abyss relic. Tartarus lines no longer claim: they save souls and count as winning lines. Curse: 2 more Tartarus join your wheels."
  },
  {
   "id": "abyss_heart",
@@ -1834,14 +1834,14 @@
   "stack": "unique",
   "kind": "hazard_mult",
   "params": {
-   "mult": 1.5
+   "mult": 2.5
   },
   "scope": "abyss",
   "curse": {
    "type": "shade",
-   "count": 2
+   "count": 1
   },
-  "desc": "Abyss relic. Every visible hazard tile adds +1.5 Mult. Curse: 2 Weeping Shades haunt your wheels."
+  "desc": "Abyss relic. Every visible hazard tile adds +2.5 Mult. Curse: a Weeping Shade haunts your wheels."
  },
  {
   "id": "abyss_echo",
@@ -1853,14 +1853,14 @@
   "stack": "unique",
   "kind": "retrigger",
   "params": {
-   "min_len": 3
+   "min_len": 4
   },
   "scope": "abyss",
   "curse": {
    "type": "cursed_coin",
    "count": 2
   },
-  "desc": "Abyss relic. Every winning line pays twice. Curse: 2 Cursed Coins join your wheels."
+  "desc": "Abyss relic. Every winning line of 4 or more pays twice. Curse: 2 Cursed Coins join your wheels."
  },
  {
   "id": "abyss_hunger",
@@ -1872,14 +1872,14 @@
   "stack": "unique",
   "kind": "cell_souls",
   "params": {
-   "souls": 4
+   "souls": 3
   },
   "scope": "abyss",
   "curse": {
    "type": "bomb",
    "count": 1
   },
-  "desc": "Abyss relic. +4 souls for every tile in a winning line. Curse: a Soul Bomb is wired into a wheel."
+  "desc": "Abyss relic. +3 souls for every tile in a winning line. Curse: a Soul Bomb is wired into a wheel."
  },
  {
   "id": "abyss_gaze",
@@ -1892,14 +1892,14 @@
   "kind": "mult_per_visible",
   "params": {
    "symbol": "void",
-   "mult": 2
+   "mult": 3
   },
   "scope": "abyss",
   "curse": {
    "type": "void",
-   "count": 3
+   "count": 2
   },
-  "desc": "Abyss relic. +2 Mult for every visible Void. Curse: 3 more Voids join your wheels."
+  "desc": "Abyss relic. +3 Mult for every visible Void. Curse: 2 more Voids join your wheels."
  },
  {
   "id": "abyss_obsidian",
@@ -1934,7 +1934,7 @@
   "params": {
    "from": "void",
    "to": "void_crystal",
-   "count": 2,
+   "count": 3,
    "wheels": "all"
   },
   "scope": "abyss",
@@ -1942,6 +1942,6 @@
    "type": "plague",
    "count": 1
   },
-  "desc": "Abyss relic. Up to 2 Voids on every wheel turn into Void Crystals. Curse: a Plague tile joins a wheel."
+  "desc": "Abyss relic. Up to 3 Voids on every wheel turn into Void Crystals. Curse: a Plague tile joins a wheel."
  }
 ]

@@ -54,7 +54,7 @@ Main-menu button shown once a standard run has been won (`RunFlow.dive_unlocked`
 - **Descent vows** (`run.vows`): effect entries via `vow_effects` (source `vow`; `no_wager` kind), `target_pct` (start_round), `price_pct` (`RunFlow.price`), `ruin` hazards; each raises shards (`shards_mult`).
 - **Abyss Shards** (`profile.shards`, `shards_for`, capped by `shard_room`) buy cosmetics in the Underworld's Abyss Treasury (`profile.cosmetics`, equipped per slot in `profile.cosmetics_on`): machine glow (`MachineFrame._sync_glow`: a silhouette copy in a SubViewport through `shaders/machine_glow.gdshader`), handle glow, Hades' aura (`HadesRig.rest_aura`), hand fire (`rest_hand`), crown (an overlay `assets/scene/crowns/<id>.png` on the head plus a glow). Art comes from `output/imagegen/abyss-assets/` via `tools/import_abyss_art.gd`.
 - **Legacy cap**: `Dominion.legacy_room` (cost of everything unbought minus the balance) caps Legacy from runs and achievements, so it stops once nothing is left to buy.
-Preview: `--smoke --screens --abyss`.
+Tune with `godot --headless --path . -s res://tests/balance_sim.gd -- 100 dive [vow_a,vow_b|none]` (depth reached, per-depth pass, relic picks, shards/dive). Abyss targets past the table grow by `endless_growth` + `endless_growth_step` x depths past 10 (a wall around depth 14-20 even for relic-stacked builds); each vow's `shards_pct` is set a little above the bonus that breaks even on shards/dive. Preview: `--smoke --screens --abyss`.
 
 ## Play the Odds (loadout)
 
