@@ -45,6 +45,15 @@ static func pattern_for(id: String) -> int:
 static func insets(width: float) -> Array:
 	return [width * INSET_SIDE, width * INSET_TOP, width * INSET_BOTTOM]
 
+## The card button's hover / focus / disabled look on the face.
+func light(b: BaseButton) -> void:
+	if not is_instance_valid(b) or not is_inside_tree():
+		return
+	modulate = Color(0.55, 0.52, 0.6) if b.disabled else (UI.HOVER_MOD if (b.is_hovered() or b.has_focus()) else Color.WHITE)
+
+func press_look() -> void:
+	modulate = UI.PRESS_MOD
+
 func setup(def: Dictionary) -> void:
 	family = String(def.get("family", ""))
 	pattern = pattern_for(String(def.get("id", "")))
@@ -74,8 +83,8 @@ func _draw() -> void:
 		var inset := size.x * PATTERN_INSET
 		var area := Rect2(Vector2(inset, inset), size - Vector2(inset, inset) * 2.0)
 		var ps := Vector2(_pattern.get_size())
-		var scale := maxf(area.size.x / ps.x, area.size.y / ps.y)
-		var src_size := area.size / scale
+		var sc := maxf(area.size.x / ps.x, area.size.y / ps.y)
+		var src_size := area.size / sc
 		var src := Rect2((ps - src_size) * 0.5, src_size)
 		# The pattern art is dark (~30% bright): lift it so its motifs read.
 		draw_texture_rect_region(_pattern, area, src, Color(1.75, 1.7, 1.85))

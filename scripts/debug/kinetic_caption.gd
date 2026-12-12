@@ -22,7 +22,7 @@ var fire := 0.0              # ghost-fire strength (0 = none)
 var fire_color := Color("#b07cff")
 var weight := 1.0            # thud size, jolt and burst
 var quiet := false           # no sound (for a line under another)
-var seed := 0
+var cap_seed := 0
 
 var _words: Array = []       # {sprite, mat, vp, fire, landed}
 var _cam0 := {}
@@ -103,7 +103,7 @@ func _build() -> void:
 		var mat := ShaderMaterial.new()
 		mat.shader = preload("res://shaders/caption_fx.gdshader")
 		mat.set_shader_parameter("reveal", 0.0)
-		mat.set_shader_parameter("seed", float(seed % 97) + i * 1.7)
+		mat.set_shader_parameter("seed", float(cap_seed % 97) + i * 1.7)
 		mat.set_shader_parameter("edge_color", Color(color.lightened(0.3), 1.0) if fire <= 0.0 else fire_color.lightened(0.4))
 		spr.material = mat
 		spr.modulate.a = 0.0
@@ -138,7 +138,7 @@ func _schedule_swoop(i: int, at_t: float) -> void:
 	var tw := create_tween()
 	tw.tween_interval(maxf(0.0, at_t))
 	tw.tween_callback(func() -> void:
-		CaptionSfx.play(self, CaptionSfx.swoop(SWOOP + 0.04, weight, seed * 31 + i), -7.0 + 2.0 * weight))
+		CaptionSfx.play(self, CaptionSfx.swoop(SWOOP + 0.04, weight, cap_seed * 31 + i), -7.0 + 2.0 * weight))
 
 func _process(delta: float) -> void:
 	_t += delta
@@ -170,7 +170,6 @@ func _process(delta: float) -> void:
 		if _t < land:
 			# Swoop: from huge and behind the camera, accelerating in.
 			var k := since / SWOOP
-			var e := k * k * k
 			spr.modulate.a = clampf(k * 2.5, 0.0, 1.0)
 			spr.scale = Vector2.ONE * lerpf(1.35, 1.0, 1.0 - pow(1.0 - k, 3.0))
 			spr.position = home
@@ -201,7 +200,7 @@ func _land(i: int) -> void:
 	var w: Dictionary = _words[i]
 	var spr: Sprite2D = w["sprite"]
 	if not quiet:
-		CaptionSfx.play(self, CaptionSfx.thud(weight, seed * 17 + i), -4.0 + 3.0 * weight)
+		CaptionSfx.play(self, CaptionSfx.thud(weight, cap_seed * 17 + i), -4.0 + 3.0 * weight)
 		if weight >= 1.2 and i == _words.size() - 1:
 			Sfx.play("boom", randf_range(0.85, 0.95))
 	if stage:
@@ -321,7 +320,6 @@ func _leave() -> void:
 	for i in _words.size():
 		var w: Dictionary = _words[i]
 		var mat: ShaderMaterial = w["mat"]
-		var spr: Sprite2D = w["sprite"]
 		var tw := create_tween()
 		tw.tween_interval(i * 0.05)
 		tw.tween_method(func(v: float) -> void: mat.set_shader_parameter("reveal", v), 1.0, 0.0, 0.4)

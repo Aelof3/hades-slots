@@ -36,26 +36,26 @@ func _wait(frames: int = 10) -> void:
 	for i in frames:
 		await get_tree().process_frame
 
-func _snap(name: String) -> void:
+func _snap(p_name: String) -> void:
 	await _wait(6)
 	if OS.get_cmdline_user_args().has("--overflow"):
-		OverflowCheck.run(get_tree().root, name)
+		OverflowCheck.run(get_tree().root, p_name)
 	if shots_dir == "" or DisplayServer.get_name() == "headless":
 		return
 	var img := get_viewport().get_texture().get_image()
 	_shot += 1
-	img.save_png("%s/%02d_%s.png" % [shots_dir, _shot, name])
+	img.save_png("%s/%02d_%s.png" % [shots_dir, _shot, p_name])
 
 ## Waits until `sec` seconds after the drama spin started.
 func _until_time(sec: float) -> void:
 	while (Time.get_ticks_msec() - _drama_t0) / 1000.0 < sec:
 		await get_tree().process_frame
 
-func _screen(name: String, args: Dictionary = {}) -> void:
-	main.show_screen(name, args)
+func _screen(p_name: String, args: Dictionary = {}) -> void:
+	main.show_screen(p_name, args)
 	await _wait(8)
-	if main.current_name != name:
-		errors.append("expected screen %s, got %s" % [name, main.current_name])
+	if main.current_name != p_name:
+		errors.append("expected screen %s, got %s" % [p_name, main.current_name])
 
 func _tour() -> void:
 	await _wait(5)

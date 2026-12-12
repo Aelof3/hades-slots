@@ -72,9 +72,9 @@ func _flow(path: PackedVector2Array, amp: float, speed: float, phase: float) -> 
 	var n := path.size()
 	for i in n:
 		var f := float(i) / maxf(1.0, n - 1)
-		var tan := (path[mini(n - 1, i + 1)] - path[maxi(0, i - 1)]).normalized()
+		var tng := (path[mini(n - 1, i + 1)] - path[maxi(0, i - 1)]).normalized()
 		var w := sin(f * TAU * 3.0 - _clock * speed + phase) * amp * sin(PI * f)
-		out.append(path[i] + tan.orthogonal() * w)
+		out.append(path[i] + tng.orthogonal() * w)
 	return out
 
 func _draw() -> void:

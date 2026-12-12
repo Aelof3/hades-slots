@@ -58,8 +58,8 @@ func apply_all() -> void:
 	_apply_bindings()
 	changed.emit()
 
-func _set_bus(name: String, linear: float) -> void:
-	var idx := AudioServer.get_bus_index(name)
+func _set_bus(p_name: String, linear: float) -> void:
+	var idx := AudioServer.get_bus_index(p_name)
 	if idx >= 0:
 		AudioServer.set_bus_volume_db(idx, linear_to_db(maxf(linear, 0.0001)))
 		AudioServer.set_bus_mute(idx, linear <= 0.001)
@@ -75,7 +75,7 @@ func _apply_bindings() -> void:
 			keys = [int(custom[action])] + keys.slice(1)
 		for k: Variant in keys:
 			var ev := InputEventKey.new()
-			ev.physical_keycode = int(k)
+			ev.physical_keycode = int(k) as Key
 			InputMap.action_add_event(action, ev)
 
 func rebind(action: String, keycode: int) -> void:

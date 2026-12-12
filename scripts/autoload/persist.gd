@@ -60,6 +60,7 @@ static func playtime_text(seconds: float) -> String:
 	var m := int(seconds / 60.0)
 	if m < 1:
 		return "under a minute"
+	@warning_ignore("integer_division")
 	return "%dh %02dm" % [m / 60, m % 60] if m >= 60 else "%dm" % m
 
 ## Overall progress (0..100): Chronicle chapters cleared and achievements earned.
@@ -108,10 +109,10 @@ static func test_profile() -> Dictionary:
 		best[ch] = Chronicle.total_souls(ch)
 	p["story"] = {"cleared": (db.chapter_order as Array).duplicate(), "best": best}
 	p["discovered"] = (db.upgrade_order as Array).duplicate()
-	var cos: Array = []
+	var cosm: Array = []
 	for c: Dictionary in Abyss.data()["cosmetics"]:
-		cos.append(String(c["id"]))
-	p["cosmetics"] = cos
+		cosm.append(String(c["id"]))
+	p["cosmetics"] = cosm
 	p["legacy"] = 9999
 	p["legacy_total"] = 9999
 	p["shards"] = 9999
@@ -126,11 +127,11 @@ static func test_profile() -> Dictionary:
 ## tour): kept in the profile, so a new or severed thread offers them again.
 const THREAD_FLAGS := ["tutorial_done", "tileset_tour_done", "tileset_tour_offered"]
 
-func thread_flag(name: String) -> bool:
-	return bool(profile.get(name, false))
+func thread_flag(p_name: String) -> bool:
+	return bool(profile.get(p_name, false))
 
-func set_thread_flag(name: String, on: bool = true) -> void:
-	profile[name] = on
+func set_thread_flag(p_name: String, on: bool = true) -> void:
+	profile[p_name] = on
 	save_profile()
 
 ## Threads played before the flags moved here keep them (from the old
@@ -209,18 +210,18 @@ func switch_slot(n: int) -> void:
 		save_profile()
 	Game.run = null
 
-func rename_slot(n: int, name: String) -> void:
-	name = name.strip_edges().left(24)
-	if name == "":
+func rename_slot(n: int, p_name: String) -> void:
+	p_name = p_name.strip_edges().left(24)
+	if p_name == "":
 		return
 	if n == current_slot():
-		profile["name"] = name
+		profile["name"] = p_name
 		save_profile()
 		return
 	var data: Variant = _read(profile_path(n))
 	if data is Dictionary:
 		var p: Dictionary = (data as Dictionary).get("data", {})
-		p["name"] = name
+		p["name"] = p_name
 		_write(profile_path(n), p)
 
 ## Copies slot `from` (profile and run) into the empty slot `to`.

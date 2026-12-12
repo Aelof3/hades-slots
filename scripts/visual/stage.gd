@@ -272,7 +272,7 @@ func shake(amount: float) -> void:
 		_shake = maxf(_shake, amount)
 
 ## The lever is pulled: eyes flare, the intake glows.
-func charge(spin_no: int) -> void:
+func charge(_spin_no: int) -> void:
 	machine.pull()
 	pulse_eyes(1.4)
 	Sfx.play("charge")

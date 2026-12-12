@@ -197,6 +197,7 @@ static func shards_for(run: RunState, cleared: int, profile: Dictionary) -> int:
 	var s: Dictionary = data()["shards"]
 	var start := int(run.charges.get("start_depth", 1))
 	var reached := start - 1 + cleared
+	@warning_ignore("integer_division")
 	var passed := reached / int(data()["checkpoint_every"]) - (start - 1) / int(data()["checkpoint_every"])
 	var n := int(round((cleared * int(s["per_depth"]) + passed * int(s["per_checkpoint"])) * shards_mult(run.vows)))
 	return mini(n, shard_room(profile))

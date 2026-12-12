@@ -36,6 +36,7 @@ func send(route: String, count: int, duration: float, total: int = 0) -> int:
 	for i in shown:
 		var v := 0
 		if total > 0:
+			@warning_ignore("integer_division")
 			v = total / shown + (1 if i < total % shown else 0)
 		_parts.append({"route": route, "f": 0.0, "delay": i * step,
 			"dur": duration, "ph": randf() * 6.0, "last": i == shown - 1, "v": v})

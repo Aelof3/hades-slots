@@ -69,13 +69,13 @@ func _on_prefs_changed() -> void:
 	UI.rebuild_theme()
 	theme = UI.theme()
 
-func show_screen(name: String, args: Dictionary = {}) -> void:
+func show_screen(p_name: String, args: Dictionary = {}) -> void:
 	if current != null:
 		current.queue_free()
 		remove_child(current)
-	var script: GDScript = load(SCREENS[name])
+	var script: GDScript = load(SCREENS[p_name])
 	current = script.new()
-	current_name = name
+	current_name = p_name
 	current.set("main", self)
 	add_child(current)
 	move_child(current, 0)
@@ -96,14 +96,14 @@ func _input(event: InputEvent) -> void:
 			or event is InputEventJoypadButton or event is InputEventAction):
 		get_viewport().set_input_as_handled()
 
-func transition_to(name: String, args: Dictionary = {}, dur: float = 1.1) -> void:
+func transition_to(p_name: String, args: Dictionary = {}, dur: float = 1.1) -> void:
 	if DisplayServer.get_name() == "headless":
-		show_screen(name, args)
+		show_screen(p_name, args)
 		return
 	_transitioning = true
 	await RenderingServer.frame_post_draw
 	var snap := ImageTexture.create_from_image(get_viewport().get_texture().get_image())
-	show_screen(name, args)
+	show_screen(p_name, args)
 	var veil := TextureRect.new()
 	veil.texture = snap
 	veil.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)

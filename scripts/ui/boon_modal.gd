@@ -37,13 +37,15 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 		face.setup(def)
 		b.add_child(face)
 		aura.frame_inset = width * CardFace.FRAME_INSET
-		var lit := func() -> void:
-			face.modulate = Color(0.55, 0.52, 0.6) if b.disabled else (UI.HOVER_MOD if (b.is_hovered() or b.has_focus()) else Color.WHITE)
-		b.mouse_entered.connect(lit.call_deferred)
-		b.mouse_exited.connect(lit.call_deferred)
+		# Methods on the face, not lambdas: a deferred call to a freed object
+		# is dropped quietly, while a lambda whose captured card was freed
+		# (picking a card frees them all, then mouse_exited fires) crashes.
+		var lit := face.light.bind(b)
+		b.mouse_entered.connect(lit, CONNECT_DEFERRED)
+		b.mouse_exited.connect(lit, CONNECT_DEFERRED)
 		b.focus_entered.connect(lit)
 		b.focus_exited.connect(lit)
-		b.button_down.connect(func() -> void: face.modulate = UI.PRESS_MOD)
+		b.button_down.connect(face.press_look)
 		b.button_up.connect(lit)
 		b.ready.connect(lit)
 	# Crest gem on the card's top edge, tinted by rarity (drawn separately so it never stretches).
