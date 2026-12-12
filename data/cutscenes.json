@@ -79,7 +79,8 @@
     "fx": [
      "embers",
      "smoke",
-     "fireglow"
+     "fireglow",
+     "heat"
     ]
    },
    {
@@ -118,7 +119,8 @@
     "fx": [
      "ash",
      "lightning",
-     "fireglow"
+     "fireglow",
+     "heat"
     ]
    },
    {
@@ -173,7 +175,8 @@
     "fx": [
      "embers",
      "smoke",
-     "fireglow"
+     "fireglow",
+     "heat"
     ]
    },
    {
@@ -202,7 +205,8 @@
     "text": "At midday the mountain splits. A column of ash climbs miles into the sky.",
     "fx": [
      "ash",
-     "smoke"
+     "smoke",
+     "heat"
     ]
    },
    {
@@ -219,7 +223,8 @@
     "fx": [
      "embers",
      "fireglow",
-     "smoke"
+     "smoke",
+     "heat"
     ]
    },
    {
@@ -304,7 +309,8 @@
     "fx": [
      "embers",
      "smoke",
-     "fireglow"
+     "fireglow",
+     "heat"
     ]
    },
    {
@@ -321,7 +327,8 @@
     "fx": [
      "embers",
      "fireglow",
-     "smoke"
+     "smoke",
+     "heat"
     ]
    }
   ]
@@ -398,7 +405,8 @@
     "fx": [
      "embers",
      "smoke",
-     "fireglow"
+     "fireglow",
+     "heat"
     ]
    },
    {
@@ -407,7 +415,8 @@
     "fx": [
      "embers",
      "fireglow",
-     "smoke"
+     "smoke",
+     "heat"
     ]
    },
    {
@@ -461,7 +470,8 @@
     "fx": [
      "embers",
      "fireglow",
-     "smoke"
+     "smoke",
+     "heat"
     ]
    }
   ]
@@ -528,7 +538,8 @@
     "fx": [
      "flash",
      "quake",
-     "ash"
+     "ash",
+     "heat"
     ]
    },
    {
