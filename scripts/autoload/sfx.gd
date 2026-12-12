@@ -219,7 +219,7 @@ const TRIM_DB := {"card_hover": -12.0, "tick": -6.0, "ui": -5.0,
 	"spell_bolt": -8.0, "spell_orb": -10.0, "spell_spiral": -6.0, "spell_beam": -8.0, "spell_fire": 2.0,
 	"hold": -6.0, "release": -2.0, "nudge": -2.0, "deny": -4.0, "chains": -2.0,
 	"shatter": -6.0, "plague": -3.0, "cursed": -4.0, "abyss": -4.0, "anvil": -6.0,
-	"overtime": -3.0, "horn": -4.0, "page": -3.0, "achievement": 3.0}
+	"horn": -4.0, "page": -3.0, "achievement": 3.0}
 
 func play(p_name: String, pitch: float = 1.0) -> void:
 	if not _streams.has(p_name) and not _variants.has(p_name):
