@@ -46,6 +46,15 @@ static func number_font() -> Font:
 		_number_font = _variant("res://assets/fonts/Cinzel.ttf", 900)
 	return _number_font
 
+static var _number_light: Font = null
+
+## Cinzel at a lighter weight, for big display figures that should read
+## elegant rather than heavy (the cutscene toll).
+static func number_font_light() -> Font:
+	if _number_light == null:
+		_number_light = _variant("res://assets/fonts/Cinzel.ttf", 500)
+	return _number_light
+
 static func body_font() -> Font:
 	if _body_font == null:
 		_body_font = _variant("res://assets/fonts/CrimsonPro.ttf", 450)
