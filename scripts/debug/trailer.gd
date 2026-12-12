@@ -185,8 +185,9 @@ func _build_timeline() -> void:
 		stage.hades.round_won()
 		stage.hand_fx.flare(-1, VIO, 1.6))
 	at(B(23.5), func() -> void: _caption("One god. All of eternity.", "whisper", 2.0, PALE, 560))
-	at(B(27), func() -> void: _caption("BUT HADES GOT", "slam", 0.9, Color("#f1e6ff"), 540, 52))
-	at(B(29), func() -> void: _caption("BORED.", "title", 0.6, GOLD, 600))
+	# Two lines that stand together until the fade (85 px apart, so neither clears the other).
+	at(B(27), func() -> void: _caption("WHY JUDGE...", "slam", 2.6, Color("#f1e6ff"), 515, 52))
+	at(B(29), func() -> void: _caption("WHEN YOU CAN TEST THE FATES?", "slam", 1.25, GOLD, 600, 58))
 	at(B(31), func() -> void: _fade_black(1.0, 0.08))
 	# 21.77 HIT: the machine, revealed.
 	at(21.77, func() -> void:

@@ -94,11 +94,25 @@ func _start() -> void:
 		for k in range(1, 14):
 			at(k * 5.0, func() -> void: print("TIMING t=%.3f frames=%d expect=%.0f" % [_t, Engine.get_process_frames() - _frame0, _t * 60.0]))
 	_events.sort_custom(func(a: Array, b: Array) -> bool: return float(a[0]) < float(b[0]))
+	DirAccess.remove_absolute(ProjectSettings.globalize_path("res://sizzle/skip_frames.txt"))
 	_frame0 = Engine.get_process_frames()
 
 func _process(d: float) -> void:
 	if _frame0 < 0:
 		return
+	# A hidden window doesn't draw (macOS), so Movie Maker would write the last
+	# drawn frame again: hold everything still and list those frames for the
+	# encoder to drop, so the video never freezes and stays on the beat.
+	if not DisplayServer.window_can_draw() or _fake_hidden():
+		if not get_tree().paused:
+			process_mode = Node.PROCESS_MODE_ALWAYS
+			get_tree().paused = true
+			print("render paused: the window is hidden (it resumes when visible)")
+		_skip_frames.append(Engine.get_process_frames())
+		return
+	if get_tree().paused:
+		get_tree().paused = false
+		_flush_skips()
 	# Movie Maker feeds an exact 1/fps step, so accumulated time stays locked
 	# to the rendered frames (and the music).
 	_t += d
@@ -107,6 +121,27 @@ func _process(d: float) -> void:
 		(ev[1] as Callable).call()
 	if _t >= _end:
 		get_tree().quit()
+
+var _skip_frames: Array = []
+
+## Test hook: --fake-hide=A-B treats process frames A..B as hidden.
+func _fake_hidden() -> bool:
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--fake-hide="):
+			var r := a.trim_prefix("--fake-hide=").split("-")
+			var n := Engine.get_process_frames()
+			return n >= int(r[0]) and n <= int(r[1])
+	return false
+
+## Frames written while the window couldn't draw, as movie frame indices
+## (one per line) for tools/make_*.sh to drop.
+func _flush_skips() -> void:
+	var f := FileAccess.open(ProjectSettings.globalize_path("res://sizzle/skip_frames.txt"), FileAccess.WRITE)
+	if f == null:
+		return
+	for n: int in _skip_frames:
+		f.store_line(str(n))
+	f.close()
 
 func at(t: float, f: Callable) -> void:
 	_events.append([t, f])
