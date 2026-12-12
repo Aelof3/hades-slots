@@ -151,8 +151,11 @@ func _open(id: String) -> void:
 			title = String(ch[1])
 	_page_title.text = title.to_upper()
 	_grid.columns = 2
+	# Fill the grid detached from the tree: layout runs once, not per card.
+	_scroll.remove_child(_grid)
 	_fill_page(id)
 	_apply_filter()
+	_scroll.add_child(_grid)
 
 ## Override: add the chapter's cards.
 func _fill_page(_id: String) -> void:
@@ -209,7 +212,13 @@ func _card(art: Variant, name: String, name_color: Color, tags: String, desc: St
 		head.add_child(UI.icon_rect(UI.stex("setup/padlock"), 18))
 	v.add_child(head)
 	if tags != "":
-		v.add_child(UI.rich("[color=#9d90bd]%s[/color]" % tags, 13))
+		# Plain text unless the caller styled it (a Label lays out far faster).
+		if tags.contains("["):
+			v.add_child(UI.rich("[color=#9d90bd]%s[/color]" % tags, 13))
+		else:
+			var tl := UI.label(tags, 13, Color("#9d90bd"))
+			tl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+			v.add_child(tl)
 	var d := UI.rich(desc + ("\n[color=#c9a8ff]%s[/color]" % lock_note if locked and lock_note != "" else ""), 15)
 	d.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	v.add_child(d)
