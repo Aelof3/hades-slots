@@ -41,7 +41,7 @@ func _ramp(kind: String) -> ShaderMaterial:
 	if not _ramps.has(kind):
 		var m := ShaderMaterial.new()
 		m.shader = RAMP
-		var cols: Array = {"gold": [Color("#241803"), Color("#f2cd6a"), 1.9, 2.2],
+		var cols: Array = {"gold": [Color("#3a1d02"), Color("#ffb83d"), 1.9, 2.0],
 			"grey": [Color("#151417"), Color("#9c99a3"), 1.9, 2.2],
 			"icon": [Color("#0c0c0e"), Color("#b4b2b8"), 1.3, 1.0]}[kind]
 		m.set_shader_parameter("dark", cols[0])
