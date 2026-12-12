@@ -286,3 +286,13 @@ Generated and connected: [Abyss asset gallery](output/imagegen/abyss-assets/inde
 - [x] Abyss Shard icon for Treasury, Descent, and run end.
 
 The placeholder descriptions above record the original request; the new images are now wired into the game. Audio and music in sections 7–8 remain open.
+
+## 12. App icons for the stores (must have before release)
+
+Placeholders are in `assets/icon/` (the cabinet on dark violet); replace them with a proper icon. Keep the subject inside the middle ~80% (iOS rounds the corners, Android masks adaptive icons to a circle or squircle).
+
+- [ ] `assets/icon/app_icon_1024.png`: 1024x1024, opaque, no transparency (App Store and the project icon). Every other iOS size is generated from it.
+- [ ] `assets/icon/app_icon_192.png`: 192x192 (Android legacy launcher icon).
+- [ ] `assets/icon/adaptive_fg_432.png`: 432x432, transparent, subject in the middle 288x288 (Android adaptive icon foreground).
+- [ ] `assets/icon/adaptive_bg_432.png`: 432x432, opaque (Android adaptive icon background).
+- [ ] Steam: 184x69 capsule, 460x215 header, 616x353 small capsule, 1920x620 library hero, 600x900 library capsule (store page, later).
