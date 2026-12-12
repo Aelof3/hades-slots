@@ -310,7 +310,7 @@ func _build_score_panel() -> void:
 	_total_lbl = UI.number("-", 30, UI.GOLD, 8)
 	_total_lbl.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	v.add_child(_total_plate(_total_lbl))
-	_breakdown = UI.rich("[color=#9d90bd]Spin the wheels. After a spin, click a wheel to hold it.[/color]", 14)
+	_breakdown = UI.rich(UI.tap("[color=#9d90bd]Spin the wheels. After a spin, click a wheel to hold it.[/color]"), 14)
 	_breakdown.fit_content = false
 	_breakdown.scroll_active = true
 	_breakdown.scroll_following = true
@@ -321,7 +321,7 @@ func _build_score_panel() -> void:
 	# Tools: pills for holds, nudges and wager odds, plus a one-line hint.
 	var tv := UI.vbox(6)
 	var th := UI.hbox(5)
-	th.add_child(_tool_tile("holds", "HOLDS", "hud/hold", "Holds left this round: click a wheel before spinning to keep it in place.", UI.CYAN))
+	th.add_child(_tool_tile("holds", "HOLDS", "hud/hold", UI.tap("Holds left this round: click a wheel before spinning to keep it in place."), UI.CYAN))
 	th.add_child(_tool_tile("nudges", "NUDGES", "hud/nudge", "Nudges left this round: after a spin, shift a wheel one tile.", UI.CYAN))
 	th.add_child(_tool_tile("wager", "WAGER", "hud/wager", "Wager odds: double or nothing against the Fates. Each wager lost this round lowers them by 5%, down to 0%; a win made at under 50% gives 5% back.", UI.GOLD))
 	tv.add_child(th)
@@ -580,7 +580,7 @@ func _refresh_buttons() -> void:
 		(_chips["holds"] as Label).text = "%d" % (holds - held.size())
 		(_chips["nudges"] as Label).text = "%d" % SpinResolver.nudges_left(r)
 		(_chips["wager"] as Label).text = "%d%%" % odds
-	_agency.text = "[color=#9d90bd]%s[/color]" % ("Nudge, wager, or collect." if pending else ("Click a wheel to hold it." if holds > 0 and SpinResolver.can_hold_yet(run()) else "Spin the wheels."))
+	_agency.text = "[color=#9d90bd]%s[/color]" % UI.tap("Nudge, wager, or collect." if pending else ("Click a wheel to hold it." if holds > 0 and SpinResolver.can_hold_yet(run()) else "Spin the wheels."))
 
 ## True when banking the pending result stops play: the round's target is
 ## reached, or a boon card is earned (mirrors SpinResolver.collect).
@@ -784,7 +784,7 @@ func _show_briefing() -> void:
 	if run().pending_boons > 0:
 		v.add_child(UI.label("A deferred boon awaits you at the start of this round.", 14, UI.CYAN))
 	if round.index == 0 and not story:
-		v.add_child(UI.rich("[color=#9d90bd]Lines of 3+ matching symbols in a row pay, anywhere along a payline. Click a wheel to [color=#7fe6ff]hold[/color] it; after a spin, [color=#7fe6ff]nudge[/color] a wheel with its arrows, [color=#f4c95d]wager[/color] the result against the Fates, or collect it.[/color]", 13))
+		v.add_child(UI.rich(UI.tap("[color=#9d90bd]Lines of 3+ matching symbols in a row pay, anywhere along a payline. Click a wheel to [color=#7fe6ff]hold[/color] it; after a spin, [color=#7fe6ff]nudge[/color] a wheel with its arrows, [color=#f4c95d]wager[/color] the result against the Fates, or collect it.[/color]"), 13))
 	var h := UI.hbox(10)
 	var go := UI.button("Enter the wave" if story else "Enter the round", func() -> void:
 		_clear_overlay()

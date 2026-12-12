@@ -116,6 +116,8 @@ func setup(_args: Dictionary) -> void:
 		Persist.save_profile()
 		get_tree().quit())
 	foot.add_child(quit)
+	# iOS apps do not quit themselves (App Store guidelines).
+	quit.visible = not OS.has_feature("ios")
 	_wire_nav.call_deferred(cont, begin, grid_btns, credits, quit, dive)
 	col.add_child(foot)
 	first.grab_focus.call_deferred()

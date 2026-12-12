@@ -351,6 +351,14 @@ static func label(text: String, size: int = 16, color: Color = TEXT, title: bool
 		l.add_theme_font_override("font", title_font())
 	return l
 
+## Wording for the pointer in use: on touch devices "click" reads "tap" and
+## "right-click" reads "long-press" (Touch autoload).
+static func tap(text: String) -> String:
+	if not Touch.enabled:
+		return text
+	return text.replace("right-click", "long-press").replace("Right-click", "Long-press") \
+		.replace("Shift-click", "Hold").replace("click", "tap").replace("Click", "Tap")
+
 static func rich(bbcode: String, size: int = 15) -> RichTextLabel:
 	var r := RichTextLabel.new()
 	r.bbcode_enabled = true

@@ -53,13 +53,21 @@ func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
 	gui_input.connect(func(ev: InputEvent) -> void:
-		if ev is InputEventMouseButton and ev.pressed:
-			if ev.button_index == MOUSE_BUTTON_LEFT:
-				clicked.emit(wheel_index)
-			elif ev.button_index == MOUSE_BUTTON_RIGHT:
-				inspect.emit(wheel_index))
+		if not (ev is InputEventMouseButton):
+			return
+		var mb := ev as InputEventMouseButton
+		# Touch: tap on release, so a long press (inspect) can cancel it
+		# (the Touch autoload swallows that release).
+		if mb.button_index == MOUSE_BUTTON_LEFT and mb.pressed != Touch.enabled:
+			clicked.emit(wheel_index)
+		elif mb.button_index == MOUSE_BUTTON_RIGHT and mb.pressed:
+			inspect.emit(wheel_index))
 	mouse_entered.connect(func() -> void: _hover = true)
 	mouse_exited.connect(func() -> void: _hover = false)
+
+## Touch: a long press inspects the wheel (the right button on desktop).
+func long_press() -> void:
+	inspect.emit(wheel_index)
 
 func set_tiles(p_tiles: Array) -> void:
 	tiles = p_tiles.duplicate(true)

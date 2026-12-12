@@ -28,9 +28,14 @@ var _inside := true
 # Automated runs (smoke tour, screenshots, the sizzle reel) keep the OS
 # pointer and never draw the sprite, so captures stay clean.
 var _auto := OS.get_cmdline_user_args().has("--smoke")
+# Touch devices have no pointer to draw (Touch autoload decides).
+var _touch := false
 
 func _ready() -> void:
 	layer = 128
+	_touch = Touch.enabled
+	if _touch:
+		_auto = true
 	process_priority = 100
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	var f := FileAccess.open(DIR + "cursors.json", FileAccess.READ)

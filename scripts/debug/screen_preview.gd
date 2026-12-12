@@ -29,6 +29,51 @@ func _run() -> void:
 	main.show_screen("menu")
 	await wait(1.5)
 	await snap("menu")
+	if OS.get_cmdline_user_args().has("--touchtest"):
+		# Long-press: a reel opens its inspector; a tooltip shows as a bubble.
+		Game.new_run("judgment", "mortal", "none", 2024, true)
+		main.go_to_run()
+		await wait(1.4)
+		Game.begin_round()
+		main.current.call("_sync_phase")
+		await wait(1.2)
+		var st: Stage = main.current.get("stage")
+		var sc := get_viewport().get_final_transform().get_scale()
+		var hold := func(at: Vector2) -> void:
+			var mv := InputEventMouseMotion.new()
+			mv.position = at * sc
+			mv.global_position = at * sc
+			get_viewport().push_input(mv)
+			var dn := InputEventMouseButton.new()
+			dn.button_index = MOUSE_BUTTON_LEFT
+			dn.pressed = true
+			dn.position = at * sc
+			dn.global_position = at * sc
+			get_viewport().push_input(dn)
+		var lift := func(at: Vector2) -> void:
+			var up := InputEventMouseButton.new()
+			up.button_index = MOUSE_BUTTON_LEFT
+			up.pressed = false
+			up.position = at * sc
+			up.global_position = at * sc
+			get_viewport().push_input(up)
+		var reel_at: Vector2 = st.reels[1].get_global_rect().get_center()
+		hold.call(reel_at)
+		await wait(0.7)
+		lift.call(reel_at)
+		await wait(0.6)
+		await snap("touch_inspect")
+		print("TOUCHDBG overlay after reel long-press: ", main.current.get("_overlay"))
+		for n in main.current.find_children("*", "Inspector", true, false):
+			n.queue_free()
+		await wait(0.4)
+		var wat := Vector2(212, 628)   # the WAGER odds tile (has a tooltip)
+		hold.call(wat)
+		await wait(0.7)
+		await snap("touch_tooltip")
+		lift.call(wat)
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--cutscene"):
 		# A chapter opening: first shot with its title, a caption typing,
 		# a smoke dissolve mid-way, a later shot, and the toll counting up.

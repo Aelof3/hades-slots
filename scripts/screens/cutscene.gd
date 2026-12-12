@@ -156,7 +156,7 @@ func _build() -> void:
 	_skip.offset_bottom = 64
 	_skip.focus_mode = Control.FOCUS_NONE
 	add_child(_skip)
-	_hint = UI.label("Click to continue", 13, Color(0.85, 0.8, 0.95, 0.55))
+	_hint = UI.label(UI.tap("Click to continue"), 13, Color(0.85, 0.8, 0.95, 0.55))
 	_hint.anchor_left = 1.0
 	_hint.anchor_right = 1.0
 	_hint.anchor_top = 1.0

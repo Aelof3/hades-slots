@@ -40,7 +40,9 @@ func setup(args: Dictionary) -> void:
 	fs_check.toggled.connect(func(on: bool) -> void: Prefs.set_value("fullscreen", on))
 	fs_check.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	fs_row.add_child(fs_check)
-	body.add_child(fs_row)
+	# Phones and tablets are always full screen.
+	if not OS.has_feature("mobile"):
+		body.add_child(fs_row)
 	_slider("UI scale", "ui_scale", 0.75, 1.5, 0.05)
 	_slider("Text size", "text_scale", 0.85, 1.4, 0.05)
 	_h("Accessibility")
@@ -56,6 +58,9 @@ func setup(args: Dictionary) -> void:
 	body.add_child(UI.label("Replay the hands-on tutorial any time with How to Play on the main menu.", 13, UI.DIM))
 	if Persist.is_unlocked("cosmetic_gold_crown"):
 		_check("Gilded Crown cosmetic", "cosmetic_gold_crown")
+	# Key bindings need a keyboard (not on phones and tablets).
+	if OS.has_feature("mobile"):
+		return
 	_h("Controls")
 	body.add_child(UI.label("Select an action, then press the new key. Escape cancels.", 13, UI.DIM))
 	for action: String in Prefs.ACTION_ORDER:

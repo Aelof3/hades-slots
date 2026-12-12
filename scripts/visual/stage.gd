@@ -198,7 +198,7 @@ func layout(n: int, r: int) -> void:
 		reel.size = w.size
 		reel.rows = r
 		reel.step_px = machine.tile_step()
-		reel.tooltip_text = "Wheel %d - click to hold, right-click to inspect" % (i + 1)
+		reel.tooltip_text = UI.tap("Wheel %d - click to hold, right-click to inspect" % (i + 1))
 		reel.queue_redraw()
 		reels.append(reel)
 	for i in range(n, keep.size()):

@@ -43,7 +43,7 @@ func _ready() -> void:
 ## invalid Callable for none). button: show Continue.
 func show_task(text: String, target: Callable, button: bool) -> void:
 	_visible_task = true
-	_text.text = text
+	_text.text = UI.tap(text)
 	_target = target
 	_btn.visible = button
 	_panel.visible = true

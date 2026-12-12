@@ -45,7 +45,9 @@ func _process(delta: float) -> void:
 		profile["playtime"] = float(profile.get("playtime", 0.0)) + delta
 
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and not profile.is_empty():
+	# Closing the window, or (mobile) the app going to the background, where it
+	# may be killed without warning.
+	if (what == NOTIFICATION_WM_CLOSE_REQUEST or what == NOTIFICATION_APPLICATION_PAUSED) and not profile.is_empty():
 		save_profile()
 
 ## "3h 12m" / "12m" / "under a minute".

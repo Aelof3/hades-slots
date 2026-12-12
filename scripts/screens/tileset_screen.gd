@@ -480,7 +480,8 @@ func _process(_delta: float) -> void:
 		var badge: Control = pair[1]
 		if is_instance_valid(cell):
 			var m := cell.get_local_mouse_position()
-			badge.visible = Rect2(Vector2(0, -4), cell.size + Vector2(4, 4)).has_point(m)
+			# Touch has no hover: the badges stay visible.
+			badge.visible = Touch.enabled or Rect2(Vector2(0, -4), cell.size + Vector2(4, 4)).has_point(m)
 
 func _remove_tile(t: String) -> void:
 	var tiles: Dictionary = _tileset()["tiles"]
@@ -556,7 +557,7 @@ func _stepper(t: String) -> Control:
 	h.add_child(l)
 	_counts[t] = l
 	h.add_child(_small("+", func() -> void: step.call(1), 36))
-	h.tooltip_text = "Shift-click to move 5."
+	h.tooltip_text = UI.tap("Shift-click to move 5.")
 	return h
 
 # ----------------------------------------------------------------- pool ---
@@ -606,7 +607,7 @@ func _pool_toggle(id: String) -> Button:
 	var paint := func() -> void:
 		var out: bool = (_tileset()["banned"] as Array).has(id)
 		b.icon = UI.tex("res://assets/icons/controls/%s.png" % ("pool_out" if out else "pool_in"))
-		b.tooltip_text = "Left out of this tileset's pool. Click to put it back in." if out else "In the pool. Click to leave it out."
+		b.tooltip_text = UI.tap("Left out of this tileset's pool. Click to put it back in." if out else "In the pool. Click to leave it out.")
 		b.modulate = Color(1, 1, 1) if not out else Color(1.0, 0.8, 0.8)
 	b.pressed.connect(func() -> void:
 		var p := _profile()
