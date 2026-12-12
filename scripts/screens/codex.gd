@@ -23,7 +23,7 @@ func setup(args: Dictionary) -> void:
 # --------------------------------------------------------------- pages ---
 
 func _fill_page(id: String) -> void:
-	_grid.columns = 1 if id == "machines" else 2
+	_grid.columns = 1 if Touch.phone or id == "machines" else 2
 	match id:
 		"rules": _page_rules()
 		"tiles": _page_tiles()

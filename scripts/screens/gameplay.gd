@@ -128,7 +128,7 @@ func _tip(l: Control, text: String) -> void:
 	l.mouse_filter = Control.MOUSE_FILTER_PASS
 
 func _build_top_bar() -> void:
-	var h := UI.hbox(14)
+	var h := UI.hbox(8 if Touch.enabled else 14)
 	h.alignment = BoxContainer.ALIGNMENT_BEGIN
 	var lead := Control.new()
 	lead.custom_minimum_size = Vector2(18, 0)
@@ -150,15 +150,22 @@ func _build_top_bar() -> void:
 	var spacer := Control.new()
 	spacer.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	h.add_child(spacer)
-	h.add_child(UI.icon_button("btn_info", func() -> void: _open_inspector(-1), "Inspect wheels, lines and payouts [%s]" % Prefs.key_label("inspect"), 32))
-	h.add_child(UI.icon_button("btn_settings", _open_pause, "Menu, settings and codex [%s]" % Prefs.key_label("pause"), 32))
+	h.add_child(UI.icon_button("btn_info", func() -> void: _open_inspector(-1), "Inspect wheels, lines and payouts [%s]" % Prefs.key_label("inspect"), 52 if Touch.enabled else 32))
+	h.add_child(UI.icon_button("btn_settings", _open_pause, "Menu, settings and codex [%s]" % Prefs.key_label("pause"), 52 if Touch.enabled else 32))
 	var tail := Control.new()
 	tail.custom_minimum_size = Vector2(10, 0)
 	h.add_child(tail)
+	if Touch.enabled:
+		for l in [_round_lbl, _spins_lbl, _grace_lbl, _score_lbl]:
+			l.clip_text = true
+			l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		spacer.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		_round_lbl.size_flags_stretch_ratio = 1.2
+		_grace_lbl.size_flags_stretch_ratio = 1.25
 	var p := _panel_at(h, Vector2(4, 2), Vector2(1272, 44), "hud/status_rail")
 	p.mouse_filter = Control.MOUSE_FILTER_PASS
 	_bar = SoulBar.new()
-	_bar.position = Vector2(300, 50)
+	_bar.position = Vector2(300, 64 if Touch.enabled else 50)
 	_bar.size = Vector2(694, 40)
 	hud.add_child(_bar)
 
@@ -249,7 +256,16 @@ func _build_info_panel() -> void:
 	_effects_row.add_theme_constant_override("h_separation", 2)
 	_effects_row.add_theme_constant_override("v_separation", 2)
 	v.add_child(_effects_row)
-	_info_panel = _panel_at(v, Vector2(8, 54), Vector2(SIDE_W, 0), "hud/objective_panel")
+	var content: Control = v
+	if Touch.enabled:
+		# Long condition lists and stacks of upgrades must not displace the verdict.
+		var sc := ScrollContainer.new()
+		sc.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		sc.custom_minimum_size = Vector2(SIDE_W - 12, 184)
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		sc.add_child(v)
+		content = sc
+	_info_panel = _panel_at(content, Vector2(8, 54), Vector2(SIDE_W, 0), "hud/objective_panel")
 
 ## A compact one-line tag (condition / objective), full text on hover.
 func _tag(text: String, tip: String, color: Color) -> Control:
@@ -382,6 +398,11 @@ func _build_buttons() -> void:
 	_collect_btn.size = Vector2(192, 44)
 	_side_button(_collect_btn, Color("#8fe9ff"))
 	hud.add_child(_collect_btn)
+	if Touch.enabled:
+		_spin_btn.size.y = 76
+		for btn: Button in [_wager_btn, _collect_btn]:
+			btn.position.y = 630
+			btn.size.y = 72
 
 ## The big plate's label: its size (growing a little with the text size),
 ## shrunk if needed to stay between the plate's end ornaments.
@@ -415,6 +436,8 @@ func _build_nudges() -> void:
 	for i in stage.reels.size():
 		var reel := stage.reels[i]
 		var px := int(clampf(reel.size.x * 0.42, 18, 26))
+		if Touch.enabled:
+			px = mini(46, int(reel.size.x))
 		# The arrow is the direction the wheel turns: down rolls the tiles down
 		# (the tile above slides in), up rolls them up (the tile below slides in).
 		var up := UI.icon_button("btn_up", _on_nudge.bind(i, 1), "Nudge wheel %d up (the tile below rolls into view)" % (i + 1), px)
@@ -456,24 +479,26 @@ func _toggle_hold(i: int) -> void:
 		return
 	if held.has(i):
 		held.erase(i)
-		Sfx.play("commit", 0.8)
+		Sfx.play("release")
 	elif not SpinResolver.can_hold_yet(run()):
 		main.show_toast("Spin first: a hold keeps a wheel from your last spin.")
-		Sfx.play("ui", 0.6)
+		Sfx.play("deny")
 		return
 	elif SpinResolver.chained_wheels(run()).has(i):
 		main.show_toast("Chains of Tartarus bind that wheel: it cannot be held.")
-		Sfx.play("ui", 0.6)
+		Sfx.play("chains")
 		return
 	else:
 		if held.size() >= SpinResolver.holds_left(run()):
 			main.show_toast("No holds left this round." if SpinResolver.holds_left(run()) == 0 else "You can hold %d wheel(s) this round." % SpinResolver.holds_left(run()))
+			Sfx.play("deny")
 			return
 		if held.size() + 1 >= rs().wheels.size():
 			main.show_toast("At least one wheel must spin.")
+			Sfx.play("deny")
 			return
 		held.append(i)
-		Sfx.play("commit", 1.2)
+		Sfx.play("hold")
 		stage.reel_impact(i, UI.CYAN, false)
 		var r := stage.reels[i]
 		stage.cast("orb", r.position + r.size * 0.5, UI.CYAN, 2, 0.4)
@@ -506,6 +531,14 @@ func _refresh() -> void:
 	_spins_lbl.text = "SPINS %d / %d" % [SpinResolver.spins_left(r), SpinResolver.spins_total(r)]
 	_grace_lbl.text = "SOUL POINTS %d" % r.grace
 	_score_lbl.text = "SAVED %s" % UI.big(r.score)
+	if Touch.enabled:
+		_grace_lbl.text = "POINTS %s" % UI.short(r.grace)
+		_score_lbl.text = "SAVED %s" % UI.short(r.score)
+		if r.is_dive():
+			_round_lbl.text = "DEPTH %d" % (rnd.index + 1)
+		for l: Label in [_round_lbl, _spins_lbl, _grace_lbl, _score_lbl]:
+			if l.size.x > 1:
+				UI.fit_width(l, l.size.x)
 	var pend := int(rnd.pending.get("score", 0)) if not rnd.pending.is_empty() else 0
 	_bar.set_state(rnd.souls, rnd.target, rnd.cards_given, pend)
 	(stage.portals["elysium"] as Portal).set_count(rnd.souls, rnd.target)
@@ -596,6 +629,12 @@ func _refresh_buttons() -> void:
 	var odds := SpinResolver.wager_odds(r) if _wager_freeze.is_empty() else int(_wager_freeze["odds"])
 	_wager_btn.disabled = not can_act or odds <= 0
 	_wager_btn.text = "WAGER  x%d  (%d%%)" % [SpinResolver.wager_multiplier(r), odds] if odds > 0 else "THE FATES REFUSE"
+	if Touch.enabled:
+		_wager_btn.text = "WAGER x%d\n%d%%" % [SpinResolver.wager_multiplier(r), odds] if odds > 0 else "NO WAGER"
+		if overtime_idle:
+			_collect_btn.text = "BANK SPINS"
+		elif pending:
+			_collect_btn.text = "BANK +%s" % UI.short(score) if score >= 0 else "TAKE %s" % UI.short(score)
 	# The side plates keep their 192 px slots either side of the big plate.
 	for sb2: Button in [_wager_btn, _collect_btn]:
 		UI.fit_width(sb2, 192.0 - 30.0)
@@ -647,7 +686,7 @@ func _stack_side() -> void:
 		return
 	# The objective sits under the status rail, the tools tray at the bottom,
 	# and the Verdict fills the column between them (as in the HUD design).
-	var top := 50.0
+	var top := 76.0 if Touch.enabled else 50.0
 	var bottom := 708.0
 	for p: PanelContainer in [_info_panel, _agency_panel]:
 		p.size = Vector2(SIDE_W, 0)
@@ -662,7 +701,7 @@ func _stack_side() -> void:
 	# Too tight even without the score log (a tall round panel at large
 	# text): the decorative heading goes first, so the gauges and total fit.
 	if _verdict_head != null:
-		_verdict_head.visible = true
+		_verdict_head.visible = not Touch.enabled
 		if _verdict_panel.get_combined_minimum_size().y - 96.0 > room:
 			_verdict_head.visible = false
 	var rest := _verdict_panel.get_combined_minimum_size().y - 96.0
@@ -803,9 +842,14 @@ func _clear_overlay() -> void:
 	_overlay = null
 	_refresh_buttons()
 
+var _gonged: RoundState = null   # the round whose briefing already rang the gong
+
 func _show_briefing() -> void:
 	stage.hades.rest()
 	Sfx.track(Sfx.run_track(Game.run))
+	if _gonged != rs():
+		_gonged = rs()
+		Sfx.play("gong", randf_range(0.95, 1.05))
 	_outcome_played = ""
 	held.clear()
 	stage.lines.clear()
@@ -1300,7 +1344,7 @@ func _do_nudge(i: int, dir: int) -> void:
 	var n := reel.tiles.size()
 	var from := reel.offset
 	var to := from + float(dir)
-	Sfx.play("tick", 1.3)
+	Sfx.play("nudge", randf_range(0.95, 1.1))
 	tw.tween_property(reel, "offset", to, T(0.28)).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	await tw.finished
 	reel.set_index(target if n > 0 else 0)
@@ -1387,6 +1431,7 @@ func _do_wager() -> void:
 		_resync_reels()
 		stage.reel_impact(cw, Color("#8fe07a"), true)
 		stage.impact.caption("A CURSED COIN FALLS", stage.machine_center() - Vector2(0, 110), Color("#8fe07a"), true)
+		Sfx.play("cursed")
 		Sfx.play("laugh", 1.2)
 		await _wait(0.5)
 	stage.cam_reset(0.7)
@@ -1464,6 +1509,7 @@ func _do_collect() -> bool:
 ## may keep judging for an Overkill bonus or close it.
 func _announce_overtime() -> void:
 	stage.slam(2, [])
+	Sfx.play("overtime")
 	stage.impact.caption("TARGET REACHED", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
 
 ## Asks whether to close the won round now or keep spinning in Overtime.
@@ -1490,6 +1536,7 @@ func _ask_overtime() -> void:
 	h.add_child(UI.button("Keep spinning", func() -> void:
 		_clear_overlay()
 		stage.impact.caption("OVERTIME", stage.machine_center() - Vector2(0, 120), UI.GOLD, true)
+		Sfx.play("horn")
 		_spin_btn.grab_focus.call_deferred(), 250))
 	v.add_child(h)
 	UI.center_in(o, UI.skinned(v, "modal_frame"))
@@ -1515,23 +1562,23 @@ func _present_tile_effects(fx: Dictionary, p: Dictionary) -> void:
 		stage.impact.ring_at(at, Color(1, 0.45, 0.1), 90)
 		stage.shake(9.0)
 		stage.cam_kick(0.05, 3.0)
-		Sfx.play("boom", 1.2)
+		Sfx.play("bomb", randf_range(0.95, 1.05))
 		stage.impact.caption("SOUL BOMB!", at - Vector2(0, 50), Color(1, 0.6, 0.2), true)
 		any = true
 	if not (fx.get("infected", []) as Array).is_empty():
 		stage.impact.caption("THE PLAGUE SPREADS", stage.machine_center() - Vector2(0, 90), Color("#8fe07a"), true)
-		Sfx.play("tartarus", 1.3)
+		Sfx.play("plague")
 		any = true
 	for uid2: int in fx.get("shattered", []):
 		var at2: Vector2 = spots.get(uid2, stage.machine_center())
 		stage.impact.burst(at2, Color("#e8dcff"), 1.4)
 		stage.impact.caption("SHATTERED", at2 - Vector2(0, 40), Color("#e8dcff"))
-		Sfx.play("stop", 0.7)
+		Sfx.play("shatter", randf_range(0.95, 1.1))
 		any = true
 	if bool(fx.get("hourglass", false)):
 		stage.impact.caption("THE HOURGLASS TURNS: +1 SPIN", stage.machine_center() - Vector2(0, 130), UI.CYAN, true)
 		stage.cast("spiral", stage.machine_center(), UI.CYAN, 2, 0.8)
-		Sfx.play("refund")
+		Sfx.play("hourglass")
 		any = true
 	_resync_reels()
 	if any:

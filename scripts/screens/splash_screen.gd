@@ -18,14 +18,14 @@ func setup(_args: Dictionary) -> void:
 	# The same stonework backdrop as the other screens, rising out of darkness.
 	var bgr := TextureRect.new()
 	bgr.texture = UI.tex("res://assets/source/background.png")
-	bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(bgr)
 	bgr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bgr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bgr.modulate = Color(0.55, 0.5, 0.72)
 	add_child(bgr)
 	_dark = ColorRect.new()
 	_dark.color = Color("#030108")
-	_dark.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(_dark)
 	_dark.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_dark)
 	var center := CenterContainer.new()

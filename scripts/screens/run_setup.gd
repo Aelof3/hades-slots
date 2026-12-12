@@ -31,7 +31,7 @@ func setup(_args: Dictionary) -> void:
 	seed_value = rng.randi() % 1000000000
 	var bgr := TextureRect.new()
 	bgr.texture = UI.tex("res://assets/source/background.png")
-	bgr.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	Touch.full_bleed(bgr)
 	bgr.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
 	bgr.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bgr.modulate = Color(0.55, 0.5, 0.72)
@@ -139,7 +139,7 @@ func setup(_args: Dictionary) -> void:
 	_seed_edit.add_theme_font_size_override("font_size", UI.fs(19))
 	_seed_edit.add_theme_color_override("font_color", LIGHT)
 	_seed_edit.position = Vector2(898, 488)
-	_seed_edit.size = Vector2(250, 34)
+	_seed_edit.size = Vector2(250, 48 if Touch.enabled else 34)
 	_seed_edit.text_changed.connect(func(t: String) -> void:
 		if t.is_valid_int():
 			seed_value = absi(t.to_int())
@@ -151,7 +151,7 @@ func setup(_args: Dictionary) -> void:
 	dice.add_theme_stylebox_override("hover", UI.sbox("setup/back_button", UI.HOVER_MOD))
 	dice.add_theme_stylebox_override("pressed", UI.sbox("setup/back_button", UI.PRESS_MOD))
 	dice.position = Vector2(1156, 486)
-	dice.size = Vector2(52, 38)
+	dice.size = Vector2(52, 48 if Touch.enabled else 38)
 	var dice_ic := UI.icon_rect(UI.stex("setup/dice"), 26)
 	dice_ic.position = Vector2(13, 6)
 	dice_ic.mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -181,7 +181,7 @@ func setup(_args: Dictionary) -> void:
 	back.add_theme_stylebox_override("pressed", UI.sbox("setup/back_button", UI.PRESS_MOD))
 	back.add_theme_stylebox_override("hover_pressed", UI.sbox("setup/back_button", UI.PRESS_MOD))
 	_text_style(back, 19, LIGHT)
-	back.position = Vector2(818, 612)
+	back.position = Vector2(818, 602 if Touch.enabled else 612)
 	back.size = Vector2(392, 40)
 	canvas.add_child(back)
 	_endless = _switch("Endless: keep descending after round %d" % ContentDB.db().round_count())
@@ -223,7 +223,15 @@ func _section(canvas: Control, title: String, box: VBoxContainer, r: Rect2) -> v
 	panel.position = r.position
 	panel.size = r.size
 	panel.custom_minimum_size = r.size
-	panel.add_child(box)
+	if Touch.enabled:
+		var scroll := ScrollContainer.new()
+		scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+		scroll.follow_focus = true
+		box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		scroll.add_child(box)
+		panel.add_child(scroll)
+	else:
+		panel.add_child(box)
 	canvas.add_child(panel)
 	var head := _plate("setup/section_heading", UI.heading(title, 18, LIGHT), Vector4(18, -4, 18, -4))
 	canvas.add_child(head)
@@ -324,7 +332,13 @@ func _choice(box: VBoxContainer, id: String, title: String, desc: String, art: S
 		d.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 		v.add_child(d)
 	h.add_child(v)
-	_fit_later(h, v, nm, d)
+	if Touch.enabled:
+		var grow := func() -> void:
+			b.custom_minimum_size.y = maxf(maxf(tall, 64), v.get_combined_minimum_size().y + 16)
+		v.minimum_size_changed.connect(grow)
+		grow.call_deferred()
+	else:
+		_fit_later(h, v, nm, d)
 	if not unlocked:
 		var lock := UI.icon_rect(UI.stex("setup/padlock"), 22)
 		lock.size_flags_vertical = Control.SIZE_SHRINK_CENTER

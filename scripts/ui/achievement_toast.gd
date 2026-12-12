@@ -93,7 +93,7 @@ func _play() -> void:
 	tw.tween_property(_icon, "scale", Vector2.ONE * 1.25, 0.1 if calm else 0.3).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
 	tw.parallel().tween_property(_icon, "rotation", 0.0 if calm else TAU, 0.1 if calm else 0.45).from(0.0)
 	tw.parallel().tween_property(self, "_burst", 1.0, 0.3)
-	tw.tween_callback(func() -> void: Sfx.play("combo", 1.2))
+	tw.tween_callback(func() -> void: Sfx.play("achievement"))
 	tw.tween_property(_icon, "scale", Vector2.ONE, 0.2)
 	tw.tween_property(self, "_shine", 1.4, 0.7).from(-0.4)
 	tw.tween_interval(2.8)
