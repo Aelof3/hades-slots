@@ -104,14 +104,14 @@ func _page_abyss() -> void:
 					if Abyss.buy_cosmetic(Persist.profile, cid):
 						Persist.save_profile()
 						Sfx.play("commit")
-						_open("abyss"))
+						_reopen())
 				act.disabled = int(prof.get("shards", 0)) < int(c["cost"])
 			else:
 				act = _small_btn("TAKE OFF" if on else "EQUIP", func() -> void:
 					Abyss.equip(Persist.profile, "" if on else cid, slot)
 					Persist.save_profile()
 					Sfx.play("ui")
-					_open("abyss"))
+					_reopen())
 			_card(preview, String(c["name"]), UI.GOLD if on else LIGHT, "Equipped" if on else ("Owned" if owned else "Abyss cosmetic"), String(c["desc"]), false, "", false, act)
 
 func _small_btn(text: String, cb: Callable) -> Button:

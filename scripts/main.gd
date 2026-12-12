@@ -28,6 +28,7 @@ var _ach_busy := false
 
 func _ready() -> void:
 	theme = UI.theme()
+	get_viewport().gui_focus_changed.connect(_trap_focus)
 	_toast_box = VBoxContainer.new()
 	_toast_box.anchor_left = 0.5
 	_toast_box.anchor_right = 0.5
@@ -95,6 +96,33 @@ func _input(event: InputEvent) -> void:
 	if _transitioning and (event is InputEventKey or event is InputEventMouseButton or event is InputEventScreenTouch \
 			or event is InputEventJoypadButton or event is InputEventAction):
 		get_viewport().set_input_as_handled()
+		return
+	_modal_arrows(event)
+
+## Arrow keys / d-pad inside an open dialog move between ITS controls only
+## (Godot's own search picks the nearest control on the whole screen, often a
+## button behind the dim). Text fields and sliders keep left / right.
+func _modal_arrows(event: InputEvent) -> void:
+	if not event.is_pressed():
+		return
+	var dir := Vector2.ZERO
+	for pair: Array in [["ui_left", Vector2.LEFT], ["ui_right", Vector2.RIGHT], ["ui_up", Vector2.UP], ["ui_down", Vector2.DOWN]]:
+		if event.is_action_pressed(String(pair[0]), true):
+			dir = pair[1]
+	if dir == Vector2.ZERO:
+		return
+	var modal := _top_modal(self)
+	if modal == null:
+		return
+	var f := get_viewport().gui_get_focus_owner()
+	if f != null and dir.y == 0.0 and (f is LineEdit or f is TextEdit or f is Range):
+		return
+	if f == null or not modal.is_ancestor_of(f):
+		f = null
+	var dest: Control = _nearest_inside(modal, f, dir) if f != null else _first_focusable(modal)
+	if dest != null:
+		dest.grab_focus()
+	get_viewport().set_input_as_handled()
 
 func transition_to(p_name: String, args: Dictionary = {}, dur: float = 1.1) -> void:
 	if DisplayServer.get_name() == "headless":
@@ -187,3 +215,83 @@ func _next_achievement() -> void:
 	Sfx.play("jackpot", 1.15)
 	await card.finished
 	_next_achievement()
+
+# ------------------------------------------------------------ focus trap ---
+## While a dialog is open (any node holding a UI.dim_overlay), keyboard and
+## gamepad focus stays inside it: arrow keys search the whole screen for the
+## nearest control, which used to walk out onto the buttons behind the dim.
+var _modal_focus: Control = null
+
+func _trap_focus(c: Control) -> void:
+	var modal := _top_modal(self)
+	if modal == null:
+		return
+	if modal.is_ancestor_of(c):
+		_modal_focus = c
+		return
+	var from: Control = _modal_focus if is_instance_valid(_modal_focus) and modal.is_ancestor_of(_modal_focus) else null
+	var dest: Control = null
+	if from != null and c != null:
+		# Keep the move's direction, but pick the nearest control INSIDE the
+		# dialog that way (Godot's search had found one behind it).
+		dest = _nearest_inside(modal, from, c.get_global_rect().get_center() - from.get_global_rect().get_center())
+	if dest == null:
+		dest = from if from != null else _first_focusable(modal)
+	if dest != null and dest != c:
+		dest.grab_focus.call_deferred()
+
+## The dialog drawn on top: the last visible node (in tree order) that holds
+## a dim overlay.
+func _top_modal(n: Node) -> Control:
+	var found: Control = null
+	for ch in n.get_children():
+		if not (ch is CanvasItem) or not (ch as CanvasItem).visible or ch.is_queued_for_deletion():
+			continue
+		if ch.has_meta("modal_dim") and n is Control:
+			found = n as Control
+		var deeper := _top_modal(ch)
+		if deeper != null:
+			found = deeper
+	return found
+
+func _nearest_inside(modal: Control, from: Control, dir: Vector2) -> Control:
+	if dir.length() < 1.0:
+		return null
+	var axis := Vector2(signf(dir.x), 0) if absf(dir.x) > absf(dir.y) else Vector2(0, signf(dir.y))
+	var o := from.get_global_rect().get_center()
+	var best: Control = null
+	var best_score := INF
+	for ctl: Control in _focusables(modal, []):
+		if ctl == from:
+			continue
+		var d := ctl.get_global_rect().get_center() - o
+		var along := d.dot(axis)
+		if along <= 4.0:
+			continue
+		var across := absf(d.dot(Vector2(axis.y, axis.x)))
+		if across > along:
+			continue   # outside a 45-degree cone of the pressed direction
+		var score := along + across * 2.0
+		if score < best_score:
+			best_score = score
+			best = ctl
+	return best
+
+func _focusables(n: Node, out: Array) -> Array:
+	for ch in n.get_children():
+		if ch is Control and (ch as Control).focus_mode == Control.FOCUS_ALL and (ch as Control).is_visible_in_tree() \
+				and not (ch is BaseButton and (ch as BaseButton).disabled):
+			out.append(ch)
+		_focusables(ch, out)
+	return out
+
+func _first_focusable(n: Node) -> Control:
+	for ch in n.get_children():
+		if ch is Control and (ch as Control).focus_mode != Control.FOCUS_NONE and (ch as Control).is_visible_in_tree() \
+				and not (ch is BaseButton and (ch as BaseButton).disabled):
+			return ch as Control
+		var deeper := _first_focusable(ch)
+		if deeper != null:
+			return deeper
+	return null
+

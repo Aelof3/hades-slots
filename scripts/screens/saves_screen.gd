@@ -138,7 +138,7 @@ func _thread_card(n: int, cur: int) -> Button:
 				if Persist.copy_slot(slot, to):
 					Sfx.play("commit")
 					main.show_toast("Copied into %s." % Persist.default_name(to))
-				_open("slots"), bw))
+				_reopen(), bw))
 	col.add_child(acts)
 	if not empty:
 		# Sever: clears this save (the one in use too; see Persist.sever_slot).
@@ -181,7 +181,7 @@ func _modal(title: String, p_body: Control, ok_text: String, ok: Callable) -> vo
 	h.add_child(UI.button(ok_text, func() -> void:
 		ok.call()
 		o.queue_free()
-		_open("slots"), 160))
+		_reopen(), 160))
 	v.add_child(h)
 	UI.center_in(o, UI.skinned(v, "modal_frame"))
 	cancel.grab_focus.call_deferred()
