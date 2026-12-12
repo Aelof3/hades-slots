@@ -726,27 +726,44 @@ func _stack_side() -> void:
 		p.size = Vector2(SIDE_W, 0)
 		p.size = Vector2(SIDE_W, p.get_combined_minimum_size().y)
 	_info_panel.position = Vector2(8, top)
-	_agency_panel.position = Vector2(8, bottom - _agency_panel.size.y)
 	var vy := top + _info_panel.size.y + 8.0
-	# The score log scrolls, so it gives up height first when large text
-	# makes the column crowded.
-	var room := _agency_panel.position.y - 8.0 - vy
-	_breakdown.custom_minimum_size.y = 96.0
-	# Too tight even without the score log (a tall round panel at large
-	# text): the decorative heading goes first, so the gauges and total fit.
+	# The Verdict takes exactly the room between the two panels: the score
+	# log has no minimum height and fills (and scrolls in) whatever is left.
+	# Sizing from the log's own minimum used stale container sizes, so the
+	# panel could grow under the tools tray.
+	_breakdown.custom_minimum_size.y = 0.0
 	if _verdict_head != null:
 		_verdict_head.visible = not Touch.enabled
-		if _verdict_panel.get_combined_minimum_size().y - 96.0 > room:
-			_verdict_head.visible = false
-	var rest := _verdict_panel.get_combined_minimum_size().y - 96.0
-	# Whole lines only (no half-cut line peeking out), hidden if none fit.
 	var lh := float(UI.fs(14)) * 1.35
-	var lines := floorf(minf(room - rest, 96.0) / lh)
-	_breakdown.visible = lines >= 1.0
-	_breakdown.custom_minimum_size.y = maxf(1.0, lines) * lh if _breakdown.visible else 0.0
-	var vh := maxf(_verdict_panel.get_combined_minimum_size().y, room)
+	var fixed := _verdict_fixed_height()
+	# Tall screens: the tools tray drops into the spare height below (never
+	# past the bottom edge) until the score log has room for two lines.
+	var short := vy + fixed + 2.0 * lh + 8.0 + _agency_panel.size.y - bottom
+	bottom = minf(bottom + maxf(0.0, short), 708.0 + _slack.y)
+	_agency_panel.position = Vector2(8, bottom - _agency_panel.size.y)
+	var room := _agency_panel.position.y - 8.0 - vy
+	if _verdict_head != null and _verdict_head.visible and fixed > room:
+		_verdict_head.visible = false
+		fixed = _verdict_fixed_height()
+	_breakdown.visible = room - fixed >= lh
 	_verdict_panel.position = Vector2(8, vy)
-	_verdict_panel.size = Vector2(SIDE_W, vh)
+	_verdict_panel.size = Vector2(SIDE_W, maxf(room, 0.0))
+
+## The Verdict panel's height without its score log: frame padding plus the
+## visible rows (heading, gauges, x line, total plate) and their separations,
+## summed directly so it never depends on a stale container minimum.
+func _verdict_fixed_height() -> float:
+	var box := _verdict_panel.get_child(0) as VBoxContainer
+	var sb := _verdict_panel.get_theme_stylebox("panel")
+	var hgt := sb.get_minimum_size().y if sb != null else 0.0
+	var shown := 0
+	for c in box.get_children():
+		var ctl := c as Control
+		if ctl == null or not ctl.visible or ctl == _breakdown:
+			continue
+		hgt += ctl.get_combined_minimum_size().y
+		shown += 1
+	return hgt + box.get_theme_constant("separation") * shown
 
 func _set_souls(v: int, pop: bool = true) -> void:
 	_souls_lbl.text = UI.big(v)
