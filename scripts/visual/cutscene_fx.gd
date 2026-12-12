@@ -50,6 +50,13 @@ func setup(p_kinds: Array, seed_value: int, target: Control, picture: Texture2D 
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	if shake_target != null:
 		_home = shake_target.position
+	if not fires.is_empty():
+		var fe: Array = []
+		for i in 16 * fires.size() / (2 if _calm else 1):
+			var d := _spawn("fire_embers", false)
+			d["age"] = _rng.randf() * float(d["life"])
+			fe.append(d)
+		_parts["fire_embers"] = fe
 	for k: String in kinds:
 		if COUNTS.has(k):
 			var arr: Array = []
@@ -159,24 +166,59 @@ func _brightest(tex: Texture2D) -> Vector2:
 	return Vector2(c.x / W, c.y / H)
 
 var _ray_uv := Vector2(-1, -1)
+## Per-shot anchors in picture UV (data/cutscenes.json): `focus` is where
+## shockwaves start (else the picture's brightest spot); `fires` get a
+## flickering glow and rising embers (braziers, torches, pyres).
+var focus_points: Array = []
+var fires: Array = []
 ## The picture the light source sits in (set by the cutscene): the shafts
 ## follow its crop, Ken Burns zoom and drift every frame.
 var ray_picture: TextureRect = null
 
 func _ray_screen() -> Vector2:
-	var pic := ray_picture
-	if pic == null or not is_instance_valid(pic) or pic.texture == null or _ray_uv.x < 0.0:
+	if ray_picture == null or _ray_uv.x < 0.0:
 		return _ray_uv
+	return _pic_local(_ray_uv) / size
+
+## Picture UV -> this layer's local pixels, through the picture's crop
+## (KEEP_ASPECT_COVERED), flip and Ken Burns transform.
+## Where a shockwave starts: the shot's focus (data), else its light source,
+## else somewhere central; in this layer's 0..1 coordinates.
+func _shock_centre() -> Vector2:
+	if not focus_points.is_empty():
+		var f: Array = focus_points[_rng.randi() % focus_points.size()]
+		return _pic_local(Vector2(float(f[0]), float(f[1]))) / _vs()
+	if _ray_uv.x >= 0.0:
+		return _pic_local(_ray_uv) / _vs()
+	return Vector2(_rng.randf_range(0.4, 0.6), _rng.randf_range(0.35, 0.5))
+
+## A fire to spawn an ember from: bigger fires (third value, default 1)
+## throw proportionally more.
+func _fire_point() -> Vector2:
+	var total := 0.0
+	for f: Array in fires:
+		total += float(f[2]) if f.size() > 2 else 1.0
+	var pick := _rng.randf() * total
+	for f: Array in fires:
+		pick -= float(f[2]) if f.size() > 2 else 1.0
+		if pick <= 0.0:
+			return _pic_local(Vector2(float(f[0]), float(f[1])))
+	var last: Array = fires[fires.size() - 1]
+	return _pic_local(Vector2(float(last[0]), float(last[1])))
+
+func _pic_local(uv0: Vector2) -> Vector2:
+	var pic := ray_picture
+	if pic == null or not is_instance_valid(pic) or pic.texture == null:
+		return uv0 * _vs()
 	var ts := Vector2(pic.texture.get_size())
 	var sz := pic.size
 	var k := maxf(sz.x / ts.x, sz.y / ts.y)   # STRETCH_KEEP_ASPECT_COVERED
-	var uv := _ray_uv
+	var uv := uv0
 	if pic.flip_h:
 		uv.x = 1.0 - uv.x
 	var local := (sz - ts * k) * 0.5 + uv * ts * k
 	var world := pic.get_global_transform() * local
-	var mine := get_global_transform().affine_inverse() * world
-	return mine / size
+	return get_global_transform().affine_inverse() * world
 
 
 
@@ -217,6 +259,12 @@ func _spawn(k: String, anywhere: bool) -> Dictionary:
 		"souls":
 			d["v"] = Vector2(_rng.randf_range(-12, 12), -_rng.randf_range(18, 40))
 			if not anywhere: d["p"] = Vector2(_rng.randf() * vs.x, vs.y + 20)
+		"fire_embers":
+			var at := _fire_point()
+			d["p"] = at + Vector2(_rng.randf_range(-10, 10), _rng.randf_range(-6, 4))
+			d["v"] = Vector2(_rng.randf_range(-12, 12), -_rng.randf_range(35, 80))
+			d["life"] = _rng.randf_range(0.9, 2.2)
+			d["s"] = _rng.randf_range(0.5, 0.9)
 		"embers", "sparks":
 			var up := 1.0 if k == "embers" else 2.6
 			d["v"] = Vector2(_rng.randf_range(-20, 20), -_rng.randf_range(40, 110) * up)
@@ -289,7 +337,7 @@ func _process(delta: float) -> void:
 			_next_shock -= delta
 			if _next_shock <= 0.0:
 				m.set_shader_parameter("shock_t", _t)
-				m.set_shader_parameter("shock_c", Vector2(_rng.randf_range(0.3, 0.7), _rng.randf_range(0.3, 0.55)))
+				m.set_shader_parameter("shock_c", _shock_centre())
 				_next_shock = _rng.randf_range(2.6, 4.2)
 				_aberr = 1.0
 				_shake = maxf(_shake, 0.6)
@@ -371,13 +419,21 @@ func _draw() -> void:
 		for d: Dictionary in _parts["souls"]:
 			souls.append([d["p"], d["v"], 5.0 * float(d["s"]), Color("#d9c8ff"), _t + float(d["ph"]), 0.55])
 		SoulArt.draw_souls(self, souls)
-	for k: String in ["embers", "sparks"]:
+	# Fires (braziers, torches): a flickering pool of light at each.
+	for fi in fires.size():
+		var f: Array = fires[fi]
+		var at := _pic_local(Vector2(float(f[0]), float(f[1])))
+		var fl := 0.78 + 0.14 * sin(_t * 9.0 + fi * 2.1) + 0.08 * sin(_t * 23.0 + fi * 1.3)
+		var r := vs.y * 0.075 * (float(f[2]) if f.size() > 2 else 1.0)
+		SoulArt.glow(self, at, r * 1.6 * fl, Color(1.0, 0.45, 0.15, 0.22 * fl))
+		SoulArt.glow(self, at, r * 0.6 * fl, Color(1.0, 0.75, 0.4, 0.38 * fl))
+	for k: String in ["embers", "sparks", "fire_embers"]:
 		if _parts.has(k):
 			for d: Dictionary in _parts[k]:
 				var life := float(d.get("life", 3.0))
 				var a := clampf(float(d["age"]) * 3.0, 0.0, 1.0) * clampf(1.0 - float(d["age"]) / life, 0.0, 1.0)
-				var c := Color(1.0, 0.55 + 0.3 * sin(float(d["ph"])), 0.2, 0.85 * a) if k == "embers" else Color(1.0, 0.9, 0.6, a)
-				SoulArt.glow(self, d["p"], (11.0 if k == "embers" else 7.0) * float(d["s"]), Color(c, c.a * 0.65))
+				var c := Color(1.0, 0.9, 0.6, a) if k == "sparks" else Color(1.0, 0.55 + 0.3 * sin(float(d["ph"])), 0.2, 0.85 * a)
+				SoulArt.glow(self, d["p"], (7.0 if k == "sparks" else 11.0) * float(d["s"]), Color(c, c.a * 0.65))
 				draw_rect(Rect2(d["p"], Vector2(3, 3) * float(d["s"])), c)
 	if _parts.has("dust"):
 		for d: Dictionary in _parts["dust"]:
