@@ -17,6 +17,10 @@ const POWER := {
 }
 
 var color := Color.WHITE
+## How far inside the card's rect its visible frame starts (CardFace borders
+## sit ~6% in): the fire hugs the frame, not the rect, or an unlit gap
+## between them reads as a dark box around the card.
+var frame_inset := 0.0
 var _p: Array = POWER["common"]
 var _fire: ColorRect
 var _mat: ShaderMaterial
@@ -50,10 +54,10 @@ func _ready() -> void:
 	_fire.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(_fire)
 	_fire.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-	_fire.offset_left = -m
-	_fire.offset_right = m
-	_fire.offset_top = -m
-	_fire.offset_bottom = m
+	_fire.offset_left = -m + frame_inset
+	_fire.offset_right = m - frame_inset
+	_fire.offset_top = -m + frame_inset
+	_fire.offset_bottom = m - frame_inset
 
 func _calm() -> bool:
 	return bool(Persist.settings.get("reduced_motion", false)) or bool(Persist.settings.get("reduced_flashes", false))

@@ -17,6 +17,7 @@ const PATTERNS := 20
 const TOP_BAND := 0.215      # of the art height
 const BOTTOM_BAND := 0.215
 const PATTERN_INSET := 0.085  # of the art width
+const FRAME_INSET := 0.065    # the frames' outer edge (of the card width), for CardAura
 # Content insets, as fractions of the card width, measured on the five
 # borders (deepest emblem / ornament / inner rail) plus a small margin.
 const INSET_TOP := 0.185

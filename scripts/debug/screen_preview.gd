@@ -228,6 +228,50 @@ func _run() -> void:
 		m.open(Game.run)
 		await wait(0.8)
 		await snap("boon_levels")
+		if OS.get_cmdline_user_args().has("--noaura"):
+			for cd: Control in m.get("_cards"):
+				for ch in cd.get_children():
+					if ch is CardAura:
+						(ch as CanvasItem).visible = false
+			await wait(0.2)
+			await snap("boon_noaura")
+			m.queue_free()
+			RunFlow.open_shop(Game.run)
+			main.show_screen("shop")
+			await wait(1.0)
+			await snap("forge_aura")
+			var cd0: Button = main.current.get("_cards")[0]
+			print("CARDDBG rect ", cd0.get_global_rect(), " parent ", cd0.get_parent().get_class())
+			for st in ["normal", "hover", "pressed", "disabled", "focus", "hover_pressed", "normal_mirrored", "hover_mirrored", "pressed_mirrored", "disabled_mirrored", "hover_pressed_mirrored"]:
+				print("CARDDBG ", st, " ", cd0.get_theme_stylebox(st))
+			for ch in cd0.get_children():
+				print("CARDDBG child ", ch.get_class(), " ", ch.get_script().resource_path if ch.get_script() else "", " ", (ch as Control).get_global_rect() if ch is Control else "")
+			var par := cd0.get_parent() as Control
+			while par != null:
+				var sb: StyleBox = par.get_theme_stylebox("panel") if par is PanelContainer else null
+				print("CARDDBG up ", par.get_class(), " ", par.get_global_rect(), " ", sb)
+				par = par.get_parent() as Control
+			for cd: Control in main.current.get("_cards"):
+				for ch in cd.get_children():
+					if ch is CardAura:
+						(ch as CanvasItem).visible = false
+			await wait(0.2)
+			await snap("forge_noaura")
+			for cd: Control in main.current.get("_cards"):
+				for ch in cd.get_children():
+					if ch is CardFace:
+						(ch as CanvasItem).visible = false
+			await wait(0.2)
+			await snap("forge_noface")
+			for cd: Control in main.current.get("_cards"):
+				cd.self_modulate = Color(1, 1, 1, 0)
+				for ch in cd.get_children():
+					if ch is CanvasItem:
+						(ch as CanvasItem).visible = false
+			await wait(0.2)
+			await snap("forge_nocard")
+			get_tree().quit()
+			return
 		var cards: Array = m.get("_cards")
 		UI.showcase_card(cards[cards.size() - 1], m, UI.rarity_color("rare"), cards)
 		await wait(0.55)

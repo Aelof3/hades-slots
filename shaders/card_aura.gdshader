@@ -111,5 +111,7 @@ void fragment() {
 	if (outside_only) {
 		a *= smoothstep(-1.0, 2.0, d);
 	}
-	COLOR = vec4(rgb * a * edge, 1.0);
+	// Additive: clamp so slightly negative colour maths can never darken
+	// what is behind (it showed as a faint dark box around the cards).
+	COLOR = vec4(max(rgb * a * edge, vec3(0.0)), 1.0);
 }

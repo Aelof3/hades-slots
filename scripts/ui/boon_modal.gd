@@ -25,7 +25,7 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 	b.add_theme_stylebox_override("disabled", UI.skin("card_frame_plain", Color(0.55, 0.52, 0.6)))
 	# No focus box: the selected card's aura flares up instead (CardAura).
 	b.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	CardAura.attach(b, String(def["rarity"]))
+	var aura := CardAura.attach(b, String(def["rarity"]))
 	# Family cards: the family's border over one of 20 subtle patterns
 	# (CardFace) instead of the plain frame and crest.
 	var face_on := CardFace.has_face(def)
@@ -36,6 +36,7 @@ static func make_card(def: Dictionary, key_label: String, scope: String, width: 
 		var face := CardFace.new()
 		face.setup(def)
 		b.add_child(face)
+		aura.frame_inset = width * CardFace.FRAME_INSET
 		var lit := func() -> void:
 			face.modulate = Color(0.55, 0.52, 0.6) if b.disabled else (UI.HOVER_MOD if (b.is_hovered() or b.has_focus()) else Color.WHITE)
 		b.mouse_entered.connect(lit.call_deferred)

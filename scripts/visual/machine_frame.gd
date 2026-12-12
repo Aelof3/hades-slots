@@ -52,6 +52,12 @@ func _ready() -> void:
 	# (mipmaps on in their .import files) instead of the project's nearest
 	# filter, which left the edges jagged.
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	# ...and the hard pixel-art alpha edges are softened by ~1 screen pixel.
+	if not silhouette:
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://shaders/smooth_edges.gdshader")
+		m.set_shader_parameter("radius", 1.0 / maxf(0.05, s))
+		material = m
 	if silhouette:
 		return
 	var cabinet_path := SRC
@@ -115,6 +121,8 @@ func configure(n: int, r: int, area: Rect2, max_scale: float = 0.40) -> void:
 	s = minf(max_scale, minf(area.size.x / src_width(n), area.size.y / src_height(r)))
 	size = Vector2(src_width(n), src_height(r)) * s
 	position = Vector2(area.position.x + (area.size.x - size.x) * 0.5, area.end.y - size.y).floor()
+	if material is ShaderMaterial:
+		(material as ShaderMaterial).set_shader_parameter("radius", 1.0 / maxf(0.05, s))
 	queue_redraw()
 	if is_inside_tree():
 		_sync_glow.call_deferred()
