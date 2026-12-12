@@ -107,8 +107,11 @@ func _run() -> void:
 			(nd as CanvasItem).visible = true
 	# Big machine.
 	var rr := Game.run.round
+	# A real machine grows between rounds, never with a result pending.
+	rr.pending = {}
 	while rr.wheels.size() < 10:
 		rr.wheels.append(rr.wheels[0].duplicate(true))
+		rr.stops.append(0)
 	Game.run.charges["perf_rows"] = 5
 	for i in 4:
 		Game.run.upgrades.append({"id": "wider_window", "targets": {}})

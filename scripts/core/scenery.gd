@@ -6,6 +6,34 @@ class_name Scenery
 
 const DEFAULT := "res://assets/source/background.png"
 const DIR := "res://assets/scene/backgrounds/%s.png"
+## Subtle animated atmosphere behind Hades per backdrop (CutsceneFX kinds,
+## run at reduced density and strength), keyed by the file's base name.
+const FX := {
+	"background": ["dust", "mist"],
+	"standard_meadows": ["petals", "dust", "godrays"],
+	"standard_styx": ["mist", "souls", "water"],
+	"standard_eclipse": ["embers", "ash", "redsky"],
+	"abyss_01": ["souls", "mist", "embers"],
+	"abyss_02": ["ash", "embers", "redsky", "heat"],
+	"deluge": ["rain_light", "lightning_far", "mist"],
+	"troy": ["embers", "smoke", "fireglow"],
+	"thera": ["ash", "embers", "heat"],
+	"athens": ["torchglow", "dust", "mist"],
+	"vesuvius": ["ash", "embers", "redsky", "heat"],
+	"justinian": ["mist", "dust", "flicker"],
+	"mongols": ["smoke", "ash", "dust"],
+	"black_death": ["mist", "gas", "flicker"],
+	"thirty_years": ["smoke", "embers", "ash"],
+	"lisbon": ["dust", "smoke", "embers"],
+	"famine": ["rain_light", "mist"],
+	"krakatoa": ["ash", "embers", "redsky"],
+	"great_war": ["smoke", "ash", "film"],
+	"influenza": ["mist", "dust", "film"],
+}
+
+static func fx_for(path: String) -> Array:
+	return FX.get(path.get_file().get_basename(), [])
+
 ## Standard rounds I-X.
 const HALL := ["", "", "", "standard_meadows", "standard_meadows", "standard_styx", "standard_styx", "standard_styx", "standard_eclipse", "standard_eclipse"]
 ## Abyss depths 1-3 use the first scene, deeper ones the darkest.

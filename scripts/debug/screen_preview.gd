@@ -32,6 +32,21 @@ func _run() -> void:
 	main.show_screen("menu")
 	await wait(1.5)
 	await snap("menu")
+	if OS.get_cmdline_user_args().has("--backdrops"):
+		# Each backdrop behind Hades with its animated atmosphere.
+		Game.new_run("judgment", "mortal", "none", 2024, true)
+		main.go_to_run()
+		await wait(1.4)
+		Game.begin_round()
+		main.current.call("_sync_phase")
+		var st2: Stage = main.current.get("stage")
+		for key: String in ["background", "standard_meadows", "standard_styx", "standard_eclipse", "abyss_02", "deluge", "troy", "vesuvius", "black_death", "great_war"]:
+			st2.backdrop_pin = Scenery.DEFAULT if key == "background" else Scenery.DIR % key
+			st2.set_backdrop(st2.backdrop_pin, 0.0)
+			await wait(3.0)
+			await snap("bd_" + key)
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--touchtest"):
 		# Long-press: a reel opens its inspector; a tooltip shows as a bubble.
 		Game.new_run("judgment", "mortal", "none", 2024, true)

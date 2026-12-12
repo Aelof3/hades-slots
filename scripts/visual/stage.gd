@@ -49,10 +49,16 @@ var hades_parallax := true
 var _backdrop := Scenery.DEFAULT
 
 ## Cross-fades to another background (no-op when it is already showing).
+## Previews pin a backdrop so screen refreshes do not swap it back.
+var backdrop_pin := ""
+
 func set_backdrop(path: String, fade: float = 0.8) -> void:
+	if backdrop_pin != "":
+		path = backdrop_pin
 	if path == _backdrop or not ResourceLoader.exists(path):
 		return
 	_backdrop = path
+	_backdrop_fx(fade)
 	if fade <= 0.0 or not is_inside_tree():
 		bg.texture = UI.tex(path)
 		return
@@ -60,6 +66,24 @@ func set_backdrop(path: String, fade: float = 0.8) -> void:
 	tw.tween_property(bg, "self_modulate", Color(0, 0, 0), fade * 0.5)
 	tw.tween_callback(func() -> void: bg.texture = UI.tex(path))
 	tw.tween_property(bg, "self_modulate", Color.WHITE, fade * 0.5)
+
+var _bg_fx: CutsceneFX = null
+
+## Swaps the backdrop's animated atmosphere (Scenery.FX): a light CutsceneFX
+## layer inside the background, so it shares its parallax and sits behind Hades.
+func _backdrop_fx(fade: float) -> void:
+	if _bg_fx != null and is_instance_valid(_bg_fx):
+		_bg_fx.vanish(maxf(0.2, fade * 0.5))
+	_bg_fx = null
+	var kinds := Scenery.fx_for(_backdrop)
+	if kinds.is_empty() or bg == null:
+		return
+	_bg_fx = CutsceneFX.new()
+	_bg_fx.density = 0.45
+	bg.add_child(_bg_fx)
+	_bg_fx.setup(kinds, hash(_backdrop), null)
+	_bg_fx.modulate.a = 0.0
+	create_tween().tween_property(_bg_fx, "modulate:a", 0.6, maxf(0.3, fade))
 
 func _ready() -> void:
 	set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
@@ -71,6 +95,7 @@ func _ready() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
+	_backdrop_fx(0.0)
 	canvas = Control.new()
 	canvas.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	canvas.size = DESIGN
