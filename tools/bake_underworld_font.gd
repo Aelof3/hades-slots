@@ -9,10 +9,18 @@ extends SceneTree
 ##   godot --headless --path . -s tools/bake_underworld_font.gd
 
 const SRC := "res://assets/fonts/underworld-grid.png"
-const OUT_PNG := "res://assets/fonts/underworld_font.png"
-const OUT_FNT := "res://assets/fonts/underworld_font.fnt"
+## Two bakes: the full-size font for headings, and a small one (28 px caps,
+## strokes firmed up) for text at 22 px and under, where shrinking the big
+## glyphs ~10x averaged the thin strokes into see-through grey.
+const BAKES := [
+	[96, "underworld_font", false],
+	[28, "underworld_font_small", true],
+]
+var OUT_PNG := ""
+var OUT_FNT := ""
+var FIRM := false
 const ORDER := "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-const CAP := 96          # cap height in the atlas (px)
+var CAP := 96            # cap height in the atlas (px)
 const SMALL := 0.78      # small capitals for lowercase
 const ATLAS_W := 2048
 const NARROW := 0.86     # glyph width squeeze (the sheet's letters run wide)
@@ -27,11 +35,21 @@ const KERN := {
 }
 
 func _init() -> void:
+	for b: Array in BAKES:
+		CAP = int(b[0])
+		OUT_PNG = "res://assets/fonts/%s.png" % b[1]
+		OUT_FNT = "res://assets/fonts/%s.fnt" % b[1]
+		FIRM = bool(b[2])
+		if not _bake():
+			quit(1)
+			return
+	quit()
+
+func _bake() -> bool:
 	var img := Image.load_from_file(ProjectSettings.globalize_path(SRC))
 	if img == null:
 		push_error("cannot load %s" % SRC)
-		quit(1)
-		return
+		return false
 	img.convert(Image.FORMAT_RGBA8)
 	var cell := img.get_width() / 6
 	# 1. Cut, harden alpha, find each glyph's box.
@@ -70,7 +88,7 @@ func _init() -> void:
 		heights.append(int(base_of_row[int(g["row"])]) - (g["box"] as Rect2i).position.y)
 	heights.sort()
 	var src_cap := float(heights[heights.size() / 2])
-	var k := CAP / src_cap
+	var k := float(CAP) / src_cap
 	# 3. Neutral metal: luminance stretched to full range, alpha kept.
 	var lum_hi := 0.0
 	for g: Dictionary in glyphs:
@@ -96,18 +114,26 @@ func _init() -> void:
 				for x in part.get_width():
 					var c := part.get_pixel(x, y)
 					if c.a > 0.0:
-						# Bright metal: labels multiply it by their colour, so the faces
-						# stay in 0.62-1.0 (bevels still shade them) and only the thin
-						# carved outline (the darkest pixels) stays dark.
+						# Bright metal: labels multiply it by their colour. Faces sit at
+						# 0.8-1.0 (the bevels still shade them) and the carved outline and
+						# deep accents at 0.62-0.78: "white and a darker white", so small
+						# text (14 px buttons, where the edges are most of each letter)
+						# reads bright instead of muddy grey, while big headings keep
+						# their carved look (a lighter shade OF the label's colour).
 						var l := clampf(c.get_luminance() / maxf(0.01, lum_hi), 0.0, 1.0)
-						# The outline and deep accents sit at 40-60%: multiplied by the
-						# label's colour they become a darker shade OF that colour (deep
-						# amber under gold, deep teal under cyan), not grey or black.
-						var m := 0.4 + l * 1.3 if l < 0.16 else 0.66 + 0.34 * pow((l - 0.16) / 0.84, 0.7)
+						var m := 0.62 + l * 1.0 if l < 0.16 else 0.8 + 0.2 * pow((l - 0.16) / 0.84, 0.7)
 						part.set_pixel(x, y, Color(m, m, m, c.a))
 			var w := maxi(1, int(round(b.size.x * sc * NARROW)))
 			var h := maxi(1, int(round(b.size.y * sc)))
 			part.resize(w, h, Image.INTERPOLATE_LANCZOS)
+			if FIRM:
+				# Small glyphs: thin strokes come out of the resize half
+				# transparent; firm their alpha so they stay solid on screen.
+				for yy in part.get_height():
+					for xx in part.get_width():
+						var pc := part.get_pixel(xx, yy)
+						pc.a = clampf((pc.a - 0.1) / 0.55, 0.0, 1.0)
+						part.set_pixel(xx, yy, pc)
 			var base_y := int(base_of_row[int(g["row"])])
 			# yoff: from the line top (ascent = CAP * 1.12) to the glyph top.
 			var top_from_base := (base_y - b.position.y) * sc
@@ -145,7 +171,7 @@ func _init() -> void:
 	var lines: Array = []
 	lines.append('info face="Underworld" size=%d bold=0 italic=0 charset="" unicode=1 stretchH=100 smooth=1 aa=1 padding=0,0,0,0 spacing=0,0' % line_h)
 	lines.append("common lineHeight=%d base=%d scaleW=%d scaleH=%d pages=1 packed=0" % [line_h, base, ATLAS_W, atlas_h])
-	lines.append('page id=0 file="underworld_font.png"')
+	lines.append('page id=0 file="%s"' % OUT_PNG.get_file())
 	lines.append("chars count=%d" % (entries.size() + 1))
 	lines.append("char id=32 x=0 y=0 width=0 height=0 xoffset=0 yoffset=0 xadvance=%d page=0 chnl=15" % int(CAP * 0.36))
 	for e: Dictionary in entries:
@@ -167,5 +193,5 @@ func _init() -> void:
 	var f := FileAccess.open(ProjectSettings.globalize_path(OUT_FNT), FileAccess.WRITE)
 	f.store_string("\n".join(lines) + "\n")
 	f.close()
-	print("baked %d glyphs (cap %d px, atlas %dx%d)" % [entries.size(), CAP, ATLAS_W, atlas_h])
-	quit()
+	print("baked %s: %d glyphs (cap %d px, atlas %dx%d)" % [OUT_FNT.get_file(), entries.size(), CAP, ATLAS_W, atlas_h])
+	return true
