@@ -12,6 +12,26 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - `platform/steam`, `platform/ios`, `platform/android`: platform-only work (store SDKs such as GodotSteam, export presets and signing, platform services). Merge `main` into them regularly; never the other way round for platform-only code.
 - `archive/pre-deckbuilding` (and tag `v0-pre-deckbuilding`): the game before the deck-building update, kept for reference.
 
+Mobile builds (export presets live on the platform branches; output goes to the git-ignored `build/`):
+
+```sh
+# platform/android: debug APK (needs JDK 17; the default java is newer)
+export JAVA_HOME=/Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home ANDROID_HOME=$HOME/Library/Android/sdk \
+  GODOT_ANDROID_KEYSTORE_DEBUG_PATH="$HOME/Library/Application Support/Godot/keystores/debug.keystore" \
+  GODOT_ANDROID_KEYSTORE_DEBUG_USER=androiddebugkey GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD=android
+godot --headless --path . --export-debug "Android" build/android/gambling-below-rock-bottom.apk
+adb install -r build/android/gambling-below-rock-bottom.apk          # phone with USB debugging on
+
+# platform/ios: Xcode project, then a simulator build (x86_64: Godot's simulator library is partly x86-only; runs under Rosetta)
+godot --headless --path . --export-debug "iOS" build/ios/GamblingBelowRockBottom.ipa
+cd build/ios && xcodebuild -project GamblingBelowRockBottom.xcodeproj -scheme GamblingBelowRockBottom -sdk iphonesimulator \
+  -destination 'generic/platform=iOS Simulator' -derivedDataPath dd CODE_SIGNING_ALLOWED=NO ARCHS=x86_64 ONLY_ACTIVE_ARCH=NO build
+xcrun simctl boot "iPhone 15 Pro"; xcrun simctl install booted dd/Build/Products/Debug-iphonesimulator/GamblingBelowRockBottom.app
+xcrun simctl launch booted com.aelof3.gamblingbelowrockbottom
+```
+
+Real iPhones and the App Store need the Apple Developer Team ID in the iOS preset (`application/app_store_team_id`, now a placeholder); Play Store releases need a release keystore.
+
 ## Commands
 
 ```sh
