@@ -181,7 +181,7 @@ func _draw() -> void:
 		if c.has("value"):
 			var count := int(c["value"])
 			if motion(): count = maxi(1, int(ceil(count * (1.0 - pow(1.0 - minf(1.0, age / 0.45), 3)))))
-			text = "+%d" % count
+			text = "+" + UI.short(count)   # 600k, 1.3m, 1b
 		var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x
 		var origin := pos - Vector2(width * 0.5, 0)
 		draw_string_outline(font, origin, text, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, 6, Color(0.02, 0.01, 0.04, alpha))
