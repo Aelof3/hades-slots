@@ -5,7 +5,8 @@ extends Control
 ## data/cutscenes.json ("fx": [...]). Kinds:
 ##   rain, rain_light, lightning, lightning_far, mist, dust, godrays, bubbles,
 ##   souls, embers, smoke, fireglow, torchglow, flicker, ash, quake, water,
-##   sparks, flash, snow, spray, gas, petals, redsky
+##   sparks, flash, snow, spray, gas, petals, redsky, heat (heat-haze
+##   distortion of the picture: shaders/heat_haze.gdshader)
 ## `shake_target` (the cutscene stage) is jolted by quake / flash. Fades in with
 ## `appear()` and out with `vanish()`.
 
@@ -41,6 +42,18 @@ func setup(p_kinds: Array, seed_value: int, target: Control) -> void:
 				arr.append(_spawn(k, true))
 			_parts[k] = arr
 	_next_strike = _rng.randf_range(0.8, 2.5)
+	if kinds.has("heat"):
+		# A full-frame ripple of whatever is behind it (the snapshot and the
+		# particles drawn so far), over the picture and under the captions.
+		_heat = ColorRect.new()
+		_heat.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		_heat.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var m := ShaderMaterial.new()
+		m.shader = preload("res://shaders/heat_haze.gdshader")
+		_heat.material = m
+		add_child(_heat)
+
+var _heat: ColorRect = null
 
 func appear(t: float) -> void:
 	modulate.a = 0.0
@@ -138,6 +151,9 @@ func _process(delta: float) -> void:
 		_next_strike -= delta
 		if _next_strike <= 0.0:
 			_strike()
+	if _heat != null:
+		# Follows the layer's fade (a screen-reading rect ignores modulate).
+		(_heat.material as ShaderMaterial).set_shader_parameter("strength", modulate.a * (0.45 if _calm else 1.0))
 	_flash = maxf(0.0, _flash - delta * 2.6)
 	_bolt_t = maxf(0.0, _bolt_t - delta)
 	if shake_target != null and is_instance_valid(shake_target):
