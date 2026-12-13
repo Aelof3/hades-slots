@@ -39,6 +39,8 @@ xcrun devicectl list devices      # find the device identifier
 xcrun devicectl device install app --device <identifier> dd/Build/Products/Debug-iphoneos/GamblingBelowRockBottom.app
 ```
 
+App Store / TestFlight (`platform/ios`): `tools/release_ios.sh [--upload]` exports a release build, archives it with automatic signing through the App Store Connect API key, exports a manually signed .ipa (`tools/asc.rb app-store-profile`) and, with `--upload`, validates and uploads it; the build number is the next one App Store Connect hasn't seen (`asc.rb next-build`). Identifiers live in `tools/release.conf` (the .p8 key stays outside the repo).
+
 Play Store releases need a release keystore.
 
 ## Commands
