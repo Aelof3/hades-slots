@@ -65,9 +65,10 @@ PBXPROJ="$PROJ/project.pbxproj"
 # --- 1c. Automatic signing ---------------------------------------------------
 # Godot exports Manual signing with no profile, which cannot archive headless.
 # Under Automatic the archive is development-signed and -exportArchive re-signs
-# it for distribution, so the identity moves to Apple Development too.
+# it for distribution, so the identity moves to Apple Development too (Godot
+# 4.6 wrote "iPhone Distribution", 4.8 writes "Apple Distribution").
 /usr/bin/sed -i '' 's/CODE_SIGN_STYLE = "Manual"/CODE_SIGN_STYLE = "Automatic"/g' "$PBXPROJ"
-/usr/bin/sed -i '' 's/CODE_SIGN_IDENTITY = "iPhone Distribution"/CODE_SIGN_IDENTITY = "Apple Development"/g; s/CODE_SIGN_IDENTITY = "iPhone Developer"/CODE_SIGN_IDENTITY = "Apple Development"/g' "$PBXPROJ"
+/usr/bin/sed -i '' 's/CODE_SIGN_IDENTITY = "iPhone Distribution"/CODE_SIGN_IDENTITY = "Apple Development"/g; s/CODE_SIGN_IDENTITY = "Apple Distribution"/CODE_SIGN_IDENTITY = "Apple Development"/g; s/CODE_SIGN_IDENTITY = "iPhone Developer"/CODE_SIGN_IDENTITY = "Apple Development"/g' "$PBXPROJ"
 
 # --- 1d. Info.plist ------------------------------------------------------------
 INFO_PLIST="build/ios/$NAME/$NAME-Info.plist"
