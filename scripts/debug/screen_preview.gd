@@ -456,6 +456,17 @@ func _run() -> void:
 		Persist.profile.merge(keep)
 		get_tree().quit()
 		return
+	if OS.get_cmdline_user_args().has("--tipjar"):
+		# The drink button and the tip jar (Tips fakes a store under --tipjar).
+		main.current.call("_open_tip_jar")
+		await wait(0.8)
+		await snap("tipjar")
+		var jar: Node = main.current.get("_confirm")
+		(jar.find_child("Drink_Redbull", true, false) as Button).pressed.emit()
+		await wait(Tips.MOCK_DELAY + 0.4)
+		await snap("tipjar_thanked")
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--dive"):
 		# The Dive button (needs a standard win), with and without a run to continue.
 		var wins := int(Persist.profile.get("wins", 0))
