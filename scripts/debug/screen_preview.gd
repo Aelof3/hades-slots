@@ -15,6 +15,10 @@ func _dir() -> String:
 
 func snap(p_name: String) -> void:
 	await RenderingServer.frame_post_draw
+	if _store != Vector2i.ZERO:
+		# A window hanging off the screen may stop being presented: draw the frame here.
+		await _store_window()
+		RenderingServer.force_draw(false)
 	if OS.get_cmdline_user_args().has("--overflow"):
 		OverflowCheck.run(get_tree().root, p_name)
 	get_viewport().get_texture().get_image().save_png(_dir() + "/" + p_name + ".png")
@@ -22,7 +26,28 @@ func snap(p_name: String) -> void:
 func wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
 
+## `--store=WxH`: App Store screenshots at exactly that size (a borderless window at
+## the screen's corner, which macOS doesn't shrink to fit the screen as it does a
+## framed one). From clover-sim's flow test.
+var _store := Vector2i.ZERO
+
+func _store_window() -> void:
+	var win := get_window()
+	if win.size == _store and win.mode == Window.MODE_WINDOWED:
+		return
+	win.mode = Window.MODE_WINDOWED
+	await wait(0.5)
+	win.borderless = true
+	win.position = Vector2i.ZERO
+	win.size = _store
+	await wait(1.0)
+
 func _run() -> void:
+	for a in OS.get_cmdline_user_args():
+		if a.begins_with("--store="):
+			var wh := a.substr(8).split("x")
+			_store = Vector2i(int(wh[0]), int(wh[1]))
+			await _store_window()
 	Persist.settings["master"] = 0.1
 	Persist.profile["tutorial_done"] = true
 	for a in OS.get_cmdline_user_args():
@@ -54,6 +79,10 @@ func _run() -> void:
 	main.show_screen("menu")
 	await wait(1.5)
 	await snap("menu")
+	if OS.get_cmdline_user_args().has("--storeshots"):
+		await _store_shots()
+		get_tree().quit()
+		return
 	if OS.get_cmdline_user_args().has("--scrollkeep"):
 		# Selecting a machine far down the list must not jump the page.
 		Persist.profile = Persist.test_profile()
@@ -724,3 +753,74 @@ func _run() -> void:
 				await wait(0.22)
 				await snap("wager_%d" % k)
 	get_tree().quit()
+
+
+## `--storeshots` (with `--store=WxH`): the App Store set. A late Chronicle chapter's
+## big machine mid-reveal on a spin with several lines, boon cards, the Forge, a
+## cutscene shot, the Chronicle and the Underworld (the menu is snapped before).
+func _store_shots() -> void:
+	main.show_screen("cutscene", {"chapter": "black_death", "then": "chronicle"})
+	await wait(1.0)
+	main.current.call("_advance")
+	main.current.call("_advance")
+	await wait(4.5)
+	await snap("store_3_cutscene")
+	main.show_screen("chronicle", {"select": "black_death"})
+	await wait(1.0)
+	await snap("store_5_chronicle")
+	Game.new_story("influenza", 7)
+	main.go_to_run()
+	await wait(1.6)
+	Game.begin_round()
+	var g: Node = main.current
+	g.call("_sync_phase")
+	await wait(1.5)
+	var best := -1
+	for attempt in 14:
+		g.call("_on_spin_pressed")
+		var shots: Array[Image] = []
+		for k in 8:
+			await wait(0.45)
+			await RenderingServer.frame_post_draw
+			RenderingServer.force_draw(false)
+			shots.append(get_viewport().get_texture().get_image())
+		var ev: Dictionary = Game.run.round.pending.get("ev", {})
+		var lines: int = (ev.get("lines", []) as Array).size()
+		print("STORESHOT attempt %d lines %d" % [attempt, lines])
+		if lines > best:
+			best = lines
+			for k in shots.size():
+				shots[k].save_png(_dir() + "/store_2_reveal_%d.png" % k)
+		await wait(2.5)
+		if best >= 4 or Game.run.round.finished:
+			break
+	RunFlow.make_boon_offer(Game.run)
+	var m := BoonModal.new()
+	g.call("_set_overlay", m)
+	m.open(Game.run)
+	await wait(1.0)
+	await snap("store_4_boons")
+	m.queue_free()
+	RunFlow.open_shop(Game.run)
+	main.show_screen("shop")
+	await wait(1.2)
+	await snap("store_6_forge")
+	main.show_screen("underworld")
+	await wait(1.0)
+	await snap("store_7_underworld")
+	# The menu as a player sees it: no run to continue, an ordinary thread, and
+	# (with --tipjar) the drink button iOS shows in Quit's place. The smoke run
+	# save is put back afterwards.
+	var run_bytes := FileAccess.get_file_as_bytes(Persist.RUN_PATH)
+	Persist.clear_run()
+	var keep := {"name": Persist.profile.get("name"), "legacy": Persist.profile.get("legacy")}
+	Persist.profile["name"] = Persist.default_name(1)
+	Persist.profile["legacy"] = 140
+	main.show_screen("menu")
+	await wait(1.5)
+	await snap("store_1_menu")
+	Persist.profile.merge(keep, true)
+	if not run_bytes.is_empty():
+		var f := FileAccess.open(Persist.RUN_PATH, FileAccess.WRITE)
+		f.store_buffer(run_bytes)
+		f.close()
