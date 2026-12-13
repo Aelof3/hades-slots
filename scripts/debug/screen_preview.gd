@@ -21,7 +21,10 @@ func snap(p_name: String) -> void:
 		RenderingServer.force_draw(false)
 	if OS.get_cmdline_user_args().has("--overflow"):
 		OverflowCheck.run(get_tree().root, p_name)
-	get_viewport().get_texture().get_image().save_png(_dir() + "/" + p_name + ".png")
+	var img := get_viewport().get_texture().get_image()
+	if _store != Vector2i.ZERO:
+		img.convert(Image.FORMAT_RGB8)   # App Store Connect rejects screenshots with alpha
+	img.save_png(_dir() + "/" + p_name + ".png")
 
 func wait(s: float) -> void:
 	await get_tree().create_timer(s).timeout
@@ -783,7 +786,9 @@ func _store_shots() -> void:
 			await wait(0.45)
 			await RenderingServer.frame_post_draw
 			RenderingServer.force_draw(false)
-			shots.append(get_viewport().get_texture().get_image())
+			var shot := get_viewport().get_texture().get_image()
+			shot.convert(Image.FORMAT_RGB8)
+			shots.append(shot)
 		var ev: Dictionary = Game.run.round.pending.get("ev", {})
 		var lines: int = (ev.get("lines", []) as Array).size()
 		print("STORESHOT attempt %d lines %d" % [attempt, lines])
