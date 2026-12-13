@@ -1,0 +1,26 @@
+{
+ "tips": [
+  {
+   "id": "com.aelof3.gamblingbelowrockbottom.tip.sweettea",
+   "reference": "Tip: Sweet Tea",
+   "name": "Sweet Tea",
+   "description": "A tall glass of sweet tea for the developer.",
+   "price": "0.99"
+  },
+  {
+   "id": "com.aelof3.gamblingbelowrockbottom.tip.redbull",
+   "reference": "Tip: Redbull",
+   "name": "Redbull",
+   "description": "For the developer's next late night of fixing bugs.",
+   "price": "4.99"
+  },
+  {
+   "id": "com.aelof3.gamblingbelowrockbottom.tip.stronger",
+   "reference": "Tip: Something stronger",
+   "name": "Something stronger",
+   "description": "For when the bugs fight back.",
+   "price": "9.99"
+  }
+ ],
+ "tip_review_note": "A tip for the developer, bought from \"Buy the dev a drink\" at the bottom of the main menu. It's consumable and unlocks nothing: the game says thank you and counts the drinks bought."
+}

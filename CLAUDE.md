@@ -39,7 +39,7 @@ xcrun devicectl list devices      # find the device identifier
 xcrun devicectl device install app --device <identifier> dd/Build/Products/Debug-iphoneos/GamblingBelowRockBottom.app
 ```
 
-App Store / TestFlight (`platform/ios`): `tools/release_ios.sh [--upload]` exports a release build, archives it with automatic signing through the App Store Connect API key, exports a manually signed .ipa (`tools/asc.rb app-store-profile`) and, with `--upload`, validates and uploads it; the build number is the next one App Store Connect hasn't seen (`asc.rb next-build`). Identifiers live in `tools/release.conf` (the .p8 key stays outside the repo).
+App Store / TestFlight (`platform/ios`): `tools/release_ios.sh [--upload]` exports a release build, archives it with automatic signing through the App Store Connect API key, exports a manually signed .ipa (`tools/asc.rb app-store-profile`) and, with `--upload`, validates and uploads it; the build number is the next one App Store Connect hasn't seen (`asc.rb next-build`). Identifiers live in `tools/release.conf` (the .p8 key stays outside the repo). The tip jar's StoreKit plugin (hrk4649's ios-in-app-purchase 0.3.0, MIT) lives in `ios/plugins/` and is enabled in the iOS preset; `tools/store_setup.rb` (from clover-sim) makes the app free everywhere and creates the three tip purchases from `store/listing.json`, with the App Review screenshot at `build/store_screenshots/tip-jar-review.png` (render with `--smoke --screens --touch --tipjar --resolution 2556x1179`).
 
 Play Store releases need a release keystore.
 
