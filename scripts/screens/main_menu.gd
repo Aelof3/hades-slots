@@ -115,12 +115,19 @@ func setup(_args: Dictionary) -> void:
 	foot.add_child(credits)
 	var star := UI.label("\u2726", 18, UI.GOLD)
 	foot.add_child(star)
-	var quit := _footer("Quit", func() -> void:
-		Persist.save_profile()
-		get_tree().quit())
+	var quit: Button
+	if Tips.available:
+		# Where the App Store takes tips (iOS), the drink button takes Quit's place:
+		# iOS apps don't quit themselves.
+		quit = _footer("Buy the dev a drink", _open_tip_jar)
+		quit.tooltip_text = "Leave the developer a tip: a drink, bought through the App Store."
+	else:
+		quit = _footer("Quit", func() -> void:
+			Persist.save_profile()
+			get_tree().quit())
+		# iOS apps do not quit themselves (App Store guidelines).
+		quit.visible = not OS.has_feature("ios")
 	foot.add_child(quit)
-	# iOS apps do not quit themselves (App Store guidelines).
-	quit.visible = not OS.has_feature("ios")
 	_wire_nav.call_deferred(cont, begin, grid_btns, credits, quit, dive)
 	col.add_child(foot)
 	first.grab_focus.call_deferred()
@@ -191,6 +198,8 @@ func setup(_args: Dictionary) -> void:
 		star.visible = quit.visible
 		for button in [credits, quit]:
 			button.custom_minimum_size = Vector2(148, 68)
+		if Tips.available:
+			quit.custom_minimum_size.x = 300
 		# Tuck the panel under the last action button instead of pinning it
 		# to the screen's bottom edge (far away on tall 4:3 iPads).
 		lp.set_anchors_preset(Control.PRESET_TOP_LEFT)
@@ -472,6 +481,11 @@ func _begin() -> void:
 		_ask_tutorial()
 	else:
 		main.show_screen("setup")
+
+## "Buy the dev a drink": the tip jar (iOS, or --tipjar).
+func _open_tip_jar() -> void:
+	_confirm = TipJar.new()
+	add_child(_confirm)
 
 ## First run: offer the hands-on tutorial.
 func _ask_tutorial() -> void:
